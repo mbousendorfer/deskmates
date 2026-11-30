@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-label="Nova" class="mark-motion m-nova"><title>Nova</title><style>@media (prefers-reduced-motion:no-preference){.m-nova .b{transform-origin:6px 20px}.m-nova .d{transform-box:fill-box;transform-origin:center}
+.m-nova.is-playing .b{animation:m-nova-pop 480ms cubic-bezier(.34,1.56,.64,1) 0ms both}
+.m-nova.is-playing .d0{animation:m-nova-dot 520ms cubic-bezier(.23,1,.32,1) 380ms both}
+.m-nova.is-playing .d1{animation:m-nova-dot 520ms cubic-bezier(.23,1,.32,1) 470ms both}
+.m-nova.is-playing .d2{animation:m-nova-dot 520ms cubic-bezier(.23,1,.32,1) 560ms both}
+@keyframes m-nova-pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+@keyframes m-nova-dot{0%{transform:scale(0)}55%{transform:translateY(-1.25px) scale(1)}100%{transform:none}}}</style><defs><mask id="m-nova-cut"><path d="M8 4H16A5 5 0 0 1 21 9V12A5 5 0 0 1 16 17H11.2L7.3 20.4C6.65 20.95 5.7 20.5 5.75 19.65L5.95 16.4A5 5 0 0 1 3 12V9A5 5 0 0 1 8 4Z" fill="#fff"/><circle class="d d0" cx="8" cy="10.5" r="1.5" fill="#000"/><circle class="d d1" cx="12" cy="10.5" r="1.5" fill="#000"/><circle class="d d2" cx="16" cy="10.5" r="1.5" fill="#000"/></mask></defs>
+<g class="b"><rect width="24" height="24" fill="#CC2878" mask="url(#m-nova-cut)"/></g></svg>

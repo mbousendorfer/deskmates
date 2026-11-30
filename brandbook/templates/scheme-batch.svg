@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" class="ap-scheme sc-batch" role="img" aria-label="Nova gathers four similar replies into one batch, and you send the four ready ones at once"><title>Nova gathers four similar replies into one batch, and you send the four ready ones at once</title>
+<!-- Reference scheme (brand/BRAND.md §8). Feature size 480 × 360, transparent: the .stage frame gives the ground.
+     Layers: skeleton cards · Nova's tiles and connectors · one orange decision. One real line of text: "Send 4 ready".
+     Beats: enter 0–600ms · act 500–1600ms · resolve 1700–2600ms · rest. Static (no class) = end state. -->
+<defs>
+  <path id="sc-batch-nova" d="M8 4H16A5 5 0 0 1 21 9V12A5 5 0 0 1 16 17H11.2L7.3 20.4C6.65 20.95 5.7 20.5 5.75 19.65L5.95 16.4A5 5 0 0 1 3 12V9A5 5 0 0 1 8 4ZM6.5 10.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM10.5 10.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM14.5 10.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0Z" fill-rule="evenodd"/>
+</defs>
+<style>
+  .sc-batch { --nova: var(--agent-nova, #CC2878); --wash: var(--agent-nova-wash, #F9E7F0); --card: var(--sc-card, #FFFFFF); --line: var(--ap-grey-20, #D6DAE0); --l2: var(--ap-grey-10, #EAECEF); --ink: var(--ap-grey-100, #344563); font-family: var(--ap-font, Averta, -apple-system, sans-serif); }
+  .ap-navy .sc-batch { --card: #1B2538; --line: rgba(214,218,224,.14); --l2: #232F45; --ink: #EAECEF; --nova: #D24288; --wash: #3B1D3A; }
+  .sc-batch .sb-card { fill: var(--card); stroke: var(--line); stroke-width: 1; }
+  .sc-batch .sb-l1 { fill: var(--line); } .sc-batch .sb-l2 { fill: var(--l2); }
+  .sc-batch .sb-wash { fill: var(--wash); } .sc-batch .sb-nova { fill: var(--nova); }
+  .sc-batch .sb-wire { fill: none; stroke: var(--nova); stroke-width: 2; stroke-linecap: round; }
+  .sc-batch .sb-end { fill: var(--nova); }
+  .sc-batch .sb-btn { fill: var(--ap-orange, #FF6726); }
+  .sc-batch .sb-btn-t { fill: #FFFFFF; font-size: 16px; font-weight: 600; }
+  .ap-navy .sc-batch .sb-btn { fill: #FF7E46; } .ap-navy .sc-batch .sb-btn-t { fill: #1B2538; }
+  .sc-batch .sb-tick-bg { fill: var(--ap-green-100, #45B854); } .sc-batch .sb-tick { fill: none; stroke: #FFFFFF; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .sc-batch .sb-in, .sc-batch .sb-pop, .sc-batch .sb-press, .sc-batch .sb-ok { transform-box: fill-box; transform-origin: center; }
+  @media (prefers-reduced-motion: no-preference) {
+    .sc-batch.is-playing .sb-in { animation: sc-batch-in 520ms cubic-bezier(.23,1,.32,1) both; animation-delay: calc(var(--i) * 60ms); }
+    .sc-batch.is-playing .sb-pop { animation: sc-batch-pop 480ms cubic-bezier(.34,1.56,.64,1) 500ms both; }
+    .sc-batch.is-playing .sb-wire { stroke-dasharray: 1; animation: sc-batch-draw 520ms cubic-bezier(.23,1,.32,1) both; animation-delay: calc(700ms + var(--i) * 90ms); }
+    .sc-batch.is-playing .sb-end { animation: sc-batch-pop 300ms cubic-bezier(.34,1.56,.64,1) both; animation-delay: calc(1150ms + var(--i) * 90ms); }
+    .sc-batch.is-playing .sb-lw { animation: sc-batch-write 420ms cubic-bezier(.23,1,.32,1) both; animation-delay: calc(1300ms + var(--i) * 80ms); transform-box: fill-box; transform-origin: left center; }
+    .sc-batch.is-playing .sb-press { animation: sc-batch-press 260ms cubic-bezier(.23,1,.32,1) 1900ms both; }
+    .sc-batch.is-playing .sb-ok { animation: sc-batch-pop 440ms cubic-bezier(.34,1.56,.64,1) 2160ms both; }
+    .sc-batch.is-playing .sb-sent { animation: sc-batch-sent 600ms cubic-bezier(.23,1,.32,1) 2200ms both; }
+  }
+  @keyframes sc-batch-in { from { opacity: 0; transform: translateY(8px); } }
+  @keyframes sc-batch-pop { from { opacity: 0; transform: scale(.4); } }
+  @keyframes sc-batch-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes sc-batch-write { from { transform: scaleX(0); } }
+  @keyframes sc-batch-press { 45% { transform: scale(.96); } }
+  @keyframes sc-batch-sent { from { opacity: 1; } to { opacity: .55; } }
+</style>
+<!-- 1 · four similar replies, each drafted by Nova -->
+<g class="sb-sent">
+<g class="sb-in" style="--i:0"><rect class="sb-card" x="32.5" y="52.5" width="184" height="56" rx="12"/><rect class="sb-wash" x="44" y="66" width="28" height="28" rx="7"/><use href="#sc-batch-nova" class="sb-nova" transform="translate(48 70) scale(.833)"/><rect class="sb-l1" x="84" y="70" width="100" height="8" rx="4"/><rect class="sb-l2" x="84" y="84" width="72" height="8" rx="4"/></g>
+<g class="sb-in" style="--i:1"><rect class="sb-card" x="32.5" y="120.5" width="184" height="56" rx="12"/><rect class="sb-wash" x="44" y="134" width="28" height="28" rx="7"/><use href="#sc-batch-nova" class="sb-nova" transform="translate(48 138) scale(.833)"/><rect class="sb-l1" x="84" y="138" width="112" height="8" rx="4"/><rect class="sb-l2" x="84" y="152" width="64" height="8" rx="4"/></g>
+<g class="sb-in" style="--i:2"><rect class="sb-card" x="32.5" y="188.5" width="184" height="56" rx="12"/><rect class="sb-wash" x="44" y="202" width="28" height="28" rx="7"/><use href="#sc-batch-nova" class="sb-nova" transform="translate(48 206) scale(.833)"/><rect class="sb-l1" x="84" y="206" width="92" height="8" rx="4"/><rect class="sb-l2" x="84" y="220" width="80" height="8" rx="4"/></g>
+<g class="sb-in" style="--i:3"><rect class="sb-card" x="32.5" y="256.5" width="184" height="56" rx="12"/><rect class="sb-wash" x="44" y="270" width="28" height="28" rx="7"/><use href="#sc-batch-nova" class="sb-nova" transform="translate(48 274) scale(.833)"/><rect class="sb-l1" x="84" y="274" width="104" height="8" rx="4"/><rect class="sb-l2" x="84" y="288" width="56" height="8" rx="4"/></g>
+</g>
+<!-- 2 · Nova's connectors converge on one batch -->
+<path class="sb-wire" style="--i:0" pathLength="1" d="M217 80C248 80 244 160 272 160"/>
+<path class="sb-wire" style="--i:1" pathLength="1" d="M217 148C246 148 248 168 272 168"/>
+<path class="sb-wire" style="--i:2" pathLength="1" d="M217 216C246 216 248 176 272 176"/>
+<path class="sb-wire" style="--i:3" pathLength="1" d="M217 284C248 284 244 184 272 184"/>
+<!-- the batch card -->
+<g class="sb-in" style="--i:4">
+  <rect class="sb-card" x="272.5" y="100.5" width="176" height="160" rx="12"/>
+  <g class="sb-pop"><rect class="sb-wash" x="288" y="116" width="40" height="40" rx="10"/><use href="#sc-batch-nova" class="sb-nova" transform="translate(296 124) scale(1)"/></g>
+  <rect class="sb-l1 sb-lw" style="--i:0" x="340" y="124" width="88" height="8" rx="4"/>
+  <rect class="sb-l2 sb-lw" style="--i:1" x="340" y="140" width="64" height="8" rx="4"/>
+  <rect class="sb-l2 sb-lw" style="--i:2" x="288" y="172" width="140" height="8" rx="4"/>
+  <!-- 3 · the one decision -->
+  <g class="sb-press"><rect class="sb-btn" x="288" y="200" width="128" height="40" rx="10"/><text class="sb-btn-t" x="352" y="225.5" text-anchor="middle">Send 4 ready</text></g>
+</g>
+<circle class="sb-end" style="--i:0" cx="272" cy="160" r="3"/><circle class="sb-end" style="--i:1" cx="272" cy="168" r="3"/><circle class="sb-end" style="--i:2" cx="272" cy="176" r="3"/><circle class="sb-end" style="--i:3" cx="272" cy="184" r="3"/>
+<g class="sb-ok"><circle class="sb-tick-bg" cx="432" cy="104" r="14"/><path class="sb-tick" d="M425.5 104.25l4.25 4.25 8-8.25"/></g>
+</svg>

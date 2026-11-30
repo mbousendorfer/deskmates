@@ -1,0 +1,373 @@
+[
+  {
+    "html": "education/ladder-01.html",
+    "out": "../png/social/education/ladder-01.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "education/ladder-02.html",
+    "out": "../png/social/education/ladder-02.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "education/ladder-03.html",
+    "out": "../png/social/education/ladder-03.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "education/ladder-04.html",
+    "out": "../png/social/education/ladder-04.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "education/ladder-05.html",
+    "out": "../png/social/education/ladder-05.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "education/ladder-06.html",
+    "out": "../png/social/education/ladder-06.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "education/ladder-07.html",
+    "out": "../png/social/education/ladder-07.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "education/autopilot-01.html",
+    "out": "../png/social/education/autopilot-01.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "education/autopilot-02.html",
+    "out": "../png/social/education/autopilot-02.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "education/autopilot-03.html",
+    "out": "../png/social/education/autopilot-03.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "education/autopilot-04.html",
+    "out": "../png/social/education/autopilot-04.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "education/autopilot-05.html",
+    "out": "../png/social/education/autopilot-05.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "education/autopilot-06.html",
+    "out": "../png/social/education/autopilot-06.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "education/morning-01.html",
+    "out": "../png/social/education/morning-01.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "education/morning-02.html",
+    "out": "../png/social/education/morning-02.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "education/morning-03.html",
+    "out": "../png/social/education/morning-03.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "education/morning-04.html",
+    "out": "../png/social/education/morning-04.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "education/morning-05.html",
+    "out": "../png/social/education/morning-05.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "education/morning-06.html",
+    "out": "../png/social/education/morning-06.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "education/checklist-01.html",
+    "out": "../png/social/education/checklist-01.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "education/checklist-02.html",
+    "out": "../png/social/education/checklist-02.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "education/checklist-03.html",
+    "out": "../png/social/education/checklist-03.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "education/checklist-04.html",
+    "out": "../png/social/education/checklist-04.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "education/checklist-05.html",
+    "out": "../png/social/education/checklist-05.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "education/checklist-06.html",
+    "out": "../png/social/education/checklist-06.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "education/quote-01.html",
+    "out": "../png/social/education/quote-01.png",
+    "width": 1080,
+    "height": 1080,
+    "scale": 1
+  },
+  {
+    "html": "education/quote-02.html",
+    "out": "../png/social/education/quote-02.png",
+    "width": 1080,
+    "height": 1080,
+    "scale": 1
+  },
+  {
+    "html": "education/quote-03.html",
+    "out": "../png/social/education/quote-03.png",
+    "width": 1080,
+    "height": 1080,
+    "scale": 1
+  },
+  {
+    "html": "events/webinar-square.html",
+    "out": "../png/social/events/webinar-square.png",
+    "width": 1080,
+    "height": 1080,
+    "scale": 1
+  },
+  {
+    "html": "events/webinar-story.html",
+    "out": "../png/social/events/webinar-story.png",
+    "width": 1080,
+    "height": 1920,
+    "scale": 1
+  },
+  {
+    "html": "events/webinar-linkedin-event.html",
+    "out": "../png/social/events/webinar-linkedin-event.png",
+    "width": 1600,
+    "height": 900,
+    "scale": 1
+  },
+  {
+    "html": "events/countdown-3-days.html",
+    "out": "../png/social/events/countdown-3-days.png",
+    "width": 1080,
+    "height": 1080,
+    "scale": 1
+  },
+  {
+    "html": "events/countdown-tomorrow.html",
+    "out": "../png/social/events/countdown-tomorrow.png",
+    "width": 1080,
+    "height": 1080,
+    "scale": 1
+  },
+  {
+    "html": "events/countdown-today.html",
+    "out": "../png/social/events/countdown-today.png",
+    "width": 1080,
+    "height": 1080,
+    "scale": 1
+  },
+  {
+    "html": "events/ama-square.html",
+    "out": "../png/social/events/ama-square.png",
+    "width": 1080,
+    "height": 1080,
+    "scale": 1
+  },
+  {
+    "html": "events/linkedin-company-cover.html",
+    "out": "../png/social/events/linkedin-company-cover.png",
+    "width": 1128,
+    "height": 191,
+    "scale": 1
+  },
+  {
+    "html": "events/youtube-banner.html",
+    "out": "../png/social/events/youtube-banner.png",
+    "width": 2560,
+    "height": 1440,
+    "scale": 1
+  },
+  {
+    "html": "events/profile-avatar.html",
+    "out": "../png/social/events/profile-avatar.png",
+    "width": 400,
+    "height": 400,
+    "scale": 1
+  },
+  {
+    "html": "agents/instagram-nova.html",
+    "out": "../png/social/agents/instagram-nova.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "agents/instagram-atlas.html",
+    "out": "../png/social/agents/instagram-atlas.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "agents/instagram-iris.html",
+    "out": "../png/social/agents/instagram-iris.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "agents/instagram-echo.html",
+    "out": "../png/social/agents/instagram-echo.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "agents/instagram-sage.html",
+    "out": "../png/social/agents/instagram-sage.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "agents/instagram-juno.html",
+    "out": "../png/social/agents/instagram-juno.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "agents/meet-the-team-01.html",
+    "out": "../png/social/agents/meet-the-team-01.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "agents/meet-the-team-02.html",
+    "out": "../png/social/agents/meet-the-team-02.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "agents/meet-the-team-03.html",
+    "out": "../png/social/agents/meet-the-team-03.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "agents/meet-the-team-04.html",
+    "out": "../png/social/agents/meet-the-team-04.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "agents/meet-the-team-05.html",
+    "out": "../png/social/agents/meet-the-team-05.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "agents/meet-the-team-06.html",
+    "out": "../png/social/agents/meet-the-team-06.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "agents/meet-the-team-07.html",
+    "out": "../png/social/agents/meet-the-team-07.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "agents/meet-the-team-08.html",
+    "out": "../png/social/agents/meet-the-team-08.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "agents/launch.html",
+    "out": "../png/social/agents/launch.png",
+    "width": 1200,
+    "height": 1200,
+    "scale": 1
+  }
+]

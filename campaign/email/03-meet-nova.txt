@@ -1,0 +1,21 @@
+Meet Nova, your community agent.
+
+Hi {first_name},
+
+Nova runs the Inbox in Agorapulse v2. She works around the clock across your comments, DMs and reviews.
+
+Questions the Playbook can answer, she answers. Spam, she hides. A shipping refund up to €15, she sends. Each one goes in the Activity log with an Undo.
+
+Complaints are different. Nova drafts the reply, looks up the order and attaches the fix, then waits for you. In the Fernway demo, Léa's strap broke on day 2 of the GR20. Nova's draft reads: “Léa, that should not happen on the GR20 or anywhere else. Sorry. A new Ridge ships today, no need to send the old one back.” She also flags that Léa tagged a different trail in her story, so you check before sending.
+
+After a few weeks, she asks for more: “You approved 46 of my last 50 complaint replies without changes. Can I take those on my own?” You can allow it, try it for a week, or say not yet. If you undo two of her replies of the same kind in a day, she offers to go back to drafting.
+
+Some messages she never answers herself: press, legal, safety and injuries. Those come to you with a holding reply ready.
+
+Try Nova in the demo: https://mbousendorfer.github.io/protopulse/
+Meet the other five agents: https://mbousendorfer.github.io/deskmates/agents.html
+
+--
+You're receiving this because you joined the Agorapulse v2 waitlist.
+Unsubscribe: {unsubscribe_url}
+Agorapulse v2 is a 2028 product concept. Fernway is a fictional demo brand.

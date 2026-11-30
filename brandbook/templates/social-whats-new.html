@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080, height=1350">
+<title>What's new 1080 × 1350 · template</title>
+<!-- Reference template (brandbook/social.html). Copy this file, keep the structure, replace the copy.
+     A recurring Product and features post for one product update. Always the product family (white ground).
+     Canvas 1080 × 1350 · margin 72 · headline 88/800 · support 36/400 · small 26/600 · legal 18 (BRAND.md §10.2).
+     Top right says "What's new" in words; the feature's name sits above the headline in small 600 grey-80;
+     one scheme on its canvas stage; the foot carries the agent who owns the update, or nothing for a Desk feature.
+     Agent: ?agent=nova… · safe area: ?guides=1. In a real post, inline the scheme (<!-- scene:name --><!-- /scene -->
+     and scripts/inline-agents.mjs) so Averta renders inside it; the <img> below is the preview only. No dates of
+     availability, no "coming soon": an update describes what the demo does. Bracketed text is placeholder. -->
+<link rel="stylesheet" href="../../shared/tokens.css">
+<link rel="stylesheet" href="../../shared/components.css">
+<link rel="stylesheet" href="templates.css">
+<style>
+  :root { --w: 1080; --h: 1350; --st: 72px; --sr: 72px; --sb: 72px; --sl: 72px; --wm: 34px; --h1: 88px; --sub: 36px; --small: 26px; --legal: 18px; --num: 340px; --k: 1.55; }
+  .top { display: flex; justify-content: space-between; align-items: center; height: 40px; }
+  .copy { margin-top: 72px; display: grid; gap: 24px; max-width: 900px; }
+  .foot { margin-top: 32px; display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 42px; }
+  .wn { color: var(--ap-grey-100); }
+  .wn-name { color: var(--ap-grey-80); margin-bottom: -4px; }
+  .stage.sv { flex: 1 1 0; min-height: 0; margin-top: 48px; padding: 0; display: grid; place-items: center; overflow: hidden; position: relative; grid-template-columns: minmax(0, 1fr); }
+  .stage.sv > svg, .stage.sv > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
+</style>
+</head>
+<body data-family="product" data-agent="nova">
+<div class="safe">
+  <div class="top"><span class="t-wm"><span class="a">agora</span><span class="p">pulse</span><span class="v2">v2</span></span><span class="t-small wn">What's new</span></div>
+  <section class="fam" data-fam="product">
+    <div class="copy">
+      <p class="t-small wn-name">[Feature name]</p>
+      <h1 class="t-h">[What changed, in one line.]</h1>
+      <p class="t-sub">[Who does it, and what you decide. One Fernway demo number at most, named.]</p>
+    </div>
+    <div class="stage sv"><img src="../../shared/scenes/promotion.svg" alt=""></div>
+    <div class="foot"><span class="t-lock"><img data-agent-mark src="../../shared/marks/nova.svg" alt=""><b data-agent-name>Nova</b><span data-agent-dept>Community</span></span><span class="t-note">Fernway demo workspace</span></div>
+  </section>
+  <p class="t-legal" style="margin-top:28px">Agorapulse v2 is a 2028 product concept. Fernway is a fictional demo brand.</p>
+</div>
+<script src="templates.js"></script>
+</body>
+</html>

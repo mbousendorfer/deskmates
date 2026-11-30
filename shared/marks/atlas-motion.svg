@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-label="Atlas" class="mark-motion m-atlas"><title>Atlas</title><style>@media (prefers-reduced-motion:no-preference){.m-atlas .p{transform-box:fill-box;transform-origin:center}
+.m-atlas.is-playing .t{animation:m-atlas-draw 560ms cubic-bezier(.23,1,.32,1) 0ms both}
+.m-atlas.is-playing .p{animation:m-atlas-fly 760ms cubic-bezier(.23,1,.32,1) 220ms both}
+@keyframes m-atlas-draw{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+@keyframes m-atlas-fly{from{transform:translate(-7px,7px) scale(.6) rotate(-14deg);opacity:0}60%{transform:translate(1px,-1px);opacity:1}to{transform:none;opacity:1}}}</style><path class="t" d="M3.5 20.5C4.25 17 6.5 14.75 9.75 14.25" stroke="#DC6A30" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path class="p" d="M20 3.05C20.8 2.8 21.25 3.25 20.95 4.05L16.1 17.25C15.85 17.95 14.9 18 14.6 17.3L12.1 11.9 6.75 9.45C6.05 9.15 6.1 8.2 6.85 7.95Z" fill="#DC6A30"/></svg>

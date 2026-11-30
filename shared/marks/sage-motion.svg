@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-label="Sage" class="mark-motion m-sage"><title>Sage</title><style>@media (prefers-reduced-motion:no-preference){.m-sage .f{transform-origin:7px 17px}
+.m-sage.is-playing .s{animation:m-sage-draw 300ms cubic-bezier(.23,1,.32,1) 0ms both}
+.m-sage.is-playing .f{animation:m-sage-grow 640ms cubic-bezier(.34,1.56,.64,1) 160ms both}
+.m-sage.is-playing .v{animation:m-sage-draw 380ms cubic-bezier(.23,1,.32,1) 640ms both}
+@keyframes m-sage-draw{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+@keyframes m-sage-grow{from{transform:scale(0) rotate(-20deg)}to{transform:none}}}</style><path class="s" d="M3.5 20.5L8 16" stroke="#42B85A" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>
+<defs><mask id="m-sage-cut"><path d="M7 17C7 9.5 11.5 4 20.5 3.5C20 12.5 14.5 17 7 17Z" fill="#fff"/><path class="v" d="M10 14L15.5 8.5" stroke="#000" stroke-width="2" stroke-linecap="round" pathLength="1"/></mask></defs>
+<g class="f"><rect width="24" height="24" fill="#42B85A" mask="url(#m-sage-cut)"/></g></svg>

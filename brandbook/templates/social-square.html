@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080, height=1080">
+<title>Social square 1080 × 1080 · template</title>
+<!-- Reference template (brandbook/social.html). Copy this file, keep the structure, replace the copy.
+     Families: ?family=product|education|data|event · agent: ?agent=nova… · safe area: ?guides=1
+     Canvas 1080 × 1080 · margin 72 · headline 80/800 · support 34/400 · small 26/600 · legal 18 (BRAND.md §10.2). -->
+<link rel="stylesheet" href="../../shared/tokens.css">
+<link rel="stylesheet" href="../../shared/components.css">
+<link rel="stylesheet" href="templates.css">
+<style>
+  :root { --w: 1080; --h: 1080; --st: 72px; --sr: 72px; --sb: 72px; --sl: 72px; --wm: 34px; --h1: 80px; --sub: 34px; --small: 26px; --legal: 18px; --num: 300px; --k: 1.55; }
+  .top { display: flex; justify-content: space-between; align-items: center; height: 40px; }
+  .copy { margin-top: 64px; display: grid; gap: 24px; max-width: 900px; }
+  .foot { margin-top: auto; padding-top: 32px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+  .stage { margin-top: auto; display: grid; grid-template-columns: auto 1fr; gap: 28px 36px; align-items: start; }
+  .stage .week { grid-column: 1 / -1; }
+  .stage .row { display: flex; align-items: center; justify-content: space-between; }
+  [data-fam="education"] .t-h { font-size: 92px; margin-top: 88px; }
+  [data-fam="data"] .t-num { margin-top: 96px; }
+  [data-fam="data"] .t-sub { margin-top: 20px; font-size: 44px; font-weight: 600; max-width: 820px; }
+  .when { display: grid; gap: 8px; margin-top: 48px; }
+</style>
+</head>
+<body data-family="product" data-agent="atlas">
+<div class="safe">
+  <div class="top"><span class="t-wm"><span class="a">agora</span><span class="p">pulse</span><span class="v2">v2</span></span></div>
+
+  <!-- Product & features: white ground, headline + support + one scheme. One agent leads. -->
+  <section class="fam" data-fam="product">
+    <div class="copy"><h1 class="t-h">Approve the week, not forty posts.</h1><p class="t-sub">Atlas drafts next week's plan on Thursday. You approve it once.</p></div>
+    <div class="stage">
+      <span class="t-tile" style="width:72px;height:72px"><img data-agent-mark src="../../shared/marks/atlas.svg" alt=""></span>
+      <div class="row"><span class="t-lock" style="font-size:24px"><span style="color:var(--ap-grey-100);font-weight:700" data-agent-name>Atlas</span></span><span class="t-btn">Approve plan (12 of 14)</span></div>
+      <div class="week"><i></i><i></i><i></i><i class="off"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="off"></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <!-- Education & opinion: the agent's wash, one statement, the agent's lockup as the signature. -->
+  <section class="fam" data-fam="education">
+    <h1 class="t-h">Every action has a setting: Suggest, Draft or Act.</h1>
+    <p class="t-sub" style="margin-top:32px;max-width:820px">You choose one per action, and you can take it back.</p>
+    <div class="foot"><span class="t-lock" style="font-size:30px"><img data-agent-mark src="../../shared/marks/atlas.svg" alt=""><b data-agent-name>Atlas</b><span data-agent-dept>Publishing</span></span></div>
+  </section>
+
+  <!-- Data & story: navy, one named number from the Fernway demo, labelled as demo. -->
+  <section class="fam" data-fam="data">
+    <p class="t-num">142</p>
+    <p class="t-sub">conversations handled overnight by Nova. Four were left for Sam.</p>
+    <div class="foot"><span class="t-lock is-nova" style="font-size:30px"><img src="../../shared/marks/nova-on-dark.svg" alt=""><b>Nova</b><span>Community</span></span><span class="t-note">Fernway demo workspace</span></div>
+  </section>
+
+  <!-- Events & community: canvas ground, what, when, where, the team row. Bracketed text is placeholder. -->
+  <section class="fam" data-fam="event">
+    <h1 class="t-h" style="margin-top:88px">[Running a social team of six agents]</h1>
+    <div class="when"><p class="t-sub" style="font-weight:600">[Thursday 14 March] · [17:00 CET]</p><p class="t-sub">[Online, 45 minutes, with the Agorapulse product team]</p></div>
+    <div class="foot"><img src="../../shared/marks/team-tiles.svg" alt="Nova, Atlas, Iris, Echo, Sage and Juno" width="420" height="60"></div>
+  </section>
+
+  <p class="t-legal" style="margin-top:28px">Agorapulse v2 is a 2028 product concept. Fernway is a fictional demo brand.</p>
+</div>
+<script src="templates.js"></script>
+</body>
+</html>

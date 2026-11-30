@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-label="Echo" class="mark-motion m-echo"><title>Echo</title><style>@media (prefers-reduced-motion:no-preference){.m-echo path{transform-origin:12px 12px}
+.m-echo.is-playing .o{animation:m-echo-pop 360ms cubic-bezier(.34,1.56,.64,1) 0ms both}
+.m-echo.is-playing .r1{animation:m-echo-wave 560ms cubic-bezier(.23,1,.32,1) 160ms both}
+.m-echo.is-playing .r2{animation:m-echo-wave 600ms cubic-bezier(.23,1,.32,1) 320ms both}
+@keyframes m-echo-pop{from{transform:scale(0)}to{transform:none}}
+@keyframes m-echo-wave{from{transform:scale(.45);opacity:0}to{transform:none;opacity:1}}}</style><path class="o" d="M9.5 12a2.5 2.5 0 1 1 5 0a2.5 2.5 0 1 1 -5 0Z" fill="#12AABA"/><path class="r1" d="M5.5 12a6.5 6.5 0 1 1 13 0a6.5 6.5 0 1 1 -13 0ZM7.5 12a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0Z" fill="#12AABA"/><path class="r2" d="M1.5 12a10.5 10.5 0 1 1 21 0a10.5 10.5 0 1 1 -21 0ZM3.5 12a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0 -17 0Z" fill="#12AABA"/></svg>

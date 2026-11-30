@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=400, height=400">
+<title>Profile picture 400 × 400 · template</title>
+<!-- Reference template (brandbook/social.html). Canvas 400 × 400, cropped to a circle: keep everything inside the
+     centre 70% (280px circle). The account is the brand, so the profile is the live-text wordmark with the v2 pill,
+     never an agent mark and never a new symbol (BRAND.md §5). Ground: white. ?guides=1 -->
+<link rel="stylesheet" href="../../shared/tokens.css">
+<link rel="stylesheet" href="../../shared/components.css">
+<link rel="stylesheet" href="templates.css">
+<style>
+  :root { --w: 400; --h: 400; --st: 60px; --sr: 60px; --sb: 60px; --sl: 60px; --wm: 46px; }
+  .safe { align-items: center; justify-content: center; gap: 14px; }
+  .t-wm .v2 { margin-left: 0; }
+  .guides .safe { border-radius: 50%; }
+</style>
+</head>
+<body data-family="none">
+<div class="safe">
+  <span class="t-wm"><span class="a">agora</span><span class="p">pulse</span></span>
+  <span class="t-wm" style="--wm:40px"><span class="v2">v2</span></span>
+</div>
+<script src="templates.js"></script>
+</body>
+</html>

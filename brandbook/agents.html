@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent marks · Brandbook · Agorapulse v2</title>
+<meta name="description" content="The six Agorapulse v2 agent marks and Claire's glyph: construction, sizes, variants, lockups, motion and voice.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../site/img/favicon.svg">
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../site/styles.css">
+<link rel="stylesheet" href="../shared/components.css">
+<link rel="stylesheet" href="brandbook.css">
+<script src="brandbook.js" defer></script>
+<style>
+  .six { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--ap-grey-20); border-radius: var(--ap-r-panel); overflow: hidden; }
+  .six > div { display: grid; align-content: start; gap: var(--ap-s4); padding: var(--ap-s8) var(--ap-s6) var(--ap-s6); border-right: 1px solid var(--ap-grey-20); border-bottom: 1px solid var(--ap-grey-20); }
+  .six > div:nth-child(3n) { border-right: 0; }
+  .six > div:nth-last-child(-n+3) { border-bottom: 0; }
+  .six img { width: 72px; height: 72px; }
+  .six h3 { font-size: var(--ap-title); font-weight: var(--ap-weight-bold); line-height: 1.2; }
+  .six p { font-size: var(--ap-small); }
+  .six .dept { color: var(--ink); font-weight: var(--ap-weight-semibold); }
+  @media (max-width: 760px) {
+    .six { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .six > div { border-right: 1px solid var(--ap-grey-20) !important; border-bottom: 1px solid var(--ap-grey-20) !important; padding: var(--ap-s5) var(--ap-s4); }
+    .six > div:nth-child(2n) { border-right: 0 !important; }
+    .six > div:nth-last-child(-n+2) { border-bottom: 0 !important; }
+    .six img { width: 48px; height: 48px; }
+  }
+  .grid24 { position: relative; width: 100%; max-width: 192px; aspect-ratio: 1; background-color: var(--ap-white);
+    background-image: linear-gradient(var(--ap-grey-10) 1px, transparent 1px), linear-gradient(90deg, var(--ap-grey-10) 1px, transparent 1px);
+    background-size: calc(100% / 24) calc(100% / 24); box-shadow: inset 0 0 0 1px var(--ap-grey-20); }
+  .grid24::before { content: ""; position: absolute; inset: calc(100% / 12); border: 1px dashed var(--ap-orange); border-radius: 2px; }
+  .grid24 img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .construct { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--ap-s4); }
+  @media (max-width: 900px) { .construct { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .sizes { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--ap-s8); }
+  .sizes figure { display: grid; justify-items: center; gap: var(--ap-s2); }
+  .sizes figcaption { font-size: var(--ap-caption); color: var(--ap-grey-80); font-variant-numeric: tabular-nums; }
+  .var-row { display: grid; grid-template-columns: 120px repeat(4, minmax(0, 1fr)); gap: var(--ap-s4); align-items: center; padding-block: var(--ap-s3); border-top: 1px solid var(--ap-grey-20); }
+  .var-row:first-of-type { border-top: 0; }
+  .var-row > b { font-size: var(--ap-small); }
+  .var-row .cell { display: flex; align-items: center; justify-content: center; height: 72px; border-radius: 12px; }
+  .var-head { font-size: var(--ap-caption); color: var(--ap-grey-80); }
+  @media (max-width: 760px) { .var-row { grid-template-columns: repeat(4, minmax(0, 1fr)); } .var-row > b { grid-column: 1 / -1; } .var-head > span:first-child { display: none; } }
+  .motion-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--ap-s4); }
+  .motion-grid figure { display: grid; gap: var(--ap-s3); justify-items: center; }
+  .motion-grid .bb-motion { width: 100%; max-width: 112px; padding: 12%; border-radius: 22%; background: var(--wash); outline-offset: 3px; }
+  .motion-grid figcaption { text-align: center; font-size: var(--ap-caption); color: var(--ap-grey-80); }
+  .motion-grid figcaption b { display: block; font-size: var(--ap-small); color: var(--ap-grey-100); }
+  @media (max-width: 900px) { .motion-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (max-width: 480px) { .motion-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .voice { display: grid; gap: 0; border-top: 1px solid var(--ap-grey-20); }
+  .voice > div { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--ap-s5); padding-block: var(--ap-s5); border-bottom: 1px solid var(--ap-grey-20); }
+  .voice q { display: block; font-size: var(--ap-subtitle); font-weight: var(--ap-weight-semibold); line-height: 1.4; }
+  .voice p { margin-top: var(--ap-s2); font-size: var(--ap-small); color: var(--ap-grey-80); }
+  @media (max-width: 700px) { .voice > div { grid-template-columns: minmax(0, 1fr); gap: var(--ap-s3); } }
+  .dont-art { display: grid; place-items: center; height: 120px; border-radius: 12px; background: var(--ap-canvas); }
+  .dont-art img, .dont-art svg { width: 64px; height: 64px; }
+  [data-svg] > svg { display: block; width: 100%; height: 100%; }
+</style>
+</head>
+<body class="bb">
+<!-- bb:top -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="bb-top"><div class="bb-top__bar">
+  <a class="wordmark" href="../index.html" aria-label="Agorapulse v2, home"><span class="wordmark__agora">agora</span><span class="wordmark__pulse">pulse</span><span class="v2">v2</span></a>
+  <a class="bb-top__title" href="index.html">Brandbook</a>
+  <a class="link bb-top__site" href="../index.html">Back to the site</a>
+</div></header>
+<!-- /bb:top -->
+<div class="bb-shell">
+<!-- bb:side -->
+<nav class="bb-side" aria-label="Brandbook">
+  <ul>
+    <li><a href="index.html">Overview</a></li>
+    <li><a href="foundations.html">Foundations</a></li>
+    <li><a href="agents.html" aria-current="page">Agent marks</a>
+      <ul><li><a href="#marks">The six and Claire</a></li><li><a href="#construction">Construction</a></li><li><a href="#sizes">Sizes</a></li><li><a href="#variants">Variants and lockups</a></li><li><a href="#motion">Motion signatures</a></li><li><a href="#voice">Voice per agent</a></li><li><a href="#dont">Do and don't</a></li><li><a href="#examples">Examples</a></li></ul></li>
+    <li><a href="schemes.html">Schemes and motion</a></li>
+    <li><a href="web.html">Website</a></li>
+    <li><a href="product.html">Product</a></li>
+    <li><a href="marketing.html">Display, OOH, email, film</a></li>
+    <li><a href="social.html">Social</a></li>
+  </ul>
+</nav>
+<!-- /bb:side -->
+<main id="main" class="bb-main">
+
+<header class="bb-hero">
+  <h1 class="bb-h1">Agent marks</h1>
+  <p class="lead">Six marks, built like a product icon set: one solid core, one 2-unit detail, round joins. No face, no limbs, no expression. Personality comes from colour, voice and motion.</p>
+</header>
+
+<section class="bb-sec" id="marks">
+  <h2 class="bb-h2">The six and Claire</h2>
+  <div class="six">
+    <div class="is-nova"><img src="../shared/marks/nova.svg" alt=""><div><h3>Nova</h3><p class="dept">Community</p></div><p>A speech bubble with three typing dots cut out. Answers comments, DMs and reviews.</p></div>
+    <div class="is-atlas"><img src="../shared/marks/atlas.svg" alt=""><div><h3>Atlas</h3><p class="dept">Publishing</p></div><p>A paper plane at the end of its trajectory. Plans the week, writes posts, picks slots.</p></div>
+    <div class="is-iris"><img src="../shared/marks/iris.svg" alt=""><div><h3>Iris</h3><p class="dept">Insights</p></div><p>A lens with a curved glint. Writes the morning brief and the weekly report.</p></div>
+    <div class="is-echo"><img src="../shared/marks/echo.svg" alt=""><div><h3>Echo</h3><p class="dept">Listening</p></div><p>Concentric waves around a source. Watches competitors, mentions and trends.</p></div>
+    <div class="is-sage"><img src="../shared/marks/sage.svg" alt=""><div><h3>Sage</h3><p class="dept">Strategy</p></div><p>A leaf on its stem, the vein cut out. Turns briefs into campaign plans.</p></div>
+    <div class="is-juno"><img src="../shared/marks/juno.svg" alt=""><div><h3>Juno</h3><p class="dept">Video</p></div><p>Play inside a viewfinder frame. Cuts videos and lives into captioned clips.</p></div>
+  </div>
+  <div class="bb-plate" style="display:flex;flex-wrap:wrap;gap:var(--ap-s5);align-items:center">
+    <img src="../shared/marks/claire.svg" alt="" width="56" height="56">
+    <div style="flex:1 1 320px"><p><b>Claire · Head of Brand</b></p><p>Claire is the human who approves what the team escalates. Her glyph is built differently on purpose: line only, grey, a ring and a tick. She never joins the team row and never appears as a seventh agent.</p></div>
+  </div>
+</section>
+
+<section class="bb-sec" id="construction">
+  <h2 class="bb-h2">Construction</h2>
+  <p class="bb-intro">A 24-unit grid with a 2-unit keyline (the dashed square): the live area is 20 units, circles may overshoot by half a unit. Every mark is one solid core and one 2-unit detail, drawn as a stroke or cut out of the core.</p>
+  <div class="construct">
+    <div class="grid24"><img src="../shared/marks/nova.svg" alt="Nova on the grid"></div>
+    <div class="grid24"><img src="../shared/marks/atlas.svg" alt="Atlas on the grid"></div>
+    <div class="grid24"><img src="../shared/marks/iris.svg" alt="Iris on the grid"></div>
+    <div class="grid24"><img src="../shared/marks/echo.svg" alt="Echo on the grid"></div>
+    <div class="grid24"><img src="../shared/marks/sage.svg" alt="Sage on the grid"></div>
+    <div class="grid24"><img src="../shared/marks/juno.svg" alt="Juno on the grid"></div>
+  </div>
+  <div class="bb-table-wrap"><table class="bb-table">
+    <thead><tr><th>Rule</th><th>Value</th></tr></thead>
+    <tbody>
+      <tr><td>Grid · keyline</td><td>24 × 24 units · 2u margin, live area 20u</td></tr>
+      <tr><td>Detail weight</td><td>2u for every stroke and cut; dots 3u; nothing thinner than 2u</td></tr>
+      <tr><td>Caps and joins</td><td>Round</td></tr>
+      <tr><td>Radius</td><td>1u on sharp vertices (plane, play, tail) · 5u on containers (bubble) · 2.5u on frame corners</td></tr>
+      <tr><td>Optical weight</td><td>35–45% of the live area, so six marks read as one family in a row</td></tr>
+      <tr><td>Source</td><td><code>scripts/build-marks.mjs</code> draws every file. Change the generator, never an SVG by hand</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="bb-sec" id="sizes">
+  <h2 class="bb-h2">Sizes</h2>
+  <div class="bb-plate">
+    <div class="sizes is-echo">
+      <figure><span data-svg="../shared/marks/echo-mono.svg" style="display:block;width:16px;height:16px;color:var(--ink)"><img src="../shared/marks/echo.svg" alt="" width="16" height="16"></span><figcaption>16 · ink</figcaption></figure>
+      <figure><img src="../shared/marks/echo.svg" alt="" width="20" height="20"><figcaption>20</figcaption></figure>
+      <figure><img src="../shared/marks/echo.svg" alt="" width="24" height="24"><figcaption>24</figcaption></figure>
+      <figure><img src="../shared/marks/echo.svg" alt="" width="32" height="32"><figcaption>32</figcaption></figure>
+      <figure><img src="../shared/marks/echo.svg" alt="" width="48" height="48"><figcaption>48</figcaption></figure>
+      <figure><img src="../shared/marks/echo.svg" alt="" width="96" height="96"><figcaption>96</figcaption></figure>
+      <figure><img src="../shared/marks/echo.svg" alt="" width="160" height="160"><figcaption>160 (to 512)</figcaption></figure>
+    </div>
+  </div>
+  <div class="bb-table-wrap"><table class="bb-table">
+    <thead><tr><th>Size</th><th>Use</th><th>Rule</th></tr></thead>
+    <tbody>
+      <tr><td>16px</td><td>Inline with 14px text, table rows</td><td>Ink colour (the mono file), always with the name</td></tr>
+      <tr><td>20–24px</td><td>Labels, chat rows, nav, lockups</td><td>Base colour beside the name</td></tr>
+      <tr><td>32–48px</td><td>Cards, wash tiles, scheme nodes</td><td>Base colour, or the 40u wash tile</td></tr>
+      <tr><td>64–128px</td><td>Agent page hero, social, display</td><td>Base colour on white, canvas or its wash</td></tr>
+      <tr><td>256–512px</td><td>OOH, film end cards, covers</td><td>Base colour, the only mark on the canvas</td></tr>
+    </tbody>
+  </table></div>
+  <p class="bb-cap">Scale uniformly. Never under 16px. The mono file takes <code>currentColor</code>: set it to the agent's ink. Through an <code>&lt;img&gt;</code> it renders black, so inline it or use the coloured file at 20px and up.</p>
+</section>
+
+<section class="bb-sec" id="variants">
+  <h2 class="bb-h2">Variants and lockups</h2>
+  <div class="bb-plate">
+    <div class="var-row var-head"><span></span><span>Mark</span><span>Wash tile</span><span>On dark</span><span>Lockup</span></div>
+    <div class="var-row"><b>Nova</b><div class="cell" style="background:var(--ap-canvas)"><img src="../shared/marks/nova.svg" alt="" width="40" height="40"></div><div class="cell" style="background:var(--ap-canvas)"><img src="../shared/marks/nova-tile.svg" alt="" width="56" height="56"></div><div class="cell" style="background:var(--ap-night)"><img src="../shared/marks/nova-tile-on-dark.svg" alt="" width="56" height="56"></div><div class="cell" style="background:var(--ap-canvas)"><img src="../shared/marks/lockup-nova.svg" alt="" style="height:28px;width:auto"></div></div>
+    <div class="var-row"><b>Atlas</b><div class="cell" style="background:var(--ap-canvas)"><img src="../shared/marks/atlas.svg" alt="" width="40" height="40"></div><div class="cell" style="background:var(--ap-canvas)"><img src="../shared/marks/atlas-tile.svg" alt="" width="56" height="56"></div><div class="cell" style="background:var(--ap-night)"><img src="../shared/marks/atlas-tile-on-dark.svg" alt="" width="56" height="56"></div><div class="cell" style="background:var(--ap-canvas)"><img src="../shared/marks/lockup-atlas.svg" alt="" style="height:28px;width:auto"></div></div>
+    <div class="var-row"><b>Iris</b><div class="cell" style="background:var(--ap-canvas)"><img src="../shared/marks/iris.svg" alt="" width="40" height="40"></div><div class="cell" style="background:var(--ap-canvas)"><img src="../shared/marks/iris-tile.svg" alt="" width="56" height="56"></div><div class="cell" style="background:var(--ap-night)"><img src="../shared/marks/iris-tile-on-dark.svg" alt="" width="56" height="56"></div><div class="cell" style="background:var(--ap-canvas)"><img src="../shared/marks/lockup-iris.svg" alt="" style="height:28px;width:auto"></div></div>
+    <div class="var-row"><b>Echo</b><div class="cell" style="background:var(--ap-canvas)"><img src="../shared/marks/echo.svg" alt="" width="40" height="40"></div><div class="cell" style="background:var(--ap-canvas)"><img src="../shared/marks/echo-tile.svg" alt="" width="56" height="56"></div><div class="cell" style="background:var(--ap-night)"><img src="../shared/marks/echo-tile-on-dark.svg" alt="" width="56" height="56"></div><div class="cell" style="background:var(--ap-canvas)"><img src="../shared/marks/lockup-echo.svg" alt="" style="height:28px;width:auto"></div></div>
+    <div class="var-row"><b>Sage</b><div class="cell" style="background:var(--ap-canvas)"><img src="../shared/marks/sage.svg" alt="" width="40" height="40"></div><div class="cell" style="background:var(--ap-canvas)"><img src="../shared/marks/sage-tile.svg" alt="" width="56" height="56"></div><div class="cell" style="background:var(--ap-night)"><img src="../shared/marks/sage-tile-on-dark.svg" alt="" width="56" height="56"></div><div class="cell" style="background:var(--ap-canvas)"><img src="../shared/marks/lockup-sage.svg" alt="" style="height:28px;width:auto"></div></div>
+    <div class="var-row"><b>Juno</b><div class="cell" style="background:var(--ap-canvas)"><img src="../shared/marks/juno.svg" alt="" width="40" height="40"></div><div class="cell" style="background:var(--ap-canvas)"><img src="../shared/marks/juno-tile.svg" alt="" width="56" height="56"></div><div class="cell" style="background:var(--ap-night)"><img src="../shared/marks/juno-tile-on-dark.svg" alt="" width="56" height="56"></div><div class="cell" style="background:var(--ap-canvas)"><img src="../shared/marks/lockup-juno.svg" alt="" style="height:28px;width:auto"></div></div>
+  </div>
+  <h3 class="bb-h3">In HTML</h3>
+  <div class="bb-grid bb-grid--3">
+    <div class="bb-plate"><p class="bb-label"><b>Lockup with department</b><span><code>.lockup</code></span></p><span class="lockup is-iris lockup--dept"><span class="tile"><img class="mark" src="../shared/marks/iris.svg" alt=""></span><span><b>Iris</b><small>Insights</small></span></span></div>
+    <div class="bb-plate"><p class="bb-label"><b>Label in running UI</b><span><code>.agent-label</code></span></p><p class="is-nova" style="display:flex;align-items:center;gap:8px"><img class="mark mark--sm" src="../shared/marks/nova.svg" alt=""><span><span class="agent-label">Nova's reply</span> · 2 min ago</span></p></div>
+    <div class="bb-plate"><p class="bb-label"><b>Status of an agent</b><span><code>.pill--agent</code></span></p><span class="pill pill--agent is-sage">Sage · Drafting the plan</span></div>
+  </div>
+  <h3 class="bb-h3">The team</h3>
+  <div class="bb-grid bb-grid--3">
+    <div class="bb-plate" style="display:grid;place-items:center;min-height:140px"><img src="../shared/marks/team.svg" alt="The six agents in a row" width="204" height="24"></div>
+    <div class="bb-plate" style="display:grid;place-items:center;min-height:140px"><img src="../shared/marks/team-grid.svg" alt="The six agents in a 3 by 2 grid" width="96" height="60"></div>
+    <div class="bb-plate bb-plate--navy" style="display:grid;place-items:center;min-height:140px"><img src="../shared/marks/team-on-dark.svg" alt="The six agents on dark" width="204" height="24"></div>
+  </div>
+  <p class="bb-cap">Always the six, in department order: Nova, Atlas, Iris, Echo, Sage, Juno. Never with Claire, never in a circle, never overlapping.</p>
+</section>
+
+<section class="bb-sec" id="motion">
+  <h2 class="bb-h2">Motion signatures</h2>
+  <p class="bb-intro">Each mark has one signature, 0.8 to 1.2 seconds, played once: when it enters the viewport, when the agent acts in a scheme, when a film introduces it. Click a mark to replay it. Under reduced motion the finished mark shows.</p>
+  <div class="motion-grid">
+    <figure class="is-nova"><div class="bb-motion" data-play tabindex="0" role="button" aria-label="Replay Nova's signature"><div data-svg="../shared/marks/nova-motion.svg"></div></div><figcaption><b>Nova</b>Pops from its tail, dots type in · 1.08 s</figcaption></figure>
+    <figure class="is-atlas"><div class="bb-motion" data-play tabindex="0" role="button" aria-label="Replay Atlas's signature"><div data-svg="../shared/marks/atlas-motion.svg"></div></div><figcaption><b>Atlas</b>Path draws, plane lands · 0.98 s</figcaption></figure>
+    <figure class="is-iris"><div class="bb-motion" data-play tabindex="0" role="button" aria-label="Replay Iris's signature"><div data-svg="../shared/marks/iris-motion.svg"></div></div><figcaption><b>Iris</b>Focuses, glint sweeps · 1.02 s</figcaption></figure>
+    <figure class="is-echo"><div class="bb-motion" data-play tabindex="0" role="button" aria-label="Replay Echo's signature"><div data-svg="../shared/marks/echo-motion.svg"></div></div><figcaption><b>Echo</b>Pings, rings ripple out · 0.92 s</figcaption></figure>
+    <figure class="is-sage"><div class="bb-motion" data-play tabindex="0" role="button" aria-label="Replay Sage's signature"><div data-svg="../shared/marks/sage-motion.svg"></div></div><figcaption><b>Sage</b>Stem draws, leaf unfurls · 1.02 s</figcaption></figure>
+    <figure class="is-juno"><div class="bb-motion" data-play tabindex="0" role="button" aria-label="Replay Juno's signature"><div data-svg="../shared/marks/juno-motion.svg"></div></div><figcaption><b>Juno</b>Frame closes, play pops · 0.8 s</figcaption></figure>
+    <figure class="is-claire"><div class="bb-motion" data-play tabindex="0" role="button" aria-label="Replay Claire's glyph"><div data-svg="../shared/marks/claire-motion.svg"></div></div><figcaption><b>Claire</b>Ring, then tick · 0.9 s</figcaption></figure>
+  </div>
+  <ul class="bb-rules">
+    <li>Inline the <code>&lt;id&gt;-motion.svg</code> file and add <code>is-playing</code> to its <code>&lt;svg&gt;</code>. To replay: remove the class, force a reflow, add it again.</li>
+    <li>Transform, opacity and stroke-dashoffset only. <code>--ap-ease</code> for draws and moves, <code>--ap-spring</code> for pops.</li>
+    <li>No loops, no idle animation, no bounce after rest. In films the signature plays when the agent is introduced, never on every cut.</li>
+  </ul>
+</section>
+
+<section class="bb-sec" id="voice">
+  <h2 class="bb-h2">Voice per agent</h2>
+  <p class="bb-intro">Same rules for all six: first person when the agent speaks, one fact per line, a question only when a decision is needed, with the answer it recommends. What differs is what each one notices first.</p>
+  <div class="voice">
+    <div class="is-nova"><span class="lockup lockup--dept"><span class="tile"><img class="mark" src="../shared/marks/nova.svg" alt=""></span><span><b>Nova</b><small>Warm, quick, careful</small></span></span><div><q>You undid 2 of my shipping refunds today. I'll go back to drafting them until you say otherwise.</q><p>Leads with the person's first name, apologises once, then the fix.</p></div></div>
+    <div class="is-atlas"><span class="lockup lockup--dept"><span class="tile"><img class="mark" src="../shared/marks/atlas.svg" alt=""></span><span><b>Atlas</b><small>Organised, principled</small></span></span><div><q>I can't mention the Ridge 40L: it isn't announced.</q><p>Leads with the reason and the evidence, then the post. Says no in one sentence.</p></div></div>
+    <div class="is-iris"><span class="lockup lockup--dept"><span class="tile"><img class="mark" src="../shared/marks/iris.svg" alt=""></span><span><b>Iris</b><small>Precise, candid</small></span></span><div><q>TikTok views per video are down 38% since Thursday. All four videos open with a 5 to 7 second intro.</q><p>What moved, by how much, the likely cause, then one thing to do. Doesn't soften bad news.</p></div></div>
+    <div class="is-echo"><span class="lockup lockup--dept"><span class="tile"><img class="mark" src="../shared/marks/echo.svg" alt=""></span><span><b>Echo</b><small>Alert, to the point</small></span></span><div><q>Peakline cut the Aero 30 to €99 overnight. Three of your followers asked if you'll match.</q><p>The conclusion first, then who said it and how many people saw it.</p></div></div>
+    <div class="is-sage"><span class="lockup lockup--dept"><span class="tile"><img class="mark" src="../shared/marks/sage.svg" alt=""></span><span><b>Sage</b><small>Long-term, frank</small></span></span><div><q>Trail Week: Instagram is at 41% of its target after 2 days. TikTok is at 118%. Move 2 posts to TikTok?</q><p>The goal and the trade-off. Asks for a number goal when the brief has none.</p></div></div>
+    <div class="is-juno"><span class="lockup lockup--dept"><span class="tile"><img class="mark" src="../shared/marks/juno.svg" alt=""></span><span><b>Juno</b><small>Exact, creative</small></span></span><div><q>Three numbers in ten seconds and the promise at the end. Numbers in the hook lift your saves.</q><p>Explains each pick in one sentence and flags what she left for you.</p></div></div>
+    <div class="is-claire"><span class="lockup lockup--dept"><span class="tile" style="background:transparent;box-shadow:inset 0 0 0 1px var(--ap-grey-20)"><img class="mark" src="../shared/marks/claire.svg" alt=""></span><span><b>Claire</b><small>Direct, busy</small></span></span><div><q>Go. Keep it short.</q><p>One line, a decision, sometimes the reason.</p></div></div>
+  </div>
+  <p class="bb-cap">Pronouns follow the product: Nova, Iris, Echo and Juno are "she"; Atlas and Sage are "it". All numbers come from the Fernway demo.</p>
+</section>
+
+<section class="bb-sec" id="dont">
+  <h2 class="bb-h2">Do and don't</h2>
+  <div class="bb-grid bb-grid--4">
+    <div class="bb-dd"><div class="dont-art"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H16A5 5 0 0 1 21 9V12A5 5 0 0 1 16 17H11.2L7.3 20.4C6.65 20.95 5.7 20.5 5.75 19.65L5.95 16.4A5 5 0 0 1 3 12V9A5 5 0 0 1 8 4Z" fill="#CC2878"/><circle cx="9.5" cy="9.5" r="1.6" fill="#fff"/><circle cx="14.5" cy="9.5" r="1.6" fill="#fff"/><path d="M9.5 12.5q2.5 2 5 0" stroke="#fff" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg></div><span class="bb-verdict bb-verdict--dont">No faces, eyes or smiles</span></div>
+    <div class="bb-dd"><div class="dont-art"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3.05C20.8 2.8 21.25 3.25 20.95 4.05L16.1 17.25C15.85 17.95 14.9 18 14.6 17.3L12.1 11.9 6.75 9.45C6.05 9.15 6.1 8.2 6.85 7.95Z" fill="none" stroke="#DC6A30" stroke-width="1"/><path d="M3.5 20.5C4.25 17 6.5 14.75 9.75 14.25" stroke="#DC6A30" fill="none" stroke-width="1" stroke-linecap="round"/></svg></div><span class="bb-verdict bb-verdict--dont">No outlines or thin strokes</span></div>
+    <div class="bb-dd"><div class="dont-art"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17C7 9.5 11.5 4 20.5 3.5C20 12.5 14.5 17 7 17ZM10.71 14.71L16.21 9.21A1 1 0 0 0 14.79 7.79L9.29 13.29A1 1 0 0 0 10.71 14.71Z" fill="#12A87A" fill-rule="evenodd"/><path d="M3.5 20.5L8 16" stroke="#CC2878" fill="none" stroke-width="2" stroke-linecap="round"/></svg></div><span class="bb-verdict bb-verdict--dont">No other agent's colour, no two colours</span></div>
+    <div class="bb-dd"><div class="dont-art"><img src="../shared/marks/iris.svg" alt="" style="transform:rotate(-24deg) scaleX(1.3)"></div><span class="bb-verdict bb-verdict--dont">No rotating, stretching or cropping</span></div>
+  </div>
+  <ul class="bb-rules">
+    <li>Do pair a mark with its name the first time it appears on a surface.</li>
+    <li>Do give a mark clear space of 25% of its size.</li>
+    <li>Don't make a mark wave, wink, jump or celebrate a number. Don't draw a new mark for a feature. Don't use a mark as a bullet.</li>
+  </ul>
+</section>
+
+<section class="bb-sec" id="examples">
+  <h2 class="bb-h2">Examples</h2>
+  <div class="examples-slot" data-examples="agents" data-filled><p class="bb-intro">The marks doing their job: naming who acted, on their wash, always with the name the first time. Every output below passed the checklist in <a href="PROCESS.md">PROCESS.md</a>; the full set, with sizes and files, is in the <a href="../campaign/index.html">campaign gallery</a>.</p><div class="ex-row"><p class="bb-label"><b>Web</b><span>wash tiles on the team cards, the agent page hero</span></p><div class="ex-grid" style="--cols:2"><figure class="ex"><a class="ex__img" href="../agents/index.html"><img src="examples/site/agents-1440.png" width="1440" height="900" alt="Agents overview, first screen at 1440px" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Agents overview</b> · 1440px</figcaption></figure><figure class="ex"><a class="ex__img" href="../agents/nova.html"><img src="examples/site/agent-nova-1440.png" width="1440" height="900" alt="Nova, first screen at 1440px" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Nova</b> · 1440px</figcaption></figure></div></div><div class="ex-row"><p class="bb-label"><b>Social</b><span>one agent on its wash, the six in department order</span></p><div class="ex-grid" style="--cols:4"><figure class="ex"><a class="ex__img" href="../campaign/index.html#agents"><img src="../campaign/png/social/agents/instagram-nova.png" width="1080" height="1350" alt="Nova" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Nova</b> · 1080 × 1350</figcaption></figure><figure class="ex"><a class="ex__img" href="../campaign/index.html#agents"><img src="../campaign/png/social/agents/instagram-echo.png" width="1080" height="1350" alt="Echo" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Echo</b> · 1080 × 1350</figcaption></figure><figure class="ex"><a class="ex__img" href="../campaign/index.html#agents"><img src="../campaign/png/social/agents/meet-the-team-01.png" width="1080" height="1350" alt="Meet the team" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Meet the team</b> · 1080 × 1350</figcaption></figure><figure class="ex"><a class="ex__img" href="../campaign/index.html#agents"><img src="../campaign/png/social/agents/meet-the-team-08.png" width="1080" height="1350" alt="The team chart" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>The team chart</b> · 1080 × 1350</figcaption></figure></div></div><div class="ex-row"><p class="bb-label"><b>Out of home and film</b><span>one mark at scale, or the six tiles</span></p><div class="ex-grid" style="--cols:2"><figure class="ex"><a class="ex__img" href="../campaign/index.html#ooh"><img src="../campaign/png/ooh/six-sheet.png" width="1200" height="1800" alt="Six-sheet" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Six-sheet</b> · 1200 × 1800</figcaption></figure><figure class="ex"><a class="ex__img" href="../campaign/index.html#film"><img src="../campaign/png/film/still-04.png" width="1920" height="1080" alt="Film · the chart on navy" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Film · the chart on navy</b> · 1920 × 1080</figcaption></figure></div></div></div>
+</section>
+
+</main>
+</div>
+<!-- bb:foot -->
+<footer class="bb-foot"><div class="bb-foot__bar">
+  <p>Agorapulse v2 is a 2028 product concept. Fernway is a fictional demo brand.</p>
+  <p>Source: <a href="../brand/BRAND.md">brand/BRAND.md</a> · Process: <a href="PROCESS.md">PROCESS.md</a></p>
+</div></footer>
+<!-- /bb:foot -->
+</body>
+</html>

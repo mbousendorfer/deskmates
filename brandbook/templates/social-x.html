@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1600, height=900">
+<title>X and LinkedIn landscape 1600 × 900 · template</title>
+<!-- Reference template (brandbook/social.html). Copy this file, keep the structure, replace the copy.
+     Families: ?family=product|education|data|event · agent: ?agent=nova… · safe area: ?guides=1
+     Canvas 1600 × 900 · margin 80 · text inside the centre 1440 × 810 (feed crops) · headline 72/800 · support 32/400 ·
+     small 24/600 · legal 18 (BRAND.md §10.2). -->
+<link rel="stylesheet" href="../../shared/tokens.css">
+<link rel="stylesheet" href="../../shared/components.css">
+<link rel="stylesheet" href="templates.css">
+<style>
+  :root { --w: 1600; --h: 900; --st: 80px; --sr: 80px; --sb: 80px; --sl: 80px; --wm: 32px; --h1: 72px; --sub: 32px; --small: 24px; --legal: 18px; --num: 280px; --k: 1.3; }
+  .fam { flex-direction: row !important; gap: 72px; align-items: stretch; }
+  .col { display: flex; flex-direction: column; flex: 0 0 640px; }
+  .col .t-h { margin-top: 64px; }
+  .col .t-sub { margin-top: 24px; }
+  .side { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .stage { display: grid; grid-template-columns: auto 1fr; gap: 24px 28px; align-items: center; }
+  .stage .week { grid-column: 1 / -1; }
+  .stage .row { display: flex; justify-content: flex-end; }
+  .foot { margin-top: auto; display: flex; align-items: center; gap: 24px; }
+</style>
+</head>
+<body data-family="product" data-agent="atlas">
+<div class="safe">
+  <!-- Product & features -->
+  <section class="fam" data-fam="product">
+    <div class="col"><span class="t-wm"><span class="a">agora</span><span class="p">pulse</span><span class="v2">v2</span></span><h1 class="t-h">Approve the week, not forty posts.</h1><p class="t-sub">Atlas drafts next week's plan on Thursday. You approve it once.</p><p class="t-legal" style="margin-top:auto">Agorapulse v2 is a 2028 product concept. Fernway is a fictional demo brand.</p></div>
+    <div class="side"><div class="stage"><span class="t-tile" style="width:64px;height:64px"><img data-agent-mark src="../../shared/marks/atlas.svg" alt=""></span><div class="row"><span class="t-btn">Approve plan (12 of 14)</span></div><div class="week"><i></i><i></i><i></i><i class="off"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="off"></i><i></i><i></i></div></div></div>
+  </section>
+  <!-- Education & opinion -->
+  <section class="fam" data-fam="education">
+    <div class="col" style="flex-basis:1100px"><span class="t-wm"><span class="a">agora</span><span class="p">pulse</span><span class="v2">v2</span></span><h1 class="t-h" style="font-size:84px">Every action has a setting: Suggest, Draft or Act.</h1><p class="t-sub">You choose one per action, and you can take it back.</p>
+      <div class="foot"><span class="t-lock" style="font-size:28px"><img data-agent-mark src="../../shared/marks/atlas.svg" alt=""><b data-agent-name>Atlas</b><span data-agent-dept>Publishing</span></span><p class="t-legal" style="margin-left:auto">Agorapulse v2 is a 2028 product concept. Fernway is a fictional demo brand.</p></div></div>
+  </section>
+  <!-- Data & story -->
+  <section class="fam" data-fam="data">
+    <div class="col" style="flex-basis:760px"><span class="t-wm"><span class="a">agora</span><span class="p">pulse</span><span class="v2">v2</span></span><p class="t-num" style="margin-top:72px">142</p><p class="t-legal" style="margin-top:auto">Agorapulse v2 is a 2028 product concept. Fernway is a fictional demo brand.</p></div>
+    <div class="side" style="gap:28px"><p class="t-sub" style="font-size:44px;font-weight:600">conversations handled overnight by Nova. Four were left for Sam.</p><span class="t-lock is-nova" style="font-size:28px"><img src="../../shared/marks/nova-on-dark.svg" alt=""><b>Nova</b><span>Community</span></span><p class="t-note">Fernway demo workspace</p></div>
+  </section>
+  <!-- Events & community (bracketed text is placeholder) -->
+  <section class="fam" data-fam="event">
+    <div class="col" style="flex-basis:820px"><span class="t-wm"><span class="a">agora</span><span class="p">pulse</span><span class="v2">v2</span></span><h1 class="t-h">[Running a social team of six agents]</h1><p class="t-sub" style="font-weight:600">[Thursday 14 March] · [17:00 CET]</p><p class="t-sub" style="margin-top:8px">[Online, 45 minutes]</p><p class="t-legal" style="margin-top:auto">Agorapulse v2 is a 2028 product concept. Fernway is a fictional demo brand.</p></div>
+    <div class="side" style="align-items:flex-end"><img src="../../shared/marks/team-grid.svg" alt="Nova, Atlas, Iris, Echo, Sage and Juno" width="384" height="240"></div>
+  </section>
+</div>
+<span class="unsafe" style="left:0;right:0;top:0;height:45px"></span><span class="unsafe" style="left:0;right:0;bottom:0;height:45px"></span><span class="unsafe" style="left:0;top:0;bottom:0;width:80px"></span><span class="unsafe" style="right:0;top:0;bottom:0;width:80px"></span>
+<script src="templates.js"></script>
+</body>
+</html>

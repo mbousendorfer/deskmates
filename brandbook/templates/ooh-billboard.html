@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=2400, height=1200">
+<title>OOH billboard 2:1 · template</title>
+<!-- Reference template (brandbook/marketing.html). 48-sheet billboard 2:1, built at 2400 × 1200 (scale for print).
+     Margin 6% of the short side (72px). Headline 9% of height (108px), 7 words max. Team tiles at 25% of height.
+     Lockup bottom-left at 3–4% (wordmark 44px). Legal 1.2–1.5% (18px). Ground: white. ?guides=1 (BRAND.md §10.3). -->
+<link rel="stylesheet" href="../../shared/tokens.css">
+<link rel="stylesheet" href="../../shared/components.css">
+<link rel="stylesheet" href="templates.css">
+<style>
+  :root { --w: 2400; --h: 1200; --st: 72px; --sr: 72px; --sb: 72px; --sl: 72px; --wm: 44px; }
+  .t-h { font-size: 108px; line-height: 1.02; letter-spacing: -0.035em; max-width: 1400px; }
+  .tiles { margin-top: auto; display: flex; gap: 36px; }
+  .tiles img { width: 280px; height: 280px; }
+  .foot { margin-top: 64px; display: flex; justify-content: space-between; align-items: flex-end; }
+</style>
+</head>
+<body data-family="none">
+<div class="safe">
+  <p class="t-h">Six agents run your social. They report to you.</p>
+  <div class="tiles"><img src="../../shared/marks/nova-tile.svg" alt="Nova"><img src="../../shared/marks/atlas-tile.svg" alt="Atlas"><img src="../../shared/marks/iris-tile.svg" alt="Iris"><img src="../../shared/marks/echo-tile.svg" alt="Echo"><img src="../../shared/marks/sage-tile.svg" alt="Sage"><img src="../../shared/marks/juno-tile.svg" alt="Juno"></div>
+  <div class="foot"><span class="t-wm"><span class="a">agora</span><span class="p">pulse</span><span class="v2">v2</span></span><p class="t-legal" style="--legal:18px">Agorapulse v2 is a 2028 product concept. Fernway is a fictional demo brand.</p></div>
+</div>
+<script src="templates.js"></script>
+</body>
+</html>

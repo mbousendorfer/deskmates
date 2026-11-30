@@ -1,0 +1,176 @@
+/* Agorapulse v2 brand tokens (brandbook v2). Source: ADS --ref-color-* (@agorapulse/ui-theme desktop_variables.css,
+   v22.0.21 on jsDelivr), brand/BRAND.md. Every value here is either an ADS value or derived from one; do not add a
+   value that is not in BRAND.md. Shown live in brandbook/foundations.html. */
+
+/* Averta, served by the ADS package on jsDelivr (400 / 600 / 700 / 800 / 900). */
+@import url('https://cdn.jsdelivr.net/npm/@agorapulse/ui-theme@latest/assets/style/css-ui/font-face.css');
+
+:root {
+  /* ---------- Type ---------- */
+  --ap-font: 'Averta', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --ap-font-mono: ui-monospace, 'SF Mono', Menlo, monospace; /* timestamps and shortcuts only, never sentences */
+
+  /* Marketing display scale (fluid between 375px and 1440px viewports; slopes recomputed so 375px hits the BRAND.md minimum) */
+  --ap-display-xl: clamp(44px, 1.78rem + 4.13vw, 88px); /* hero headline only, weight 800, tracking -0.03em */
+  --ap-display-lg: clamp(36px, 1.63rem + 2.63vw, 64px);  /* section openers, weight 800, -0.025em */
+  --ap-display-md: clamp(30px, 1.48rem + 1.69vw, 48px);  /* section titles, weight 700, -0.02em */
+  --ap-display-sm: clamp(24px, 1.32rem + 0.75vw, 32px);  /* card titles in big sections, weight 700, -0.01em */
+  --ap-title: 24px;  /* weight 700 */
+  --ap-subtitle: 19px; /* weight 600 */
+  --ap-lead: clamp(18px, 1.06rem + 0.28vw, 21px); /* intro paragraphs, weight 400, line-height 1.5 */
+  --ap-body: 16px;   /* line-height 1.6 */
+  --ap-small: 14px;  /* line-height 1.5 */
+  --ap-caption: 13px;
+  --ap-micro: 12px;  /* the floor: nothing smaller on the site */
+
+  --ap-leading-tight: 1.04; /* display */
+  --ap-leading-snug: 1.2;   /* titles */
+  --ap-leading-body: 1.6;
+
+  --ap-weight-regular: 400;
+  --ap-weight-semibold: 600;
+  --ap-weight-bold: 700;
+  --ap-weight-extrabold: 800;
+
+  /* ---------- Neutral: ADS grey ramp (non-continuous: 05 10 20 40 60 80 100 150) ---------- */
+  --ap-white: #FFFFFF;
+  --ap-canvas: #F9F9FA;     /* grey-bg */
+  --ap-grey-05: #F5F5F7;    /* quiet fills, wells */
+  --ap-grey-10: #EAECEF;    /* pressed, selected, Claire's wash */
+  --ap-grey-20: #D6DAE0;    /* every border, hairline and divider */
+  --ap-grey-40: #AEB5C1;    /* shape fills only, never a line */
+  --ap-grey-60: #858FA1;    /* disabled only */
+  --ap-grey-80: #5D6A82;    /* secondary text: the lightest text allowed on light */
+  --ap-grey-100: #344563;   /* primary text: headlines and body */
+  --ap-grey-150: #212E44;   /* rare: the darkest ink inside a scheme (play head, cursor) */
+
+  --ap-ink: var(--ap-grey-100);
+  --ap-ink-2: var(--ap-grey-80);
+  --ap-line: var(--ap-grey-20);
+
+  /* ---------- Action ---------- */
+  --ap-orange: #FF6726;        /* orange-100: primary CTA, AI spotlight */
+  --ap-orange-hover: #C83E07;  /* orange-150 */
+  --ap-orange-wash: #FFEFE9;   /* orange-10 */
+  --ap-blue: #178DFE;          /* electric-blue-100: focus rings, control fills, link underline */
+  --ap-blue-ink: #0E72D6;      /* electric-blue-150: link and tertiary text (4.78:1 on white) */
+  --ap-blue-wash: #E8F4FF;     /* electric-blue-10: hover fill of choice rows */
+  --ap-blue-05: #F3F9FF;
+  --ap-focus: 0 0 0 2px var(--ap-white), 0 0 0 4px var(--ap-blue);
+
+  /* ---------- Status (status only) ---------- */
+  --ap-red: #E81313; --ap-red-wash: #FDE7E7; --ap-red-ink: #D80505; /* red-150: error text, 5.32:1 on white, 4.50:1 on red-10 */
+  --ap-amber: #A66200; --ap-amber-wash: #FFF8E6;   /* tag-orange-150 / -10 */
+  --ap-green: #0F821D; --ap-green-wash: #ECF7ED;   /* green-150 / -10 */
+  --ap-green-100: #45B854;                          /* the tick inside a scheme */
+
+  /* ---------- Charts and static data (never electric blue, never data-sky). Agent series use the agent base. ---------- */
+  --ap-data-navy: #4A6ACC;
+  --ap-data-1: #4A6ACC;     /* data-navy-100 */
+  --ap-data-2: #D98800;     /* data-sun-100 */
+  --ap-data-3: #CC5040;     /* data-cherry-100 */
+  --ap-data-other: #AEB5C1; /* grey-40: "other", baselines, plan lines */
+  --ap-data-seq-1: #4A6ACC; --ap-data-seq-2: #8097DB; --ap-data-seq-3: #AEBCE8; --ap-data-seq-4: #D2DAF2; /* navy at 100/70/45/25% */
+
+  /* ---------- Navy surface, available anywhere (films, dark templates). Inside .ap-navy these become --ap-surface* ---------- */
+  --ap-night: #121A28; --ap-night-2: #1B2538; --ap-night-3: #232F45;
+
+  /* ---------- Agents: base (mark) / wash (tile fill) / ink (text, >= 4.8:1 on wash) ----------
+     tint = scheme secondary fill, light = scheme highlight. -shade is RETIRED (v1 characters' arms and feet):
+     kept only until shared/scenes is rebuilt, do not use. -dark* = the on-dark set, see .ap-navy. */
+  --agent-nova: #CC2878;  --agent-nova-wash: #F9E7F0;  --agent-nova-ink: #B8246C;
+  --agent-nova-shade: #A32060; --agent-nova-tint: #E389B5; --agent-nova-light: #F1C3D9;
+  --agent-atlas: #DC6A30; --agent-atlas-wash: #FBEFE8; --agent-atlas-ink: #A75124;
+  --agent-atlas-shade: #B05526; --agent-atlas-tint: #ECAD8D; --agent-atlas-light: #F5D5C5;
+  --agent-iris: #8A62CC;  --agent-iris-wash: #F2EEF9;  --agent-iris-ink: #7956B4;
+  --agent-iris-shade: #6E4EA3; --agent-iris-tint: #BFA9E3; --agent-iris-light: #DED3F1;
+  --agent-echo: #12AABA;  --agent-echo-wash: #E5F6F7;  --agent-echo-ink: #0C747E;
+  --agent-echo-shade: #0E8895; --agent-echo-tint: #7DD0D9; --agent-echo-light: #BDE7EC;
+  --agent-sage: #42B85A;  --agent-sage-wash: #EAF7ED;  --agent-sage-ink: #2C793B;
+  --agent-sage-shade: #359348; --agent-sage-tint: #97D8A4; --agent-sage-light: #CAEBD1;
+  --agent-juno: #12A87A;  --agent-juno-wash: #E5F5F0;  --agent-juno-ink: #0D7655;
+  --agent-juno-shade: #0E8662; --agent-juno-tint: #7DCFB6; --agent-juno-light: #BDE7DA;
+  --agent-claire: #5D6A82; --agent-claire-wash: #EAECEF; --agent-claire-ink: #344563;
+
+  --agent-nova-dark: #D24288;  --agent-nova-dark-wash: #3B1D3A;  --agent-nova-dark-ink: #DD71A6;
+  --agent-atlas-dark: #E07C49; --agent-atlas-dark-wash: #3E2C2A; --agent-atlas-dark-ink: #E7976E;
+  --agent-iris-dark: #9875D2;  --agent-iris-dark-wash: #2C2A4C;  --agent-iris-dark-ink: #AD91DB;
+  --agent-echo-dark: #2EB4C2;  --agent-echo-dark-wash: #123A48;  --agent-echo-dark-ink: #59C4CF;
+  --agent-sage-dark: #59C16E;  --agent-sage-dark-wash: #1D3D33;  --agent-sage-dark-ink: #7BCD8C;
+  --agent-juno-dark: #2EB28A;  --agent-juno-dark-wash: #12393A;  --agent-juno-dark-ink: #59C2A2;
+  --agent-claire-dark: #AEB5C1; --agent-claire-dark-wash: #232F45; --agent-claire-dark-ink: #D6DAE0;
+
+  /* ---------- Agent marks (shared/marks): sizes and the wash tile ---------- */
+  --ap-mark-xs: 16px; --ap-mark-sm: 20px; --ap-mark-md: 24px; --ap-mark-lg: 32px; --ap-mark-xl: 48px;
+  --ap-r-tile: 25%;   /* wash tile corner: 10u on a 40u tile */
+
+  /* ---------- Networks (ADS brand colours, for icons only) ---------- */
+  --ap-net-instagram: #DD2A7B; --ap-net-tiktok: #000000; --ap-net-linkedin: #2668B2; --ap-net-facebook: #0866FF;
+  --ap-net-youtube: #FE0101; --ap-net-x: #000000; --ap-net-threads: #000000; --ap-net-pinterest: #E60023;
+  --ap-net-bluesky: #1185FE; --ap-net-google: #2668B2;
+
+  /* ---------- Space (4px base) ---------- */
+  --ap-s1: 4px; --ap-s2: 8px; --ap-s3: 12px; --ap-s4: 16px; --ap-s5: 20px; --ap-s6: 24px;
+  --ap-s8: 32px; --ap-s10: 40px; --ap-s12: 48px; --ap-s16: 64px; --ap-s20: 80px; --ap-s24: 96px; --ap-s32: 128px;
+  --ap-section: clamp(72px, 4rem + 6vw, 160px); /* vertical padding of a marketing section */
+  --ap-gutter: clamp(16px, 0.5rem + 3vw, 48px); /* page side padding; 16px at phone width */
+  --ap-max: 1200px;    /* content width */
+  --ap-max-text: 680px; /* reading width */
+  --ap-grid-gap: clamp(16px, 0.75rem + 1.2vw, 24px); /* 12-col column gap: 16px phones, 24px desktop */
+
+  /* ---------- Radius ---------- */
+  --ap-r-chip: 999px; /* chips, pills, the v2 badge */
+  --ap-r-ctl: 10px;   /* buttons, inputs */
+  --ap-r-card: 16px;
+  --ap-r-panel: 20px; /* product shots, big panels */
+  --ap-r-stage: 28px; /* the navy section and hero illustration frame */
+
+  /* ---------- Elevation: flat. One level only, for product shots floating over illustration ---------- */
+  --ap-shadow-float: 0 0 0 1px #D6DAE0, 0 24px 48px -24px rgba(33, 46, 68, 0.22);
+
+  /* ---------- Motion ---------- */
+  --ap-ease: cubic-bezier(.23, 1, .32, 1);
+  --ap-ease-move: cubic-bezier(.77, 0, .175, 1);
+  --ap-fast: 120ms;  /* hover, press */
+  --ap-base: 180ms;  /* toggles, popovers */
+  --ap-slow: 240ms;  /* the ceiling for UI motion */
+  --ap-stagger: 30ms; /* UI lists; schemes use 60ms */
+  --ap-beat: 400ms;   /* one scheme beat */
+  --ap-reveal: 600ms; /* a hero entrance or one section reveal on the marketing site, once */
+  --ap-mark: 1200ms;  /* ceiling for an agent mark's motion signature */
+  --ap-spring: cubic-bezier(.34, 1.56, .64, 1); /* pops: marks, ticks, pills */
+
+  /* ---------- Legal line (every surface that leaves the building) ---------- */
+  --ap-legal: "Agorapulse v2 is a 2028 product concept. Fernway is a fictional demo brand.";
+}
+
+/* The deep navy surface: one or two dramatic sections per page. Put .ap-navy on the section. */
+.ap-navy {
+  --ap-surface: #121A28;      /* = --ap-night: derived navy (Protopulse dark canvas), darker than ADS grey-150 #212E44 */
+  --ap-surface-2: #1B2538;    /* cards on navy */
+  --ap-surface-3: #232F45;    /* raised controls on navy */
+  --ap-ink: #EAECEF;          /* grey-10: primary text, 14.7:1 */
+  --ap-ink-2: #AEB5C1;        /* grey-40: secondary text, 8.5:1 */
+  --ap-line: rgba(214, 218, 224, 0.14);
+  --ap-blue: #3A9EFE;         /* electric-blue-80 */
+  --ap-blue-ink: #74BBFE;     /* electric-blue-60: links on navy, 8.5:1 */
+  --ap-orange: #FF7E46;       /* orange-80 */
+  --ap-orange-hover: #FFA47D; /* orange-60 */
+  --ap-orange-label: #1B2538; /* CTA label on navy orange, 6.1:1 */
+  --ap-focus: 0 0 0 2px #121A28, 0 0 0 4px #3A9EFE;
+
+  --agent-nova: #D24288;  --agent-nova-wash: #3B1D3A;  --agent-nova-ink: #DD71A6;
+  --agent-atlas: #E07C49; --agent-atlas-wash: #3E2C2A; --agent-atlas-ink: #E7976E;
+  --agent-iris: #9875D2;  --agent-iris-wash: #2C2A4C;  --agent-iris-ink: #AD91DB;
+  --agent-echo: #2EB4C2;  --agent-echo-wash: #123A48;  --agent-echo-ink: #59C4CF;
+  --agent-sage: #59C16E;  --agent-sage-wash: #1D3D33;  --agent-sage-ink: #7BCD8C;
+  --agent-juno: #2EB28A;  --agent-juno-wash: #12393A;  --agent-juno-ink: #59C2A2;
+  --agent-claire: #AEB5C1; --agent-claire-wash: #232F45; --agent-claire-ink: #D6DAE0;
+
+  background: var(--ap-surface);
+  color: var(--ap-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --ap-fast: 0ms; --ap-base: 0ms; --ap-slow: 0ms; --ap-stagger: 0ms; --ap-beat: 0ms; --ap-reveal: 0ms; --ap-mark: 0ms; }
+}

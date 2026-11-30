@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schemes and motion · Brandbook · Agorapulse v2</title>
+<meta name="description" content="How Agorapulse v2 shows the product with abstract animated schemes instead of screenshots, and how everything moves.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../site/img/favicon.svg">
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../site/styles.css">
+<link rel="stylesheet" href="../shared/components.css">
+<link rel="stylesheet" href="brandbook.css">
+<script src="brandbook.js" defer></script>
+<style>
+  .scheme { cursor: pointer; }
+  .scheme [data-svg] > svg { display: block; width: 100%; height: auto; }
+  .layers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--ap-s4); counter-reset: l; }
+  .layers > div { display: grid; gap: var(--ap-s3); align-content: start; }
+  .layers .art { display: grid; place-items: center; height: 132px; border-radius: 14px; background: var(--ap-canvas); padding: var(--ap-s4); }
+  .layers h3 { font-size: var(--ap-body); font-weight: var(--ap-weight-bold); }
+  .layers p { font-size: var(--ap-small); }
+  @media (max-width: 900px) { .layers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 480px) { .layers { grid-template-columns: minmax(0, 1fr); } }
+  .dots { width: 100%; height: 100%; border-radius: 10px; background-image: radial-gradient(var(--ap-grey-20) 1.2px, transparent 1.4px); background-size: 14px 14px; }
+  .beats { position: relative; display: grid; grid-template-columns: repeat(32, minmax(0, 1fr)); row-gap: var(--ap-s3); padding-top: var(--ap-s8); }
+  .beats .tick { position: absolute; top: 0; font-size: var(--ap-caption); color: var(--ap-grey-80); font-variant-numeric: tabular-nums; transform: translateX(-50%); }
+  .beats .tick::after { content: ""; position: absolute; left: 50%; top: 22px; height: 200px; border-left: 1px solid var(--ap-grey-20); }
+  .beat { position: relative; z-index: 1; display: flex; align-items: center; height: 40px; padding: 0 var(--ap-s3); border-radius: 10px; font-size: var(--ap-small); font-weight: var(--ap-weight-semibold); white-space: nowrap; overflow: hidden; }
+  .beat--enter { background: var(--ap-grey-10); }
+  .beat--act { background: var(--agent-nova-wash); color: var(--agent-nova-ink); }
+  .beat--resolve { background: var(--ap-orange-wash); color: var(--ap-orange-hover); }
+  .beat--rest { background: var(--ap-white); border: 1px dashed var(--ap-grey-20); color: var(--ap-grey-80); }
+  .curves { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ap-s4); }
+  .curves figure { display: grid; gap: var(--ap-s2); }
+  .curves svg { width: 100%; height: auto; border-radius: 12px; background: var(--ap-canvas); }
+  .curves figcaption { font-size: var(--ap-small); }
+  .curves figcaption span { display: block; font-size: var(--ap-caption); color: var(--ap-grey-80); }
+  @media (max-width: 700px) { .curves { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body class="bb">
+<!-- bb:top -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="bb-top"><div class="bb-top__bar">
+  <a class="wordmark" href="../index.html" aria-label="Agorapulse v2, home"><span class="wordmark__agora">agora</span><span class="wordmark__pulse">pulse</span><span class="v2">v2</span></a>
+  <a class="bb-top__title" href="index.html">Brandbook</a>
+  <a class="link bb-top__site" href="../index.html">Back to the site</a>
+</div></header>
+<!-- /bb:top -->
+<div class="bb-shell">
+<!-- bb:side -->
+<nav class="bb-side" aria-label="Brandbook">
+  <ul>
+    <li><a href="index.html">Overview</a></li>
+    <li><a href="foundations.html">Foundations</a></li>
+    <li><a href="agents.html">Agent marks</a></li>
+    <li><a href="schemes.html" aria-current="page">Schemes and motion</a>
+      <ul><li><a href="#reference">Reference schemes</a></li><li><a href="#frame">Frame and layers</a></li><li><a href="#words">Words in a scheme</a></li><li><a href="#beats">Motion beats</a></li><li><a href="#motion">Motion principles</a></li><li><a href="#library">The library</a></li><li><a href="#dont">Don't</a></li><li><a href="#examples">Examples</a></li></ul></li>
+    <li><a href="web.html">Website</a></li>
+    <li><a href="product.html">Product</a></li>
+    <li><a href="marketing.html">Display, OOH, email, film</a></li>
+    <li><a href="social.html">Social</a></li>
+  </ul>
+</nav>
+<!-- /bb:side -->
+<main id="main" class="bb-main">
+
+<header class="bb-hero">
+  <h1 class="bb-h1">Schemes and motion</h1>
+  <p class="lead">We show the product with schemes: abstract, animated diagrams of what an agent does. No screenshots, no pixel-faithful UI, no photography, no characters. One story per scheme, told once, then it rests.</p>
+</header>
+
+<section class="bb-sec" id="reference">
+  <h2 class="bb-h2">Reference schemes</h2>
+  <p class="bb-intro">Two schemes built on these rules. They play when they scroll into view; click to replay. Copy them from <code>brandbook/templates/</code> as the starting point for any new scheme.</p>
+  <div class="bb-grid">
+    <div><p class="bb-label"><b>A batch</b><span>scheme-batch.svg · Nova · "Send 4 ready"</span></p><div class="bb-stage scheme" data-play tabindex="0" role="button" aria-label="Replay the batch scheme"><div data-svg="templates/scheme-batch.svg"></div></div></div>
+    <div><p class="bb-label"><b>A hand-off</b><span>scheme-handoff.svg · Echo to Atlas · "Needs you"</span></p><div class="bb-stage scheme" data-play tabindex="0" role="button" aria-label="Replay the hand-off scheme"><div data-svg="templates/scheme-handoff.svg"></div></div></div>
+  </div>
+  <div class="bb-plate bb-plate--navy ap-navy">
+    <p class="bb-label" style="color:var(--ap-ink)"><b>The same scheme on navy</b><span style="color:var(--ap-ink-2)">cards, lines and agents flip with .ap-navy</span></p>
+    <div class="bb-stage scheme" style="background:var(--ap-night-2)" data-play tabindex="0" role="button" aria-label="Replay the batch scheme on navy"><div data-svg="templates/scheme-batch.svg"></div></div>
+  </div>
+</section>
+
+<section class="bb-sec" id="frame">
+  <h2 class="bb-h2">Frame and layers</h2>
+  <p class="bb-intro">A scheme sits in a stage: a rounded frame with a 28px radius, canvas on white sections, white on canvas sections, night-2 on navy. No border, no shadow. The SVG is transparent and built in four layers.</p>
+  <div class="layers">
+    <div><div class="art"><div class="dots"></div></div><h3>1 · Ground</h3><p>The stage fill. A grey-10 dot grid is allowed for workspace schemes.</p></div>
+    <div><div class="art"><div class="sk-card" style="width:100%"><div class="sk-line" style="--w:70%"></div><div class="sk-line" style="--w:90%"></div><div class="sk-line" style="--w:50%"></div></div></div><h3>2 · Skeleton cards</h3><p>White, 1u grey-20 border, 12u radius. Text is 8u bars: first line grey-20, then grey-10.</p></div>
+    <div><div class="art"><svg viewBox="0 0 160 80" width="100%" aria-hidden="true"><rect x="8" y="20" width="40" height="40" rx="10" fill="var(--agent-echo-wash)"/><g transform="translate(16 28)"><path d="M9.5 12a2.5 2.5 0 1 1 5 0a2.5 2.5 0 1 1 -5 0ZM5.5 12a6.5 6.5 0 1 1 13 0a6.5 6.5 0 1 1 -13 0ZM7.5 12a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0ZM1.5 12a10.5 10.5 0 1 1 21 0a10.5 10.5 0 1 1 -21 0ZM3.5 12a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0 -17 0Z" fill="var(--agent-echo)" fill-rule="evenodd"/></g><path d="M52 40C90 40 96 40 140 40" stroke="var(--agent-echo)" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="140" cy="40" r="3" fill="var(--agent-echo)"/></svg></div><h3>3 · Agents</h3><p>The acting agent's tile or mark, and its 2u connectors in its base colour, with 3u end dots. Three agents at most.</p></div>
+    <div><div class="art" style="gap:8px;display:flex;justify-content:center;flex-wrap:wrap"><span class="btn btn--primary btn--sm" aria-hidden="true">Approve plan</span><span class="pill pill--ok">Sent</span></div><h3>4 · The decision</h3><p>One orange button or one blue control at most. Statuses as ADS pills, ticks in green-100.</p></div>
+  </div>
+  <div class="bb-table-wrap"><table class="bb-table">
+    <thead><tr><th>Format</th><th>viewBox</th><th>Inner margin</th><th>Text size</th></tr></thead>
+    <tbody>
+      <tr><td>Feature (site, social square)</td><td>480 × 360</td><td>32u</td><td>16–19u, shown at 400px wide or more</td></tr>
+      <tr><td>Hero, film</td><td>960 × 540</td><td>48u</td><td>24–32u</td></tr>
+      <tr><td>Story, portrait</td><td>360 × 480</td><td>24u</td><td>16–19u</td></tr>
+      <tr><td>Feature-grade (website v3 feature blocks)</td><td>720 × 540</td><td>40u</td><td>16–20u, shown at 590px wide or more</td></tr>
+      <tr><td>Agent page hero (a day with an agent)</td><td>960 × 540</td><td>40u</td><td>15–28u; timestamps in mono</td></tr>
+      <tr><td>Site hero</td><td>1200 × 720</td><td>48u</td><td>20–24u</td></tr>
+    </tbody>
+  </table></div>
+  <ul class="bb-rules">
+    <li>Feature-grade schemes use the same units as the 480 feature (12u card radius, 8u bars, 2u connectors, 40u tiles): the larger canvas buys more air and one more layer of story, not bigger parts.</li>
+    <li>On an agent wash (a highlighted card, a tile row), skeleton bars are white, not grey.</li>
+    <li>A team scheme shows the six tiles in department order; a tile enters with its mark's signature, and bumps (scale 1.08) when work reaches it.</li>
+    <li>The person who decides is a pill that says "You". Claire appears only as her ring-and-tick glyph on her grey wash tile.</li>
+  </ul>
+</section>
+
+<section class="bb-sec" id="words">
+  <h2 class="bb-h2">Words in a scheme</h2>
+  <p class="bb-intro">One real line of text at most, in Averta 600, grey-100. Everything else is skeleton. The line comes from the product vocabulary or the copy deck:</p>
+  <div class="bb-plate" style="display:flex;flex-wrap:wrap;gap:var(--ap-s2)">
+    <span class="pill">Needs you</span><span class="pill">Worth a look</span><span class="pill">Good news</span><span class="pill">Suggest · Draft · Act</span><span class="pill">Always you</span><span class="pill">Undo · 9 min left</span><span class="pill">Send 4 ready</span><span class="pill">Approve plan (12 of 14)</span><span class="pill">46 of 50 approved unchanged</span><span class="pill">An agent's name</span>
+  </div>
+  <p class="bb-cap">A number in a scheme is a Fernway demo number with its name, and the surface around it says it comes from the demo.</p>
+  <p class="bb-cap">Feature-grade schemes (720 × 540 and larger) keep the one real line and may add up to three labels from the same vocabulary: an agent's name and department, a Desk tab, a status pill ("Sent", "Draft", "Approved"), the "You" pill, single keycap letters, or timestamps in mono. Networks are always their glyph, never their name.</p>
+</section>
+
+<section class="bb-sec" id="beats">
+  <h2 class="bb-h2">Motion beats</h2>
+  <p class="bb-intro">A scheme tells one story in four beats, 2.4 to 3.2 seconds in all, once. Static, with no class, it shows its end state; it plays when 35% of it is in view.</p>
+  <div class="bb-plate">
+    <div class="beats">
+      <span class="tick" style="left:0%">0</span><span class="tick" style="left:25%">0.8 s</span><span class="tick" style="left:50%">1.6 s</span><span class="tick" style="left:75%">2.4 s</span><span class="tick" style="left:100%">3.2 s</span>
+      <div class="beat beat--enter" style="grid-column:1 / 7">Enter</div>
+      <div class="beat beat--act" style="grid-column:5 / 17">Act: the agent's signature, connectors draw</div>
+      <div class="beat beat--resolve" style="grid-column:15 / 27">Resolve: the decision happens</div>
+      <div class="beat beat--rest" style="grid-column:27 / 33">Rest</div>
+    </div>
+  </div>
+  <div class="bb-table-wrap"><table class="bb-table">
+    <thead><tr><th>Beat</th><th>Window</th><th>What moves</th></tr></thead>
+    <tbody>
+      <tr><td>Enter</td><td>0–600ms</td><td>Cards rise 8u and fade in, staggered 60ms</td></tr>
+      <tr><td>Act</td><td>400–1600ms</td><td>The lead agent's mark plays its signature; its connector draws; skeleton lines write</td></tr>
+      <tr><td>Resolve</td><td>1400–2600ms</td><td>The orange button presses (scale .96, 120ms), a pill turns into a tick, a card slides into place</td></tr>
+      <tr><td>Rest</td><td>after</td><td>The end state holds. Nothing loops</td></tr>
+    </tbody>
+  </table></div>
+  <p class="bb-cap">Feature-grade schemes, the site hero and the agent days tell a longer story: three to five beats over 4 to 5 seconds, 8 seconds at most, still played once, then at rest. Each beat keeps the windows above (enter in 600ms, a signature under 1.2s, a press of 260ms).</p>
+</section>
+
+<section class="bb-sec" id="motion">
+  <h2 class="bb-h2">Motion principles</h2>
+  <p class="bb-intro">Motion shows what changed. Transform, opacity and stroke-dashoffset only. One orchestrated moment per screen: no fade-in on every section, no parallax, no scroll-jacking.</p>
+  <div class="curves">
+    <figure><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M12 68C39.6 68 50 8 108 8" fill="none" stroke="var(--ap-grey-100)" stroke-width="2"/><path d="M12 68H108M12 8V68" stroke="var(--ap-grey-20)" fill="none"/></svg><figcaption><b>--ap-ease</b><span>cubic-bezier(.23, 1, .32, 1) · moves, fades, draws</span></figcaption></figure>
+    <figure><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M12 68C85.9 68 28.8 8 108 8" fill="none" stroke="var(--ap-grey-100)" stroke-width="2"/><path d="M12 68H108M12 8V68" stroke="var(--ap-grey-20)" fill="none"/></svg><figcaption><b>--ap-ease-move</b><span>cubic-bezier(.77, 0, .175, 1) · travelling across the frame</span></figcaption></figure>
+    <figure><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M12 68C44.6 68 49.4 -25.6 108 8" fill="none" stroke="var(--ap-grey-100)" stroke-width="2"/><path d="M12 68H108M12 8V68" stroke="var(--ap-grey-20)" fill="none"/></svg><figcaption><b>--ap-spring</b><span>cubic-bezier(.34, 1.56, .64, 1) · pops: marks, ticks, pills</span></figcaption></figure>
+  </div>
+  <div class="bb-table-wrap"><table class="bb-table">
+    <thead><tr><th>Token</th><th>Value</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><code>--ap-fast</code></td><td>120ms</td><td>Hover, press</td></tr>
+      <tr><td><code>--ap-base</code></td><td>180ms</td><td>Toggles, popovers, menus</td></tr>
+      <tr><td><code>--ap-slow</code></td><td>240ms</td><td>The ceiling for UI motion</td></tr>
+      <tr><td><code>--ap-beat</code></td><td>400ms</td><td>One scheme beat, a card entering</td></tr>
+      <tr><td><code>--ap-reveal</code></td><td>600ms</td><td>A hero entrance or one section reveal, once</td></tr>
+      <tr><td><code>--ap-mark</code></td><td>1200ms</td><td>The ceiling for a mark signature</td></tr>
+      <tr><td><code>--ap-stagger</code></td><td>30ms (UI), 60ms in schemes</td><td>Lists and card groups</td></tr>
+    </tbody>
+  </table></div>
+  <ul class="bb-rules">
+    <li>Reduced motion: durations collapse to 0 in <code>tokens.css</code>; scheme and mark keyframes only exist under <code>prefers-reduced-motion: no-preference</code>, so the end state shows.</li>
+    <li>Anything that moves for more than 5 seconds has a pause control. Nothing flashes more than 3 times a second.</li>
+    <li>Films: cuts on the beat, crossfades of 12 frames (500ms) at most, type enters with a 400ms rise and fade.</li>
+  </ul>
+</section>
+
+<section class="bb-sec" id="library">
+  <h2 class="bb-h2">The library</h2>
+  <p class="bb-intro">The schemes in <code>shared/scenes/</code> are built on these rules by <code>scripts/build-scenes.mjs</code> from the marks in <code>shared/marks/</code>: no characters, no landscape. Each one plays once and rests; static, it shows its end state. A static PNG of each end state, at 2x on the canvas ground, sits in <code>shared/scenes/png/</code> for email, social and film. <a class="link" href="../shared/scenes/">Open the scheme library</a></p>
+  <div class="bb-table-wrap"><table class="bb-table">
+    <thead><tr><th>Group</th><th>Schemes</th><th>Story</th></tr></thead>
+    <tbody>
+      <tr><td>Site</td><td><code>hero-desk (1200 × 720), before-after (960 × 540), networks, roles, governance</code></td><td>The six tiles around your Desk, three items reach Needs you · eight tabs against one Desk · eight networks into one Desk · work routed to You, Claire and a small team · limits, a padlock on the line, Always you</td></tr>
+      <tr><td>The Desk</td><td><code>desk-triage, desk-batch, brief, focus-mode</code></td><td>Nine items, six to agents, three to Needs you · four replies, one batch, Send 4 ready · six lanes feed Iris's 07:00 brief · keycaps clear one item at a time</td></tr>
+      <tr><td>Autonomy</td><td><code>autonomy-dial, promotion, locked</code></td><td>Suggest · Draft · Act on Nova's replies · 46 of 50, Draft to Act · Atlas stops at the line, Always you</td></tr>
+      <tr><td>Trust</td><td><code>handoff, undo, explain, playbook, claire</code></td><td>Echo to Atlas to Needs you · Undo · 9 min left, back to drafts · Why you're seeing this · one correction becomes a rule for three drafts · Claire: Go. Keep it short.</td></tr>
+      <tr><td>Agents</td><td><code>plan, ideas, clip, signal, campaign</code></td><td>Approve plan (12 of 14) · Ideas · 8 open at most · 3 clips ready · Negative volume 3× · Trail Week · TikTok at 118% of target</td></tr>
+      <tr><td>How it works</td><td><code>step-1 … step-4 (480 × 360)</code></td><td>Connect · the Playbook learns · Cautious, Balanced or Autonomous · your first Desk at 07:00</td></tr>
+      <tr><td>Departments</td><td><code>dept-&lt;id&gt; × 6 (480 × 360)</code></td><td>Each agent's tile, name and department over its mechanic</td></tr>
+      <tr><td>Agent days</td><td><code>agent-&lt;id&gt;-day × 6 (960 × 540)</code></td><td>Five moments from the Fernway demo on one timeline, one of them highlighted on the agent's wash</td></tr>
+    </tbody>
+  </table></div>
+  <p class="bb-cap">Retired with the characters: <code>hero-team</code> and the six <code>&lt;id&gt;-signature</code> scenes. Use the wash tile with the motion mark instead.</p>
+</section>
+
+<section class="bb-sec" id="dont">
+  <h2 class="bb-h2">Don't</h2>
+  <ul class="bb-rules">
+    <li>Gradients, glows, glassmorphism, 3D, perspective or drop shadows inside the stage.</li>
+    <li>Screenshots, photos, emoji, stock illustration, characters, faces, competitor logos.</li>
+    <li>Invented chrome: browser bars, OS windows, phone frames.</li>
+    <li>A second orange element, blue on something that isn't the control, more than one real line of text.</li>
+    <li>A scheme that loops, or keeps moving after it has told its story.</li>
+  </ul>
+</section>
+
+<section class="bb-sec" id="examples">
+  <h2 class="bb-h2">Examples</h2>
+  <div class="examples-slot" data-examples="schemes" data-filled><p class="bb-intro">The schemes as the site, social and the films play them: one agent leads, one real line, the end state holds. Every output below passed the checklist in <a href="PROCESS.md">PROCESS.md</a>; the full set, with sizes and files, is in the <a href="../campaign/index.html">campaign gallery</a>.</p><div class="ex-row"><p class="bb-label"><b>Web</b><span>feature-grade schemes in a stage</span></p><div class="ex-grid" style="--cols:2"><figure class="ex"><a class="ex__img" href="../index.html"><img src="examples/site/home-1440.png" width="1440" height="900" alt="Home hero, first screen at 1440px" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Home hero</b> · 1440px</figcaption></figure><figure class="ex"><a class="ex__img" href="../product/desk.html"><img src="examples/site/product-desk-1440.png" width="1440" height="900" alt="The Desk, first screen at 1440px" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>The Desk</b> · 1440px</figcaption></figure></div></div><div class="ex-row"><p class="bb-label"><b>Social</b><span>the scheme as the post’s picture, end state</span></p><div class="ex-grid" style="--cols:4"><figure class="ex"><a class="ex__img" href="../campaign/index.html#product"><img src="../campaign/png/social/product/feature-plan.png" width="1080" height="1350" alt="The weekly plan" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>The weekly plan</b> · 1080 × 1350</figcaption></figure><figure class="ex"><a class="ex__img" href="../campaign/index.html#data"><img src="../campaign/png/social/data/day-03.png" width="1080" height="1350" alt="Trail Week, day 2" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Trail Week, day 2</b> · 1080 × 1350</figcaption></figure><figure class="ex"><a class="ex__img" href="../campaign/index.html#education"><img src="../campaign/png/social/education/ladder-03.png" width="1080" height="1350" alt="Draft" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Draft</b> · 1080 × 1350</figcaption></figure><figure class="ex"><a class="ex__img" href="../campaign/index.html#product"><img src="../campaign/png/social/product/how-it-works-03.png" width="1080" height="1350" alt="The Desk" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>The Desk</b> · 1080 × 1350</figcaption></figure></div></div><div class="ex-row"><p class="bb-label"><b>Film</b><span>schemes at 960 × 540 scaled to the frame</span></p><div class="ex-grid" style="--cols:2"><figure class="ex"><a class="ex__img" href="../campaign/index.html#film"><img src="../campaign/png/film/still-01.png" width="1920" height="1080" alt="Iris writes the brief" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Iris writes the brief</b> · 1920 × 1080</figcaption></figure><figure class="ex"><a class="ex__img" href="../campaign/index.html#film"><img src="../campaign/png/film/still-03.png" width="1920" height="1080" alt="Sage tracks Trail Week" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Sage tracks Trail Week</b> · 1920 × 1080</figcaption></figure></div></div></div>
+</section>
+
+</main>
+</div>
+<!-- bb:foot -->
+<footer class="bb-foot"><div class="bb-foot__bar">
+  <p>Agorapulse v2 is a 2028 product concept. Fernway is a fictional demo brand.</p>
+  <p>Source: <a href="../brand/BRAND.md">brand/BRAND.md</a> · Process: <a href="PROCESS.md">PROCESS.md</a></p>
+</div></footer>
+<!-- /bb:foot -->
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brandbook · Agorapulse v2</title>
+<meta name="description" content="The Agorapulse v2 brandbook: identity, agent marks, schemes, and the templates every website page, film, email, display, OOH and social post is built from.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../site/img/favicon.svg">
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../site/styles.css">
+<link rel="stylesheet" href="../shared/components.css">
+<link rel="stylesheet" href="brandbook.css">
+<script src="brandbook.js" defer></script>
+<style>
+  .ov-hero { display: grid; gap: var(--ap-s10); padding-bottom: var(--ap-s16); border-bottom: 1px solid var(--ap-grey-20); }
+  .ov-hero .h1 { max-width: 12ch; }
+  .ov-hero .lead { max-width: 40em; }
+  .ov-team { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)) auto; align-items: end; gap: var(--ap-s4); }
+  .ov-team figure { display: grid; gap: var(--ap-s3); }
+  .ov-team .tile { width: 100%; height: auto; aspect-ratio: 1; border-radius: 22%; }
+  .ov-team .tile > div { width: 54%; }
+  .ov-team .tile svg, .ov-team .tile img { display: block; width: 100%; height: auto; }
+  .ov-team figcaption b { display: block; font-size: var(--ap-body); font-weight: var(--ap-weight-bold); line-height: 1.2; }
+  .ov-team figcaption span { font-size: var(--ap-small); font-weight: var(--ap-weight-semibold); color: var(--ink); }
+  .ov-team .claire { padding-left: var(--ap-s4); margin-left: var(--ap-s2); border-left: 1px solid var(--ap-grey-20); }
+  .ov-team .claire .tile { width: 72px; background: transparent; box-shadow: inset 0 0 0 1px var(--ap-grey-20); }
+  .ov-team .claire figcaption span { color: var(--ap-grey-80); }
+  @media (max-width: 760px) {
+    .ov-team { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: var(--ap-s6); }
+    .ov-team .claire { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--ap-s4); padding: var(--ap-s4) 0 0; margin: 0; border-left: 0; border-top: 1px solid var(--ap-grey-20); }
+    .ov-team .claire .tile { width: 56px; }
+  }
+  .ov-rule { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ap-s8); }
+  .ov-rule > div > * + * { margin-top: var(--ap-s2); }
+  .ov-rule h3 { font-size: var(--ap-subtitle); font-weight: var(--ap-weight-semibold); }
+  @media (max-width: 760px) { .ov-rule { grid-template-columns: minmax(0, 1fr); gap: var(--ap-s6); } }
+  .swatch-strip { display: flex; height: 40px; border-radius: 10px; overflow: hidden; }
+  .swatch-strip i { flex: 1; background: var(--sw); }
+  .fmt { display: block; border: 1px solid var(--ap-grey-20); border-radius: 4px; background: var(--ap-white); }
+  .fmt--navy { background: var(--ap-night); border-color: var(--ap-night); }
+</style>
+</head>
+<body class="bb">
+<!-- bb:top -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="bb-top"><div class="bb-top__bar">
+  <a class="wordmark" href="../index.html" aria-label="Agorapulse v2, home"><span class="wordmark__agora">agora</span><span class="wordmark__pulse">pulse</span><span class="v2">v2</span></a>
+  <a class="bb-top__title" href="index.html">Brandbook</a>
+  <a class="link bb-top__site" href="../index.html">Back to the site</a>
+</div></header>
+<!-- /bb:top -->
+<div class="bb-shell">
+<!-- bb:side -->
+<nav class="bb-side" aria-label="Brandbook">
+  <ul>
+    <li><a href="index.html" aria-current="page">Overview</a>
+      <ul><li><a href="#rule">One source, every medium</a></li><li><a href="#pages">What's inside</a></li><li><a href="#files">Source files</a></li></ul></li>
+    <li><a href="foundations.html">Foundations</a></li>
+    <li><a href="agents.html">Agent marks</a></li>
+    <li><a href="schemes.html">Schemes and motion</a></li>
+    <li><a href="web.html">Website</a></li>
+    <li><a href="product.html">Product</a></li>
+    <li><a href="marketing.html">Display, OOH, email, film</a></li>
+    <li><a href="social.html">Social</a></li>
+  </ul>
+</nav>
+<!-- /bb:side -->
+<main id="main" class="bb-main">
+
+<header class="ov-hero">
+  <div class="enter">
+    <h1 class="h1">A team that reports to you.</h1>
+    <p class="lead" style="margin-top:var(--ap-s6)">This is the Agorapulse v2 brandbook. Six agents run the departments, you make the calls, and every piece of the launch is built from these pages: the website, the product guidance, the films, the emails, display, OOH and social.</p>
+    <p class="bb-pdf" style="margin-top:var(--ap-s5)"><a class="link" href="brandbook.pdf" download>Download the brandbook as a PDF</a> <span>A4 landscape, one section per page</span> · <a class="link" href="../campaign/index.html">See the launch campaign</a></p>
+  </div>
+  <div class="ov-team" role="list" aria-label="The team">
+    <figure role="listitem" class="is-nova"><div class="tile" data-play tabindex="0" aria-label="Replay Nova's mark"><div data-svg="../shared/marks/nova-motion.svg"><img src="../shared/marks/nova.svg" alt=""></div></div><figcaption><b>Nova</b><span>Community</span></figcaption></figure>
+    <figure role="listitem" class="is-atlas"><div class="tile" data-play tabindex="0" aria-label="Replay Atlas's mark"><div data-svg="../shared/marks/atlas-motion.svg"><img src="../shared/marks/atlas.svg" alt=""></div></div><figcaption><b>Atlas</b><span>Publishing</span></figcaption></figure>
+    <figure role="listitem" class="is-iris"><div class="tile" data-play tabindex="0" aria-label="Replay Iris's mark"><div data-svg="../shared/marks/iris-motion.svg"><img src="../shared/marks/iris.svg" alt=""></div></div><figcaption><b>Iris</b><span>Insights</span></figcaption></figure>
+    <figure role="listitem" class="is-echo"><div class="tile" data-play tabindex="0" aria-label="Replay Echo's mark"><div data-svg="../shared/marks/echo-motion.svg"><img src="../shared/marks/echo.svg" alt=""></div></div><figcaption><b>Echo</b><span>Listening</span></figcaption></figure>
+    <figure role="listitem" class="is-sage"><div class="tile" data-play tabindex="0" aria-label="Replay Sage's mark"><div data-svg="../shared/marks/sage-motion.svg"><img src="../shared/marks/sage.svg" alt=""></div></div><figcaption><b>Sage</b><span>Strategy</span></figcaption></figure>
+    <figure role="listitem" class="is-juno"><div class="tile" data-play tabindex="0" aria-label="Replay Juno's mark"><div data-svg="../shared/marks/juno-motion.svg"><img src="../shared/marks/juno.svg" alt=""></div></div><figcaption><b>Juno</b><span>Video</span></figcaption></figure>
+    <figure role="listitem" class="claire"><div class="tile" data-play tabindex="0" aria-label="Replay Claire's glyph"><div data-svg="../shared/marks/claire-motion.svg"><img src="../shared/marks/claire.svg" alt=""></div></div><figcaption><b>Claire</b><span>Approves</span></figcaption></figure>
+  </div>
+</header>
+
+<section class="bb-sec" id="rule">
+  <h2 class="bb-h2">One source, every medium</h2>
+  <p class="bb-intro">The brandbook is the single source of truth. An asset that needs a colour, a size, a mark or a layout takes it from here. If something is missing, it goes into the brandbook first, then into the asset.</p>
+  <div class="ov-rule">
+    <div><h3>Take it from the source</h3><p>Colours and sizes come from <code>shared/tokens.css</code>, marks from <code>shared/marks/</code>, layouts from <code>brandbook/templates/</code>. Copy a template, never start from a blank file.</p></div>
+    <div><h3>Add before you use</h3><p>A new format or a new pattern is written into <code>brand/BRAND.md</code> and its brandbook page in the same style, then built.</p></div>
+    <div><h3>Audit before it ships</h3><p>Every asset passes the checklist for its medium in <a class="link" href="PROCESS.md">PROCESS.md</a> before anyone shares it.</p></div>
+  </div>
+</section>
+
+<section class="bb-sec" id="pages">
+  <h2 class="bb-h2">What's inside</h2>
+  <div class="bb-cards">
+    <a class="card bb-card" href="foundations.html">
+      <div class="bb-card__art"><span class="wordmark" style="font-size:28px"><span class="wordmark__agora">agora</span><span class="wordmark__pulse">pulse</span><span class="v2">v2</span></span></div>
+      <h2>Foundations</h2><p>The idea, the voice, colour, type and the wordmark.</p>
+    </a>
+    <a class="card bb-card" href="agents.html">
+      <div class="bb-card__art"><img src="../shared/marks/team-tiles.svg" alt="" width="280" height="40"></div>
+      <h2>Agent marks</h2><p>Six geometric marks and Claire's glyph: construction, sizes, lockups, motion, voice.</p>
+    </a>
+    <a class="card bb-card" href="schemes.html">
+      <div class="bb-card__art"><div class="sk-card" style="width:150px;padding:12px"><div class="sk-line" style="--w:80%"></div><div class="sk-line" style="--w:55%"></div></div><span class="tile is-nova"><img class="mark" src="../shared/marks/nova.svg" alt=""></span></div>
+      <h2>Schemes and motion</h2><p>How we show the product without screenshots, and how everything moves.</p>
+    </a>
+    <a class="card bb-card" href="web.html">
+      <div class="bb-card__art"><span class="btn btn--primary btn--sm" aria-hidden="true">Try the demo</span><span class="btn btn--secondary btn--sm" aria-hidden="true">Meet the team</span></div>
+      <h2>Website</h2><p>The grid, nav, hero, feature blocks, cards, pricing, FAQ, forms and page templates.</p>
+    </a>
+    <a class="card bb-card" href="product.html">
+      <div class="bb-card__art"><span class="pill pill--agent is-sage">Suggest</span><span class="pill pill--agent is-sage">Draft</span><span class="pill pill--ok">Act</span></div>
+      <h2>Product</h2><p>How the brand lives inside the product, alongside ADS.</p>
+    </a>
+    <a class="card bb-card" href="marketing.html">
+      <div class="bb-card__art" style="align-items:flex-end"><i class="fmt" style="width:60px;height:50px"></i><i class="fmt" style="width:146px;height:18px"></i><i class="fmt fmt--navy" style="width:80px;height:45px"></i><i class="fmt" style="width:28px;height:50px"></i></div>
+      <h2>Display, OOH, email, film</h2><p>Templates with their grids, type sizes and safe areas.</p>
+    </a>
+    <a class="card bb-card" href="social.html">
+      <div class="bb-card__art"><div class="swatch-strip" style="width:200px"><i style="--sw:var(--agent-nova)"></i><i style="--sw:var(--agent-atlas)"></i><i style="--sw:var(--agent-iris)"></i><i style="--sw:var(--agent-echo)"></i><i style="--sw:var(--agent-sage)"></i><i style="--sw:var(--agent-juno)"></i></div></div>
+      <h2>Social</h2><p>Four families, every format, caption voice, handles and hashtags.</p>
+    </a>
+    <a class="card bb-card" href="../shared/marks/index.html">
+      <div class="bb-card__art"><img src="../shared/marks/team-grid.svg" alt="" width="96" height="60"></div>
+      <h2>Mark files</h2><p>The contact sheet of every file in shared/marks, at every size.</p>
+    </a>
+  </div>
+</section>
+
+<section class="bb-sec" id="files">
+  <h2 class="bb-h2">Source files</h2>
+  <div class="bb-table-wrap"><table class="bb-table">
+    <thead><tr><th>File</th><th>What it holds</th><th>Who uses it</th></tr></thead>
+    <tbody>
+      <tr><td><a class="link" href="../brand/BRAND.md">brand/BRAND.md</a></td><td>The brandbook in text: every rule, value and ratio</td><td>Everyone, first</td></tr>
+      <tr><td><code>shared/tokens.css</code></td><td>Colour, type, space, radius, motion tokens</td><td>Site, templates, schemes</td></tr>
+      <tr><td><code>shared/components.css</code></td><td>Marks, tiles, lockups, pills, fields, skeletons, the legal line</td><td>Site, brandbook, templates</td></tr>
+      <tr><td><code>shared/marks/</code></td><td>The agent marks in every variant, plus motion</td><td>Everything with an agent in it</td></tr>
+      <tr><td><code>brandbook/templates/</code></td><td>Reference templates: social, display, OOH, email, film, schemes</td><td>Campaign and film builders</td></tr>
+      <tr><td><a class="link" href="PROCESS.md">brandbook/PROCESS.md</a></td><td>The derivation rule and the audit checklist per medium</td><td>Builders and the brand guardian</td></tr>
+      <tr><td><a class="link" href="brandbook.pdf">brandbook.pdf</a></td><td>These pages as one PDF, schemes at rest (<code>node scripts/build-brandbook-pdf.mjs</code>)</td><td>Partners, reviews, offline</td></tr>
+      <tr><td><a class="link" href="../campaign/index.html">campaign/index.html</a></td><td>Every launch asset with its size, words and files</td><td>Anyone shipping or reviewing the launch</td></tr>
+      <tr><td><a class="link" href="../brand/MESSAGING.md">brand/MESSAGING.md</a></td><td>Positioning, proof, words we use and never use</td><td>Anyone writing</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+</main>
+</div>
+<!-- bb:foot -->
+<footer class="bb-foot"><div class="bb-foot__bar">
+  <p>Agorapulse v2 is a 2028 product concept. Fernway is a fictional demo brand.</p>
+  <p>Source: <a href="../brand/BRAND.md">brand/BRAND.md</a> · Process: <a href="PROCESS.md">PROCESS.md</a></p>
+</div></footer>
+<!-- /bb:foot -->
+</body>
+</html>

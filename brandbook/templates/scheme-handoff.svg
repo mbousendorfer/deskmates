@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" class="ap-scheme sc-hand" role="img" aria-label="Echo spots a signal, Atlas drafts the post, and it lands in Needs you"><title>Echo spots a signal, Atlas drafts the post, and it lands in Needs you</title>
+<!-- Reference scheme (brand/BRAND.md §8): a hand-off between two agents. 480 × 360, transparent ground.
+     One real line of text: "Needs you". Beats: enter · Echo pings, connector draws · Atlas drafts, connector draws ·
+     the draft lands in the tray · rest. Static (no class) = end state. -->
+<defs>
+  <path id="sc-hand-echo" d="M9.5 12a2.5 2.5 0 1 1 5 0a2.5 2.5 0 1 1 -5 0ZM5.5 12a6.5 6.5 0 1 1 13 0a6.5 6.5 0 1 1 -13 0ZM7.5 12a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0ZM1.5 12a10.5 10.5 0 1 1 21 0a10.5 10.5 0 1 1 -21 0ZM3.5 12a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0 -17 0Z" fill-rule="evenodd"/>
+  <g id="sc-hand-atlas"><path d="M20 3.05C20.8 2.8 21.25 3.25 20.95 4.05L16.1 17.25C15.85 17.95 14.9 18 14.6 17.3L12.1 11.9 6.75 9.45C6.05 9.15 6.1 8.2 6.85 7.95Z"/><path d="M3.5 20.5C4.25 17 6.5 14.75 9.75 14.25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g>
+</defs>
+<style>
+  .sc-hand { --echo: var(--agent-echo, #12AABA); --echo-w: var(--agent-echo-wash, #E5F6F7); --atlas: var(--agent-atlas, #DC6A30); --atlas-w: var(--agent-atlas-wash, #FBEFE8); --card: var(--sc-card, #FFFFFF); --line: var(--ap-grey-20, #D6DAE0); --l2: var(--ap-grey-10, #EAECEF); --ink: var(--ap-grey-100, #344563); font-family: var(--ap-font, Averta, -apple-system, sans-serif); }
+  .ap-navy .sc-hand { --card: #1B2538; --line: rgba(214,218,224,.14); --l2: #232F45; --ink: #EAECEF; --echo: #2EB4C2; --echo-w: #123A48; --atlas: #E07C49; --atlas-w: #3E2C2A; }
+  .sc-hand .sh-card { fill: var(--card); stroke: var(--line); stroke-width: 1; }
+  .sc-hand .sh-l1 { fill: var(--line); } .sc-hand .sh-l2 { fill: var(--l2); }
+  .sc-hand .sh-ew { fill: var(--echo-w); } .sc-hand .sh-e { fill: var(--echo); }
+  .sc-hand .sh-aw { fill: var(--atlas-w); } .sc-hand .sh-a { fill: var(--atlas); color: var(--atlas); }
+  .sc-hand .sh-wire { fill: none; stroke-width: 2; stroke-linecap: round; }
+  .sc-hand .sh-we { stroke: var(--echo); } .sc-hand .sh-wa { stroke: var(--atlas); }
+  .sc-hand .sh-ping { fill: none; stroke: var(--echo); stroke-width: 2; opacity: 0; }
+  .sc-hand .sh-t { fill: var(--ink); font-size: 17px; font-weight: 600; }
+  .sc-hand .sh-in, .sc-hand .sh-pop, .sc-hand .sh-ping, .sc-hand .sh-land { transform-box: fill-box; transform-origin: center; }
+  @media (prefers-reduced-motion: no-preference) {
+    .sc-hand.is-playing .sh-in { animation: sc-hand-in 520ms cubic-bezier(.23,1,.32,1) both; animation-delay: calc(var(--i) * 60ms); }
+    .sc-hand.is-playing .sh-pop { animation: sc-hand-pop 460ms cubic-bezier(.34,1.56,.64,1) both; animation-delay: var(--d); }
+    .sc-hand.is-playing .sh-ping { animation: sc-hand-ping 900ms cubic-bezier(.23,1,.32,1) 520ms both; }
+    .sc-hand.is-playing .sh-wire { stroke-dasharray: 1; animation: sc-hand-draw 620ms cubic-bezier(.77,0,.175,1) both; animation-delay: var(--d); }
+    .sc-hand.is-playing .sh-lw { transform-box: fill-box; transform-origin: left center; animation: sc-hand-write 380ms cubic-bezier(.23,1,.32,1) both; animation-delay: var(--d); }
+    .sc-hand.is-playing .sh-land { animation: sc-hand-land 620ms cubic-bezier(.34,1.56,.64,1) 2100ms both; }
+  }
+  @keyframes sc-hand-in { from { opacity: 0; transform: translateY(8px); } }
+  @keyframes sc-hand-pop { from { opacity: 0; transform: scale(.4); } }
+  @keyframes sc-hand-ping { 0% { opacity: .9; transform: scale(.6); } 100% { opacity: 0; transform: scale(1.6); } }
+  @keyframes sc-hand-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes sc-hand-write { from { transform: scaleX(0); } }
+  @keyframes sc-hand-land { from { opacity: 0; transform: translate(-28px, 56px) scale(.8); } }
+</style>
+<!-- Echo: the signal -->
+<g class="sh-in" style="--i:0">
+  <rect class="sh-card" x="32.5" y="48.5" width="168" height="96" rx="12"/>
+  <circle class="sh-ping" cx="68" cy="84" r="20"/>
+  <g class="sh-pop" style="--d:300ms"><rect class="sh-ew" x="48" y="64" width="40" height="40" rx="10"/><use href="#sc-hand-echo" class="sh-e" transform="translate(56 72)"/></g>
+  <rect class="sh-l1" x="100" y="72" width="80" height="8" rx="4"/><rect class="sh-l2" x="100" y="88" width="56" height="8" rx="4"/>
+  <rect class="sh-l2" x="48" y="120" width="120" height="8" rx="4"/>
+</g>
+<path class="sh-wire sh-we" style="--d:700ms" pathLength="1" d="M116 145C116 200 128 244 156 244"/>
+<!-- Atlas: the draft -->
+<g class="sh-in" style="--i:2">
+  <rect class="sh-card" x="156.5" y="196.5" width="168" height="96" rx="12"/>
+  <g class="sh-pop" style="--d:1200ms"><rect class="sh-aw" x="172" y="212" width="40" height="40" rx="10"/><use href="#sc-hand-atlas" class="sh-a" transform="translate(180 220)"/></g>
+  <rect class="sh-l1 sh-lw" style="--d:1350ms" x="224" y="220" width="84" height="8" rx="4"/><rect class="sh-l2 sh-lw" style="--d:1430ms" x="224" y="236" width="60" height="8" rx="4"/>
+  <rect class="sh-l2 sh-lw" style="--d:1510ms" x="172" y="268" width="128" height="8" rx="4"/>
+</g>
+<path class="sh-wire sh-wa" style="--d:1650ms" pathLength="1" d="M325 244C372 244 384 216 384 184"/>
+<!-- You: the tray -->
+<g class="sh-in" style="--i:4">
+  <rect class="sh-card" x="304.5" y="56.5" width="144" height="124" rx="12"/>
+  <text class="sh-t" x="320" y="86">Needs you</text>
+  <g class="sh-land"><rect class="sh-card" x="320.5" y="104.5" width="112" height="56" rx="10"/><rect class="sh-aw" x="332" y="118" width="28" height="28" rx="7"/><use href="#sc-hand-atlas" class="sh-a" transform="translate(336 122) scale(.833)"/><rect class="sh-l1" x="368" y="122" width="52" height="8" rx="4"/><rect class="sh-l2" x="368" y="136" width="36" height="8" rx="4"/></g>
+</g>
+</svg>

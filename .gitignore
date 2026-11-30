@@ -1,0 +1,9 @@
+node_modules/
+_site/
+.DS_Store
+campaign/video/out/*.tmp
+.taste-skill/
+site/img/product/
+site/media/
+scripts/capture-product.mjs
+shots/

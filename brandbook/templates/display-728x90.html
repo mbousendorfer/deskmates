@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=728, height=90">
+<title>Display 728 × 90 · template</title>
+<!-- Reference template (brandbook/marketing.html). IAB leaderboard. White ground, 1px grey-20 border, padding 12/20,
+     one agent tile 56, headline 22/800 one line, no support line, button 13/600, lockup right before the button.
+     Agent: ?agent=nova… (BRAND.md §10.3). -->
+<link rel="stylesheet" href="../../shared/tokens.css">
+<link rel="stylesheet" href="../../shared/components.css">
+<link rel="stylesheet" href="templates.css">
+<style>
+  :root { --w: 728; --h: 90; --st: 12px; --sr: 20px; --sb: 12px; --sl: 16px; --wm: 16px; }
+  body { box-shadow: inset 0 0 0 1px var(--ap-grey-20); }
+  .safe { flex-direction: row; align-items: center; gap: 16px; }
+  .t-h { font-size: 22px; line-height: 1.1; letter-spacing: -0.02em; flex: 1; white-space: nowrap; }
+  .btn-d { display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 8px; background: var(--ap-orange); color: #fff; font-size: 13px; font-weight: 600; white-space: nowrap; }
+</style>
+</head>
+<body data-family="none" data-agent="atlas">
+<div class="safe">
+  <span class="t-tile" style="width:56px;height:56px;flex:none"><img data-agent-mark src="../../shared/marks/atlas.svg" alt=""></span>
+  <p class="t-h">Your week is drafted by Thursday.</p>
+  <span class="t-wm"><span class="a">agora</span><span class="p">pulse</span><span class="v2">v2</span></span>
+  <span class="btn-d">Try the demo</span>
+</div>
+<script src="templates.js"></script>
+</body>
+</html>

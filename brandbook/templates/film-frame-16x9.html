@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, height=1080">
+<title>Launch film frame 16:9 · template</title>
+<!-- Reference template (brandbook/marketing.html, BRAND.md §10.5). 1920 × 1080. Title-safe 90% (96 / 54px margins),
+     action-safe 93%. Frames: ?frame=title (white, headline 96/800 + support 40/400) · lower (canvas, a 960 × 540 scheme,
+     the agent's lower third: mark 48 + name 36/700, burnt-in caption 44/600 on a white 85% plate in the bottom 20%) ·
+     number (navy, one named Fernway demo number) · end (white, v2 lockup centred at 25% of the width, URL, legal 22px).
+     Agent: ?agent=nova… · ?guides=1. In the edit, inline the scheme SVG and add is-playing so it plays its beats;
+     the mark's signature plays once when the agent is introduced (shared/marks/<id>-motion.svg). -->
+<link rel="stylesheet" href="../../shared/tokens.css">
+<link rel="stylesheet" href="../../shared/components.css">
+<link rel="stylesheet" href="templates.css">
+<style>
+  :root { --w: 1920; --h: 1080; --st: 54px; --sr: 96px; --sb: 54px; --sl: 96px; --wm: 40px; --h1: 96px; --sub: 40px; --small: 36px; --legal: 22px; --num: 360px; }
+  body[data-family="education"] { background: var(--ap-canvas); }
+  body[data-family="event"] { background: var(--ap-white); }
+  .title { justify-content: center; }
+  .title .t-h { max-width: 1300px; }
+  .title .t-sub { margin-top: 32px; max-width: 1100px; }
+  .lower { position: relative; }
+  .lower .scheme { position: absolute; right: 0; top: 24px; width: 960px; padding: 36px; border-radius: 40px; background: var(--ap-white); }
+  .lower .scheme img { width: 100%; height: auto; }
+  .lower .third { position: absolute; left: 0; bottom: 160px; display: flex; align-items: center; gap: 16px; font-size: 36px; font-weight: 700; }
+  .lower .third img { width: 48px; height: 48px; }
+  .lower .third span { color: var(--ink); font-weight: 600; }
+  .caption { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); max-width: 1400px; padding: 14px 28px; border-radius: 14px; background: rgba(255, 255, 255, 0.85); font-size: 44px; font-weight: 600; line-height: 1.25; text-align: center; white-space: nowrap; }
+  .number { justify-content: center; }
+  .number .t-sub { margin-top: 24px; font-size: 52px; font-weight: 600; max-width: 1200px; }
+  .number .foot { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: center; }
+  .end { align-items: center; justify-content: center; text-align: center; gap: 40px; }
+  .end .t-wm { --wm: 92px; }
+  .end .url { font-size: 36px; font-weight: 600; color: var(--ap-grey-100); }
+  .end .t-legal { position: absolute; bottom: 0; left: 0; right: 0; text-align: center; }
+</style>
+</head>
+<body data-family="product" data-agent="nova">
+<div class="safe">
+  <section class="fam title" data-fam="product">
+    <h1 class="t-h">Your morning, in ten minutes.</h1>
+    <p class="t-sub">Six agents worked overnight. Four things need you.</p>
+  </section>
+  <section class="fam lower" data-fam="education">
+    <div class="scheme"><img src="scheme-batch.svg" alt=""></div>
+    <div class="third"><img data-agent-mark src="../../shared/marks/nova.svg" alt=""><b data-agent-name>Nova</b><span data-agent-dept>Community</span></div>
+    <p class="caption">Four similar replies, one batch. You send them at once.</p>
+  </section>
+  <section class="fam number" data-fam="data">
+    <p class="t-num">142</p>
+    <p class="t-sub">conversations handled overnight by Nova.</p>
+    <div class="foot"><span class="t-lock is-nova" style="font-size:32px"><img src="../../shared/marks/nova-on-dark.svg" alt=""><b>Nova</b><span>Community</span></span><span class="t-note" style="font-size:26px">Fernway demo workspace</span></div>
+  </section>
+  <section class="fam end" data-fam="event">
+    <img src="../../shared/marks/team-tiles.svg" alt="" width="420" height="60">
+    <span class="t-wm"><span class="a">agora</span><span class="p">pulse</span><span class="v2">v2</span></span>
+    <p class="url">mbousendorfer.github.io/deskmates</p>
+    <p class="t-legal">Agorapulse v2 is a 2028 product concept. Fernway is a fictional demo brand.</p>
+  </section>
+</div>
+<span class="unsafe" style="left:0;right:0;top:0;height:54px"></span><span class="unsafe" style="left:0;right:0;bottom:0;height:54px"></span><span class="unsafe" style="left:0;top:0;bottom:0;width:96px"></span><span class="unsafe" style="right:0;top:0;bottom:0;width:96px"></span>
+<script src="templates.js"></script>
+</body>
+</html>

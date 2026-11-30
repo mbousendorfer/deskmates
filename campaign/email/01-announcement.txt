@@ -1,0 +1,19 @@
+Your new team reports to you
+
+Hi {first_name},
+
+Agorapulse used to be your tool. Agorapulse v2 is our concept for social media in 2028: six AI agents, each running one department, all reporting to you.
+
+Your morning starts on the Desk. Iris has written the brief, and only what needs a person is waiting: a complaint with Nova's reply drafted, next week's plan from Atlas, a price cut Echo caught at 06:50.
+
+You decide how far each agent goes, one action at a time: Suggest, Draft or Act. Press, legal and anything that names a competitor stay with a person whatever you choose.
+
+The quickest way to get it is to run a morning yourself. The demo uses Fernway, a fictional outdoor brand, and works in your browser.
+
+Try the live demo: https://mbousendorfer.github.io/protopulse/
+Meet the six agents: https://mbousendorfer.github.io/deskmates/agents.html
+
+--
+You're receiving this because you joined the Agorapulse v2 waitlist.
+Unsubscribe: {unsubscribe_url}
+Agorapulse v2 is a 2028 product concept. Fernway is a fictional demo brand.

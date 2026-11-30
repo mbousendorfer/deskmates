@@ -1,0 +1,20 @@
+You're on the list.
+
+Thanks, {first_name}.
+
+Agorapulse v2 is a product concept for 2028, so there's no account to set up yet. We'll write when there's something new to try.
+
+You can meet the team today. The live demo runs a full Tuesday morning at Fernway, a fictional outdoor brand. Two things to try first:
+
+Open the first item on the Desk. Léa's strap broke on a 3-week-old backpack, and Nova has a reply and a free exchange ready. Approve it, edit it, or ask Claire.
+
+Then find Nova's promotion request. She wants to answer complaints on her own, and she shows you why.
+
+Try the live demo: https://mbousendorfer.github.io/protopulse/
+
+Didn't sign up? Ignore this email and we won't write again.
+
+--
+You're receiving this because this address joined the Agorapulse v2 waitlist.
+Unsubscribe: {unsubscribe_url}
+Agorapulse v2 is a 2028 product concept. Fernway is a fictional demo brand.

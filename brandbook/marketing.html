@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Display, OOH, email, film · Brandbook · Agorapulse v2</title>
+<meta name="description" content="Agorapulse v2 templates for display ads, out-of-home, email and the launch film, with grids, type sizes and safe areas.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../site/img/favicon.svg">
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../site/styles.css">
+<link rel="stylesheet" href="../shared/components.css">
+<link rel="stylesheet" href="brandbook.css">
+<script src="brandbook.js" defer></script>
+<style>
+  .row-frames { display: grid; gap: var(--ap-s5); align-items: start; }
+  .rf-display { grid-template-columns: 300px minmax(0, 1fr); }
+  .rf-ooh { grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); }
+  .rf-film { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rf-film9 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .email-frame { max-width: 480px; }
+  @media (max-width: 760px) { .rf-display, .rf-ooh, .rf-film { grid-template-columns: minmax(0, 1fr); } .rf-film9 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rf-display > div:first-child { max-width: 300px; } }
+</style>
+</head>
+<body class="bb">
+<!-- bb:top -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="bb-top"><div class="bb-top__bar">
+  <a class="wordmark" href="../index.html" aria-label="Agorapulse v2, home"><span class="wordmark__agora">agora</span><span class="wordmark__pulse">pulse</span><span class="v2">v2</span></a>
+  <a class="bb-top__title" href="index.html">Brandbook</a>
+  <a class="link bb-top__site" href="../index.html">Back to the site</a>
+</div></header>
+<!-- /bb:top -->
+<div class="bb-shell">
+<!-- bb:side -->
+<nav class="bb-side" aria-label="Brandbook">
+  <ul>
+    <li><a href="index.html">Overview</a></li>
+    <li><a href="foundations.html">Foundations</a></li>
+    <li><a href="agents.html">Agent marks</a></li>
+    <li><a href="schemes.html">Schemes and motion</a></li>
+    <li><a href="web.html">Website</a></li>
+    <li><a href="product.html">Product</a></li>
+    <li><a href="marketing.html" aria-current="page">Display, OOH, email, film</a>
+      <ul><li><a href="#display">Display</a></li><li><a href="#ooh">Out of home</a></li><li><a href="#email">Email</a></li><li><a href="#film">Launch film</a></li><li><a href="#examples">Examples</a></li></ul></li>
+    <li><a href="social.html">Social</a></li>
+  </ul>
+</nav>
+<!-- /bb:side -->
+<main id="main" class="bb-main">
+
+<header class="bb-hero">
+  <h1 class="bb-h1">Display, OOH, email, film</h1>
+  <p class="lead">One grid per medium, live templates you copy, and the numbers that keep them readable. Every template lives in <code>brandbook/templates/</code>, takes <code>?agent=</code> and shows its safe area with <code>?guides=1</code>.</p>
+</header>
+
+<section class="bb-sec" id="display">
+  <h2 class="bb-h2">Display</h2>
+  <p class="bb-intro">White ground, a 1px grey-20 border all round, one agent (or the team chart when the line is about the team), one line, one orange button, the lockup. Nothing moves longer than 15 seconds; a display ad plays the agent's signature once, then rests. The team chart is the You pill above the six wash tiles in department order, each joined to it by a connector in the agent's colour (§8.2 of BRAND.md).</p>
+  <div class="row-frames rf-display">
+    <div><div class="bb-frame" style="--w:300;--h:250"><iframe src="templates/display-300x250.html" title="Display 300 by 250 template" loading="lazy"></iframe></div><p class="bb-cap"><b>300 × 250</b> · <a href="templates/display-300x250.html">display-300x250.html</a></p></div>
+    <div><div class="bb-frame" style="--w:728;--h:90"><iframe src="templates/display-728x90.html" title="Display 728 by 90 template" loading="lazy"></iframe></div><p class="bb-cap"><b>728 × 90</b> · <a href="templates/display-728x90.html">display-728x90.html</a></p>
+      <div class="bb-table-wrap" style="margin-top:var(--ap-s5)"><table class="bb-table">
+        <thead><tr><th>Size</th><th>Headline</th><th>Support</th><th>Agent</th></tr></thead>
+        <tbody>
+          <tr><td>300 × 250</td><td>22–26 / 800</td><td>13 / 400</td><td>40px wash tile, or the team chart with 34px tiles</td></tr>
+          <tr><td>728 × 90</td><td>20–24 / 800, one line</td><td>none</td><td>56px wash tile, or the team chart with 28px tiles</td></tr>
+          <tr><td>160 × 600</td><td>24 / 800</td><td>14 / 400</td><td>96px mark, or the six 56px tiles 2 × 3, named</td></tr>
+          <tr><td>300 × 600</td><td>30 / 800</td><td>15 / 400</td><td>160px mark on the agent's wash stage (20px radius, fills the space above the name)</td></tr>
+          <tr><td>970 × 250</td><td>36 / 800</td><td>16 / 400</td><td>120px wash tile, or the team chart with 64px tiles, named</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+  <ul class="bb-rules"><li>Padding 12px, 16px from 300px wide. Button 13/600, 8px radius, label "Try the demo".</li><li>Lockup at 72px wide at least, bottom-left or before the button.</li><li>The legal line goes on the landing page, not in the ad.</li></ul>
+</section>
+
+<section class="bb-sec" id="ooh">
+  <h2 class="bb-h2">Out of home</h2>
+  <p class="bb-intro">Read from across a street: seven words at most, one mark, the lockup. Margin 6% of the short side, headline 7 to 9% of the height, mark at 25 to 40% of the height, no body copy, no scheme detail smaller than 1.2% of the height.</p>
+  <div class="row-frames rf-ooh">
+    <div><div class="bb-frame" style="--w:1080;--h:1920"><iframe src="templates/ooh-portrait.html" title="OOH digital portrait template" loading="lazy"></iframe></div><p class="bb-cap"><b>Digital portrait 9:16</b> · <a href="templates/ooh-portrait.html">ooh-portrait.html</a></p></div>
+    <div><div class="bb-frame" style="--w:2400;--h:1200"><iframe src="templates/ooh-billboard.html" title="OOH billboard template" loading="lazy"></iframe></div><p class="bb-cap"><b>48-sheet billboard 2:1</b> · <a href="templates/ooh-billboard.html">ooh-billboard.html</a>. Six-sheet 2:3 uses the portrait grid. The 3:1 digital billboard (1920 × 640) uses the billboard grid with the team chart across the right: its tiles at 25 to 40% of the height count as the mark.</p></div>
+  </div>
+  <p class="bb-cap">Print: export at 1:10 scale and 300 dpi for the final size, CMYK conversion by the printer from the hex values in <code>tokens.css</code>. Ground white or the agent's wash, never a saturated agent colour.</p>
+</section>
+
+<section class="bb-sec" id="email">
+  <h2 class="bb-h2">Email</h2>
+  <p class="bb-intro">A 600px card on a grey-05 page, live text everywhere (images are often blocked), one bulletproof orange button. The agent who speaks sits above the headline as its wash tile and name.</p>
+  <div class="row-frames rf-film">
+    <div class="email-frame"><div class="bb-frame" style="--w:680;--h:780"><iframe src="templates/email-base.html" title="Email base template" loading="lazy"></iframe></div><p class="bb-cap"><b>email-base.html</b> · <a href="templates/email-base.html">open</a></p></div>
+    <div class="bb-table-wrap"><table class="bb-table">
+      <thead><tr><th>Part</th><th>Spec</th></tr></thead>
+      <tbody>
+        <tr><td>Column</td><td>600px, 32px padding (16px under 480px), 16px radius, grey-20 border</td></tr>
+        <tr><td>Wordmark</td><td>Live text, 24px, with the v2 pill</td></tr>
+        <tr><td>Headline</td><td>32 / 800, live text, 8 words or fewer</td></tr>
+        <tr><td>Body</td><td>16 / 1.6, grey-100</td></tr>
+        <tr><td>Button</td><td>Bulletproof table cell, orange-100, white 16 / 600, 10px radius, 48px tall, auto width</td></tr>
+        <tr><td>Secondary</td><td>Blue-ink link, underlined</td></tr>
+        <tr><td>Images</td><td>Marks exported to PNG @2x with <code>scripts/render.mjs</code>, always with alt text</td></tr>
+        <tr><td>Footer</td><td>Legal line + why you get this + unsubscribe, 13px grey-80</td></tr>
+        <tr><td>Dark mode</td><td>Card turns night-2, text grey-10; never rely on a white mark</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="bb-sec" id="film">
+  <h2 class="bb-h2">Launch film</h2>
+  <p class="bb-intro">The film shows the team at work with schemes, the marks and type. No characters, no faces, no screenshots. Four frame types cover it: title, lower third over a scheme, a named number, and the end card. Grounds are white, canvas or navy.</p>
+  <div class="row-frames rf-film">
+    <div><div class="bb-frame" style="--w:1920;--h:1080"><iframe src="templates/film-frame-16x9.html?frame=title" title="Film title frame" loading="lazy"></iframe></div><p class="bb-cap"><b>Title</b> · headline 96/800, support 40/400</p></div>
+    <div><div class="bb-frame" style="--w:1920;--h:1080"><iframe src="templates/film-frame-16x9.html?frame=lower" title="Film lower third frame" loading="lazy"></iframe></div><p class="bb-cap"><b>Lower third</b> · scheme 960 wide, mark 48 + name 36/700, caption 44/600</p></div>
+    <div><div class="bb-frame" style="--w:1920;--h:1080"><iframe src="templates/film-frame-16x9.html?frame=number" title="Film number frame" loading="lazy"></iframe></div><p class="bb-cap"><b>Number</b> · one Fernway demo number with its name, labelled</p></div>
+    <div><div class="bb-frame" style="--w:1920;--h:1080"><iframe src="templates/film-frame-16x9.html?frame=end" title="Film end card" loading="lazy"></iframe></div><p class="bb-cap"><b>End card</b> · v2 lockup at 25% of the width, URL, legal line 22px</p></div>
+  </div>
+  <div class="row-frames rf-film9">
+    <div><div class="bb-frame" style="--w:1080;--h:1920"><iframe src="templates/film-frame-9x16.html?frame=title" title="Vertical film title frame" loading="lazy"></iframe></div><p class="bb-cap"><b>9:16 title</b></p></div>
+    <div><div class="bb-frame" style="--w:1080;--h:1920"><iframe src="templates/film-frame-9x16.html?frame=lower" title="Vertical film lower third" loading="lazy"></iframe></div><p class="bb-cap"><b>9:16 lower third</b></p></div>
+    <div><div class="bb-frame" style="--w:1080;--h:1920"><iframe src="templates/film-frame-9x16.html?frame=number" title="Vertical film number frame" loading="lazy"></iframe></div><p class="bb-cap"><b>9:16 number</b></p></div>
+    <div><div class="bb-frame" style="--w:1080;--h:1920"><iframe src="templates/film-frame-9x16.html?frame=end" title="Vertical film end card" loading="lazy"></iframe></div><p class="bb-cap"><b>9:16 end card</b></p></div>
+  </div>
+  <div class="bb-table-wrap"><table class="bb-table">
+    <thead><tr><th>Rule</th><th>Value</th></tr></thead>
+    <tbody>
+      <tr><td>Formats</td><td>16:9 1920×1080 · 9:16 1080×1920 · 1:1 1080×1080 (square social grid)</td></tr>
+      <tr><td>Safe areas</td><td>Title-safe 90%, action-safe 93%; 9:16 adds the story zones (top 250, bottom 340)</td></tr>
+      <tr><td>Agent introduction</td><td>Lower third enters with a 400ms rise; the mark plays its signature once</td></tr>
+      <tr><td>Schemes</td><td>960 × 540 (16:9) or 360 × 480 (9:16), inlined with <code>is-playing</code>, one story per shot</td></tr>
+      <tr><td>Cuts</td><td>On the beat; crossfades 12 frames (500ms) at most; no whip pans, no zooms into UI</td></tr>
+      <tr><td>Captions</td><td>Burnt in, 44/600, white 85% plate (grey-10 on navy), bottom 20%; transcript shipped with the film</td></tr>
+      <tr><td>End card</td><td>Holds 3 seconds; legal line always on it</td></tr>
+      <tr><td>Sound</td><td>Nothing carried by sound alone; the voice-over follows the agent voices on the agent marks page</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="bb-sec" id="examples">
+  <h2 class="bb-h2">Examples</h2>
+  <div class="examples-slot" data-examples="marketing" data-filled><p class="bb-intro">The finished display set, out of home, launch emails and film. Every output below passed the checklist in <a href="PROCESS.md">PROCESS.md</a>; the full set, with sizes and files, is in the <a href="../campaign/index.html">campaign gallery</a>.</p><div class="ex-row"><p class="bb-label"><b>Display</b><span>one agent or the team chart, one orange button</span></p><div class="ex-grid" style="--cols:3"><figure class="ex ex--natural"><a class="ex__img" href="../campaign/index.html#display"><img src="../campaign/png/display/300x600.png" width="300" height="600" alt="300 × 600" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>300 × 600</b> · 300 × 600</figcaption></figure><figure class="ex ex--natural"><a class="ex__img" href="../campaign/index.html#display"><img src="../campaign/png/display/160x600.png" width="160" height="600" alt="160 × 600" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>160 × 600</b> · 160 × 600</figcaption></figure><figure class="ex ex--natural"><a class="ex__img" href="../campaign/index.html#display"><img src="../campaign/png/display/300x250.png" width="300" height="250" alt="300 × 250" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>300 × 250</b> · 300 × 250</figcaption></figure></div></div><div class="ex-row"><p class="bb-label"><b>Out of home</b><span>seven words, one mark or the six tiles</span></p><div class="ex-grid" style="--cols:1"><figure class="ex"><a class="ex__img" href="../campaign/index.html#ooh"><img src="../campaign/png/ooh/billboard.png" width="1920" height="640" alt="Digital billboard" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Digital billboard</b> · 1920 × 640</figcaption></figure></div></div><div class="ex-row"><p class="bb-label"><b></b><span></span></p><div class="ex-grid" style="--cols:3"><figure class="ex"><a class="ex__img" href="../campaign/index.html#ooh"><img src="../campaign/png/ooh/six-sheet.png" width="1200" height="1800" alt="Six-sheet" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Six-sheet</b> · 1200 × 1800</figcaption></figure><figure class="ex"><a class="ex__img" href="../campaign/index.html#ooh"><img src="../campaign/png/ooh/digital-portrait.png" width="1080" height="1920" alt="Digital portrait" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Digital portrait</b> · 1080 × 1920</figcaption></figure></div></div><div class="ex-row"><p class="bb-label"><b>Email</b><span>600px, live-text lockup, one orange button</span></p><div class="ex-grid" style="--cols:3"><figure class="ex"><a class="ex__img" href="../campaign/index.html#email"><img src="../campaign/png/email-01-announcement-600.png" width="640" height="1607" alt="Announcement" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Announcement</b> · 600 wide</figcaption></figure><figure class="ex"><a class="ex__img" href="../campaign/index.html#email"><img src="../campaign/png/email-02-waitlist-confirmation-600.png" width="640" height="866" alt="Waitlist confirmation" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Waitlist confirmation</b> · 600 wide</figcaption></figure><figure class="ex"><a class="ex__img" href="../campaign/index.html#email"><img src="../campaign/png/email-03-meet-nova-600.png" width="640" height="1667" alt="Meet Nova" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Meet Nova</b> · 600 wide</figcaption></figure></div></div><div class="ex-row"><p class="bb-label"><b>Film</b><span>marks, schemes, burnt-in captions, the end card</span></p><div class="ex-grid" style="--cols:2"><figure class="ex"><a class="ex__img" href="../campaign/index.html#film"><img src="../campaign/video/out/launch-16x9-poster.png" width="1920" height="1080" alt="Launch film poster" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Launch film poster</b> · 1920 × 1080</figcaption></figure><figure class="ex"><a class="ex__img" href="../campaign/index.html#film"><img src="../campaign/png/film/still-02.png" width="1920" height="1080" alt="Nova handles the night" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Nova handles the night</b> · 1920 × 1080</figcaption></figure></div></div></div>
+</section>
+
+</main>
+</div>
+<!-- bb:foot -->
+<footer class="bb-foot"><div class="bb-foot__bar">
+  <p>Agorapulse v2 is a 2028 product concept. Fernway is a fictional demo brand.</p>
+  <p>Source: <a href="../brand/BRAND.md">brand/BRAND.md</a> · Process: <a href="PROCESS.md">PROCESS.md</a></p>
+</div></footer>
+<!-- /bb:foot -->
+</body>
+</html>

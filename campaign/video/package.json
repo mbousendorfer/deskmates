@@ -1,0 +1,39 @@
+{
+  "name": "agorapulse-v2-launch-film",
+  "version": "1.0.0",
+  "description": "Agorapulse v2 launch film (Remotion)",
+  "repository": {},
+  "license": "UNLICENSED",
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "private": true,
+  "dependencies": {
+    "@remotion/cli": "4.0.547",
+    "@remotion/media": "4.0.547",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.547"
+  },
+  "devDependencies": {
+    "@remotion/eslint-config-flat": "4.0.547",
+    "@types/react": "19.3.0",
+    "@types/web": "0.0.166",
+    "eslint": "10.15.0",
+    "prettier": "3.8.1",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "dev": "remotion studio",
+    "build": "remotion bundle",
+    "upgrade": "remotion upgrade",
+    "lint": "eslint src && tsc",
+    "brand": "node scripts/sync-brand.mjs",
+    "render:16x9": "remotion render Launch16x9 out/launch-16x9.mp4 --codec=h264 --crf=20",
+    "render:9x16": "remotion render Launch9x16 out/launch-9x16.mp4 --codec=h264 --crf=20",
+    "posters": "remotion still Launch16x9 out/launch-16x9-poster.png --frame=1100 && remotion still Launch9x16 out/launch-9x16-poster.png --frame=505"
+  },
+  "allowScripts": {
+    "esbuild": false
+  }
+}

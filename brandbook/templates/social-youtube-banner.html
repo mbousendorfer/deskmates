@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=2560, height=1440">
+<title>YouTube banner 2560 × 1440 · template</title>
+<!-- Reference template (brandbook/social.html). Canvas 2560 × 1440 · everything that must read sits inside the centre
+     1546 × 423 (all devices) · line 72/800 · wordmark 52 · team tiles 88 high (BRAND.md §10.2). Ground: white, with
+     the six wash tiles repeated quietly outside the safe area on TV and desktop crops. ?guides=1 -->
+<link rel="stylesheet" href="../../shared/tokens.css">
+<link rel="stylesheet" href="../../shared/components.css">
+<link rel="stylesheet" href="templates.css">
+<style>
+  :root { --w: 2560; --h: 1440; --st: 508px; --sr: 507px; --sb: 509px; --sl: 507px; --wm: 52px; }
+  body { background: var(--ap-canvas); }
+  .safe { flex-direction: row; align-items: center; justify-content: space-between; gap: 64px; }
+  .t-h { font-size: 72px; line-height: 1.06; }
+  .edge { position: absolute; left: 0; right: 0; display: flex; justify-content: center; gap: 48px; opacity: 1; }
+  .edge img { width: 120px; height: 120px; }
+</style>
+</head>
+<body data-family="none" data-ground="canvas">
+<div class="edge" style="top:180px"><img src="../../shared/marks/nova-tile.svg" alt=""><img src="../../shared/marks/atlas-tile.svg" alt=""><img src="../../shared/marks/iris-tile.svg" alt=""><img src="../../shared/marks/echo-tile.svg" alt=""><img src="../../shared/marks/sage-tile.svg" alt=""><img src="../../shared/marks/juno-tile.svg" alt=""></div>
+<div class="safe">
+  <div style="display:grid;gap:28px"><span class="t-wm"><span class="a">agora</span><span class="p">pulse</span><span class="v2">v2</span></span><p class="t-h">A team that reports to you.</p></div>
+  <img src="../../shared/marks/team-grid.svg" alt="Nova, Atlas, Iris, Echo, Sage and Juno" width="400" height="250">
+</div>
+<div class="edge" style="bottom:180px"><p class="t-legal" style="--legal:28px">Agorapulse v2 is a 2028 product concept. Fernway is a fictional demo brand.</p></div>
+<span class="unsafe" style="left:0;right:0;top:0;height:508px"></span><span class="unsafe" style="left:0;right:0;bottom:0;height:509px"></span>
+<script src="templates.js"></script>
+</body>
+</html>

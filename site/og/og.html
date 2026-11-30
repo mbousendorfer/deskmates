@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Agorapulse v2 share image</title>
+<!-- Source of site/img/og.png: node scripts/render.mjs png site/og/og.html site/img/og.png 1200 630 1
+     Built like the display team chart (BRAND.md §10.3): the You pill above the six wash tiles, connectors in the
+     agents' colours, names under the tiles. Live-text lockup top-left (BRAND.md §5). -->
+<link rel="stylesheet" href="../../shared/tokens.css">
+<link rel="stylesheet" href="../../brandbook/templates/templates.css">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: var(--ap-white); font-family: var(--ap-font); color: var(--ap-grey-100); }
+  .og { position: relative; height: 100%; padding: 0 80px; box-sizing: border-box; display: grid; grid-template-columns: 1fr 460px; gap: 48px; align-items: center; }
+  .t-wm { position: absolute; left: 80px; top: 64px; --wm: 30px; }
+  h1 { margin: 0; font-size: 54px; line-height: 1.04; letter-spacing: -0.03em; font-weight: 800; text-wrap: balance; }
+  .legal { position: absolute; left: 80px; bottom: 48px; margin: 0; font-size: 14px; color: var(--ap-grey-80); }
+  .chart { display: block; width: 460px; height: auto; }
+</style></head>
+<body><div class="og">
+  <span class="t-wm"><span class="a">agora</span><span class="p">pulse</span><span class="v2">v2</span></span>
+  <h1>Agorapulse used to be your tool. Now it’s your team.</h1>
+  <svg class="chart" viewBox="0 0 520 270" aria-hidden="true">
+    <rect x="215" y="2" width="90" height="44" rx="22" fill="#fff" stroke="#D6DAE0" stroke-width="2"/>
+    <text x="260" y="31" text-anchor="middle" font-family="Averta, sans-serif" font-weight="700" font-size="19" fill="#344563">You</text>
+    <g fill="none" stroke-width="3" stroke-linecap="round">
+      <path d="M245 46C245 95 37 90 37 150" stroke="#CC2878"/><path d="M251 46C251 95 126 90 126 150" stroke="#DC6A30"/>
+      <path d="M257 46C257 95 215 90 215 150" stroke="#8A62CC"/><path d="M263 46C263 95 305 90 305 150" stroke="#12AABA"/>
+      <path d="M269 46C269 95 394 90 394 150" stroke="#42B85A"/><path d="M275 46C275 95 483 90 483 150" stroke="#12A87A"/>
+    </g>
+    <image href="../../shared/marks/team-tiles.svg" x="0" y="150" width="520" height="74.3"/>
+    <g font-family="Averta, sans-serif" font-weight="600" font-size="17" fill="#344563" text-anchor="middle">
+      <text x="37" y="256">Nova</text><text x="126" y="256">Atlas</text><text x="215" y="256">Iris</text><text x="305" y="256">Echo</text><text x="394" y="256">Sage</text><text x="483" y="256">Juno</text>
+    </g>
+  </svg>
+  <p class="legal">Agorapulse v2 is a 2028 product concept. Fernway is a fictional demo brand.</p>
+</div></body></html>

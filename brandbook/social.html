@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Social · Brandbook · Agorapulse v2</title>
+<meta name="description" content="The Agorapulse v2 social template system: four families, every format, safe zones, caption voice, handles and hashtags.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../site/img/favicon.svg">
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../site/styles.css">
+<link rel="stylesheet" href="../shared/components.css">
+<link rel="stylesheet" href="brandbook.css">
+<script src="brandbook.js" defer></script>
+<style>
+  .fams { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--ap-s4); }
+  .fams > div { display: grid; gap: var(--ap-s3); align-content: start; }
+  .fams h3 { font-size: var(--ap-body); font-weight: var(--ap-weight-bold); }
+  .fams p { font-size: var(--ap-small); }
+  @media (max-width: 900px) { .fams { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 480px) { .fams { grid-template-columns: minmax(0, 1fr); } }
+  .fmt-grid { display: grid; gap: var(--ap-s4); grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); align-items: start; }
+  .fmt-x { --n: 2; }
+  .fmt-wide { grid-template-columns: minmax(0, 1fr); }
+  @media (max-width: 760px) { .fmt-grid { --n: 2; } .fmt-x { --n: 1; } }
+  .caption-spec { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--ap-s5); }
+  .post { display: grid; gap: var(--ap-s3); font-size: var(--ap-small); line-height: 1.55; }
+  .post__who { display: flex; align-items: center; gap: var(--ap-s2); }
+  .post__who b { font-size: var(--ap-small); }
+  .post p + p { margin-top: var(--ap-s2); }
+  @media (max-width: 760px) { .caption-spec { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body class="bb">
+<!-- bb:top -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="bb-top"><div class="bb-top__bar">
+  <a class="wordmark" href="../index.html" aria-label="Agorapulse v2, home"><span class="wordmark__agora">agora</span><span class="wordmark__pulse">pulse</span><span class="v2">v2</span></a>
+  <a class="bb-top__title" href="index.html">Brandbook</a>
+  <a class="link bb-top__site" href="../index.html">Back to the site</a>
+</div></header>
+<!-- /bb:top -->
+<div class="bb-shell">
+<!-- bb:side -->
+<nav class="bb-side" aria-label="Brandbook">
+  <ul>
+    <li><a href="index.html">Overview</a></li>
+    <li><a href="foundations.html">Foundations</a></li>
+    <li><a href="agents.html">Agent marks</a></li>
+    <li><a href="schemes.html">Schemes and motion</a></li>
+    <li><a href="web.html">Website</a></li>
+    <li><a href="product.html">Product</a></li>
+    <li><a href="marketing.html">Display, OOH, email, film</a></li>
+    <li><a href="social.html" aria-current="page">Social</a>
+      <ul><li><a href="#families">Four families</a></li><li><a href="#formats">Formats</a></li><li><a href="#captions">Caption voice</a></li><li><a href="#handles">Handles and hashtags</a></li><li><a href="#examples">Examples</a></li></ul></li>
+  </ul>
+</nav>
+<!-- /bb:side -->
+<main id="main" class="bb-main">
+
+<header class="bb-hero">
+  <h1 class="bb-h1">Social</h1>
+  <p class="lead">Four families, every format, one system. A post is one idea, set in Averta on a calm ground, with the agent who owns it and nothing else. Every social template takes <code>?family=</code>, <code>?agent=</code> and <code>?guides=1</code>.</p>
+</header>
+
+<section class="bb-sec" id="families">
+  <h2 class="bb-h2">Four families</h2>
+  <p class="bb-intro">Agent cards are one kind of post among four. Each family has its own ground, so a feed reads as a rhythm: white, wash, navy, canvas.</p>
+  <div class="fams">
+    <div><div class="bb-frame" style="--w:1080;--h:1080"><iframe src="templates/social-square.html?family=product&amp;agent=atlas" title="Product and features family" loading="lazy"></iframe></div><h3>Product and features</h3><p>White ground. A headline, one support line and one scheme in the agent's colour. Reuse the site's schemes.</p></div>
+    <div><div class="bb-frame" style="--w:1080;--h:1080"><iframe src="templates/social-square.html?family=education&amp;agent=iris" title="Education and opinion family" loading="lazy"></iframe></div><h3>Education and opinion</h3><p>The agent's wash. One statement about how work changes with agents, signed by the agent's lockup.</p></div>
+    <div><div class="bb-frame" style="--w:1080;--h:1080"><iframe src="templates/social-square.html?family=data" title="Data and story family" loading="lazy"></iframe></div><h3>Data and story</h3><p>Navy. One Fernway demo number, its name in a sentence, the agent who produced it, "Fernway demo workspace".</p></div>
+    <div><div class="bb-frame" style="--w:1080;--h:1080"><iframe src="templates/social-square.html?family=event" title="Events and community family" loading="lazy"></iframe></div><h3>Events and community</h3><p>Canvas. What, when, where, and the six wash tiles. Bracketed text in the template is placeholder.</p></div>
+  </div>
+</section>
+
+<section class="bb-sec" id="formats">
+  <h2 class="bb-h2">Formats</h2>
+  <h3 class="bb-h3">Carousel slide · 1080 × 1350</h3>
+  <p class="bb-cap">LinkedIn document and Instagram carousel. Slide 1 is the cover; each inner slide holds one idea; the counter "2 of 8" sits bottom-right. <a href="templates/social-carousel-slide.html">social-carousel-slide.html</a></p>
+  <div class="fmt-grid">
+    <div class="bb-frame" style="--w:1080;--h:1350"><iframe src="templates/social-carousel-slide.html?family=product" title="Carousel product slide" loading="lazy"></iframe></div>
+    <div class="bb-frame" style="--w:1080;--h:1350"><iframe src="templates/social-carousel-slide.html?family=education&amp;agent=sage" title="Carousel education slide" loading="lazy"></iframe></div>
+    <div class="bb-frame" style="--w:1080;--h:1350"><iframe src="templates/social-carousel-slide.html?family=data" title="Carousel data slide" loading="lazy"></iframe></div>
+    <div class="bb-frame" style="--w:1080;--h:1350"><iframe src="templates/social-carousel-slide.html?family=event&amp;guides=1" title="Carousel event slide with guides" loading="lazy"></iframe></div>
+  </div>
+  <h3 class="bb-h3">Story · 1080 × 1920</h3>
+  <p class="bb-cap">Instagram and LinkedIn stories, Reel covers. Nothing in the top 250 or the bottom 340. <a href="templates/social-story.html">social-story.html</a></p>
+  <div class="fmt-grid">
+    <div class="bb-frame" style="--w:1080;--h:1920"><iframe src="templates/social-story.html?family=product&amp;guides=1" title="Story product with guides" loading="lazy"></iframe></div>
+    <div class="bb-frame" style="--w:1080;--h:1920"><iframe src="templates/social-story.html?family=education&amp;agent=juno" title="Story education" loading="lazy"></iframe></div>
+    <div class="bb-frame" style="--w:1080;--h:1920"><iframe src="templates/social-story.html?family=data" title="Story data" loading="lazy"></iframe></div>
+    <div class="bb-frame" style="--w:1080;--h:1920"><iframe src="templates/social-story.html?family=event" title="Story event" loading="lazy"></iframe></div>
+  </div>
+  <h3 class="bb-h3">X and LinkedIn landscape · 1600 × 900</h3>
+  <p class="bb-cap">Text inside the centre 1440 × 810 so feed crops never cut it. <a href="templates/social-x.html">social-x.html</a></p>
+  <div class="fmt-grid fmt-x">
+    <div class="bb-frame" style="--w:1600;--h:900"><iframe src="templates/social-x.html?family=product" title="Landscape product" loading="lazy"></iframe></div>
+    <div class="bb-frame" style="--w:1600;--h:900"><iframe src="templates/social-x.html?family=education&amp;agent=echo" title="Landscape education" loading="lazy"></iframe></div>
+    <div class="bb-frame" style="--w:1600;--h:900"><iframe src="templates/social-x.html?family=data" title="Landscape data" loading="lazy"></iframe></div>
+    <div class="bb-frame" style="--w:1600;--h:900"><iframe src="templates/social-x.html?family=event" title="Landscape event" loading="lazy"></iframe></div>
+  </div>
+  <h3 class="bb-h3">Profile surfaces</h3>
+  <div class="fmt-grid fmt-wide">
+    <div><div class="bb-frame" style="--w:1128;--h:191"><iframe src="templates/social-linkedin-cover.html?guides=1" title="LinkedIn cover with guides" loading="lazy"></iframe></div><p class="bb-cap"><b>LinkedIn cover 1128 × 191</b> · the page logo covers the left 300 on desktop · <a href="templates/social-linkedin-cover.html">social-linkedin-cover.html</a></p></div>
+    <div><div class="bb-frame" style="--w:2560;--h:1440"><iframe src="templates/social-youtube-banner.html?guides=1" title="YouTube banner with guides" loading="lazy"></iframe></div><p class="bb-cap"><b>YouTube banner 2560 × 1440</b> · everything that must read sits in the centre 1546 × 423 · <a href="templates/social-youtube-banner.html">social-youtube-banner.html</a></p></div>
+    <div style="max-width:200px"><div class="bb-frame" style="--w:400;--h:400;border-radius:50%"><iframe src="templates/social-profile.html" title="Profile picture" loading="lazy"></iframe></div><p class="bb-cap"><b>Profile 400 × 400</b> · the wordmark, never an agent mark · <a href="templates/social-profile.html">social-profile.html</a></p></div>
+  </div>
+  <div class="bb-table-wrap"><table class="bb-table">
+    <thead><tr><th>Format</th><th>Canvas</th><th>Margin</th><th>Unsafe</th><th>Headline · support</th></tr></thead>
+    <tbody>
+      <tr><td>Carousel slide</td><td>1080 × 1350</td><td>72</td><td>Bottom-right 220 × 96 (counter)</td><td>88 · 36</td></tr>
+      <tr><td>Square</td><td>1080 × 1080</td><td>72</td><td>none</td><td>80 · 34</td></tr>
+      <tr><td>Story</td><td>1080 × 1920</td><td>72 sides</td><td>Top 250, bottom 340</td><td>96 · 40</td></tr>
+      <tr><td>X, LinkedIn landscape</td><td>1600 × 900</td><td>80</td><td>Outside the centre 1440 × 810</td><td>72 · 32</td></tr>
+      <tr><td>LinkedIn cover</td><td>1128 × 191</td><td>24</td><td>Left 300</td><td>30</td></tr>
+      <tr><td>YouTube banner</td><td>2560 × 1440</td><td>none</td><td>Outside the centre 1546 × 423</td><td>72</td></tr>
+      <tr><td>Profile</td><td>400 × 400</td><td>none</td><td>Outside the centre 70% circle</td><td>wordmark 46</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="bb-sec" id="captions">
+  <h2 class="bb-h2">Caption voice</h2>
+  <p class="bb-intro">The caption adds what the image can't: the mechanic, the number's source, the one link. The brand speaks as Agorapulse; an agent speaks only in a quote, in its own voice, with its name.</p>
+  <div class="caption-spec">
+    <div class="bb-plate post">
+      <div class="post__who"><span class="wordmark" style="font-size:16px"><span class="wordmark__agora">agora</span><span class="wordmark__pulse">pulse</span></span></div>
+      <div><p>Every Thursday, Atlas drafts next week: 14 posts on 5 networks in the Fernway demo. You approve the plan once, or take posts out first.</p><p>"I can't mention the Ridge 40L: it isn't announced." Atlas says no in one line, with the reason.</p><p>Try the demo: mbousendorfer.github.io/protopulse</p><p>Agorapulse v2 is a 2028 product concept. Fernway is a fictional demo brand.</p></div>
+    </div>
+    <ul class="bb-rules">
+      <li><b>First line</b> carries the idea in 120 characters or fewer, because feeds cut there.</li>
+      <li><b>Numbers</b> say "in the Fernway demo" in the same sentence.</li>
+      <li><b>Agent lines</b> are quotes, in the agent's voice from the agent marks page, with the agent named.</li>
+      <li><b>One link</b>, at the end, to the demo or the site. No link shorteners.</li>
+      <li><b>Legal line</b> as the last line whenever the post shows the product or a number.</li>
+      <li><b>Never</b>: exclamation marks, emoji in the first line, "AI-powered", "magic", "game-changer", engagement bait ("Agree?").</li>
+    </ul>
+  </div>
+</section>
+
+<section class="bb-sec" id="handles">
+  <h2 class="bb-h2">Handles and hashtags</h2>
+  <div class="bb-table-wrap"><table class="bb-table">
+    <thead><tr><th>Rule</th><th>Value</th></tr></thead>
+    <tbody>
+      <tr><td>Handle</td><td>The Agorapulse account posts; the image never carries a handle except on event posts and covers, as <code>@agorapulse</code></td></tr>
+      <tr><td>Agents</td><td>No agent has its own account or handle; never write @Nova</td></tr>
+      <tr><td>Fernway</td><td>Never tagged or given a handle: it is fictional</td></tr>
+      <tr><td>Hashtags</td><td>Two at most, at the end of the caption, camel case: <code>#AgorapulseV2</code> plus one topic (<code>#SocialMediaManagement</code>, <code>#CommunityManagement</code>)</td></tr>
+      <tr><td>Never</td><td>Hashtags inside a sentence or on the image, trend-jacking tags, tagging people who did not take part</td></tr>
+      <tr><td>Alt text</td><td>Every image: what it shows in one sentence ("Atlas's week plan: twelve posts approved, two removed")</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="bb-sec" id="examples">
+  <h2 class="bb-h2">Examples</h2>
+  <div class="examples-slot" data-examples="social" data-filled><p class="bb-intro">The published launch posts, one row per family, each on its family’s ground. Every output below passed the checklist in <a href="PROCESS.md">PROCESS.md</a>; the full set, with sizes and files, is in the <a href="../campaign/index.html">campaign gallery</a>.</p><div class="ex-row"><p class="bb-label"><b>Agents</b><span>agent wash</span></p><div class="ex-grid" style="--cols:3"><figure class="ex"><a class="ex__img" href="../campaign/index.html#agents"><img src="../campaign/png/social/agents/instagram-atlas.png" width="1080" height="1350" alt="Atlas" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Atlas</b> · 1080 × 1350</figcaption></figure><figure class="ex"><a class="ex__img" href="../campaign/index.html#agents"><img src="../campaign/png/social/agents/meet-the-team-03.png" width="1080" height="1350" alt="Meet the team" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Meet the team</b> · 1080 × 1350</figcaption></figure><figure class="ex"><a class="ex__img" href="../campaign/index.html#agents"><img src="../campaign/png/social/agents/instagram-sage.png" width="1080" height="1350" alt="Sage" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Sage</b> · 1080 × 1350</figcaption></figure></div></div><div class="ex-row"><p class="bb-label"><b>Product &amp; features</b><span>white</span></p><div class="ex-grid" style="--cols:3"><figure class="ex"><a class="ex__img" href="../campaign/index.html#product"><img src="../campaign/png/social/product/feature-desk.png" width="1080" height="1350" alt="The Desk" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>The Desk</b> · 1080 × 1350</figcaption></figure><figure class="ex"><a class="ex__img" href="../campaign/index.html#product"><img src="../campaign/png/social/product/feature-batch-undo.png" width="1080" height="1350" alt="Batch and Undo" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Batch and Undo</b> · 1080 × 1350</figcaption></figure><figure class="ex"><a class="ex__img" href="../campaign/index.html#product"><img src="../campaign/png/social/product/whats-new-promotion.png" width="1080" height="1350" alt="What’s new" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>What’s new</b> · 1080 × 1350</figcaption></figure></div></div><div class="ex-row"><p class="bb-label"><b>Data &amp; story</b><span>navy</span></p><div class="ex-grid" style="--cols:3"><figure class="ex"><a class="ex__img" href="../campaign/index.html#data"><img src="../campaign/png/social/data/number-48k.png" width="1080" height="1350" alt="Demo number" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Demo number</b> · 1080 × 1350</figcaption></figure><figure class="ex"><a class="ex__img" href="../campaign/index.html#data"><img src="../campaign/png/social/data/day-01.png" width="1080" height="1350" alt="A day with the team" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>A day with the team</b> · 1080 × 1350</figcaption></figure><figure class="ex"><a class="ex__img" href="../campaign/index.html#data"><img src="../campaign/png/social/data/handoff-01.png" width="1080" height="1350" alt="Handoff" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Handoff</b> · 1080 × 1350</figcaption></figure></div></div><div class="ex-row"><p class="bb-label"><b>Education &amp; opinion</b><span>the leading agent’s wash</span></p><div class="ex-grid" style="--cols:3"><figure class="ex"><a class="ex__img" href="../campaign/index.html#education"><img src="../campaign/png/social/education/ladder-01.png" width="1080" height="1350" alt="The autonomy ladder" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>The autonomy ladder</b> · 1080 × 1350</figcaption></figure><figure class="ex"><a class="ex__img" href="../campaign/index.html#education"><img src="../campaign/png/social/education/checklist-01.png" width="1080" height="1350" alt="A checklist" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>A checklist</b> · 1080 × 1350</figcaption></figure><figure class="ex"><a class="ex__img" href="../campaign/index.html#education"><img src="../campaign/png/social/education/quote-01.png" width="1080" height="1350" alt="Quote card" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Quote card</b> · 1080 × 1350</figcaption></figure></div></div><div class="ex-row"><p class="bb-label"><b>Events &amp; community</b><span>canvas</span></p><div class="ex-grid" style="--cols:3"><figure class="ex"><a class="ex__img" href="../campaign/index.html#events"><img src="../campaign/png/social/events/webinar-square.png" width="1080" height="1350" alt="Webinar" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Webinar</b> · 1080 × 1350</figcaption></figure><figure class="ex"><a class="ex__img" href="../campaign/index.html#events"><img src="../campaign/png/social/events/countdown-today.png" width="1080" height="1350" alt="Countdown" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Countdown</b> · 1080 × 1350</figcaption></figure><figure class="ex"><a class="ex__img" href="../campaign/index.html#events"><img src="../campaign/png/social/events/ama-square.png" width="1080" height="1350" alt="Ask me anything" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Ask me anything</b> · 1080 × 1350</figcaption></figure></div></div></div>
+</section>
+
+</main>
+</div>
+<!-- bb:foot -->
+<footer class="bb-foot"><div class="bb-foot__bar">
+  <p>Agorapulse v2 is a 2028 product concept. Fernway is a fictional demo brand.</p>
+  <p>Source: <a href="../brand/BRAND.md">brand/BRAND.md</a> · Process: <a href="PROCESS.md">PROCESS.md</a></p>
+</div></footer>
+<!-- /bb:foot -->
+</body>
+</html>

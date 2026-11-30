@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website · Brandbook · Agorapulse v2</title>
+<meta name="description" content="The Agorapulse v2 website patterns: grid, nav, hero, feature block, cards, pricing, FAQ, buttons, forms and page templates.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../site/img/favicon.svg">
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../site/styles.css">
+<link rel="stylesheet" href="../shared/components.css">
+<link rel="stylesheet" href="brandbook.css">
+<script src="brandbook.js" defer></script>
+<style>
+  .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--ap-grid-gap); height: 160px; }
+  .cols i { border-radius: 6px; background: var(--ap-orange-wash); }
+  .cols--split { height: auto; margin-top: var(--ap-s3); }
+  .cols--split > div { display: grid; place-items: center; height: 56px; border-radius: 10px; font-size: var(--ap-small); font-weight: var(--ap-weight-semibold); background: var(--ap-grey-05); border: 1px solid var(--ap-grey-20); }
+  @media (max-width: 760px) { .cols i:nth-child(n+5) { display: none; } .cols { grid-template-columns: repeat(4, minmax(0, 1fr)); } .cols--split > div { grid-column: 1 / -1 !important; } }
+  .spec-nav { border: 1px solid var(--ap-grey-20); border-radius: 16px; overflow: hidden; }
+  .spec-nav .nav__bar { padding-inline: var(--ap-s5); }
+  .spec-nav .nav__menu { display: flex !important; position: static !important; }
+  @media (max-width: 959px) { .spec-nav .nav__menu { display: none !important; } .spec-nav .nav__toggle { display: inline-flex; margin-left: auto; } }
+  .spec-hero { padding: clamp(20px, 3vw, 48px); }
+  .spec-hero .hero__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .spec-hero .h1 { font-size: clamp(32px, 1rem + 2.6vw, 56px); }
+  @media (max-width: 900px) { .spec-hero .hero__grid { grid-template-columns: minmax(0, 1fr); } }
+  .spec-hero [data-svg] > svg, .spec-feature [data-svg] > svg { display: block; width: 100%; height: auto; }
+  .spec-feature { padding: clamp(20px, 3vw, 48px); }
+  .spec-feature .h2--md { font-size: clamp(26px, 1rem + 1.4vw, 40px); }
+  .tmpl { display: grid; gap: var(--ap-s2); }
+  .tmpl ol { margin: 0; padding-left: 1.3em; font-size: var(--ap-small); }
+  .tmpl ol li + li { margin-top: 4px; }
+  .tmpl h3 { font-size: var(--ap-title); font-weight: var(--ap-weight-bold); }
+  .tmpl .meta { font-size: var(--ap-caption); color: var(--ap-grey-80); }
+</style>
+</head>
+<body class="bb">
+<!-- bb:top -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="bb-top"><div class="bb-top__bar">
+  <a class="wordmark" href="../index.html" aria-label="Agorapulse v2, home"><span class="wordmark__agora">agora</span><span class="wordmark__pulse">pulse</span><span class="v2">v2</span></a>
+  <a class="bb-top__title" href="index.html">Brandbook</a>
+  <a class="link bb-top__site" href="../index.html">Back to the site</a>
+</div></header>
+<!-- /bb:top -->
+<div class="bb-shell">
+<!-- bb:side -->
+<nav class="bb-side" aria-label="Brandbook">
+  <ul>
+    <li><a href="index.html">Overview</a></li>
+    <li><a href="foundations.html">Foundations</a></li>
+    <li><a href="agents.html">Agent marks</a></li>
+    <li><a href="schemes.html">Schemes and motion</a></li>
+    <li><a href="web.html" aria-current="page">Website</a>
+      <ul><li><a href="#grid">Grid</a></li><li><a href="#buttons">Buttons and links</a></li><li><a href="#nav">Navigation</a></li><li><a href="#hero">Hero</a></li><li><a href="#feature">Feature block</a></li><li><a href="#cards">Cards</a></li><li><a href="#pricing">Pricing card</a></li><li><a href="#faq">FAQ</a></li><li><a href="#forms">Forms</a></li><li><a href="#templates">Page templates</a></li><li><a href="#examples">Examples</a></li></ul></li>
+    <li><a href="product.html">Product</a></li>
+    <li><a href="marketing.html">Display, OOH, email, film</a></li>
+    <li><a href="social.html">Social</a></li>
+  </ul>
+</nav>
+<!-- /bb:side -->
+<main id="main" class="bb-main">
+
+<header class="bb-hero">
+  <h1 class="bb-h1">Website</h1>
+  <p class="lead">The patterns every page of the sales site is built from. The shell and its class vocabulary live in <code>site/SHELL.md</code> and <code>site/styles.css</code>; brand pieces (marks, tiles, lockups, pills, fields) in <code>shared/components.css</code>.</p>
+</header>
+
+<section class="bb-sec" id="grid">
+  <h2 class="bb-h2">Grid</h2>
+  <p class="bb-intro">12 columns, 1200px content, 24px column gap (16px under 768px), 16px side gutter at phone width up to 48px. Breakpoints 375, 768, 1024, 1440. Sections breathe with <code>--ap-section</code> (72 to 160px).</p>
+  <div class="bb-plate">
+    <div class="cols" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="cols cols--split" aria-hidden="true"><div style="grid-column:1 / 6">Hero text · 5</div><div style="grid-column:6 / 13">Scheme · 7</div></div>
+    <div class="cols cols--split" aria-hidden="true"><div style="grid-column:1 / 5">Card · 4</div><div style="grid-column:5 / 9">Card · 4</div><div style="grid-column:9 / 13">Card · 4</div></div>
+    <div class="cols cols--split" aria-hidden="true"><div style="grid-column:3 / 11">Reading column · 680px max</div></div>
+  </div>
+</section>
+
+<section class="bb-sec" id="buttons">
+  <h2 class="bb-h2">Buttons and links</h2>
+  <p class="bb-intro">Three looks only. One orange per view. Auto width, never full width, even on phones. Labels are a verb and an object in sentence case.</p>
+  <div class="bb-grid">
+    <div class="bb-plate"><div class="actions"><a class="btn btn--primary" href="#buttons">Try the demo</a><a class="btn btn--secondary" href="#buttons">Meet the team</a><a class="link" href="#buttons">More on the Desk<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div><p class="bb-cap" style="margin-top:var(--ap-s4)">Primary orange · secondary white with a grey-20 border, blue on hover · tertiary blue-ink text, underline draws on hover.</p></div>
+    <div class="bb-plate bb-plate--navy ap-navy"><div class="actions"><a class="btn btn--primary" href="#buttons">Try the demo</a><a class="btn btn--secondary" href="#buttons">Meet the team</a></div><p class="bb-cap" style="margin-top:var(--ap-s4);color:var(--ap-ink-2)">On navy: orange-80 with a dark label (6.1:1); secondary turns transparent.</p></div>
+  </div>
+  <div class="bb-table-wrap"><table class="bb-table">
+    <thead><tr><th>Button</th><th>Height</th><th>Padding</th><th>Type</th><th>Radius</th></tr></thead>
+    <tbody>
+      <tr><td><code>.btn</code></td><td>48px</td><td>0 20px</td><td>16 / 600</td><td>10px</td></tr>
+      <tr><td><code>.btn--sm</code> (nav only)</td><td>40px</td><td>0 16px</td><td>14 / 600</td><td>10px</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="bb-sec" id="nav">
+  <h2 class="bb-h2">Navigation</h2>
+  <p class="bb-intro">Wordmark, Product, Agents, Pricing, then Try the demo in orange. Dropdowns are one level, never nested. Under 960px a Menu button opens a full-screen sheet. The agent dropdown lists each agent as a 32px wash tile, name and department.</p>
+  <div class="spec-nav">
+    <div class="nav" style="position:relative"><div class="nav__bar">
+      <span class="wordmark"><span class="wordmark__agora">agora</span><span class="wordmark__pulse">pulse</span><span class="v2">v2</span></span>
+      <div class="nav__menu"><ul class="nav__list" role="list"><li class="nav__item"><span class="nav__link">Product<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></li><li class="nav__item"><span class="nav__link">Agents<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></li><li class="nav__item"><span class="nav__link">Pricing</span></li></ul></div>
+      <span class="btn btn--primary btn--sm nav__cta">Try the demo</span>
+      <span class="nav__toggle">Menu</span>
+    </div></div>
+  </div>
+  <div class="bb-plate" style="max-width:340px">
+    <p class="bb-label"><b>Agents dropdown</b></p>
+    <div style="display:grid;gap:2px">
+      <span class="dd__row is-nova"><span class="tile tile--sm"><img class="mark" src="../shared/marks/nova.svg" alt=""></span><span><b>Nova</b><small>Community</small></span></span>
+      <span class="dd__row is-atlas"><span class="tile tile--sm"><img class="mark" src="../shared/marks/atlas.svg" alt=""></span><span><b>Atlas</b><small>Publishing</small></span></span>
+      <span class="dd__row is-iris"><span class="tile tile--sm"><img class="mark" src="../shared/marks/iris.svg" alt=""></span><span><b>Iris</b><small>Insights</small></span></span>
+    </div>
+  </div>
+</section>
+
+<section class="bb-sec" id="hero">
+  <h2 class="bb-h2">Hero</h2>
+  <p class="bb-intro">Text over 5 columns, the scheme over 7, stacked text-first under 1024px. The headline names the category and the buyer; one hard fact sits on the first screen; two actions at most. The text enters once on load; the scheme plays itself. A scheme wider than its stage is cropped, never shrunk under the 13px text floor: the 1200 &times; 720 home and Desk scheme zooms on its middle under 1024px and on the Desk panel under 561px (<code>.stage--wide</code>); an agent page shows its 480 department scheme instead of the 960 day under 1024px.</p>
+  <div class="bb-plate bb-plate--flush">
+    <div class="spec-hero"><div class="hero__grid">
+      <div class="hero__text">
+        <h3 class="h1"><span class="h1__pre">Agorapulse v2</span>Six agents run your social. You make the calls.</h3>
+        <p class="lead">Your agents handle the routine and bring you the decisions, each with its reason and an Undo.</p>
+        <div class="actions"><span class="btn btn--primary">Try the demo</span><span class="btn btn--secondary">Meet the team</span></div>
+      </div>
+      <div class="stage" data-play><div data-svg="templates/scheme-batch.svg"></div></div>
+    </div></div>
+  </div>
+  <p class="bb-cap">Specimen copy. Real headlines and leads come from <code>copy/site.md</code>.</p>
+</section>
+
+<section class="bb-sec" id="feature">
+  <h2 class="bb-h2">Feature block</h2>
+  <p class="bb-intro">A headline, one line and a link on one side, a scheme on the other. Alternate sides down a page with <code>.feature--flip</code>. Text first on phones. One scheme per section, one agent leads it.</p>
+  <div class="bb-plate bb-plate--flush">
+    <div class="spec-feature"><div class="feature feature--flip">
+      <div class="feature__text">
+        <h3 class="h2 h2--md">A signal becomes a draft before you see it.</h3>
+        <p>Echo spots the move, Atlas drafts the answer, and it waits in Needs you with both their reasons.</p>
+        <span class="link">How hand-offs work<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+      </div>
+      <div class="stage" data-play><div data-svg="templates/scheme-handoff.svg"></div></div>
+    </div></div>
+  </div>
+</section>
+
+<section class="bb-sec" id="cards">
+  <h2 class="bb-h2">Cards</h2>
+  <p class="bb-intro">White, grey-20 border, 16px radius. No shadow. A linked card's hover turns the border electric blue: no lift, no scale. The team card replaces the v1 character card.</p>
+  <div class="bb-grid bb-grid--3">
+    <a class="card team-card is-nova" href="agents.html"><span class="tile tile--lg"><img class="mark" src="../shared/marks/nova.svg" alt=""></span><span class="team-card__name">Nova</span><span class="team-card__dept">Community</span><span class="team-card__role">Answers comments, DMs and reviews, and brings you the ones that need a person.</span></a>
+    <a class="card team-card is-atlas" href="agents.html"><span class="tile tile--lg"><img class="mark" src="../shared/marks/atlas.svg" alt=""></span><span class="team-card__name">Atlas</span><span class="team-card__dept">Publishing</span><span class="team-card__role">Plans the week, writes the posts and picks the slots. You approve the plan once.</span></a>
+    <div class="card" style="padding:var(--ap-s6);gap:var(--ap-s3)"><span class="pill pill--ok" style="align-self:flex-start">Reversible</span><b style="font-size:var(--ap-title);line-height:1.2">Undo · 9 min left</b><p>A plain card states a fact and has no hover. It never holds a second card with a shadow.</p></div>
+  </div>
+</section>
+
+<section class="bb-sec" id="pricing">
+  <h2 class="bb-h2">Pricing card</h2>
+  <p class="bb-intro">Plan name, illustrative price with its period, who it is for, what it includes, one button. Only the recommended plan's button is orange. The page says the pricing is illustrative for a 2028 concept.</p>
+  <div class="bb-grid bb-grid--3">
+    <div class="card plan"><div class="plan__top"><span class="plan__name">Core team</span></div><div class="plan__price"><span class="plan__amount">$149</span><span class="plan__per">a month, billed annually</span></div><p class="plan__for">One brand that needs its inbox, posts and reports covered.</p><div class="plan__inc"><span class="team-row" style="gap:8px"><img class="mark mark--sm" src="../shared/marks/nova.svg" alt="Nova"><img class="mark mark--sm" src="../shared/marks/atlas.svg" alt="Atlas"><img class="mark mark--sm" src="../shared/marks/iris.svg" alt="Iris"></span><p style="margin-top:var(--ap-s3)">2 seats · 10 social profiles</p></div><span class="btn btn--secondary">Try the demo</span></div>
+    <div class="card plan"><div class="plan__top"><span class="plan__name">Full team</span><span class="plan__badge">The team in the Fernway demo</span></div><div class="plan__price"><span class="plan__amount">$399</span><span class="plan__per">a month, billed annually</span></div><p class="plan__for">Adds listening, campaigns and video to the core team.</p><div class="plan__inc"><img src="../shared/marks/team.svg" alt="Nova, Atlas, Iris, Echo, Sage and Juno" width="170" height="20" style="width:170px"><p style="margin-top:var(--ap-s3)">3 seats · 20 social profiles</p></div><span class="btn btn--primary">Try the demo</span></div>
+    <div class="card plan"><div class="plan__top"><span class="plan__name">Multi-brand</span></div><div class="plan__price"><span class="plan__amount">$899</span><span class="plan__per">a month, billed annually</span></div><p class="plan__for">Up to 5 brands, each with its own Playbook.</p><div class="plan__inc"><img src="../shared/marks/team.svg" alt="All six agents" width="170" height="20" style="width:170px"><p style="margin-top:var(--ap-s3)">8 seats · 60 social profiles</p></div><span class="btn btn--secondary">Try the demo</span></div>
+  </div>
+  <p class="bb-cap">Copy from <code>copy/pricing.md</code>. Illustrative pricing for a 2028 product concept: the page says so under the toggle. Included agents show as 20px marks with their names in <code>alt</code>; the recommended plan carries a grey pill and the only orange button, never a coloured border.</p>
+</section>
+
+<section class="bb-sec" id="faq">
+  <h2 class="bb-h2">FAQ</h2>
+  <p class="bb-intro">Native <code>&lt;details&gt;</code>, hairlines between questions, a plus that turns. Answers lead with the mechanic that answers the objection.</p>
+  <div class="bb-plate">
+    <div class="faq" style="max-width:none">
+      <details open><summary>Will an agent post something without me?<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg></summary><p>Not unless you allow it. Risky actions start on Draft: nothing goes out until you confirm, and each draft shows its reason, its sources and its confidence.</p></details>
+      <details><summary>Can I take autonomy back?<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg></summary><p>Yes, per action, at any time. Every setting is on screen.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="bb-sec" id="forms">
+  <h2 class="bb-h2">Forms</h2>
+  <p class="bb-intro">Label above, 48px field, grey-20 border, blue focus ring. Help text under the field in grey-80, the error replaces nothing and sits under its own field in red-150 with a word. The submit button says what happens.</p>
+  <div class="bb-plate">
+    <form class="form-row" onsubmit="event.preventDefault()">
+      <label class="field"><span class="field__label">Work email</span><input class="input" type="email" placeholder="sam@fernway.example" autocomplete="email"><span class="field__help">We'll send the demo link here.</span></label>
+      <label class="field is-invalid"><span class="field__label">Company</span><input class="input" type="text" aria-invalid="true" aria-describedby="err-co"><span class="field__error" id="err-co">Add your company name.</span></label>
+    </form>
+    <div style="display:grid;gap:var(--ap-s4);margin-top:var(--ap-s5)">
+      <label class="check"><input type="checkbox" checked> Send me the launch emails</label>
+      <span><button class="btn btn--primary" type="button">Get the demo link</button></span>
+    </div>
+  </div>
+</section>
+
+<section class="bb-sec" id="templates">
+  <h2 class="bb-h2">Page templates</h2>
+  <p class="bb-intro">Each page is a sequence of sections, one idea each, one scheme each. Copy, word counts and order come from <code>copy/site.md</code> and <code>copy/pricing.md</code>; the navy band appears once per page at most, usually as the closing call to action.</p>
+  <div class="bb-grid">
+    <div class="bb-plate tmpl"><h3>Home</h3><p class="meta">900–1,100 words · hero scheme: the team around one card</p><ol><li>Hero: category + buyer, one hard fact, Try the demo</li><li>The Desk: your morning in ten minutes</li><li>The team: six team cards</li><li>Autonomy: Suggest · Draft · Act</li><li>Trust: every action shows its work</li><li>Video: Juno's clips</li><li>Closing band on navy</li></ol></div>
+    <div class="bb-plate tmpl"><h3>Product page</h3><p class="meta">600–800 words · The Desk, Autonomy, Trust</p><ol><li>Hero with its own scheme</li><li>Three or four feature blocks, alternating sides</li><li>Objection answered with a mechanic</li><li>Link to the agents involved</li><li>Closing band on navy</li></ol></div>
+    <div class="bb-plate tmpl"><h3>Agents overview</h3><p class="meta">300–400 words</p><ol><li>Hero: the team row, motion marks</li><li>Six team cards</li><li>Hand-off scheme</li><li>Claire and You, side by side</li><li>Closing band</li></ol></div>
+    <div class="bb-plate tmpl"><h3>Agent page</h3><p class="meta">400–500 words · one per agent</p><ol><li>Hero: 96px wash tile with the motion mark, name, department, signature line</li><li>While you sleep: one scheme</li><li>How it talks: three lines in its voice</li><li>Never does: the locked action</li><li>Works with: the agents it hands off to</li></ol></div>
+    <div class="bb-plate tmpl"><h3>Pricing</h3><p class="meta">700–900 words · labelled illustrative</p><ol><li>Hero with the illustrative note</li><li>Three plan cards</li><li>Enterprise line</li><li>Comparison table</li><li>FAQ</li></ol></div>
+    <div class="bb-plate tmpl"><h3>Every page</h3><p class="meta">Shell</p><ol><li>Nav and footer stamped by <code>scripts/shell.mjs</code></li><li>Relative paths only (<code>{root}</code>)</li><li>Footer legal line</li><li>One h1, headings one level at a time</li></ol></div>
+  </div>
+</section>
+
+<section class="bb-sec" id="examples">
+  <h2 class="bb-h2">Examples</h2>
+  <div class="examples-slot" data-examples="web" data-filled><p class="bb-intro">The finished site pages at 1440 and 375, each from the shell, one scheme per section. Every output below passed the checklist in <a href="PROCESS.md">PROCESS.md</a>; the full set, with sizes and files, is in the <a href="../campaign/index.html">campaign gallery</a>.</p><div class="ex-row"><p class="bb-label"><b>1440</b><span>first screen</span></p><div class="ex-grid" style="--cols:2"><figure class="ex"><a class="ex__img" href="../index.html"><img src="examples/site/home-1440.png" width="1440" height="900" alt="Home, first screen at 1440px" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Home</b> · 1440px</figcaption></figure><figure class="ex"><a class="ex__img" href="../agents/index.html"><img src="examples/site/agents-1440.png" width="1440" height="900" alt="Agents, first screen at 1440px" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Agents</b> · 1440px</figcaption></figure><figure class="ex"><a class="ex__img" href="../agents/nova.html"><img src="examples/site/agent-nova-1440.png" width="1440" height="900" alt="Nova, first screen at 1440px" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Nova</b> · 1440px</figcaption></figure><figure class="ex"><a class="ex__img" href="../pricing.html"><img src="examples/site/pricing-1440.png" width="1440" height="900" alt="Pricing, first screen at 1440px" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Pricing</b> · 1440px</figcaption></figure></div></div><div class="ex-row"><p class="bb-label"><b>375</b><span>first screen, 16px gutter, buttons at their own width</span></p><div class="ex-grid" style="--cols:4"><figure class="ex"><a class="ex__img" href="../index.html"><img src="examples/site/home-375.png" width="375" height="812" alt="Home, first screen at 375px" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Home</b> · 375px</figcaption></figure><figure class="ex"><a class="ex__img" href="../agents/index.html"><img src="examples/site/agents-375.png" width="375" height="812" alt="Agents, first screen at 375px" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Agents</b> · 375px</figcaption></figure><figure class="ex"><a class="ex__img" href="../product/desk.html"><img src="examples/site/product-desk-375.png" width="375" height="812" alt="The Desk, first screen at 375px" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>The Desk</b> · 375px</figcaption></figure><figure class="ex"><a class="ex__img" href="../pricing.html"><img src="examples/site/pricing-375.png" width="375" height="812" alt="Pricing, first screen at 375px" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Pricing</b> · 375px</figcaption></figure></div></div></div>
+</section>
+
+</main>
+</div>
+<!-- bb:foot -->
+<footer class="bb-foot"><div class="bb-foot__bar">
+  <p>Agorapulse v2 is a 2028 product concept. Fernway is a fictional demo brand.</p>
+  <p>Source: <a href="../brand/BRAND.md">brand/BRAND.md</a> · Process: <a href="PROCESS.md">PROCESS.md</a></p>
+</div></footer>
+<!-- /bb:foot -->
+</body>
+</html>

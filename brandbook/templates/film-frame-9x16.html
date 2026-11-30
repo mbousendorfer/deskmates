@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080, height=1920">
+<title>Launch film frame 9:16 · template</title>
+<!-- Reference template (brandbook/marketing.html, BRAND.md §10.5). 1080 × 1920 for Reels, Shorts, TikTok, Stories.
+     Title-safe 90% plus the story unsafe zones: top 250, bottom 340, sides 72. Headline 96/800, support 40/400,
+     lower third mark 48 + name 36/700, caption 44/600 on a white 85% plate above the bottom unsafe zone.
+     Frames: ?frame=title|lower|number|end · agent: ?agent=nova… · ?guides=1. Scheme: the 360 × 480 portrait size. -->
+<link rel="stylesheet" href="../../shared/tokens.css">
+<link rel="stylesheet" href="../../shared/components.css">
+<link rel="stylesheet" href="templates.css">
+<style>
+  :root { --w: 1080; --h: 1920; --st: 250px; --sr: 72px; --sb: 340px; --sl: 72px; --wm: 38px; --h1: 96px; --sub: 40px; --small: 32px; --legal: 22px; --num: 340px; }
+  body[data-family="education"] { background: var(--ap-canvas); }
+  body[data-family="event"] { background: var(--ap-white); }
+  .title { justify-content: center; }
+  .title .t-sub { margin-top: 32px; }
+  .lower .scheme { padding: 28px; border-radius: 36px; background: var(--ap-white); }
+  .lower .scheme img { width: 100%; height: auto; }
+  .lower .third { margin-top: auto; display: flex; align-items: center; gap: 14px; font-size: 36px; font-weight: 700; }
+  .lower .third img { width: 48px; height: 48px; }
+  .lower .third span { color: var(--ink); font-weight: 600; }
+  .caption { margin-top: 28px; padding: 14px 24px; border-radius: 14px; background: rgba(255, 255, 255, 0.85); font-size: 44px; font-weight: 600; line-height: 1.25; }
+  .number { justify-content: center; }
+  .number .t-sub { margin-top: 24px; font-size: 48px; font-weight: 600; }
+  .number .t-lock { margin-top: 64px; }
+  .end { align-items: center; justify-content: center; text-align: center; gap: 36px; }
+  .end .t-wm { --wm: 72px; }
+  .end .url { font-size: 32px; font-weight: 600; }
+</style>
+</head>
+<body data-family="product" data-agent="nova">
+<div class="safe">
+  <section class="fam title" data-fam="product"><h1 class="t-h">Your morning, in ten minutes.</h1><p class="t-sub">Six agents worked overnight. Four things need you.</p></section>
+  <section class="fam lower" data-fam="education">
+    <div class="scheme"><img src="scheme-batch.svg" alt=""></div>
+    <div class="third"><img data-agent-mark src="../../shared/marks/nova.svg" alt=""><b data-agent-name>Nova</b><span data-agent-dept>Community</span></div>
+    <p class="caption">Four similar replies, one batch. You send them at once.</p>
+  </section>
+  <section class="fam number" data-fam="data"><p class="t-num">142</p><p class="t-sub">conversations handled overnight by Nova.</p><span class="t-lock is-nova" style="font-size:32px"><img src="../../shared/marks/nova-on-dark.svg" alt=""><b>Nova</b><span>Community</span></span><p class="t-note" style="margin-top:16px;font-size:26px">Fernway demo workspace</p></section>
+  <section class="fam end" data-fam="event"><img src="../../shared/marks/team-tiles.svg" alt="" width="420" height="60"><span class="t-wm"><span class="a">agora</span><span class="p">pulse</span><span class="v2">v2</span></span><p class="url">mbousendorfer.github.io/deskmates</p><p class="t-legal">Agorapulse v2 is a 2028 product concept.<br>Fernway is a fictional demo brand.</p></section>
+</div>
+<span class="unsafe" style="left:0;right:0;top:0;height:250px"></span><span class="unsafe" style="left:0;right:0;bottom:0;height:340px"></span>
+<script src="templates.js"></script>
+</body>
+</html>

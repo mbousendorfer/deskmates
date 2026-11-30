@@ -1,0 +1,126 @@
+/* Home page (index.html). Loads after shared/tokens.css, shared/components.css and site/styles.css.
+   Brandbook patterns (brandbook/web.html): stacked home hero (BRAND.md §10.1), feature blocks with schemes at real size, team cards,
+   one navy band. Every value is a token; house rules as in site/styles.css. */
+
+/* ---------- Hero: headline over 7 columns, lead and actions over 5 beside it, then the 1200 × 720 scheme across
+   the content width (BRAND.md §10.1, home hero). The text enters once; the scheme plays itself. ---------- */
+.home-hero { padding-bottom: 0; }
+.hero__aside > .home-hero__notes { display: grid; gap: var(--ap-s1); margin-top: var(--ap-s5); }
+.home-hero__notes .hero__fact { margin-top: 0; }
+
+/* ---------- Works with: a quiet strip under the hero ---------- */
+.home-works__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ap-s6) var(--ap-s10); padding-block: clamp(32px, 1rem + 2vw, 56px) clamp(56px, 2rem + 4vw, 112px); }
+.home-works__text .note { margin-top: var(--ap-s1); }
+.home-works__text .h3 { font-size: var(--ap-subtitle); font-weight: var(--ap-weight-bold); }
+.home-works__nets { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ap-s6) var(--ap-s8); }
+.home-works__nets img { width: 28px; height: 28px; object-fit: contain; }
+
+/* ---------- Shared bits ---------- */
+.home-head { margin-bottom: clamp(32px, 1.5rem + 2vw, 64px); max-width: 860px; }
+
+.feature__text > .ticks--tight { gap: var(--ap-s2); margin-top: var(--ap-s6); }
+.home-links { display: flex; flex-wrap: wrap; gap: var(--ap-s2) var(--ap-s6); margin-top: var(--ap-s6) !important; }
+
+/* ---------- The problem: head + facts side by side, the scheme wide under them ---------- */
+.home-split { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--ap-s6) clamp(32px, 1rem + 4vw, 104px); align-items: end; margin-bottom: clamp(32px, 1.5rem + 2vw, 64px); }
+.home-split__text > * + * { margin-top: var(--ap-s4); }
+.home-split__list { padding-bottom: 4px; }
+.home-wide { padding: clamp(8px, 2vw, 40px); }
+.home-wide > svg { max-width: 1040px; margin-inline: auto; }
+
+/* ---------- Team: six rich cards ---------- */
+.home-team { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ap-grid-gap); }
+.home-team > li { display: flex; }
+.home-agent { flex: 1; }
+.home-agent .tile > svg { width: 60%; height: 60%; }
+.home-agent__does { display: flex; flex-wrap: wrap; gap: var(--ap-s1) 0; margin-top: var(--ap-s3); font-size: var(--ap-small); color: var(--ap-grey-80); }
+.home-agent__does li + li::before { content: "·"; margin-inline: 6px; }
+.home-agent__auto { margin-top: auto; padding-top: var(--ap-s4); font-size: var(--ap-small); font-weight: var(--ap-weight-semibold); color: var(--ap-grey-100); }
+.home-agent__does { margin-bottom: var(--ap-s5); }
+.home-agent .home-agent__auto { border-top: 1px solid var(--ap-grey-20); }
+.home-claire { display: flex; align-items: center; justify-content: center; gap: var(--ap-s3); margin-top: var(--ap-s8); color: var(--ap-grey-100); font-weight: var(--ap-weight-semibold); text-align: left; }
+
+/* ---------- Autonomy: a real Suggest · Draft · Act control drives the scheme ---------- */
+.home-try { display: grid; gap: var(--ap-s3); margin-top: var(--ap-s6) !important; }
+.home-try .seg { justify-self: start; }
+.home-try__out p { min-height: 1.6em; font-weight: var(--ap-weight-semibold); color: var(--ap-grey-100); }
+
+.sc-autonomy-dial.is-driven * { animation: none !important; }
+.sc-autonomy-dial.is-driven :is(.th, .kn) { transition: transform var(--ap-slow) var(--ap-ease-move); }
+.sc-autonomy-dial.is-driven :is(.ad-sug, .ad-draft, .ad-appr, .ad-sent) { transition: opacity var(--ap-base) var(--ap-ease); }
+.sc-autonomy-dial.is-driven[data-step="suggest"] .th { transform: translateX(-200px); }
+.sc-autonomy-dial.is-driven[data-step="suggest"] .kn { transform: translateX(-160px); }
+.sc-autonomy-dial.is-driven[data-step="draft"] .th { transform: translateX(-100px); }
+.sc-autonomy-dial.is-driven[data-step="draft"] .kn { transform: translateX(-80px); }
+.sc-autonomy-dial.is-driven[data-step="suggest"] .ad-sug { opacity: 1; }
+.sc-autonomy-dial.is-driven[data-step="suggest"] :is(.ad-draft, .ad-appr, .ad-sent) { opacity: 0; }
+.sc-autonomy-dial.is-driven[data-step="draft"] .ad-appr { opacity: 1; }
+.sc-autonomy-dial.is-driven[data-step="draft"] .ad-sent { opacity: 0; }
+
+/* ---------- Departments: six linked tiles, each with its scheme ---------- */
+.home-depts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ap-grid-gap); }
+.home-depts > li { display: flex; }
+.home-dept { flex: 1; overflow: hidden; }
+.home-dept__stage { display: block; padding: var(--ap-s2) var(--ap-s2) 0; }
+.home-dept__stage > svg { width: 100%; height: auto; border-radius: 10px; background: var(--ap-canvas); }
+.home-dept__body { display: grid; gap: var(--ap-s2); padding: var(--ap-s5) var(--ap-s6) var(--ap-s6); }
+.home-dept__name { font-size: var(--ap-subtitle); font-weight: var(--ap-weight-bold); color: var(--ap-grey-100); }
+.home-dept__list { display: grid; gap: 2px; font-size: var(--ap-small); color: var(--ap-grey-100); }
+
+/* ---------- How it works: four steps, two by two so each 480 scheme stays ~590px wide (text at 13px+, BRAND §8.1) ---------- */
+.home-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ap-s12) var(--ap-grid-gap); }
+.home-steps .stage { padding: 0; }
+.home-steps p { margin-top: var(--ap-s4); font-size: var(--ap-small); line-height: 1.5; }
+.home-steps b { display: block; font-size: var(--ap-body); font-weight: var(--ap-weight-bold); }
+.home-steps__n { display: inline-grid; place-items: center; width: 28px; height: 28px; margin-bottom: var(--ap-s3); border: 1px solid var(--ap-grey-20); border-radius: var(--ap-r-chip); font-size: var(--ap-small); font-weight: var(--ap-weight-bold); color: var(--ap-grey-100); background: var(--ap-white); }
+
+/* ---------- Fernway demo: four named numbers ---------- */
+.home-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ap-s6) var(--ap-s8); margin-top: var(--ap-s8) !important; }
+.home-stats > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: var(--ap-s1); padding-top: var(--ap-s4); border-top: 1px solid var(--ap-grey-20); }
+.home-stats dd { margin: 0; font-variant-numeric: tabular-nums; font-size: var(--ap-display-sm); font-weight: var(--ap-weight-extrabold); letter-spacing: -0.02em; line-height: 1.1; color: var(--ap-grey-100); }
+.home-stats dt { font-size: var(--ap-small); color: var(--ap-grey-80); }
+.home-stats [data-count] { display: inline-block; }
+
+/* ---------- Roles ---------- */
+.home-roles { display: grid; margin-top: var(--ap-s6) !important; border-top: 1px solid var(--ap-grey-20); }
+.home-roles > div { padding-block: var(--ap-s4); border-bottom: 1px solid var(--ap-grey-20); }
+.home-roles__h { margin-bottom: var(--ap-s1); font-size: var(--ap-body); font-weight: var(--ap-weight-bold); }
+.home-roles p { color: var(--ap-grey-100); }
+
+/* ---------- Pricing teaser ---------- */
+.home-price { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--ap-s8) clamp(32px, 1rem + 4vw, 96px); align-items: start; }
+.home-price__text > * + * { margin-top: var(--ap-s4); }
+.home-price__rows { display: grid; gap: var(--ap-s3); }
+.home-plan { display: grid; grid-template-columns: minmax(120px, 1.1fr) minmax(0, 2fr) auto minmax(116px, auto); align-items: center; gap: var(--ap-s2) var(--ap-s6); padding: var(--ap-s5) var(--ap-s6); }
+.home-plan__name { font-size: var(--ap-subtitle); font-weight: var(--ap-weight-bold); }
+.home-plan__team { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ap-s2) var(--ap-s3); font-size: var(--ap-small); color: var(--ap-grey-100); }
+.home-plan .team-row { gap: 6px; }
+.home-plan .team-row .mark + .mark { margin-left: 0; }
+.home-plan__seats { font-size: var(--ap-small); color: var(--ap-grey-80); white-space: nowrap; }
+.home-plan__price { font-weight: var(--ap-weight-bold); text-align: right; white-space: nowrap; }
+
+/* ---------- Closing band (navy): the six tiles enter once, left to right ---------- */
+.home-close__team { display: flex; justify-content: center; gap: var(--ap-s3); margin-bottom: var(--ap-s10); }
+.home-close__team img { width: 64px; height: 64px; }
+@media (prefers-reduced-motion: no-preference) {
+  .home-close__team.is-playing > li { animation: home-tile 520ms var(--ap-spring) both; animation-delay: calc(var(--i) * 70ms + 120ms); }
+}
+@keyframes home-tile { from { opacity: 0; transform: translateY(12px) scale(0.9); } }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1023px) {
+  .home-team, .home-depts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-price { grid-template-columns: minmax(0, 1fr); }
+  .home-split { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .home-team, .home-depts, .home-steps { grid-template-columns: minmax(0, 1fr); }
+  .home-plan { grid-template-columns: minmax(0, 1fr) auto; }
+  .home-plan__team { grid-column: 1 / -1; grid-row: 2; }
+  .home-plan__seats { grid-row: 3; }
+  .home-plan__price { grid-row: 1; grid-column: 2; }
+  .home-stats { gap: var(--ap-s5) var(--ap-s4); }
+  .home-close__team { gap: var(--ap-s2); }
+  .home-close__team img { width: 44px; height: 44px; }
+  .home-works__nets { gap: var(--ap-s4); }
+}

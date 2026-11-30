@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=300, height=250">
+<title>Display 300 × 250 · template</title>
+<!-- Reference template (brandbook/marketing.html). IAB medium rectangle. White ground, 1px grey-20 border all round,
+     padding 16, one agent (its 40px wash tile), headline 22/800, support 13/400, button 13/600, lockup bottom-left.
+     Agent: ?agent=nova… · ?guides=1. The same grid scales to 300×600, 160×600 and 970×250 (BRAND.md §10.3). -->
+<link rel="stylesheet" href="../../shared/tokens.css">
+<link rel="stylesheet" href="../../shared/components.css">
+<link rel="stylesheet" href="templates.css">
+<style>
+  :root { --w: 300; --h: 250; --st: 16px; --sr: 16px; --sb: 16px; --sl: 16px; --wm: 15px; }
+  body { box-shadow: inset 0 0 0 1px var(--ap-grey-20); }
+  .t-h { font-size: 22px; line-height: 1.1; letter-spacing: -0.02em; margin-top: 12px; }
+  .t-sub { font-size: 13px; margin-top: 6px; }
+  .foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; }
+  .btn-d { display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 8px; background: var(--ap-orange); color: #fff; font-size: 13px; font-weight: 600; }
+</style>
+</head>
+<body data-family="none" data-agent="nova">
+<div class="safe">
+  <span class="t-tile" style="width:40px;height:40px"><img data-agent-mark src="../../shared/marks/nova.svg" alt=""></span>
+  <p class="t-h">I'll answer the shipping questions.</p>
+  <p class="t-sub">The journalist is yours. <b data-agent-name>Nova</b> · <span data-agent-dept>Community</span></p>
+  <div class="foot"><span class="t-wm"><span class="a">agora</span><span class="p">pulse</span><span class="v2">v2</span></span><span class="btn-d">Try the demo</span></div>
+</div>
+<script src="templates.js"></script>
+</body>
+</html>

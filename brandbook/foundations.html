@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foundations · Brandbook · Agorapulse v2</title>
+<meta name="description" content="The Agorapulse v2 brand idea, voice, colour, typography and wordmark.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../site/img/favicon.svg">
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../site/styles.css">
+<link rel="stylesheet" href="../shared/components.css">
+<link rel="stylesheet" href="brandbook.css">
+<script src="brandbook.js" defer></script>
+<style>
+  .idea { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ap-s5); }
+  .idea > div { display: grid; align-content: start; gap: var(--ap-s3); }
+  .idea .demo { height: 120px; display: flex; align-items: center; justify-content: center; gap: var(--ap-s2); border-radius: 12px; background: var(--ap-canvas); }
+  @media (max-width: 760px) { .idea { grid-template-columns: minmax(0, 1fr); } }
+  .say { display: grid; gap: var(--ap-s3); }
+  .say q { display: block; font-size: var(--ap-subtitle); font-weight: var(--ap-weight-semibold); line-height: 1.4; quotes: "“" "”"; }
+  .say q.bad { color: var(--ap-grey-80); text-decoration: line-through; text-decoration-color: var(--ap-red); text-decoration-thickness: 2px; font-weight: var(--ap-weight-regular); }
+  .type-row { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: var(--ap-s5); align-items: baseline; padding-block: var(--ap-s4); border-top: 1px solid var(--ap-grey-20); }
+  .type-row:first-child { border-top: 0; padding-top: 0; }
+  .type-row small { display: block; font-size: var(--ap-caption); color: var(--ap-grey-80); font-variant-numeric: tabular-nums; }
+  .type-row b { font-size: var(--ap-small); font-weight: var(--ap-weight-semibold); }
+  .type-row p { overflow-wrap: anywhere; }
+  @media (max-width: 700px) { .type-row { grid-template-columns: minmax(0, 1fr); gap: var(--ap-s2); } }
+  .weights { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--ap-s4); }
+  .weights div { display: grid; gap: 4px; }
+  .weights span:first-child { font-size: 48px; line-height: 1; letter-spacing: -0.02em; }
+  .weights span:last-child { font-size: var(--ap-caption); color: var(--ap-grey-80); }
+  @media (max-width: 560px) { .weights { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ap-s5); }
+  .nums div { display: grid; gap: 4px; }
+  .nums b { font-size: var(--ap-display-sm); font-weight: var(--ap-weight-extrabold); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .nums span { font-size: var(--ap-small); }
+  @media (max-width: 560px) { .nums { grid-template-columns: minmax(0, 1fr); } }
+  .wm-plate { display: grid; place-items: center; min-height: 180px; border-radius: 16px; }
+  .wm-plate .wordmark { font-size: clamp(28px, 1.2rem + 1.5vw, 40px); letter-spacing: -0.03em; }
+  .wm-plate .v2 { height: auto; padding: 0.1em 0.45em; margin-left: 0.33em; font-size: 0.58em; font-weight: var(--ap-weight-bold); line-height: 1.2; }
+  .ap-navy .wordmark__agora { color: #FF7E46; }
+  .ap-navy .wordmark__pulse { color: var(--ap-ink); }
+  .ap-navy .v2 { background: var(--ap-night-3); color: var(--ap-ink); }
+  .clear { position: relative; display: inline-block; padding: 0.6em; outline: 1px dashed var(--ap-grey-40); outline-offset: -1px; }
+  .clear::before, .clear::after { content: ""; position: absolute; width: 0.6em; height: 0.6em; background: var(--ap-orange-wash); }
+  .clear::before { left: 0; top: 0; } .clear::after { right: 0; bottom: 0; }
+  .chart { display: grid; gap: var(--ap-s4); max-width: 560px; }
+  .bar { display: grid; grid-template-columns: 88px minmax(0, 1fr) 48px; gap: var(--ap-s3); align-items: center; font-size: var(--ap-small); }
+  .bar b { text-align: right; }
+  .bar__track { position: relative; height: 16px; border-radius: 4px; background: var(--ap-grey-05); }
+  .bar__fill { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: var(--c); }
+  .bar__plan { position: absolute; top: -6px; bottom: -6px; width: 0; border-left: 2px dashed var(--ap-data-other); }
+</style>
+</head>
+<body class="bb">
+<!-- bb:top -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="bb-top"><div class="bb-top__bar">
+  <a class="wordmark" href="../index.html" aria-label="Agorapulse v2, home"><span class="wordmark__agora">agora</span><span class="wordmark__pulse">pulse</span><span class="v2">v2</span></a>
+  <a class="bb-top__title" href="index.html">Brandbook</a>
+  <a class="link bb-top__site" href="../index.html">Back to the site</a>
+</div></header>
+<!-- /bb:top -->
+<div class="bb-shell">
+<!-- bb:side -->
+<nav class="bb-side" aria-label="Brandbook">
+  <ul>
+    <li><a href="index.html">Overview</a></li>
+    <li><a href="foundations.html" aria-current="page">Foundations</a>
+      <ul><li><a href="#idea">The idea</a></li><li><a href="#voice">Voice</a></li><li><a href="#colour">Colour</a></li><li><a href="#type">Typography</a></li><li><a href="#wordmark">Wordmark</a></li><li><a href="#examples">Examples</a></li></ul></li>
+    <li><a href="agents.html">Agent marks</a></li>
+    <li><a href="schemes.html">Schemes and motion</a></li>
+    <li><a href="web.html">Website</a></li>
+    <li><a href="product.html">Product</a></li>
+    <li><a href="marketing.html">Display, OOH, email, film</a></li>
+    <li><a href="social.html">Social</a></li>
+  </ul>
+</nav>
+<!-- /bb:side -->
+<main id="main" class="bb-main">
+
+<header class="bb-hero">
+  <h1 class="bb-h1">Foundations</h1>
+  <p class="lead">The idea, the voice and the basics every surface shares: colour, type and the wordmark.</p>
+</header>
+
+<section class="bb-sec" id="idea">
+  <h2 class="bb-h2">The idea</h2>
+  <p class="bb-intro"><b>A team that reports to you.</b> Agorapulse v2 is a social media platform run by six AI agents, each owning one department, and you manage them. Everything we make shows that relationship.</p>
+  <div class="idea">
+    <div><div class="demo"><div class="sk-card" style="width:70%"><div class="sk-line" style="--w:70%"></div><div class="sk-line" style="--w:90%"></div><div class="sk-line" style="--w:50%"></div></div></div><h3 class="bb-h3">Calm surface</h3><p>White, ADS greys, Averta, grey-20 hairlines, lots of air. Precise and quiet, in the family of Linear, Stripe and Attio.</p></div>
+    <div><div class="demo"><img src="../shared/marks/team-tiles.svg" alt="" width="210" height="30"></div><h3 class="bb-h3">Colour belongs to the team</h3><p>The six agent colours are the only saturated colours on a page, and each one says who did something.</p></div>
+    <div><div class="demo"><span class="btn btn--primary btn--sm" aria-hidden="true">Approve plan</span></div><h3 class="bb-h3">One orange decision</h3><p>Orange marks the single thing the person does next. Electric blue marks everything else you can click.</p></div>
+  </div>
+</section>
+
+<section class="bb-sec" id="voice">
+  <h2 class="bb-h2">Voice</h2>
+  <p class="bb-intro">A calm, competent colleague who has already done the boring part. The agent is the subject, people decide, and every number carries its name. Each agent's nuance is on the <a class="link" href="agents.html#voice">agent marks page</a>; the word lists live in <a class="link" href="../brand/MESSAGING.md">MESSAGING.md</a>.</p>
+  <div class="bb-grid">
+    <div class="bb-plate bb-dd"><span class="bb-verdict">Do</span><div class="say"><q>Nova handled 142 conversations overnight. Four need you this morning.</q><q>Atlas won't guess. Tell it once and it goes into the Playbook facts.</q><q>Nothing goes out until you confirm.</q></div></div>
+    <div class="bb-plate bb-dd"><span class="bb-verdict bb-verdict--dont">Don't</span><div class="say"><q class="bad">Supercharge your inbox with AI magic!</q><q class="bad">Your AI employees work 24/7 so you don't have to.</q><q class="bad">10x your engagement on autopilot.</q></div></div>
+  </div>
+  <ul class="bb-rules">
+    <li>Name the thing: product names, times, amounts, people.</li>
+    <li>Numbers from the demo say so: "in the Fernway demo".</li>
+    <li>Short sentences. Colons, full stops and the middle dot do the work. No em dashes, no exclamation marks.</li>
+    <li>Sentence case everywhere, buttons included.</li>
+  </ul>
+</section>
+
+<section class="bb-sec" id="colour">
+  <h2 class="bb-h2">Colour</h2>
+  <p class="bb-intro">Every value is an ADS <code>--ref-color-*</code> (@agorapulse/ui-theme 22.0.21) unless marked derived. Ratios are WCAG contrast, computed. Use the token, never the hex.</p>
+
+  <h3 class="bb-h3">Neutrals</h3>
+  <div class="bb-swatches">
+    <div class="bb-sw" style="--sw:var(--ap-white)"><div class="bb-sw__chip"></div><b>White</b><span>#FFFFFF<br>Page, cards</span></div>
+    <div class="bb-sw" style="--sw:var(--ap-canvas)"><div class="bb-sw__chip"></div><b>Canvas · grey-bg</b><span>#F9F9FA<br>Alternate sections, stages</span></div>
+    <div class="bb-sw" style="--sw:var(--ap-grey-05)"><div class="bb-sw__chip"></div><b>Grey-05</b><span>#F5F5F7<br>Wells, plates</span></div>
+    <div class="bb-sw" style="--sw:var(--ap-grey-10)"><div class="bb-sw__chip"></div><b>Grey-10</b><span>#EAECEF<br>Selected, skeleton</span></div>
+    <div class="bb-sw" style="--sw:var(--ap-grey-20)"><div class="bb-sw__chip"></div><b>Grey-20</b><span>#D6DAE0<br>Every border and hairline</span></div>
+    <div class="bb-sw" style="--sw:var(--ap-grey-40)"><div class="bb-sw__chip"></div><b>Grey-40</b><span>#AEB5C1<br>Shape fills only</span></div>
+    <div class="bb-sw" style="--sw:var(--ap-grey-60)"><div class="bb-sw__chip"></div><b>Grey-60</b><span>#858FA1<br>Disabled only</span></div>
+    <div class="bb-sw" style="--sw:var(--ap-grey-80)"><div class="bb-sw__chip"></div><b>Grey-80</b><span>#5D6A82 · 5.46:1<br>Secondary text, the lightest</span></div>
+    <div class="bb-sw" style="--sw:var(--ap-grey-100)"><div class="bb-sw__chip"></div><b>Grey-100</b><span>#344563 · 9.64:1<br>Headlines and body</span></div>
+    <div class="bb-sw" style="--sw:var(--ap-grey-150)"><div class="bb-sw__chip"></div><b>Grey-150</b><span>#212E44<br>Darkest ink in a scheme</span></div>
+  </div>
+  <p class="bb-cap">The ADS grey ramp has no 30, 50, 70 or 90. A token that does not exist renders nothing, silently.</p>
+
+  <h3 class="bb-h3">Action and status</h3>
+  <div class="bb-swatches">
+    <div class="bb-sw" style="--sw:var(--ap-orange)"><div class="bb-sw__chip"></div><b>Orange-100</b><span>#FF6726<br>Primary CTA, AI spotlight. One per view</span></div>
+    <div class="bb-sw" style="--sw:var(--ap-orange-hover)"><div class="bb-sw__chip"></div><b>Orange-150</b><span>#C83E07 · 5.06:1<br>CTA hover, orange as text</span></div>
+    <div class="bb-sw" style="--sw:var(--ap-blue)"><div class="bb-sw__chip"></div><b>Electric blue-100</b><span>#178DFE<br>Focus, controls, card hover</span></div>
+    <div class="bb-sw" style="--sw:var(--ap-blue-ink)"><div class="bb-sw__chip"></div><b>Electric blue-150</b><span>#0E72D6 · 4.78:1<br>Links, tertiary text</span></div>
+    <div class="bb-sw" style="--sw:var(--ap-red-wash)"><div class="bb-sw__chip"></div><b>Red-10 · red-150</b><span><span class="pill pill--urgent">Urgent</span></span></div>
+    <div class="bb-sw" style="--sw:var(--ap-amber-wash)"><div class="bb-sw__chip"></div><b>Tag-orange</b><span><span class="pill pill--warn">Check first</span></span></div>
+    <div class="bb-sw" style="--sw:var(--ap-green-wash)"><div class="bb-sw__chip"></div><b>Green</b><span><span class="pill pill--ok">Sent</span></span></div>
+  </div>
+  <p class="bb-cap">White on orange-100 is 2.91:1, ADS's choice and agorapulse.com's: CTA labels are 16px semibold or larger. Blue only on things you can click. Status colours only on statuses, always with a word.</p>
+
+  <h3 class="bb-h3">Agent colours</h3>
+  <p class="bb-intro">Each agent owns one ADS data colour: the base for its mark and its scheme lines, the wash for its tile, the ink for its name in text. Never a button, a link, a status or a band.</p>
+  <div class="bb-grid">
+    <div class="bb-agent is-nova"><span class="tile tile--xl"><img class="mark" src="../shared/marks/nova.svg" alt=""></span><div><p><b>Nova</b> · <span class="agent-label">Community</span></p><div class="bb-agent__chips"><div><i style="--sw:var(--agent-nova)"></i><span>Base #CC2878<br>5.07 on white</span></div><div><i style="--sw:var(--agent-nova-wash)"></i><span>Wash #F9E7F0</span></div><div><i style="--sw:var(--agent-nova-ink)"></i><span>Ink #B8246C<br>5.05 on wash</span></div></div></div></div>
+    <div class="bb-agent is-atlas"><span class="tile tile--xl"><img class="mark" src="../shared/marks/atlas.svg" alt=""></span><div><p><b>Atlas</b> · <span class="agent-label">Publishing</span></p><div class="bb-agent__chips"><div><i style="--sw:var(--agent-atlas)"></i><span>Base #DC6A30<br>3.42 on white</span></div><div><i style="--sw:var(--agent-atlas-wash)"></i><span>Wash #FBEFE8</span></div><div><i style="--sw:var(--agent-atlas-ink)"></i><span>Ink #A75124<br>4.84 on wash</span></div></div></div></div>
+    <div class="bb-agent is-iris"><span class="tile tile--xl"><img class="mark" src="../shared/marks/iris.svg" alt=""></span><div><p><b>Iris</b> · <span class="agent-label">Insights</span></p><div class="bb-agent__chips"><div><i style="--sw:var(--agent-iris)"></i><span>Base #8A62CC<br>4.47 on white</span></div><div><i style="--sw:var(--agent-iris-wash)"></i><span>Wash #F2EEF9</span></div><div><i style="--sw:var(--agent-iris-ink)"></i><span>Ink #7956B4<br>4.83 on wash</span></div></div></div></div>
+    <div class="bb-agent is-echo"><span class="tile tile--xl"><img class="mark" src="../shared/marks/echo.svg" alt=""></span><div><p><b>Echo</b> · <span class="agent-label">Listening</span></p><div class="bb-agent__chips"><div><i style="--sw:var(--agent-echo)"></i><span>Base #12AABA<br>2.81 on white</span></div><div><i style="--sw:var(--agent-echo-wash)"></i><span>Wash #E5F6F7</span></div><div><i style="--sw:var(--agent-echo-ink)"></i><span>Ink #0C747E<br>4.94 on wash</span></div></div></div></div>
+    <div class="bb-agent is-sage"><span class="tile tile--xl"><img class="mark" src="../shared/marks/sage.svg" alt=""></span><div><p><b>Sage</b> · <span class="agent-label">Strategy</span></p><div class="bb-agent__chips"><div><i style="--sw:var(--agent-sage)"></i><span>Base #42B85A<br>2.55 on white</span></div><div><i style="--sw:var(--agent-sage-wash)"></i><span>Wash #EAF7ED</span></div><div><i style="--sw:var(--agent-sage-ink)"></i><span>Ink #2C793B<br>4.87 on wash</span></div></div></div></div>
+    <div class="bb-agent is-juno"><span class="tile tile--xl"><img class="mark" src="../shared/marks/juno.svg" alt=""></span><div><p><b>Juno</b> · <span class="agent-label">Video</span></p><div class="bb-agent__chips"><div><i style="--sw:var(--agent-juno)"></i><span>Base #12A87A<br>3.04 on white</span></div><div><i style="--sw:var(--agent-juno-wash)"></i><span>Wash #E5F5F0</span></div><div><i style="--sw:var(--agent-juno-ink)"></i><span>Ink #0D7655<br>4.99 on wash</span></div></div></div></div>
+  </div>
+  <p class="bb-cap">Echo, Sage and Juno bases sit under 3:1 on white: their marks always come with the name, sit on the wash tile, or switch to the ink colour when they stand alone under 24px. Sage and Juno are close in hue: the shape and the name always come along.</p>
+
+  <h3 class="bb-h3">The navy surface</h3>
+  <div class="bb-plate bb-plate--navy ap-navy">
+    <div class="bb-grid bb-grid--3">
+      <div class="bb-dd"><b style="font-size:var(--ap-title)">One band per page</b><p style="color:var(--ap-ink-2)">#121A28, derived from Protopulse's dark canvas. Cards #1B2538, controls #232F45. Text #EAECEF at 14.7:1, secondary #AEB5C1 at 8.5:1.</p><p><a class="link" href="#colour">Links turn electric blue-60</a></p></div>
+      <div class="bb-dd"><img src="../shared/marks/team-on-dark.svg" alt="The six agents on dark" width="204" height="24"><p style="color:var(--ap-ink-2)">Agents switch to their lifted base, dark wash and light ink, all above 4.9:1 for text.</p></div>
+      <div class="bb-dd" style="align-content:start"><span class="btn btn--primary" aria-hidden="true" style="justify-self:start">Try the demo</span><p style="color:var(--ap-ink-2)">The CTA turns orange-80 with a #1B2538 label (6.1:1).</p></div>
+    </div>
+  </div>
+
+  <h3 class="bb-h3">Data visualisation</h3>
+  <div class="bb-grid">
+    <div class="bb-plate">
+      <p class="bb-label"><b>Trail Week · share of target after 2 days</b><span>Fernway demo</span></p>
+      <div class="chart is-sage">
+        <div class="bar"><span>Instagram</span><span class="bar__track"><span class="bar__fill" style="width:34.7%"></span><span class="bar__plan" style="left:84.7%"></span></span><b class="num">41%</b></div>
+        <div class="bar"><span>TikTok</span><span class="bar__track"><span class="bar__fill" style="width:100%"></span><span class="bar__plan" style="left:84.7%"></span></span><b class="num">118%</b></div>
+      </div>
+      <p class="bb-cap" style="margin-top:var(--ap-s4)">Sage owns the campaign, so its series takes Sage's colour. The dashed line is the plan (100%), in grey-40. Every value carries its label.</p>
+    </div>
+    <div class="bb-plate">
+      <p class="bb-label"><b>Series with no agent, in this order</b></p>
+      <div class="bb-swatches" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+        <div class="bb-sw" style="--sw:var(--ap-data-1)"><div class="bb-sw__chip" style="height:48px"></div><b>1 · Navy</b><span>#4A6ACC</span></div>
+        <div class="bb-sw" style="--sw:var(--ap-data-2)"><div class="bb-sw__chip" style="height:48px"></div><b>2 · Sun</b><span>#D98800</span></div>
+        <div class="bb-sw" style="--sw:var(--ap-data-3)"><div class="bb-sw__chip" style="height:48px"></div><b>3 · Cherry</b><span>#CC5040</span></div>
+        <div class="bb-sw" style="--sw:var(--ap-data-other)"><div class="bb-sw__chip" style="height:48px"></div><b>Other</b><span>#AEB5C1</span></div>
+      </div>
+      <div style="display:flex;height:16px;border-radius:4px;overflow:hidden;margin-top:var(--ap-s5)"><i style="flex:1;background:var(--ap-data-seq-1)"></i><i style="flex:1;background:var(--ap-data-seq-2)"></i><i style="flex:1;background:var(--ap-data-seq-3)"></i><i style="flex:1;background:var(--ap-data-seq-4)"></i></div>
+      <p class="bb-cap" style="margin-top:var(--ap-s2)">Sequential: data-navy at 100, 70, 45 and 25%. Never electric blue or data-sky in a chart. Four series at most.</p>
+    </div>
+  </div>
+</section>
+
+<section class="bb-sec" id="type">
+  <h2 class="bb-h2">Typography</h2>
+  <p class="bb-intro">Averta for everything, from ADS on jsDelivr. Hierarchy comes from size and weight, never from a lighter grey. Sentence case, no uppercase labels, no letter-spaced eyebrows. Mono only for timestamps, shortcuts and code in documentation.</p>
+  <div class="bb-plate">
+    <div class="type-row"><div><b>Hero headline</b><small>--ap-display-xl · 44 → 88 · 800 · -0.03em</small></div><p class="h1">Your team, on one Desk.</p></div>
+    <div class="type-row"><div><b>Section opener</b><small>--ap-display-lg · 36 → 64 · 800</small></div><p class="h2">They report to you.</p></div>
+    <div class="type-row"><div><b>Section title</b><small>--ap-display-md · 30 → 48 · 700</small></div><p class="h2 h2--md">Approve the week, not forty posts.</p></div>
+    <div class="type-row"><div><b>Card title</b><small>--ap-display-sm · 24 → 32 · 700</small></div><p style="font-size:var(--ap-display-sm);font-weight:700;letter-spacing:-0.01em;line-height:1.2">Autonomy you grant, and can take back</p></div>
+    <div class="type-row"><div><b>Title</b><small>--ap-title · 24 · 700</small></div><p class="h3">Nova · Community</p></div>
+    <div class="type-row"><div><b>Subtitle</b><small>--ap-subtitle · 19 · 600</small></div><p style="font-size:var(--ap-subtitle);font-weight:600">Four need you this morning</p></div>
+    <div class="type-row"><div><b>Lead</b><small>--ap-lead · 18 → 21 · 400</small></div><p class="lead">Your agents handle the routine and bring you the decisions, with the reason and an Undo.</p></div>
+    <div class="type-row"><div><b>Body</b><small>--ap-body · 16 / 1.6 · 400</small></div><p>Iris writes the morning brief at 07:00, before you open the Desk. Every number has its name and its source.</p></div>
+    <div class="type-row"><div><b>Small · Caption · Micro</b><small>14 · 13 · 12 (the floor)</small></div><p><span style="font-size:14px">Undo · 9 min left</span> &nbsp; <span style="font-size:13px;color:var(--ap-grey-80)">Order #48102 · Shopify</span> &nbsp; <span style="font-size:12px;font-weight:600">Fernway demo</span></p></div>
+  </div>
+  <h3 class="bb-h3">Weights</h3>
+  <div class="bb-plate"><div class="weights">
+    <div><span style="font-weight:400">Aa</span><span>400 · body</span></div>
+    <div><span style="font-weight:600">Aa</span><span>600 · labels, buttons</span></div>
+    <div><span style="font-weight:700">Aa</span><span>700 · titles</span></div>
+    <div><span style="font-weight:800">Aa</span><span>800 · display</span></div>
+    <div><span style="font-weight:900">Aa</span><span>900 · not used</span></div>
+  </div></div>
+  <h3 class="bb-h3">Numerals</h3>
+  <div class="bb-plate"><div class="nums">
+    <div><b>142</b><span>conversations handled by Nova overnight, in the Fernway demo</span></div>
+    <div><b>6.4%</b><span>engagement rate on the Storm Jacket carousel, Fernway demo</span></div>
+    <div><b>07:00</b><span>the morning brief: 24h, with a colon</span></div>
+  </div></div>
+  <p class="bb-cap">Tabular figures (<code>.num</code>) in tables, prices, counters and timestamps, right-aligned in columns. A number never appears without its name.</p>
+  <h3 class="bb-h3">Print and large formats</h3>
+  <div class="bb-table-wrap"><table class="bb-table">
+    <thead><tr><th>Role</th><th>Print (pt)</th><th>OOH (share of height)</th><th>Weight</th><th>Tracking</th></tr></thead>
+    <tbody>
+      <tr><td>Display</td><td>72–96</td><td>7–9% a line, 2 lines max</td><td>800</td><td>-0.03em</td></tr>
+      <tr><td>Headline</td><td>36–48</td><td>5%</td><td>800</td><td>-0.025em</td></tr>
+      <tr><td>Title</td><td>18–24</td><td>3% (URL, lockup)</td><td>700</td><td>-0.01em</td></tr>
+      <tr><td>Body</td><td>10 on 14</td><td>not used</td><td>400</td><td>0</td></tr>
+      <tr><td>Caption, legal</td><td>7–8</td><td>1.2% (legal line)</td><td>400</td><td>0</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="bb-sec" id="wordmark">
+  <h2 class="bb-h2">Wordmark</h2>
+  <p class="bb-intro">Agorapulse has a wordmark and no symbol. v2 does not invent one, and an agent mark is never the logo. Use the real file from agorapulse.com where it can load, and the live-text lockup everywhere else.</p>
+  <div class="bb-grid">
+    <div><p class="bb-label"><b>On white</b></p><div class="wm-plate" style="border:1px solid var(--ap-grey-20)"><span class="wordmark"><span class="wordmark__agora">agora</span><span class="wordmark__pulse">pulse</span><span class="v2">v2</span></span></div></div>
+    <div><p class="bb-label"><b>On canvas</b></p><div class="wm-plate" style="background:var(--ap-canvas)"><span class="wordmark"><span class="wordmark__agora">agora</span><span class="wordmark__pulse">pulse</span><span class="v2">v2</span></span></div></div>
+    <div><p class="bb-label"><b>On an agent wash</b><span>colours unchanged</span></p><div class="wm-plate" style="background:var(--agent-iris-wash)"><span class="wordmark"><span class="wordmark__agora">agora</span><span class="wordmark__pulse">pulse</span><span class="v2">v2</span></span></div></div>
+    <div><p class="bb-label"><b>On navy</b><span>orange-80 and grey-10, until a reversed file exists</span></p><div class="wm-plate ap-navy"><span class="wordmark"><span class="wordmark__agora">agora</span><span class="wordmark__pulse">pulse</span><span class="v2">v2</span></span></div></div>
+  </div>
+  <div class="bb-table-wrap"><table class="bb-table">
+    <thead><tr><th>Rule</th><th>Value</th></tr></thead>
+    <tbody>
+      <tr><td>Logo file</td><td>agorapulse.com/assets/logo.svg: "agora" #FF5500, "pulse" #021A41. The logo's own colours: never "correct" them to ADS</td></tr>
+      <tr><td>Live-text lockup</td><td>Averta 800, lowercase, -0.03em; "agora" orange-100, "pulse" grey-100; class <code>.wordmark</code></td></tr>
+      <tr><td>v2 pill</td><td>0.33em after the wordmark, Averta 700 at 58% of its size, grey-100 on grey-10, fully rounded</td></tr>
+      <tr><td>Clear space</td><td>The height of the "a" on every side</td></tr>
+      <tr><td>Minimum size</td><td>96px wide on screen (live text 20px), 25mm in print. Smaller: drop the pill and write "Agorapulse v2" in the copy</td></tr>
+      <tr><td>Placement</td><td>Top-left on web and social, bottom-left on display and OOH, centred on a film's end card</td></tr>
+    </tbody>
+  </table></div>
+  <div class="bb-grid bb-grid--3">
+    <div class="bb-plate bb-dd"><div style="display:grid;place-items:center;min-height:120px"><span class="clear" style="font-size:30px"><span class="wordmark" style="font-size:30px"><span class="wordmark__agora">agora</span><span class="wordmark__pulse">pulse</span></span></span></div><span class="bb-verdict">Clear space of one "a" all round</span></div>
+    <div class="bb-plate bb-dd"><div style="display:grid;place-items:center;min-height:120px"><span style="display:inline-flex;align-items:center;gap:10px"><img src="../shared/marks/nova.svg" alt="" width="30" height="30"><span class="wordmark" style="font-size:30px"><span class="wordmark__agora">agora</span><span class="wordmark__pulse">pulse</span></span></span></div><span class="bb-verdict bb-verdict--dont">Never an agent mark as a logo symbol</span></div>
+    <div class="bb-plate bb-dd"><div style="display:grid;place-items:center;min-height:120px;background:var(--agent-atlas);border-radius:12px"><span class="wordmark" style="font-size:30px"><span class="wordmark__agora">agora</span><span class="wordmark__pulse">pulse</span></span></div><span class="bb-verdict bb-verdict--dont">Never on a saturated agent colour</span></div>
+  </div>
+  <h3 class="bb-h3" id="site-icons">Site icons and share image</h3>
+  <p class="bb-intro">Where the wordmark can't read (a browser tab, a home screen), the icon is the wordmark's own lowercase "a" in Averta 800, orange-100, on white. It is a letter of the wordmark, not a new symbol: never beside the wordmark, never an agent mark. The share image carries the lockup, the headline and the team chart.</p>
+  <div class="bb-grid bb-grid--3">
+    <div class="bb-plate bb-plate--canvas"><p class="bb-label"><b>Touch icon</b><span>180 × 180, <code>site/og/touch-icon.html</code></span></p><img src="../site/img/apple-touch-icon.png" alt="The lowercase a of the wordmark in orange on white" width="120" height="120" style="display:block;border-radius:24px;border:1px solid var(--ap-grey-20)"></div>
+    <div class="bb-plate bb-plate--canvas" style="grid-column:span 2"><p class="bb-label"><b>Share image</b><span>1200 × 630, <code>site/og/og.html</code></span></p><img src="../site/img/og.png" alt="Share image: the v2 lockup, the headline, and the You pill above the six agents' wash tiles" style="display:block;width:100%;height:auto;border:1px solid var(--ap-grey-20);border-radius:12px"></div>
+  </div>
+</section>
+
+<section class="bb-sec" id="examples">
+  <h2 class="bb-h2">Examples</h2>
+  <div class="examples-slot" data-examples="foundations" data-filled><p class="bb-intro">The wordmark, colour, type and voice as the launch used them. Every output below passed the checklist in <a href="PROCESS.md">PROCESS.md</a>; the full set, with sizes and files, is in the <a href="../campaign/index.html">campaign gallery</a>.</p><div class="ex-row"><p class="bb-label"><b>Web</b><span>live-text lockup top-left, one orange action</span></p><div class="ex-grid" style="--cols:2"><figure class="ex"><a class="ex__img" href="../index.html"><img src="examples/site/home-1440.png" width="1440" height="900" alt="Home, first screen at 1440px" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Home</b> · 1440px</figcaption></figure><figure class="ex"><a class="ex__img" href="../pricing.html"><img src="examples/site/pricing-1440.png" width="1440" height="900" alt="Pricing, first screen at 1440px" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Pricing</b> · 1440px</figcaption></figure></div></div><div class="ex-row"><p class="bb-label"><b>Social</b><span>sentence case, the agent as subject, the legal line</span></p><div class="ex-grid" style="--cols:3"><figure class="ex"><a class="ex__img" href="../campaign/index.html#agents"><img src="../campaign/png/social/agents/launch.png" width="1080" height="1350" alt="Launch post" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Launch post</b> · 1080 × 1350</figcaption></figure><figure class="ex"><a class="ex__img" href="../campaign/index.html#data"><img src="../campaign/png/social/data/number-142.png" width="1080" height="1350" alt="Demo number" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Demo number</b> · 1080 × 1350</figcaption></figure><figure class="ex"><a class="ex__img" href="../campaign/index.html#education"><img src="../campaign/png/social/education/quote-02.png" width="1080" height="1350" alt="Quote card" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Quote card</b> · 1080 × 1350</figcaption></figure></div></div><div class="ex-row"><p class="bb-label"><b>Display and email</b><span>lockup bottom-left on display, top-left in email</span></p><div class="ex-grid" style="--cols:2"><figure class="ex"><a class="ex__img" href="../campaign/index.html#display"><img src="../campaign/png/display/970x250.png" width="970" height="250" alt="Display 970 × 250" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Display 970 × 250</b> · 970 × 250</figcaption></figure><figure class="ex"><a class="ex__img" href="../campaign/index.html#email"><img src="../campaign/png/email-01-announcement-600.png" width="640" height="1607" alt="Email · Announcement" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Email · Announcement</b> · 600 wide</figcaption></figure></div></div></div>
+</section>
+
+</main>
+</div>
+<!-- bb:foot -->
+<footer class="bb-foot"><div class="bb-foot__bar">
+  <p>Agorapulse v2 is a 2028 product concept. Fernway is a fictional demo brand.</p>
+  <p>Source: <a href="../brand/BRAND.md">brand/BRAND.md</a> · Process: <a href="PROCESS.md">PROCESS.md</a></p>
+</div></footer>
+<!-- /bb:foot -->
+</body>
+</html>

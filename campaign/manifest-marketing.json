@@ -1,0 +1,195 @@
+[
+  {
+    "html": "email/src/org-chart.html",
+    "out": "email/img/org-chart.png",
+    "width": 536,
+    "height": 268,
+    "scale": 2,
+    "transparent": true
+  },
+  {
+    "html": "../shared/marks/nova-tile.svg",
+    "out": "email/img/nova-tile.png",
+    "width": 40,
+    "height": 40,
+    "scale": 2,
+    "transparent": true
+  },
+  {
+    "html": "../shared/marks/team-tiles.svg",
+    "out": "email/img/team-tiles.png",
+    "width": 280,
+    "height": 40,
+    "scale": 2,
+    "transparent": true
+  },
+  {
+    "html": "email/src/promotion.html",
+    "out": "email/img/promotion.png",
+    "width": 536,
+    "height": 402,
+    "scale": 2,
+    "transparent": true
+  },
+  {
+    "html": "email/src/desk.html",
+    "out": "email/img/desk.png",
+    "width": 536,
+    "height": 402,
+    "scale": 2,
+    "transparent": true
+  },
+  {
+    "html": "display/300x250.html",
+    "out": "png/display/300x250.png",
+    "width": 300,
+    "height": 250,
+    "scale": 1
+  },
+  {
+    "html": "display/300x250.html",
+    "out": "png/display/300x250@2x.png",
+    "width": 300,
+    "height": 250,
+    "scale": 2
+  },
+  {
+    "html": "display/728x90.html",
+    "out": "png/display/728x90.png",
+    "width": 728,
+    "height": 90,
+    "scale": 1
+  },
+  {
+    "html": "display/728x90.html",
+    "out": "png/display/728x90@2x.png",
+    "width": 728,
+    "height": 90,
+    "scale": 2
+  },
+  {
+    "html": "display/160x600.html",
+    "out": "png/display/160x600.png",
+    "width": 160,
+    "height": 600,
+    "scale": 1
+  },
+  {
+    "html": "display/160x600.html",
+    "out": "png/display/160x600@2x.png",
+    "width": 160,
+    "height": 600,
+    "scale": 2
+  },
+  {
+    "html": "display/300x600.html",
+    "out": "png/display/300x600.png",
+    "width": 300,
+    "height": 600,
+    "scale": 1
+  },
+  {
+    "html": "display/300x600.html",
+    "out": "png/display/300x600@2x.png",
+    "width": 300,
+    "height": 600,
+    "scale": 2
+  },
+  {
+    "html": "display/970x250.html",
+    "out": "png/display/970x250.png",
+    "width": 970,
+    "height": 250,
+    "scale": 1
+  },
+  {
+    "html": "display/970x250.html",
+    "out": "png/display/970x250@2x.png",
+    "width": 970,
+    "height": 250,
+    "scale": 2
+  },
+  {
+    "html": "display/html5/300x250/index.html",
+    "out": "png/display/html5-300x250-backup.png",
+    "width": 300,
+    "height": 250,
+    "scale": 2
+  },
+  {
+    "html": "display/html5/728x90/index.html",
+    "out": "png/display/html5-728x90-backup.png",
+    "width": 728,
+    "height": 90,
+    "scale": 2
+  },
+  {
+    "html": "ooh/billboard.html",
+    "out": "png/ooh/billboard.png",
+    "width": 1920,
+    "height": 640,
+    "scale": 1
+  },
+  {
+    "html": "ooh/six-sheet.html",
+    "out": "png/ooh/six-sheet.png",
+    "width": 1200,
+    "height": 1800,
+    "scale": 1
+  },
+  {
+    "html": "ooh/digital-portrait.html",
+    "out": "png/ooh/digital-portrait.png",
+    "width": 1080,
+    "height": 1920,
+    "scale": 1
+  },
+  {
+    "html": "email/01-announcement.html",
+    "out": "png/email-01-announcement-600.png",
+    "width": 640,
+    "height": 800,
+    "scale": 1,
+    "fullPage": true
+  },
+  {
+    "html": "email/01-announcement.html",
+    "out": "png/email-01-announcement-375.png",
+    "width": 375,
+    "height": 800,
+    "scale": 1,
+    "fullPage": true
+  },
+  {
+    "html": "email/02-waitlist-confirmation.html",
+    "out": "png/email-02-waitlist-confirmation-600.png",
+    "width": 640,
+    "height": 800,
+    "scale": 1,
+    "fullPage": true
+  },
+  {
+    "html": "email/02-waitlist-confirmation.html",
+    "out": "png/email-02-waitlist-confirmation-375.png",
+    "width": 375,
+    "height": 800,
+    "scale": 1,
+    "fullPage": true
+  },
+  {
+    "html": "email/03-meet-nova.html",
+    "out": "png/email-03-meet-nova-600.png",
+    "width": 640,
+    "height": 800,
+    "scale": 1,
+    "fullPage": true
+  },
+  {
+    "html": "email/03-meet-nova.html",
+    "out": "png/email-03-meet-nova-375.png",
+    "width": 375,
+    "height": 800,
+    "scale": 1,
+    "fullPage": true
+  }
+]

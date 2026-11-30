@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>Email base · template</title>
+<!-- Reference template (brandbook/marketing.html, BRAND.md §10.4). Copy this file for every launch email.
+     600px column, 32px side padding (16px under 480px), white body on a grey-05 page, tables and inline styles only.
+     Live-text wordmark (images may be blocked), headline 32/800, body 16/1.6, one bulletproof orange button
+     (white 16/600, 10px radius, 48px tall, auto width), secondary link in blue-ink #0E72D6, footer 13px grey-80.
+     Marks: export shared/marks/*.svg to PNG @2x with scripts/render.mjs and reference the PNGs; always with alt text.
+     Values are literal hex from shared/tokens.css because email clients ignore custom properties. -->
+<style>
+  body { margin: 0; padding: 0; background: #F5F5F7; }
+  a { color: #0E72D6; }
+  @media (max-width: 480px) { .px { padding-left: 16px !important; padding-right: 16px !important; } .h1 { font-size: 28px !important; } }
+  @media (prefers-color-scheme: dark) { .card { background: #1B2538 !important; } .ink { color: #EAECEF !important; } .ink2 { color: #AEB5C1 !important; } .pulse { color: #EAECEF !important; } .page { background: #121A28 !important; } }
+</style>
+</head>
+<body style="margin:0;padding:0;background:#F5F5F7;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">[Preheader: one line that adds to the subject, 40 to 90 characters.]</div>
+<table role="presentation" class="page" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F5F5F7;">
+  <tr><td align="center" style="padding:32px 12px;">
+    <table role="presentation" class="card" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#FFFFFF;border:1px solid #D6DAE0;border-radius:16px;">
+      <!-- Header: live-text wordmark + v2 pill -->
+      <tr><td class="px" style="padding:32px 32px 0 32px;font-family:Averta,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
+        <span style="font-size:24px;font-weight:800;letter-spacing:-0.7px;line-height:1;"><span style="color:#FF6726;">agora</span><span class="pulse" style="color:#344563;">pulse</span></span>
+        <span style="display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:#EAECEF;color:#344563;font-size:13px;font-weight:700;line-height:1.3;vertical-align:3px;">v2</span>
+      </td></tr>
+      <!-- Agent row (optional): the agent who speaks, as its wash tile PNG + name -->
+      <tr><td class="px" style="padding:40px 32px 0 32px;font-family:Averta,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
+        <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+          <td style="padding-right:12px;"><img src="../../shared/marks/nova-tile.svg" width="40" height="40" alt="Nova" style="display:block;border:0;"></td>
+          <td class="ink" style="font-size:14px;line-height:1.3;color:#344563;"><b>Nova</b><br><span style="color:#B8246C;font-weight:600;">Community</span></td>
+        </tr></table>
+      </td></tr>
+      <!-- Headline and body -->
+      <tr><td class="px" style="padding:24px 32px 0 32px;font-family:Averta,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
+        <h1 class="h1 ink" style="margin:0;font-size:32px;line-height:1.1;font-weight:800;letter-spacing:-0.6px;color:#344563;">[Headline: one idea, 8 words or fewer.]</h1>
+        <p class="ink" style="margin:16px 0 0 0;font-size:16px;line-height:1.6;color:#344563;">[Body: short sentences, the agent as the subject, every number with its name. Numbers come from the Fernway demo and say so.]</p>
+        <p class="ink" style="margin:16px 0 0 0;font-size:16px;line-height:1.6;color:#344563;">[Second paragraph, optional.]</p>
+      </td></tr>
+      <!-- Bulletproof primary button: one per email -->
+      <tr><td class="px" style="padding:32px 32px 0 32px;">
+        <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+          <td align="center" bgcolor="#FF6726" style="border-radius:10px;">
+            <a href="https://mbousendorfer.github.io/protopulse/" style="display:inline-block;padding:14px 22px;font-family:Averta,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:16px;font-weight:600;line-height:20px;color:#FFFFFF;text-decoration:none;border-radius:10px;">Try the demo</a>
+          </td>
+        </tr></table>
+      </td></tr>
+      <tr><td class="px" style="padding:16px 32px 0 32px;font-family:Averta,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:14px;line-height:1.5;">
+        <a href="https://mbousendorfer.github.io/deskmates/agents/" style="color:#0E72D6;font-weight:600;text-decoration:underline;">[Secondary link: Meet the team]</a>
+      </td></tr>
+      <!-- Team tiles: the six, as a PNG @2x -->
+      <tr><td class="px" style="padding:40px 32px 0 32px;"><img src="../../shared/marks/team-tiles.svg" width="280" height="40" alt="Nova, Atlas, Iris, Echo, Sage and Juno" style="display:block;border:0;"></td></tr>
+      <!-- Footer -->
+      <tr><td class="px" style="padding:32px;font-family:Averta,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
+        <p class="ink2" style="margin:0;padding-top:24px;border-top:1px solid #D6DAE0;font-size:13px;line-height:1.5;color:#5D6A82;">Agorapulse v2 is a 2028 product concept. Fernway is a fictional demo brand.</p>
+        <p class="ink2" style="margin:8px 0 0 0;font-size:13px;line-height:1.5;color:#5D6A82;">You get this email because you asked for the Agorapulse v2 demo. <a href="#unsubscribe" style="color:#0E72D6;">Unsubscribe</a></p>
+      </td></tr>
+    </table>
+  </td></tr>
+</table>
+</body>
+</html>

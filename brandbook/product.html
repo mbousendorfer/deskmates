@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product · Brandbook · Agorapulse v2</title>
+<meta name="description" content="How the Agorapulse v2 brand lives in the product next to ADS: agent colour, autonomy control, decision cards and statuses.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../site/img/favicon.svg">
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../site/styles.css">
+<link rel="stylesheet" href="../shared/components.css">
+<link rel="stylesheet" href="brandbook.css">
+<script src="brandbook.js" defer></script>
+<style>
+  .seg { display: inline-flex; padding: 3px; border: 1px solid var(--ap-grey-20); border-radius: var(--ap-r-ctl); background: var(--ap-white); }
+  .seg span { display: inline-flex; align-items: center; height: 34px; padding: 0 var(--ap-s4); border-radius: 7px; font-size: var(--ap-small); font-weight: var(--ap-weight-semibold); color: var(--ap-grey-100); }
+  .seg .on { background: var(--ap-blue-wash); color: var(--ap-blue-ink); }
+  .seg--locked span { color: var(--ap-grey-60); }
+  .act-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--ap-s4); align-items: center; padding-block: var(--ap-s4); border-top: 1px solid var(--ap-grey-20); }
+  .act-row:first-child { border-top: 0; padding-top: 0; }
+  .act-row p { font-size: var(--ap-small); }
+  .act-row small { display: block; font-size: var(--ap-caption); color: var(--ap-grey-80); }
+  .lock { display: inline-flex; align-items: center; gap: 6px; font-size: var(--ap-small); font-weight: var(--ap-weight-semibold); }
+  .lock svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  @media (max-width: 600px) { .act-row { grid-template-columns: minmax(0, 1fr); } }
+  .decision { display: grid; gap: var(--ap-s4); max-width: 560px; padding: var(--ap-s5); }
+  .decision__head { display: flex; align-items: center; gap: var(--ap-s3); }
+  .decision__head p { font-size: var(--ap-small); }
+  .decision__head small { display: block; color: var(--ap-grey-80); font-size: var(--ap-caption); }
+  .decision__head .pill { margin-left: auto; }
+  .decision blockquote { padding: var(--ap-s4); border-radius: 12px; background: var(--ap-grey-05); }
+  .decision mark { background: var(--ap-amber-wash); color: inherit; border-radius: 3px; padding: 0 2px; box-shadow: inset 0 -2px 0 var(--ap-amber); }
+  .decision__why { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: var(--ap-caption); color: var(--ap-grey-80); }
+  .decision .actions .btn { height: 40px; padding: 0 var(--ap-s4); font-size: var(--ap-small); }
+  .anatomy { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--ap-s8); align-items: start; }
+  .anatomy ol { margin: 0; padding-left: 1.3em; font-size: var(--ap-small); }
+  .anatomy ol li + li { margin-top: var(--ap-s2); }
+  @media (max-width: 900px) { .anatomy { grid-template-columns: minmax(0, 1fr); } }
+  .states { display: flex; flex-wrap: wrap; gap: var(--ap-s2); }
+</style>
+</head>
+<body class="bb">
+<!-- bb:top -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="bb-top"><div class="bb-top__bar">
+  <a class="wordmark" href="../index.html" aria-label="Agorapulse v2, home"><span class="wordmark__agora">agora</span><span class="wordmark__pulse">pulse</span><span class="v2">v2</span></a>
+  <a class="bb-top__title" href="index.html">Brandbook</a>
+  <a class="link bb-top__site" href="../index.html">Back to the site</a>
+</div></header>
+<!-- /bb:top -->
+<div class="bb-shell">
+<!-- bb:side -->
+<nav class="bb-side" aria-label="Brandbook">
+  <ul>
+    <li><a href="index.html">Overview</a></li>
+    <li><a href="foundations.html">Foundations</a></li>
+    <li><a href="agents.html">Agent marks</a></li>
+    <li><a href="schemes.html">Schemes and motion</a></li>
+    <li><a href="web.html">Website</a></li>
+    <li><a href="product.html" aria-current="page">Product</a>
+      <ul><li><a href="#ads">Relation to ADS</a></li><li><a href="#colour">Agent colour in the product</a></li><li><a href="#autonomy">Autonomy control</a></li><li><a href="#cards">Decision cards</a></li><li><a href="#statuses">Statuses and agent states</a></li><li><a href="#dark">Dark theme</a></li><li><a href="#dont">Don't</a></li><li><a href="#examples">Examples</a></li></ul></li>
+    <li><a href="marketing.html">Display, OOH, email, film</a></li>
+    <li><a href="social.html">Social</a></li>
+  </ul>
+</nav>
+<!-- /bb:side -->
+<main id="main" class="bb-main">
+
+<header class="bb-hero">
+  <h1 class="bb-h1">Product</h1>
+  <p class="lead">Guidance for how the brand shows up inside the product. The product is built with ADS; the brand adds one thing on top: who did it. Specimens on this page are diagrams of the rules, not product screens.</p>
+</header>
+
+<section class="bb-sec" id="ads">
+  <h2 class="bb-h2">Relation to ADS</h2>
+  <p class="bb-intro">ADS owns the interface: components, tokens, spacing, interaction patterns, the house rules. The brand layer owns identity: the agent marks, their colours, their voice. When the two overlap, ADS wins inside the product and the brandbook wins in marketing.</p>
+  <div class="bb-table-wrap"><table class="bb-table">
+    <thead><tr><th>From ADS (unchanged)</th><th>From the brandbook (added)</th></tr></thead>
+    <tbody>
+      <tr><td>Every control: buttons, tabs, selects, inputs, modals, toasts (<code>.ap-*</code> in CSS-UI, <code>ap-*</code> in Angular)</td><td>Agent marks and wash tiles at 24, 32 and 40px</td></tr>
+      <tr><td>Greys, orange, electric blue, status colours, Averta, spacing, radius</td><td>The six agent colours (base, wash, ink) and their on-dark set</td></tr>
+      <tr><td>Interaction patterns: feedback, undo, loading, empty states, destructive actions</td><td>Agent voice in every line an agent writes</td></tr>
+      <tr><td>Icons (<code>ap-icon-*</code>) for actions and objects</td><td>Mark motion signatures, once, when an agent hands something over</td></tr>
+    </tbody>
+  </table></div>
+  <p class="bb-cap">ADS has no segmented control or nested dropdown in CSS-UI: use <code>.ap-tabs</code> and <code>.ap-action-dropdown</code>, flattened into sections with a divider.</p>
+</section>
+
+<section class="bb-sec" id="colour">
+  <h2 class="bb-h2">Agent colour in the product</h2>
+  <p class="bb-intro">An agent colour says who: the agent's tile in a row, its name in a label, the line it draws on the Shift board, the chart it signs. It never marks an action, a state, a selection or a link.</p>
+  <div class="bb-grid">
+    <div class="bb-plate bb-dd"><span class="bb-verdict">Do</span>
+      <p class="is-nova" style="display:flex;align-items:center;gap:var(--ap-s3)"><span class="tile tile--sm"><img class="mark" src="../shared/marks/nova.svg" alt=""></span><span><span class="agent-label">Nova's reply</span> · drafted 2 min ago</span></p>
+      <p class="is-iris" style="display:flex;align-items:center;gap:var(--ap-s3)"><span class="tile tile--sm"><img class="mark" src="../shared/marks/iris.svg" alt=""></span><span><span class="agent-label">Iris</span> · morning brief at 07:00</span></p>
+    </div>
+    <div class="bb-plate bb-dd"><span class="bb-verdict bb-verdict--dont">Don't</span>
+      <p><span class="btn btn--sm" style="background:var(--agent-nova);color:#fff">Send reply</span> &nbsp;<span class="pill" style="background:var(--agent-sage-wash);color:var(--agent-sage-ink)">Approved</span></p>
+      <p style="font-size:var(--ap-small)">An agent colour on a button or as a status. Buttons stay ADS orange, blue or grey; statuses stay ADS red, amber, green.</p>
+    </div>
+  </div>
+  <div class="bb-table-wrap"><table class="bb-table">
+    <thead><tr><th>Where</th><th>Size</th><th>Treatment</th></tr></thead>
+    <tbody>
+      <tr><td>Row in a queue, activity log</td><td>24px tile (mark 14px)</td><td>Wash tile, mark in base</td></tr>
+      <tr><td>Decision card head, agent list</td><td>32px tile</td><td>Wash tile + name 600 + department in ink</td></tr>
+      <tr><td>Agent profile header</td><td>64–96px tile</td><td>Wash tile, motion signature once on first visit</td></tr>
+      <tr><td>Inline in a sentence</td><td>16px</td><td>Mono mark in the ink colour, then the name</td></tr>
+      <tr><td>Charts and the Shift board</td><td>2px lines</td><td>The base colour of the agent that owns the series</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="bb-sec" id="autonomy">
+  <h2 class="bb-h2">Autonomy control</h2>
+  <p class="bb-intro">Every action has a visible setting with three steps, always in this order: Suggest, Draft, Act. It is a control, so it is blue; it is never coloured by the agent. Locked actions show "Always you" with a padlock and no control.</p>
+  <div class="bb-plate">
+    <div class="act-row"><p><b>Answer shipping questions</b><small>Nova · within the Playbook facts</small></p><div class="seg" aria-hidden="true"><span>Suggest</span><span>Draft</span><span class="on">Act</span></div></div>
+    <div class="act-row"><p><b>Reply to complaints</b><small>Nova · 46 of her last 50 approved unchanged, Fernway demo</small></p><div class="seg" aria-hidden="true"><span>Suggest</span><span class="on">Draft</span><span>Act</span></div></div>
+    <div class="act-row"><p><b>Reply to press, legal or safety</b><small>Nova · routes it to you with context</small></p><span class="lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Always you</span></div>
+  </div>
+  <p class="bb-cap">In CSS-UI build it with <code>.ap-tabs</code>. New workspaces start on Cautious: risky actions on Draft.</p>
+</section>
+
+<section class="bb-sec" id="cards">
+  <h2 class="bb-h2">Decision cards</h2>
+  <p class="bb-intro">A decision is one card: who proposes it, what, why, how sure, and what you can do. One item open at a time ("3 of 12"). Information never has a frame of its own: sources and rules are text with a middle dot.</p>
+  <div class="anatomy">
+    <div class="card decision is-nova">
+      <div class="decision__head"><span class="tile tile--sm"><img class="mark" src="../shared/marks/nova.svg" alt=""></span><p><b>Broken strap on a 3-week-old Ridge 28L</b><small><span class="agent-label">Nova</span> drafted a reply · Instagram DM</small></p><span class="pill pill--warn">Check first</span></div>
+      <blockquote>Hi Léa, sorry about the strap. We'll send a replacement for your <mark>GR20</mark> trip today, no need to return the bag.</blockquote>
+      <p class="decision__why"><span>Confidence 72</span><span>· Order #48102 · Shopify</span><span>· Exchanges up to €150 without asking</span></p>
+      <div class="actions"><span class="btn btn--primary">Approve and send</span><span class="btn btn--secondary">Edit</span><span class="link">Why?</span></div>
+    </div>
+    <ol>
+      <li><b>Agent and object.</b> 32px tile, a title that names the thing, the agent's name in ink.</li>
+      <li><b>Status.</b> An ADS pill only when it differs from the tab you are in.</li>
+      <li><b>The draft.</b> The passage the agent is unsure of is underlined in amber, with the reason one click away.</li>
+      <li><b>Why.</b> Confidence, sources, the rule applied: text, never chips.</li>
+      <li><b>The decision.</b> One orange action, the rest secondary or tertiary. Undo shows its window after.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="bb-sec" id="statuses">
+  <h2 class="bb-h2">Statuses and agent states</h2>
+  <p class="bb-intro">Statuses are ADS pills with a word. An agent's state is text next to its tile; its mark never loops to show it is busy.</p>
+  <div class="bb-grid">
+    <div class="bb-plate"><p class="bb-label"><b>Item statuses</b></p><div class="states"><span class="pill">Drafted</span><span class="pill pill--ok">Sent</span><span class="pill pill--warn">Check first</span><span class="pill pill--warn">Held</span><span class="pill pill--urgent">Failed</span><span class="pill">Undone</span></div></div>
+    <div class="bb-plate"><p class="bb-label"><b>Agent states</b></p><div class="states"><span class="pill pill--agent is-echo">Echo · Listening</span><span class="pill">Atlas · Paused</span><span class="pill pill--agent is-nova">Nova · Back on Draft for refunds</span></div></div>
+  </div>
+  <p class="bb-cap">Desk tabs are not statuses: Needs you, Worth a look, Good news are ADS tabs with their count.</p>
+</section>
+
+<section class="bb-sec" id="dark">
+  <h2 class="bb-h2">Dark theme</h2>
+  <p class="bb-intro">The product's dark theme uses the navy night (#121A28) built from grey-150. Agents switch to their on-dark set: the lifted base for marks, the dark wash for tiles, the light ink for names.</p>
+  <div class="bb-plate bb-plate--navy ap-navy">
+    <div style="display:grid;gap:var(--ap-s3)">
+      <p style="display:flex;align-items:center;gap:var(--ap-s3)"><img src="../shared/marks/nova-tile-on-dark.svg" alt="" width="32" height="32"><span><span style="color:var(--agent-nova-ink);font-weight:600">Nova's reply</span> · drafted 2 min ago</span></p>
+      <p style="display:flex;align-items:center;gap:var(--ap-s3)"><img src="../shared/marks/echo-tile-on-dark.svg" alt="" width="32" height="32"><span><span style="color:var(--agent-echo-ink);font-weight:600">Echo</span> · Peakline cut the Aero 30 to €99</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="bb-sec" id="dont">
+  <h2 class="bb-h2">Don't</h2>
+  <ul class="bb-rules">
+    <li>Use an agent colour on a button, a selection, a focus ring, a status or a background band.</li>
+    <li>Animate a mark in a loop to say "working". Write the state.</li>
+    <li>Put marketing schemes inside the product, or product screenshots in marketing.</li>
+    <li>Give Claire a mark in the team colours or a place in the agent list. She sits beside You.</li>
+    <li>Use an agent colour bar on the side of an active row or card.</li>
+  </ul>
+</section>
+
+<section class="bb-sec" id="examples">
+  <h2 class="bb-h2">Examples</h2>
+  <div class="examples-slot" data-examples="product" data-filled><p class="bb-intro">Product guidance applied on the product pages: the blue Suggest · Draft · Act control, wash tiles in rows, the reason on every card. Every output below passed the checklist in <a href="PROCESS.md">PROCESS.md</a>; the full set, with sizes and files, is in the <a href="../campaign/index.html">campaign gallery</a>.</p><div class="ex-row"><p class="bb-label"><b>Product pages</b><span>HTML schemes built on the product rules</span></p><div class="ex-grid" style="--cols:2"><figure class="ex"><a class="ex__img" href="../product/autonomy.html"><img src="examples/site/product-autonomy-1440.png" width="1440" height="900" alt="Autonomy, first screen at 1440px" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Autonomy</b> · 1440px</figcaption></figure><figure class="ex"><a class="ex__img" href="../product/trust.html"><img src="examples/site/product-trust-1440.png" width="1440" height="900" alt="Trust, first screen at 1440px" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Trust</b> · 1440px</figcaption></figure></div></div><div class="ex-row"><p class="bb-label"><b>Phone and social</b><span>the same rules at 375 and in posts</span></p><div class="ex-grid" style="--cols:3"><figure class="ex"><a class="ex__img" href="../product/desk.html"><img src="examples/site/product-desk-375.png" width="375" height="812" alt="The Desk, first screen at 375px" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>The Desk</b> · 375px</figcaption></figure><figure class="ex"><a class="ex__img" href="../campaign/index.html#product"><img src="../campaign/png/social/product/feature-autonomy.png" width="1080" height="1350" alt="Suggest, Draft or Act" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Suggest, Draft or Act</b> · 1080 × 1350</figcaption></figure><figure class="ex"><a class="ex__img" href="../campaign/index.html#product"><img src="../campaign/png/social/product/feature-explain.png" width="1080" height="1350" alt="Every action says why" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Every action says why</b> · 1080 × 1350</figcaption></figure></div></div></div>
+</section>
+
+</main>
+</div>
+<!-- bb:foot -->
+<footer class="bb-foot"><div class="bb-foot__bar">
+  <p>Agorapulse v2 is a 2028 product concept. Fernway is a fictional demo brand.</p>
+  <p>Source: <a href="../brand/BRAND.md">brand/BRAND.md</a> · Process: <a href="PROCESS.md">PROCESS.md</a></p>
+</div></footer>
+<!-- /bb:foot -->
+</body>
+</html>

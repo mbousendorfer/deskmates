@@ -1,0 +1,261 @@
+[
+  {
+    "html": "product/feature-desk.html",
+    "out": "../png/social/product/feature-desk.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "product/feature-batch-undo.html",
+    "out": "../png/social/product/feature-batch-undo.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "product/feature-autonomy.html",
+    "out": "../png/social/product/feature-autonomy.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "product/feature-explain.html",
+    "out": "../png/social/product/feature-explain.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "product/feature-plan.html",
+    "out": "../png/social/product/feature-plan.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "product/feature-playbook.html",
+    "out": "../png/social/product/feature-playbook.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "product/feature-clips.html",
+    "out": "../png/social/product/feature-clips.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "product/feature-signal.html",
+    "out": "../png/social/product/feature-signal.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "product/how-it-works-01.html",
+    "out": "../png/social/product/how-it-works-01.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "product/how-it-works-02.html",
+    "out": "../png/social/product/how-it-works-02.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "product/how-it-works-03.html",
+    "out": "../png/social/product/how-it-works-03.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "product/how-it-works-04.html",
+    "out": "../png/social/product/how-it-works-04.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "product/how-it-works-05.html",
+    "out": "../png/social/product/how-it-works-05.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "product/how-it-works-06.html",
+    "out": "../png/social/product/how-it-works-06.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "product/how-it-works-07.html",
+    "out": "../png/social/product/how-it-works-07.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "product/how-it-works-08.html",
+    "out": "../png/social/product/how-it-works-08.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "product/whats-new-focus.html",
+    "out": "../png/social/product/whats-new-focus.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "product/whats-new-promotion.html",
+    "out": "../png/social/product/whats-new-promotion.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "data/number-142.html",
+    "out": "../png/social/data/number-142.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "data/number-14.html",
+    "out": "../png/social/data/number-14.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "data/number-64.html",
+    "out": "../png/social/data/number-64.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "data/number-48k.html",
+    "out": "../png/social/data/number-48k.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "data/day-01.html",
+    "out": "../png/social/data/day-01.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "data/day-02.html",
+    "out": "../png/social/data/day-02.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "data/day-03.html",
+    "out": "../png/social/data/day-03.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "data/day-04.html",
+    "out": "../png/social/data/day-04.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "data/day-05.html",
+    "out": "../png/social/data/day-05.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "data/day-06.html",
+    "out": "../png/social/data/day-06.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "data/day-07.html",
+    "out": "../png/social/data/day-07.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "data/day-08.html",
+    "out": "../png/social/data/day-08.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "data/before-after.html",
+    "out": "../png/social/data/before-after.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "data/handoff-01.html",
+    "out": "../png/social/data/handoff-01.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "data/handoff-02.html",
+    "out": "../png/social/data/handoff-02.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "data/handoff-03.html",
+    "out": "../png/social/data/handoff-03.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "data/handoff-04.html",
+    "out": "../png/social/data/handoff-04.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "data/handoff-05.html",
+    "out": "../png/social/data/handoff-05.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "data/handoff-06.html",
+    "out": "../png/social/data/handoff-06.png",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  }
+]

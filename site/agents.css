@@ -1,0 +1,149 @@
+/* Agents overview (agents/index.html) and the six agent pages (agents/<id>.html). Loaded after site/styles.css.
+   Built by scripts/build-agent-pages.mjs. Every value is a token from shared/tokens.css (brand/BRAND.md).
+   Agent colour: --c (base, marks and dots only), --wash (panels and tiles), --ink (agent text). Body text never
+   takes the agent colour. Hairlines grey-20, no shadows, linked cards turn their border blue on hover. */
+
+/* ========== Overview hero: headline + lead, then the six ========== */
+.ov-hero { padding-bottom: var(--ap-section); }
+.ov-hero__head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--ap-s6) clamp(32px, 1rem + 4vw, 96px); align-items: end; margin-bottom: clamp(40px, 2rem + 2vw, 72px); }
+.ov-hero__head .lead { padding-bottom: 0.4em; }
+.ov-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ap-grid-gap); }
+.ov-grid > li { display: flex; }
+.acard { flex: 1; }
+.acard .team-card__name { margin: 0; }
+.acard__list { margin-top: var(--ap-s5); font-size: var(--ap-small); line-height: 1.5; }
+.acard__list li { padding-block: 10px; border-top: 1px solid var(--ap-grey-20); }
+.acard__more { align-self: flex-start; margin-top: auto; padding-top: var(--ap-s4); }
+.acard .tile svg { width: 60%; height: 60%; }
+@media (hover: hover) and (pointer: fine) {
+  a.acard:hover .acard__more { background-size: 100% 1px; }
+  a.acard:hover .acard__more .ic { transform: translateX(3px); }
+}
+@media (max-width: 1023px) { .ov-hero__head { grid-template-columns: minmax(0, 1fr); } .ov-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .ov-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Hand-off steps: numbered, one line each */
+.feature__text .steps { counter-reset: step; display: grid; gap: var(--ap-s4); margin-top: var(--ap-s8); }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: var(--ap-s3); align-items: start; }
+.steps li::before {
+  content: counter(step); display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--ap-r-chip);
+  background: var(--ap-white); border: 1px solid var(--ap-grey-20); font-size: var(--ap-caption); font-weight: var(--ap-weight-bold); font-variant-numeric: tabular-nums;
+}
+.feature__text .lockup { margin-bottom: var(--ap-s2); }
+
+/* ========== Agent page hero: a wash panel, the mark plays once, the day scheme below ========== */
+.ahero { padding-top: clamp(16px, 0.5rem + 2vw, 40px); }
+.ahero__panel { padding: clamp(24px, 0.5rem + 4vw, 72px); border-radius: var(--ap-r-stage); background: var(--wash); }
+.ahero__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--ap-s8) clamp(32px, 1rem + 4vw, 96px); align-items: start; }
+.ahero__kicker { display: flex; align-items: center; gap: var(--ap-s3); margin-bottom: var(--ap-s6); font-size: var(--ap-subtitle); font-weight: var(--ap-weight-semibold); color: var(--ink); }
+.ahero__mark { width: var(--ap-mark-xl); height: var(--ap-mark-xl); flex: none; }
+.ahero__h { font-size: var(--ap-display-lg); letter-spacing: -0.025em; }
+.ahero__aside > * + * { margin-top: var(--ap-s6); }
+.quote { padding-top: var(--ap-s5); border-top: 1px solid var(--ap-grey-20); }
+.quote blockquote { margin: 0; font-size: var(--ap-subtitle); font-weight: var(--ap-weight-semibold); line-height: 1.4; text-wrap: balance; }
+.quote figcaption { display: flex; align-items: center; gap: var(--ap-s2); margin-top: var(--ap-s3); font-size: var(--ap-small); font-weight: var(--ap-weight-semibold); }
+.quote .mark { width: var(--ap-mark-sm); height: var(--ap-mark-sm); }
+.ahero__stage { margin-top: clamp(32px, 1rem + 3vw, 64px); background: var(--ap-white); }
+/* The 960 day scheme would show its text under 7px on a phone (brandbook §8.1 keeps scheme text at 13px+):
+   phones get the agent's 480 dept-<id> scheme instead; the day itself is the timeline section below. */
+.ahero__stage--dept { display: none; }
+@media (max-width: 1023px) { .ahero__stage--day { display: none; } .ahero__stage--dept { display: grid; } }
+@media (max-width: 1023px) { .ahero__grid { grid-template-columns: minmax(0, 1fr); } .ahero__aside { max-width: 640px; } }
+@media (max-width: 560px) {
+  .ahero .wrap { padding-inline: calc(var(--ap-gutter) / 2); }
+  .ahero__panel { padding: var(--ap-s6) calc(var(--ap-gutter) / 2 + var(--ap-s1)); border-radius: var(--ap-r-panel); }
+  .ahero__stage { margin-inline: 0; padding: 4px; border-radius: var(--ap-r-card); }
+}
+
+/* ========== Split: heading on the left (sticky), content on the right ========== */
+.split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--ap-s8) clamp(32px, 1rem + 4vw, 104px); align-items: start; }
+.split__h { position: sticky; top: 96px; }
+.split__h > * + * { margin-top: var(--ap-s3); }
+@media (max-width: 900px) { .split { grid-template-columns: minmax(0, 1fr); } .split__h { position: static; } }
+
+/* What <name> handles: rows with a tick in the agent's ink */
+.checks li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: var(--ap-s4); padding-block: var(--ap-s5); border-top: 1px solid var(--ap-grey-20); }
+.checks li:last-child { border-bottom: 1px solid var(--ap-grey-20); }
+.checks .ic { width: 20px; height: 20px; margin-top: 3px; color: var(--ink); }
+
+/* A day with <name>: vertical timeline. Time bold grey-100; the agent colour only on the dot. */
+.timeline { position: relative; display: grid; gap: var(--ap-s8); }
+.timeline li { position: relative; display: grid; grid-template-columns: 88px 20px minmax(0, 1fr); gap: var(--ap-s4); align-items: baseline; }
+.timeline li::before { content: ""; grid-column: 2; grid-row: 1; justify-self: center; align-self: start; width: 12px; height: 12px; margin-top: 7px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 4px var(--ap-canvas); position: relative; z-index: 1; }
+.timeline li:not(:last-child)::after { content: ""; position: absolute; left: calc(88px + var(--ap-s4) + 9px); top: 13px; bottom: calc(-1 * var(--ap-s8) - 13px); width: 2px; background: var(--ap-grey-20); }
+.timeline time { grid-column: 1; grid-row: 1; font-weight: var(--ap-weight-bold); white-space: nowrap; }
+.timeline p { grid-column: 3; grid-row: 1; }
+@media (max-width: 560px) {
+  .timeline li { grid-template-columns: 20px minmax(0, 1fr); row-gap: 2px; }
+  .timeline li::before { grid-column: 1; }
+  .timeline time, .timeline p { grid-column: 2; }
+  .timeline p { grid-row: 2; }
+  .timeline li:not(:last-child)::after { left: 9px; }
+}
+
+/* ========== Autonomy table + the actions that stay with you ========== */
+.auto { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--ap-grid-gap); align-items: start; }
+.atable { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--ap-grey-20); border-radius: var(--ap-r-card); background: var(--ap-white); font-size: var(--ap-small); }
+.atable th, .atable td { padding: 14px var(--ap-s5); text-align: left; vertical-align: middle; border-bottom: 1px solid var(--ap-grey-20); }
+.atable tbody tr:last-child > * { border-bottom: 0; }
+.atable thead th { font-weight: var(--ap-weight-semibold); color: var(--ap-grey-80); white-space: nowrap; }
+.atable tbody th { font-weight: var(--ap-weight-semibold); }
+.atable__n { width: 1%; white-space: nowrap; }
+/* Starting step: a static three-stop track (Suggest · Draft · Act), the knob on the step, the word beside it */
+.step { display: inline-flex; align-items: center; gap: var(--ap-s3); font-weight: var(--ap-weight-semibold); }
+.step__track { position: relative; display: flex; justify-content: space-between; align-items: center; width: 44px; height: 12px; }
+.step__track::before { content: ""; position: absolute; inset: 5px 0 auto; height: 2px; border-radius: 1px; background: var(--ap-grey-20); }
+.step__track i { position: relative; width: 6px; height: 6px; border-radius: 50%; background: var(--ap-grey-40); }
+.step__track::after { content: ""; position: absolute; top: 0; left: calc(var(--i) * (100% - 12px) / 2); width: 12px; height: 12px; border-radius: 50%; background: var(--ap-grey-150); }
+
+.yours { padding: var(--ap-s6); border: 1px solid var(--ap-grey-20); border-radius: var(--ap-r-card); background: var(--ap-grey-05); }
+.yours__h { display: flex; align-items: center; gap: var(--ap-s2); font-size: var(--ap-subtitle); font-weight: var(--ap-weight-bold); }
+.yours__h .ic { width: 20px; height: 20px; }
+.yours dl { margin: var(--ap-s4) 0 0; }
+.yours dl > div + div { margin-top: var(--ap-s4); padding-top: var(--ap-s4); border-top: 1px solid var(--ap-grey-20); }
+.yours dt { font-weight: var(--ap-weight-semibold); }
+.yours dd { margin: var(--ap-s1) 0 0; font-size: var(--ap-small); }
+@media (max-width: 1023px) { .auto { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) {
+  .atable th, .atable td { padding: 12px var(--ap-s3); }
+  .atable { font-size: var(--ap-caption); }
+  .atable tbody th { font-weight: var(--ap-weight-regular); }
+  .step__track { display: none; }
+  .atable thead th { white-space: normal; }
+}
+
+/* ========== Guardrails + Works with ========== */
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ap-s16) clamp(32px, 1rem + 4vw, 104px); align-items: start; }
+.pair h2 { margin-bottom: var(--ap-s6); }
+.limits li, .works li { padding-block: var(--ap-s4); border-top: 1px solid var(--ap-grey-20); }
+.limits li:last-child, .works li:last-child { border-bottom: 1px solid var(--ap-grey-20); }
+.works li { display: grid; grid-template-columns: var(--tiles-w, 32px) minmax(0, 1fr); gap: var(--ap-s4); align-items: start; }
+.works__tiles { display: flex; gap: var(--ap-s1); }
+.works--two { --tiles-w: 68px; }
+.people { background: var(--ap-grey-10); color: var(--ap-grey-100); font-size: var(--ap-caption); font-weight: var(--ap-weight-bold); }
+@media (max-width: 900px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+
+/* ========== Closing band: the six (current one marked), prev / next ========== */
+.closing .strip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--ap-s3); margin-top: clamp(40px, 2rem + 2vw, 72px); }
+.strip__a {
+  display: flex; align-items: center; gap: var(--ap-s3); min-height: 64px; padding: var(--ap-s3); border: 1px solid var(--ap-line); border-radius: var(--ap-r-card);
+  color: var(--ap-ink); text-align: left; text-decoration: none; line-height: 1.25; transition: border-color var(--ap-fast) ease;
+}
+.strip__a b { display: block; font-weight: var(--ap-weight-semibold); }
+.strip__a small { display: block; font-size: var(--ap-caption); color: var(--ap-ink-2); }
+.strip__a[aria-current="page"] { background: var(--ap-surface-2); }
+@media (hover: hover) and (pointer: fine) { .strip__a:hover { border-color: var(--ap-blue); } }
+.pn { display: flex; justify-content: space-between; gap: var(--ap-s4); margin-top: var(--ap-s8); padding-top: var(--ap-s6); border-top: 1px solid var(--ap-line); }
+.pn__a { display: inline-flex; align-items: center; gap: var(--ap-s3); min-height: 48px; color: var(--ap-blue-ink); text-decoration: none; line-height: 1.25; }
+.pn__a--next { text-align: right; }
+.pn__a small { display: block; font-size: var(--ap-caption); color: var(--ap-ink-2); }
+.pn__a b { font-size: var(--ap-subtitle); }
+.pn__a .ic { transition: transform var(--ap-base) var(--ap-ease); }
+.pn__back { transform: scaleX(-1); }
+@media (hover: hover) and (pointer: fine) {
+  .pn__a:hover b { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  .pn__a--next:hover .ic { transform: translateX(3px); }
+  .pn__a:hover .pn__back { transform: scaleX(-1) translateX(3px); }
+}
+@media (max-width: 1023px) { .closing .strip { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .closing .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ap-s2); } }

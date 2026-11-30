@@ -1,0 +1,95 @@
+/* Agorapulse v2 brand components (brandbook v2). The brand-level pieces every web surface shares: agent marks,
+   wash tiles, lockups, the team row, status pills, form fields, scheme skeletons, the legal line.
+   Load after shared/tokens.css and before page CSS. Shown live in brandbook/web.html and brandbook/agents.html.
+   The site shell (nav, hero, feature, buttons, links, cards, pricing, FAQ, footer) lives in site/styles.css and
+   is specified in site/SHELL.md; both follow brand/BRAND.md. Never add a value here that is not a token. */
+
+/* ---------- Agent colour helpers: --c (base), --wash (tile), --ink (text). Flip on .ap-navy. ---------- */
+.is-nova  { --c: var(--agent-nova);  --wash: var(--agent-nova-wash);  --ink: var(--agent-nova-ink); }
+.is-atlas { --c: var(--agent-atlas); --wash: var(--agent-atlas-wash); --ink: var(--agent-atlas-ink); }
+.is-iris  { --c: var(--agent-iris);  --wash: var(--agent-iris-wash);  --ink: var(--agent-iris-ink); }
+.is-echo  { --c: var(--agent-echo);  --wash: var(--agent-echo-wash);  --ink: var(--agent-echo-ink); }
+.is-sage  { --c: var(--agent-sage);  --wash: var(--agent-sage-wash);  --ink: var(--agent-sage-ink); }
+.is-juno  { --c: var(--agent-juno);  --wash: var(--agent-juno-wash);  --ink: var(--agent-juno-ink); }
+.is-claire { --c: var(--agent-claire); --wash: var(--agent-claire-wash); --ink: var(--agent-claire-ink); }
+
+/* ---------- Mark: an <img> or inline <svg> from shared/marks. Sizes 16 / 20 / 24 / 32 / 48. ---------- */
+.mark { display: block; flex: none; width: var(--ap-mark-md); height: var(--ap-mark-md); }
+.mark--xs { width: var(--ap-mark-xs); height: var(--ap-mark-xs); }
+.mark--sm { width: var(--ap-mark-sm); height: var(--ap-mark-sm); }
+.mark--lg { width: var(--ap-mark-lg); height: var(--ap-mark-lg); }
+.mark--xl { width: var(--ap-mark-xl); height: var(--ap-mark-xl); }
+
+/* Wash tile in HTML: <span class="tile is-nova"><img class="mark" src=".../nova.svg" alt=""></span>.
+   Mark = 60% of the tile, corner 25%. Sizes: 32 (rows), 40 (default), 56 (cards), 96 (agent page). */
+.tile { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: var(--ap-r-tile); background: var(--wash); }
+.tile > .mark, .tile > svg, .tile > img { width: 60%; height: 60%; }
+.tile--sm { width: 32px; height: 32px; }
+.tile--lg { width: 56px; height: 56px; }
+.tile--xl { width: 96px; height: 96px; }
+
+/* Lockup: mark + name (+ department). <span class="lockup is-iris"><img class="mark" …><span><b>Iris</b><small>Insights</small></span></span> */
+.lockup { display: inline-flex; align-items: center; gap: var(--ap-s2); color: var(--ap-grey-100); line-height: 1.25; }
+.lockup b { display: block; font-weight: var(--ap-weight-semibold); }
+.lockup small { display: block; font-size: var(--ap-caption); color: var(--ap-grey-80); }
+.lockup--dept small { color: var(--ink); font-weight: var(--ap-weight-semibold); }
+
+/* Agent name as a label in running UI: "Nova's reply". Ink colour, never the base. */
+.agent-label { color: var(--ink); font-weight: var(--ap-weight-semibold); }
+
+/* The team: the six marks in department order. Never Claire, never in a circle. */
+.team-row { display: flex; align-items: center; gap: calc(var(--ap-mark-md) / 2); }
+.team-row .tile + .tile { margin-left: calc(var(--ap-s2) - var(--ap-mark-md) / 2); }
+
+/* ---------- Status pills (status only, always a word) ---------- */
+.pill { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: var(--ap-r-chip); font-size: var(--ap-caption); font-weight: var(--ap-weight-semibold); line-height: 1; white-space: nowrap; background: var(--ap-grey-10); color: var(--ap-grey-100); }
+.pill--ok { background: var(--ap-green-wash); color: var(--ap-green); }
+.pill--warn { background: var(--ap-amber-wash); color: var(--ap-amber); }
+.pill--urgent { background: var(--ap-red-wash); color: var(--ap-red-ink); }
+.pill--agent { background: var(--wash); color: var(--ink); }
+
+/* ---------- Forms: label above, 48px control, grey-20 border, blue focus, help and error under the field ---------- */
+.field { display: grid; gap: 6px; max-width: 440px; }
+.field__label { font-size: var(--ap-small); font-weight: var(--ap-weight-semibold); color: var(--ap-grey-100); }
+.field__help { font-size: var(--ap-caption); color: var(--ap-grey-80); }
+.field__error { display: none; align-items: center; gap: 6px; font-size: var(--ap-caption); font-weight: var(--ap-weight-semibold); color: var(--ap-red-ink); }
+.input { width: 100%; height: 48px; padding: 0 var(--ap-s4); border: 1px solid var(--ap-grey-20); border-radius: var(--ap-r-ctl); background: var(--ap-white); color: var(--ap-grey-100); font: var(--ap-weight-regular) var(--ap-body)/1.2 var(--ap-font); transition: border-color var(--ap-fast) ease, box-shadow var(--ap-fast) ease; }
+.input::placeholder { color: var(--ap-grey-80); }
+textarea.input { height: auto; min-height: 120px; padding-block: var(--ap-s3); line-height: 1.5; resize: vertical; }
+.input:hover { border-color: var(--ap-blue); }
+.input:focus-visible { outline: none; border-color: var(--ap-blue); box-shadow: 0 0 0 3px var(--ap-blue-wash); }
+.field.is-invalid .input { border-color: var(--ap-red); }
+.field.is-invalid .field__error { display: flex; }
+.check { display: inline-flex; align-items: flex-start; gap: var(--ap-s2); font-size: var(--ap-small); cursor: pointer; }
+.check input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--ap-blue); }
+.form-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--ap-s3); }
+.form-row .field { flex: 1 1 240px; }
+
+/* ---------- Scheme skeleton (HTML version of the scheme layers, for templates and small specimens) ---------- */
+.sk-card { background: var(--ap-white); border: 1px solid var(--ap-grey-20); border-radius: 12px; padding: var(--ap-s4); display: grid; gap: var(--ap-s2); }
+.sk-line { height: 8px; border-radius: 4px; background: var(--ap-grey-10); width: var(--w, 80%); }
+.sk-line:first-child, .sk-line--1 { background: var(--ap-grey-20); }
+.ap-navy .sk-card { background: var(--ap-surface-2); border-color: var(--ap-line); }
+.ap-navy .sk-line { background: var(--ap-surface-3); }
+.ap-navy .sk-line:first-child { background: var(--ap-line); }
+
+/* ---------- Legal line ---------- */
+.legal { font-size: var(--ap-caption); color: var(--ap-grey-80); }
+.legal:empty::before { content: var(--ap-legal); }
+.ap-navy .legal { color: var(--ap-ink-2); }
+
+/* ---------- Examples slot (brandbook and templates): filled by the brand guardian at the end of the launch ---------- */
+.examples-slot { display: grid; gap: var(--ap-s2); padding: var(--ap-s8); border: 1px dashed var(--ap-grey-20); border-radius: var(--ap-r-panel); background: var(--ap-canvas); color: var(--ap-grey-80); }
+.examples-slot b { color: var(--ap-grey-100); font-size: var(--ap-subtitle); }
+
+/* ---------- Mark motion: inline <svg class="mark-motion …"> plays once with .is-playing (keyframes live in the SVG). ---------- */
+.mark-motion { display: block; }
+
+/* ---------- Team card (v2 agent card): wash tile, name, department, one line. Linked: hover = blue border (from .card). ----------
+   <a class="card team-card is-nova" href="agents/nova.html"><span class="tile tile--lg"><img class="mark" src="…/nova.svg" alt=""></span>
+   <span class="team-card__name">Nova</span><span class="team-card__dept">Community</span><span class="team-card__role">…</span></a> */
+.team-card { gap: 2px; padding: var(--ap-s6); }
+.team-card > .tile { margin-bottom: var(--ap-s4); }
+.team-card__name { font-size: var(--ap-title); font-weight: var(--ap-weight-bold); line-height: 1.2; color: var(--ap-grey-100); }
+.team-card__dept { font-size: var(--ap-small); font-weight: var(--ap-weight-semibold); color: var(--ink); }
+.team-card__role { margin-top: var(--ap-s2); color: var(--ap-grey-100); }
