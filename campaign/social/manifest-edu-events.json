@@ -4,7 +4,8 @@
     "out": "../png/social/education/ladder-01.png",
     "width": 1080,
     "height": 1350,
-    "scale": 1
+    "scale": 1,
+    "mp4": "../png/social/education/ladder-01.mp4"
   },
   {
     "html": "education/ladder-02.html",
@@ -53,7 +54,8 @@
     "out": "../png/social/education/autopilot-01.png",
     "width": 1080,
     "height": 1350,
-    "scale": 1
+    "scale": 1,
+    "mp4": "../png/social/education/autopilot-01.mp4"
   },
   {
     "html": "education/autopilot-02.html",
@@ -95,7 +97,8 @@
     "out": "../png/social/education/morning-01.png",
     "width": 1080,
     "height": 1350,
-    "scale": 1
+    "scale": 1,
+    "mp4": "../png/social/education/morning-01.mp4"
   },
   {
     "html": "education/morning-02.html",
@@ -137,7 +140,8 @@
     "out": "../png/social/education/checklist-01.png",
     "width": 1080,
     "height": 1350,
-    "scale": 1
+    "scale": 1,
+    "mp4": "../png/social/education/checklist-01.mp4"
   },
   {
     "html": "education/checklist-02.html",
@@ -196,18 +200,35 @@
     "scale": 1
   },
   {
+    "html": "education/x-autonomy-ladder.html",
+    "out": "../png/social/education/x-autonomy-ladder.png",
+    "width": 1600,
+    "height": 900,
+    "scale": 1
+  },
+  {
+    "html": "education/x-number-142.html",
+    "out": "../png/social/education/x-number-142.png",
+    "width": 1600,
+    "height": 900,
+    "scale": 1,
+    "mp4": "../png/social/education/x-number-142.mp4"
+  },
+  {
     "html": "events/webinar-square.html",
     "out": "../png/social/events/webinar-square.png",
     "width": 1080,
     "height": 1080,
-    "scale": 1
+    "scale": 1,
+    "mp4": "../png/social/events/webinar-square.mp4"
   },
   {
     "html": "events/webinar-story.html",
     "out": "../png/social/events/webinar-story.png",
     "width": 1080,
     "height": 1920,
-    "scale": 1
+    "scale": 1,
+    "mp4": "../png/social/events/webinar-story.mp4"
   },
   {
     "html": "events/webinar-linkedin-event.html",
@@ -221,21 +242,24 @@
     "out": "../png/social/events/countdown-3-days.png",
     "width": 1080,
     "height": 1080,
-    "scale": 1
+    "scale": 1,
+    "mp4": "../png/social/events/countdown-3-days.mp4"
   },
   {
     "html": "events/countdown-tomorrow.html",
     "out": "../png/social/events/countdown-tomorrow.png",
     "width": 1080,
     "height": 1080,
-    "scale": 1
+    "scale": 1,
+    "mp4": "../png/social/events/countdown-tomorrow.mp4"
   },
   {
     "html": "events/countdown-today.html",
     "out": "../png/social/events/countdown-today.png",
     "width": 1080,
     "height": 1080,
-    "scale": 1
+    "scale": 1,
+    "mp4": "../png/social/events/countdown-today.mp4"
   },
   {
     "html": "events/ama-square.html",
@@ -270,49 +294,56 @@
     "out": "../png/social/agents/instagram-nova.png",
     "width": 1080,
     "height": 1350,
-    "scale": 1
+    "scale": 1,
+    "mp4": "../png/social/agents/instagram-nova.mp4"
   },
   {
     "html": "agents/instagram-atlas.html",
     "out": "../png/social/agents/instagram-atlas.png",
     "width": 1080,
     "height": 1350,
-    "scale": 1
+    "scale": 1,
+    "mp4": "../png/social/agents/instagram-atlas.mp4"
   },
   {
     "html": "agents/instagram-iris.html",
     "out": "../png/social/agents/instagram-iris.png",
     "width": 1080,
     "height": 1350,
-    "scale": 1
+    "scale": 1,
+    "mp4": "../png/social/agents/instagram-iris.mp4"
   },
   {
     "html": "agents/instagram-echo.html",
     "out": "../png/social/agents/instagram-echo.png",
     "width": 1080,
     "height": 1350,
-    "scale": 1
+    "scale": 1,
+    "mp4": "../png/social/agents/instagram-echo.mp4"
   },
   {
     "html": "agents/instagram-sage.html",
     "out": "../png/social/agents/instagram-sage.png",
     "width": 1080,
     "height": 1350,
-    "scale": 1
+    "scale": 1,
+    "mp4": "../png/social/agents/instagram-sage.mp4"
   },
   {
     "html": "agents/instagram-juno.html",
     "out": "../png/social/agents/instagram-juno.png",
     "width": 1080,
     "height": 1350,
-    "scale": 1
+    "scale": 1,
+    "mp4": "../png/social/agents/instagram-juno.mp4"
   },
   {
     "html": "agents/meet-the-team-01.html",
     "out": "../png/social/agents/meet-the-team-01.png",
     "width": 1080,
     "height": 1350,
-    "scale": 1
+    "scale": 1,
+    "mp4": "../png/social/agents/meet-the-team-01.mp4"
   },
   {
     "html": "agents/meet-the-team-02.html",
@@ -368,6 +399,22 @@
     "out": "../png/social/agents/launch.png",
     "width": 1200,
     "height": 1200,
+    "scale": 1,
+    "mp4": "../png/social/agents/launch.mp4"
+  },
+  {
+    "html": "agents/story-launch.html",
+    "out": "../png/social/agents/story-launch.png",
+    "width": 1080,
+    "height": 1920,
+    "scale": 1,
+    "mp4": "../png/social/agents/story-launch.mp4"
+  },
+  {
+    "html": "agents/x-launch.html",
+    "out": "../png/social/agents/x-launch.png",
+    "width": 1600,
+    "height": 900,
     "scale": 1
   }
 ]

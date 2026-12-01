@@ -139,7 +139,9 @@ label ("Nova's reply"), a line it draws in a scheme, a chart series it signs. No
 | Claire | `#AEB5C1` | `#232F45` | `#D6DAE0` | 8.45 | 12.43 | 9.57 |
 
 Rules:
-- An agent colour is never a button, a link, a status, a section band or a gradient.
+- An agent colour is never a button, a link, a status, a section band or a gradient. One scoped exception: on social
+  canvases (Social v3, §10.2.1) the agent who is the subject lights the ground as a soft glow. It is light, never a
+  fill: no gradient on a mark, a card, a button, a text or a band.
 - Text in an agent colour uses the **ink**, never the base. Base is for marks and scheme lines.
 - Echo, Sage and Juno bases sit under 3:1 on white. Their marks always come with the agent's name, or sit on the
   wash tile, or switch to the ink colour when they stand alone under 24px (mono mark + `color: var(--agent-x-ink)`).
@@ -297,7 +299,9 @@ a seventh agent.
 | 256–512px | OOH, film end cards, covers | Base colour; the only mark on the canvas |
 
 Scale uniformly only. Never below 16px. Never outlined, rotated, skewed, cropped, gradient-filled, shadowed, 3D,
-combined into a new symbol or used as a letter.
+combined into a new symbol or used as a letter. Social v3 (§10.2.1) allows two things on social canvases only: a large
+mark (256–960px) may be cropped by the frame edge (35% of its width at most, its detail inside the frame, its name in
+text on the post), and it may sit on a ring of its own light behind it. It stays flat, upright and in its base colour.
 
 ### 6.4 Variants
 
@@ -321,7 +325,8 @@ replaced by the team card (`.team-card`: 56px wash tile, name, department in ink
 
 Each mark has one signature, 0.8–1.2 s, played once: when it enters the viewport, when the agent acts in a
 scheme, when a film introduces the agent. Transform, opacity and stroke-dashoffset only. `--ap-ease` for draws
-and moves, `--ap-spring` for pops. No loops, no idle animation, no bounce after rest. Under
+and moves, `--ap-spring` for pops. No loops, no idle animation, no bounce after rest. The one exception is a social
+MP4 loop (§10.2.1): the signature replays once per period, from rest to rest, never on the site or in the product. Under
 `prefers-reduced-motion: reduce` the keyframes do not exist and the finished mark shows.
 
 ### 6.6 Do and don't
@@ -420,7 +425,9 @@ to `shared/scenes/png/`: the source for email, social posts and film frames, whe
 ### 8.5 Don't
 
 Gradients, glows, glassmorphism, 3D, perspective, drop shadows inside the stage, photos, emoji, stock
-illustration, characters, faces, competitor logos, invented chrome (browser bars, OS windows).
+illustration, characters, faces, competitor logos, invented chrome (browser bars, OS windows). On a social v3 post
+(§10.2.1) the ground carries the light and a card may float on a tilted plane with one shadow; inside a card, these
+don'ts all still hold.
 
 ---
 
@@ -467,12 +474,137 @@ illustration, characters, faces, competitor logos, invented chrome (browser bars
 | Format | Canvas | Margin | Unsafe zones |
 |---|---|---|---|
 | Carousel slide (LinkedIn, Instagram) | 1080 × 1350 | 72 | Bottom-right 220 × 96 holds the slide counter "2 of 8" |
+| LinkedIn single image, link post | 1200 × 627 | 56 | none (the MP4 version is 1200 × 628: H.264 needs even sides, one row is added) |
 | Square | 1080 × 1080 | 72 | none |
 | Story, Reel cover | 1080 × 1920 | 72 at the sides | Top 250, bottom 340 (app UI) |
 | X, LinkedIn landscape | 1600 × 900 | 80 | Text inside the centre 1440 × 810 (feed crops) |
 | LinkedIn cover | 1128 × 191 | 24 | Left 300 (the page logo overlaps on desktop); live area x 300 → 1104 |
 | YouTube banner | 2560 × 1440 | none | Everything that must read inside the centre 1546 × 423 |
 | Profile picture | 400 × 400 | none | Circle crop: the mark inside the centre 70% |
+
+#### 10.2.1 Social v3: gradients and depth
+
+The launch posts read as sterile: a white or navy ground, a headline on top, a small scheme in a flat card, marks as
+tiny tiles. Social v3 keeps the system (Averta, the agent colours, the marks, the copy, the honesty rules) and changes
+how a post is lit and staged: **the ground is light from the agents, the UI floats in depth, and most posts move.**
+Think launch visuals from Linear, Vercel, Arc or Raycast: crafted and rich, never cute. It applies to social canvases
+and their MP4 loops only; the site, product guidance, email, display and OOH stay flat.
+
+Kit: `campaign/social/kit/` (`social-kit.css`, `kit.js`, `README.md`), helpers and recorder `scripts/lib-social.mjs`,
+reference posts `campaign/social/kit/reference/` (renders in `campaign/png/social/reference/`), live page
+`brandbook/social.html#v3`. Tokens: `--ap-loop`, `--ap-depth-*`, `--ap-glow-*`, `--ap-grain*` in `shared/tokens.css`.
+
+**Grounds.** Two bases, by family, so a feed alternates. **Navy** (`--ap-night`, class `ap-navy`): agents, product
+and features, data and story. **Light** (`--ap-canvas`, class `sv--light`): education and opinion, events and
+community (a quote may take either). This replaces the four flat family grounds of the launch set (white, wash, navy,
+canvas). Never white and navy in one post.
+
+**Gradient recipes.** A gradient is two to four soft lights (`.sv-glow`: radial, blurred 64px, `screen`-blended on
+navy) over the base, never a linear stripe and never a fill on anything else. The colour says who:
+
+| Post is about | Lights on navy | Lights on light |
+|---|---|---|
+| One agent (solo) | Its on-dark base, large (α .55–.7) + its on-dark ink as a smaller hot core (α .5–.6) + a grey-80 steel counter-light in the opposite corner (α .35–.45) | Its `-light` large (α .85) + its `-tint` as the core (α .7–.8) |
+| A handoff between two agents (pair) | Agent A's base on the side the story starts, agent B's on the side it ends. Named pairs: Nova → Atlas (peony → tangerine), Iris → Echo (violet → cyan), Echo → Atlas (cyan → tangerine). Never Sage with Juno (lime and emerald merge) | The two `-light`s, same rule |
+| The team | `.sv-aurora`: six lights in department order, left to right, on a band tilted 6–14deg (never a circle) | The six `-light`s, plus a `--hot` band of the six `-tint`s kept away from text |
+| Claire | No light of her own: steel only | Steel only |
+
+Never in a light: electric blue, orange (`--ap-orange`), status colours, data colours. Nothing animates its colour.
+
+**Text over a gradient.** Contrast is measured on the actual pixels behind the text (`node scripts/lib-social.mjs
+audit`, at the poster frame and six frames of the loop): body ≥ 4.5:1, display (48px or more on the canvas) ≥ 3:1.
+Glow centres before blur (worst case), computed:
+
+| Agent | Navy + base α .6: grey-10 / grey-40 | Navy + base α .3: grey-10 / grey-40 | Navy + hot core α .6: grey-10 | Canvas + `-light` α .85: grey-100 / grey-80 | Canvas + `-tint` α .8: grey-100 / grey-80 |
+|---|---|---|---|---|---|
+| Nova | 6.05 / 3.47 | 10.03 / 5.75 | 4.68 | 6.61 / 3.74 | 4.68 / 2.65 |
+| Atlas | 4.63 / 2.66 | 8.69 / 4.99 | 3.92 | 7.28 / 4.12 | 5.69 / 3.22 |
+| Iris | 5.19 / 2.98 | 9.11 / 5.22 | 4.27 | 7.08 / 4.00 | 5.34 / 3.02 |
+| Echo | 4.12 / 2.36 | 8.08 / 4.64 | 3.60 | 7.52 / 4.25 | 6.07 / 3.43 |
+| Sage | 3.85 / 2.21 | 7.80 / 4.48 | 3.43 | 7.72 / 4.37 | 6.39 / 3.61 |
+| Juno | 4.32 / 2.48 | 8.30 / 4.76 | 3.74 | 7.44 / 4.21 | 5.90 / 3.34 |
+
+So: on navy, display text in grey-10 may cross any light; body text sits where a light is at α .3 or less; grey-40
+secondary text (and the legal line) sits on plain navy or a faint edge; **no text over a hot core**. On light,
+text is grey-100 over a `-light` glow (the legal line goes grey-100 there); grey-80 stays on plain canvas; **no text
+over a `-tint`** under 48px. Place the lights first, then the text in the dark (or pale) part, then audit.
+
+**Grain.** A static `feTurbulence` tile (fractal noise, base frequency .8, three octaves, desaturated, 240px), over
+the ground only, under the stage and the text: `soft-light` at `--ap-grain` .11 on navy, `multiply` at
+`--ap-grain-light` .07 on light. It also dithers the lights against H.264 banding. Never animated, never on a card.
+A vignette (navy at 85% at the edge) closes navy frames.
+
+**Depth.** Four layers, back to front: ground (lights) · grain · stage (3D) · text. The stage has one camera,
+`perspective: --ap-depth-perspective` (1700px on a 1080-wide canvas, 1900px at 1200, 2600px at 1600). A **plane** is a
+tilted surface: rotateY up to ±18deg (`--ap-depth-tilt`), rotateX up to ±12deg (20deg for a card seen from above on
+light), rotateZ up to ±4deg; every plane in a post leans the same way. Inside a plane, three layers: back
+(`--ap-depth-back` −360px), mid (0), front (`--ap-depth-front` 220px). A **floating card** is white (navy posts too:
+the light agent set comes back inside it) or `--ap-night-2`; radius 16 × `--k` (26–30px on a 1080 canvas); **one
+elevation**: `--ap-depth-shadow` on light, `--ap-depth-shadow-dark` on navy, nothing inside the card has a shadow. A
+coloured light under a card (`.sv-halo`) is a glow of the agent's colour, not a second shadow. Cards never run under
+text, never carry more than one real line plus labels from the scheme vocabulary (§8.3), and may crop off the frame
+edge only where they hold no words. Two or three cards per post; one is enough on a 1200 × 627.
+
+**Marks, large.** One agent mark at 640–960px is the hero of an agent card: on-dark base on navy, flat, upright,
+never tilted with a plane, on a ring of its own light (`.sv-mark__glow`, dark centre so the cut-outs read). It may be
+cropped by one or two frame edges (35% of its width at most; the detail that names it stays in: Nova's dots, Atlas's
+plane, Iris's glint, Echo's rings, Sage's vein, Juno's play). Cards may pass in front of it: that is the depth. The
+team appears as the six marks in one row in department order (96–132px each, 40–56px apart), receding on a plane,
+each on its light; never in a circle, never with Claire. One mark or two may orbit (`.sv-orbit`, kept upright);
+the team never orbits. The name is always on the post as a lockup.
+
+**Type on social canvases** (canvas px; the margin is §10.2's):
+
+| Format | Display | Big number | Lead | Label, lockup | Small | Legal |
+|---|---|---|---|---|---|---|
+| 1080 × 1350 | 96–116, 800, −0.035em, 1.02 | 380, 800, −0.055em | 40–46 | 30 | 26 | 20 |
+| 1080 × 1080 | 88–92 | 320 | 34–36 | 28 | 24 | 20 |
+| 1080 × 1920 | 104 | 420 | 44 | 30 | 26 | 20 |
+| 1200 × 627 | 52–60 | 200 | 26 | 22 | 20 | 16 |
+| 1600 × 900 | 80 | 280 | 34 | 30 | 26 | 20 |
+
+Two type levels per post plus labels: hierarchy by size and weight; grey-10 / grey-40 on navy, grey-100 / grey-80 on
+light. No gradient text, no outlined text, no uppercase. Mono only for timestamps.
+
+**Composition archetypes** (one idea per post; the reference file shows each):
+
+| Archetype | Layout | Reference |
+|---|---|---|
+| Agent card | The mark at 900px cropped top-right, two cards in front of it (the agent's work, then what goes to you), the lockup, the agent's line as display and its second sentence in grey-40, legal | `nova-card` (PNG + MP4) |
+| Big number | The number at 380px top-left with its sentence under it, the agent's work fanned in depth bottom-right, the lockup and "Fernway demo workspace", legal. The number counts up in the loop | `number-48k` (PNG + MP4) |
+| Carousel cover | Display at 112–116px, lead, one card in depth, the team row receding under it on the aurora, counter "1 of 8" | `how-it-works-cover` (PNG + MP4) |
+| Carousel inner slide | Lockup top-right, display + lead, two cards stacked in depth (the work, then its explanation in front), the counter. Inner slides may be stills | `how-it-works-05` (PNG) |
+| Event, countdown | Light ground, the event line, title, date; the agenda (or the four day cells) on a plane seen from above over the pastel aurora; tiles and "Register" bottom-right | `webinar-square` (PNG + MP4) |
+| Quote | Light or navy; the quote at display size alone on the solo or team light; signed by the wordmark (brand quotes) or the agent's lockup; no card | follow `webinar-square` (light) and the type table |
+| Feature or scheme | The scheme's cards rebuilt as HTML cards on one plane (2–3 cards, the one real line), the agent's light behind | `how-it-works-05` |
+| Landscape 1200 × 627 | Text column left (520px), the stage right: cards stepping down in depth, joined by lines with a travelling pulse | `handoff-landscape` (PNG + MP4) |
+| Profile and covers | Profile 400 × 400: the wordmark on navy with a steel light, never an agent mark. LinkedIn cover and YouTube banner: the team aurora across the live area, the team row in its centre, no cards | `brandbook/social.html#v3` |
+
+**Motion loops.** A large share of posts ship as an MP4 loop next to their PNG.
+
+- **Period** `--ap-loop`: 8000ms (6000–10000ms allowed). 30fps, so 240 frames. H.264 (High, yuv420p, CRF 18, `-tune
+  grain`, faststart), no sound, the size of the post (odd sides get one row: 1200 × 628).
+- **Seamless by construction:** every animation lasts the period or an exact fraction of it, repeats forever and has
+  a negative delay (phases are fractions in [0, 1)). The recorder seeks the page clock to each frame (no screen
+  capture) and checks that the frame at t = period equals frame 0 (`seamless yes` in its output).
+- **Beats in one period:** reset 0–8% (what left comes back: a count starts, steps are empty) · act 8–40% (the lead
+  mark plays its signature at 8–12% of the period, steps pop in 60–90ms apart, a count runs for 30%) · hold 40–88%
+  (only the ambient motion) · release 88–100% (steps and the count fade back to the frame-0 state).
+- **What moves:** lights breathe (40px, scale 1.1, there and back over the period); cards drift (16px at most, no
+  rotation added); marks hover (18px at most) and replay their signature once (`.sv-sig`, rest → beat → rest, same parts
+  and easings as `<id>-motion.svg`); steps pop in with `--ap-spring` (a Sent pill, a tick, a skeleton line writing);
+  numbers count with `--ap-ease`; a pulse travels a connector.
+- **What never moves:** text (headline, lead, lockups, labels, the counter, the legal line), the wordmark, the
+  camera (perspective, plane angles), the grain, colours. No flashing, nothing faster than 120ms, nothing that bounces
+  after rest.
+- **Poster frame:** the PNG of the same name is the frame at `data-poster` (60% of the period by default): every
+  step in, the count at its value, the signature at rest. That PNG is also the still post.
+- Reduced motion (live preview): the page rests on the poster frame.
+
+**Don't.** A gradient on a mark, card, button or text; electric blue or orange in a light; glass blur; a shadow
+inside a card; text over a hot core or a tint; a mark tilted, recoloured, outlined or cropped past its detail; the
+six in a circle or orbiting; a card over text; a loop that cuts (a positive delay, a finite animation); a count that
+snaps back on screen; a post without its name in text, its "Fernway demo" label on a number or the legal line.
 
 ### 10.3 Display and OOH
 
@@ -533,4 +665,5 @@ fictional and never shown as a photographed place.
 | `--agent-*-shade` | Retired with the characters (arms and feet). Left in `tokens.css` until `shared/scenes` is rebuilt; do not use |
 | `--ap-grey-150` | Role changed: no longer "character features"; now the darkest ink inside a scheme |
 | `--ap-green-100` | Role narrowed: the tick inside a scheme |
+| Added (Social v3) | `--ap-loop`, `--ap-depth-perspective`, `--ap-depth-tilt`, `--ap-depth-back`, `--ap-depth-mid`, `--ap-depth-front`, `--ap-depth-shadow`, `--ap-depth-shadow-dark`, `--ap-glow-alpha`, `--ap-glow-alpha-light`, `--ap-glow-blur`, `--ap-grain`, `--ap-grain-light` (§10.2.1); no new colour |
 | Added | `--ap-night`, `--ap-night-2`, `--ap-night-3`; `--agent-*-dark`, `-dark-wash`, `-dark-ink` at `:root`; `--ap-data-1…3`, `--ap-data-other`, `--ap-data-seq-1…4`; `--ap-spring`, `--ap-beat`, `--ap-mark`; `--ap-mark-xs…xl`; `--ap-r-tile`; `--ap-grid-gap`; `--ap-legal` |

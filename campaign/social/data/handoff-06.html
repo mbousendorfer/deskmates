@@ -2,73 +2,205 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=1080, height=1350">
-<title>Every handoff stays on the card. · handoff-06</title>
-<!-- Built by scripts/build-social-product-data.mjs from brandbook/templates/social-carousel-slide.html. Copy: copy/social-product-data.md.
-     Edit the generator, not this file. ?play=1 plays the scheme once (used to record the animated posts). -->
+<meta name="viewport" content="width=device-width">
+<title>Every handoff stays on the card. · 6 of 6</title>
 <link rel="stylesheet" href="../../../shared/tokens.css">
 <link rel="stylesheet" href="../../../shared/components.css">
-<link rel="stylesheet" href="../../../brandbook/templates/templates.css">
+<link rel="stylesheet" href="../../../campaign/social/kit/social-kit.css">
+<script src="../../../campaign/social/kit/kit.js" defer></script>
+<!-- Built by scripts/build-social-product-data.mjs on the Social v3 kit (campaign/social/kit/README.md). Copy:
+     copy/social-product-data.md. Edit the generator, not this file. ?t=<ms> freezes a frame, ?poster the poster. -->
 <style>
-  :root { --w: 1080; --h: 1350; --st: 72px; --sr: 72px; --sb: 72px; --sl: 72px; --wm: 34px; --h1: 88px; --sub: 36px; --small: 26px; --legal: 18px; --num: 340px; --k: 1.55; }
-  .top { display: flex; justify-content: space-between; align-items: center; height: 40px; }
-  .copy { margin-top: 96px; display: grid; gap: 24px; max-width: 900px; }
-  .foot { margin-top: auto; padding-top: 32px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
-  .stage { margin-top: auto; display: grid; grid-template-columns: auto 1fr; gap: 28px 36px; align-items: start; }
-  .stage .week { grid-column: 1 / -1; }
-  .stage .row { display: flex; align-items: center; justify-content: space-between; }
-  [data-fam="education"] .t-h { font-size: 92px; margin-top: 88px; }
-  [data-fam="data"] .t-num { margin-top: 96px; }
-  [data-fam="data"] .t-sub { margin-top: 20px; font-size: 44px; font-weight: 600; max-width: 820px; }
-  .when { display: grid; gap: 8px; margin-top: 48px; }
+  .t-word { font-family: var(--ap-font); font-weight: 600; } /* a time slot that holds a word (Evening): mono is for timestamps only */
+  /* white cards on navy: the ADS electric blue for the one control, as on any light surface */
+  .ap-navy .sv-card:not(.sv-card--night) { --ap-blue: #178DFE; --ap-blue-ink: #0E72D6; --agent-claire: #5D6A82; --agent-claire-wash: #EAECEF; --agent-claire-ink: #344563; }
+  .ap-navy .sv-count { color: var(--ap-ink); } /* grey-10: the counter sits by the lights' lower edge */
+  /* the one orange decision: the label in --ap-night-2 (the navy orange label), 5.3:1; white on orange-100 is 2.9:1 */
+  .ap-navy .sv-card .sv-btn { color: var(--ap-night-2); }
+  .sv-h { max-width: 936px; margin-top: 80px; }
+  .sv-lead { margin-top: 26px; max-width: 880px; }
+  .sv-legal { margin-top: auto; max-width: 560px; }
+  .kick { display: flex; align-items: center; gap: 26px; margin-top: 64px; }
+  .kick .sv-time { font-size: 30px; color: var(--ap-ink); }
+  .kick + .sv-h { margin-top: 22px; }
+  .you-pill { display: inline-flex; align-items: center; height: 1.5em; padding: 0 .6em; border-radius: 999px; background: var(--ap-night-3); color: var(--ap-ink); font-weight: 700; }
+  .wn { font-size: var(--t-small); font-weight: 600; color: var(--ap-ink-2); }
+  .wn-name { margin-top: 64px; font-size: var(--t-label); font-weight: 700; }
+  .wn-name + .sv-h { margin-top: 14px; }
+  .note { font-size: var(--t-small); color: var(--ap-ink-2); }
 
-  /* Post additions (build-social-product-data.mjs): one inline scheme fills the stage, scaled to fit */
-  .stage.sv { flex: 1 1 0; min-height: 0; margin-top: 48px; padding: 0; display: grid; place-items: center; overflow: hidden; position: relative; grid-template-columns: minmax(0, 1fr); }
-  .stage.sv > svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
-  .copy { margin-top: 72px; }
-  .story .t-sub { margin-top: 0; font-size: var(--sub); font-weight: 400; max-width: none; }
-  .ap-navy .t-h, .ap-navy .t-sub { color: var(--ap-ink); }
-  .kick { display: flex; align-items: center; gap: 28px; }
-  .kick time { font-family: var(--ap-font-mono); font-size: var(--small); font-weight: 500; color: var(--ap-grey-80); font-variant-numeric: tabular-nums; }
-  .ap-navy .kick time { color: var(--ap-ink-2); }
-  .t-lock b { color: var(--ap-grey-100); }
-  .ap-navy .t-lock b { color: var(--ap-ink); }
-  .you { display: inline-flex; align-items: center; height: 1.6em; padding: 0 0.6em; border-radius: 999px; background: var(--ap-grey-10); color: var(--ap-grey-100); font-weight: 700; }
-  .ap-navy .you { background: var(--ap-night-3); color: var(--ap-ink); }
-  .t-lock span.you { color: var(--ap-grey-100); } .ap-navy .t-lock span.you { color: var(--ap-ink); }
+  .c-hd { display: flex; align-items: center; gap: 16px; padding-bottom: 16px; }
+  .c-hd .sv-title { font-size: 30px; }
+  .c-hd > .sv-pill, .c-hd > .end { margin-left: auto; }
+  .c-who { display: flex; align-items: center; gap: 16px; }
+  .c-who .sv-title { font-size: 28px; } .c-who .sv-meta { font-size: 21px; margin-top: 2px; }
+  .c-who > .sv-pill { margin-left: auto; }
+  .c-lines { display: grid; gap: 18px; margin-top: 24px; }
+  .c-lines .sv-sk, .c-line .sv-sk { height: 14px; flex: none; }
+  .c-line { display: flex; align-items: center; gap: 14px; }
+  .sv-rows .sv-row { min-height: 80px; gap: 20px; }
+  .sv-row .sv-net { width: 36px; height: 36px; }
+  .sv-row .sv-mk { width: 32px; height: 32px; }
+  .end { display: flex; align-items: center; justify-content: flex-end; gap: 12px; flex: none; margin-left: auto; }
+  .c-lock { width: 30px; height: 30px; color: var(--ap-grey-80); flex: none; }
+  .sv-pill { height: 40px; font-size: 21px; padding: 0 16px; }
+  .sv-tick { width: 36px; height: 36px; }
+  .sv-btn { height: 66px; padding: 0 28px; border-radius: 14px; font-size: 26px; }
+  .c-btns { display: flex; gap: 14px; align-items: center; }
+  .c-ghost { display: inline-flex; align-items: center; height: 66px; padding: 0 24px; border-radius: 14px; font-size: 26px; font-weight: 600; color: var(--ap-grey-100); white-space: nowrap; }
+  .c-ghost--stroked { box-shadow: inset 0 0 0 2px var(--ap-grey-20); }
+  .c-blue { display: inline-flex; align-items: center; gap: 12px; height: 58px; padding: 0 22px; border-radius: 12px; background: var(--ap-blue-ink); color: var(--ap-white); font-size: 24px; font-weight: 600; white-space: nowrap; } /* blue-150 fill: white label 4.8:1 */
+  .c-q { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: var(--ap-blue-ink); color: var(--ap-white); font-size: 30px; font-weight: 700; flex: none; }
+  .c-word { display: inline-block; height: 26px; width: 120px; border-radius: 6px; background: var(--wash); box-shadow: inset 0 -4px 0 var(--c); flex: none; }
+  .c-old { display: inline-block; height: 14px; width: 110px; border-radius: 9px; background: var(--ap-grey-20); position: relative; flex: none; }
+  .c-old::after { content: ""; position: absolute; left: -6px; right: -6px; top: 50%; height: 3px; margin-top: -1.5px; background: var(--ap-grey-80); border-radius: 2px; }
+  .c-arrow { width: 30px; height: 30px; color: var(--ap-grey-80); flex: none; }
+  .c-label { font-size: 24px; font-weight: 600; color: var(--ap-grey-80); white-space: nowrap; }
+  .c-num { font-size: 64px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .c-media { position: relative; height: 210px; margin-top: 22px; border-radius: 14px; background: var(--wash); }
+  .c-media .sv-net { position: absolute; left: 16px; top: 16px; width: 36px; height: 36px; }
 
-  .chain { display: grid; grid-template-columns: auto 1fr auto 1fr auto; align-items: center; width: 100%; padding: 0 64px; }
-  .chain .t-tile { width: 128px; height: 128px; }
-  .chain .ln { height: 3px; border-radius: 3px; margin: 0 -2px; position: relative; }
-  .chain .ln::after { content: ""; position: absolute; right: -4px; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: inherit; }
-  .chain .node { display: grid; justify-items: center; gap: 22px; }
-  .chain .node small { font-size: 24px; font-weight: 600; color: var(--ap-ink-2); }
-  .chain .me { display: grid; place-items: center; width: 128px; height: 128px; border-radius: 25%; background: var(--ap-night-3); position: relative; }
-  .chain .me .you { font-size: 26px; }
-  .chain .me .tick { position: absolute; right: -14px; top: -14px; width: 48px; height: 48px; --k: 1.6; box-shadow: 0 0 0 6px var(--ap-night-2); }
-  .chain .pill { height: 40px; padding: 0 16px; font-size: 22px; border-radius: 999px; background: var(--ap-night-3); color: var(--ap-ink); }
-  .steps { list-style: none; display: grid; gap: 0; width: 100%; padding: 8px 56px; }
-  .steps li { display: grid; grid-template-columns: 132px 52px 1fr; align-items: center; gap: 20px; padding: 26px 0; border-top: 1px solid var(--ap-line); font-size: 30px; }
-  .steps li:first-child { border-top: 0; }
-  .steps time { font-family: var(--ap-font-mono); font-size: 28px; font-weight: 500; color: var(--ap-ink-2); font-variant-numeric: tabular-nums; }
-  .steps img { width: 44px; height: 44px; }
-  .steps b { font-weight: 700; } .steps span { color: var(--ap-ink-2); }
-  .cta { display: grid; justify-items: start; gap: 40px; width: 100%; padding: 0 64px; }
-  .cta .url { font-size: 30px; font-weight: 600; }
-</style>
+  /* autonomy track: Suggest · Draft · Act, a blue knob (the one control) */
+  .c-steps { display: grid; grid-template-columns: repeat(3, 88px); justify-items: center; font-size: 20px; font-weight: 600; color: var(--ap-grey-80); margin-left: auto; }
+  .c-track { position: relative; width: 264px; height: 34px; flex: none; margin-left: auto; }
+  .c-track::before { content: ""; position: absolute; left: 44px; right: 44px; top: 50%; height: 6px; margin-top: -3px; border-radius: 3px; background: var(--ap-grey-10); }
+  .c-track > i { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--ap-grey-20); }
+  .c-track > i:nth-child(1) { left: 44px; } .c-track > i:nth-child(2) { left: 132px; } .c-track > i:nth-child(3) { left: 220px; }
+  .c-track > b { position: absolute; top: 50%; left: calc(44px + var(--pos) * 88px); width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: var(--ap-blue); box-shadow: 0 0 0 5px var(--ap-white); }
+  .c-track--locked .c-lock { position: absolute; left: 117px; top: 50%; margin-top: -15px; }
+  .c-track--locked::before { display: none; }
+
+  /* the weekly plan: 7 × 2 posts, two lift out to dashed slots */
+  .c-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; margin-top: 22px; }
+  .c-cell { position: relative; aspect-ratio: 1 / 1.12; }
+  .c-post { position: absolute; inset: 0; border-radius: 12px; background: var(--agent-atlas-wash); display: grid; align-content: space-between; padding: 12px; }
+  .c-post .sv-net { width: 30px; height: 30px; }
+  .c-post .sv-sk { height: 9px; background: var(--ap-white); }
+  .c-slot { position: absolute; inset: 0; border-radius: 12px; border: 3px dashed var(--ap-grey-20); }
+
+  /* a video frame and its timeline */
+  .c-video { position: relative; height: 230px; border-radius: 14px; background: var(--agent-juno-dark-wash); overflow: hidden; }
+  .c-video .sv-net { position: absolute; left: 18px; top: 18px; width: 38px; height: 38px; }
+  .c-video .play { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: var(--ap-white); }
+  .c-video .play::after { content: ""; position: absolute; left: 26px; top: 20px; border: 12px solid transparent; border-left: 18px solid var(--agent-juno-dark-wash); border-right: 0; }
+  .c-tl { position: relative; height: 22px; margin-top: 22px; border-radius: 11px; background: var(--ap-grey-10); }
+  .c-tl > i { position: absolute; top: 0; bottom: 0; border-radius: 11px; background: var(--agent-juno); }
+  .c-tl > b { position: absolute; top: -10px; bottom: -10px; left: 0; width: 4px; margin-left: -2px; border-radius: 2px; background: var(--ap-grey-100); }
+  .c-clip { width: 230px; height: 410px; padding: 12px; border-radius: 28px; display: grid; grid-template-rows: 1fr auto; gap: 14px; }
+  .c-clip .vid { position: relative; border-radius: 18px; background: var(--agent-juno-dark-wash); overflow: hidden; }
+  .c-clip .vid .sv-net { position: absolute; left: 14px; top: 14px; width: 36px; height: 36px; }
+  .c-clip .cc { position: absolute; left: 18px; right: 18px; bottom: 20px; display: grid; justify-items: center; gap: 9px; }
+  .c-clip .cc i { display: block; height: 12px; border-radius: 8px; background: var(--ap-white); }
+  .c-clip .bar { height: 10px; margin: 0 6px 6px; border-radius: 9px; background: var(--ap-grey-10); position: relative; overflow: hidden; }
+  .c-clip .bar i { position: absolute; inset: 0; border-radius: 9px; background: var(--agent-juno); }
+  .c-clip .sv-pill { position: absolute; right: 12px; top: 14px; }
+
+  /* keycaps (Averta: mono is for timestamps only) */
+  .c-key { display: grid; place-items: center; width: 108px; height: 108px; padding: 0; border-radius: 24px; font-size: 46px; font-weight: 700; color: var(--ap-grey-100); }
+  .c-key::after { content: ""; position: absolute; inset: auto 0 0; height: 8px; border-radius: 0 0 24px 24px; background: var(--ap-grey-20); }
+
+  /* a 10 × 5 grid of approvals */
+  .c-cells { display: grid; grid-template-columns: repeat(10, 1fr); gap: 10px; margin-top: 22px; }
+  .c-cells > i { aspect-ratio: 1; border-radius: 8px; background: var(--c); }
+  .c-cells > i.e { background: transparent; box-shadow: inset 0 0 0 2.5px var(--ap-grey-20); }
+  .c-switch { display: flex; align-items: center; gap: 16px; font-size: 22px; font-weight: 600; color: var(--ap-grey-80); }
+  .c-switch .t { position: relative; width: 96px; height: 50px; border-radius: 25px; background: var(--ap-grey-20); }
+  .c-switch .t b { position: absolute; left: 5px; top: 5px; width: 40px; height: 40px; border-radius: 50%; background: var(--ap-white); }
+  .c-switch .t .on { position: absolute; inset: 0; border-radius: 25px; background: var(--ap-blue); }
+
+  /* charts */
+  .c-chart { display: block; width: 100%; height: auto; overflow: visible; }
+  .c-bars { display: grid; gap: 22px; margin-top: 26px; }
+  .c-bar { display: grid; grid-template-columns: 40px 1fr; align-items: center; gap: 18px; }
+  .c-bar .sv-net { width: 36px; height: 36px; }
+  .c-bar .tr { position: relative; height: 22px; border-radius: 11px; background: var(--ap-grey-10); }
+  .c-bar .tr > i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 11px; background: var(--c); }
+  .c-bar .tr > b { position: absolute; top: -9px; bottom: -9px; width: 3px; border-radius: 2px; background: var(--ap-grey-100); }
+
+  /* explain */
+  .c-whycard .c-hd { gap: 18px; }
+  .c-why { display: grid; gap: 26px; margin-top: 12px; }
+  .c-why .ln { display: grid; grid-template-columns: 190px 1fr; align-items: center; gap: 18px; font-size: 25px; font-weight: 600; color: var(--ap-grey-80); }
+  .c-why .ln b { color: var(--ap-grey-100); font-weight: 600; white-space: nowrap; }
+  .c-why .ln .sv-sk { height: 14px; }
+  .c-why .conf { position: relative; height: 16px; border-radius: 9px; background: var(--ap-grey-10); overflow: hidden; }
+  .c-why .conf i { position: absolute; inset: 0 14% 0 0; border-radius: 9px; background: var(--c); }
+
+  /* connectors on a plane */
+  .wire { position: absolute; left: 0; top: 0; overflow: visible; }
+
+  /* Loop moves the kit lacks: each lasts one period, repeats forever, negative delay (phases in [0, 1)) */
+  @media (prefers-reduced-motion: no-preference) {
+    .sv-loop .a-knob { animation: pd-knob var(--ap-loop) linear infinite; animation-delay: calc((var(--on, .2) - 1) * var(--ap-loop)); }
+    .sv-loop .a-press { animation: pd-press var(--ap-loop) linear infinite; animation-delay: calc((var(--on, .3) - 1) * var(--ap-loop)); }
+    .sv-loop .a-lift { animation: pd-lift var(--ap-loop) linear infinite; animation-delay: calc((var(--on, .1) - 1) * var(--ap-loop)); }
+    .sv-loop .a-reveal { animation: pd-reveal var(--ap-loop) linear infinite; animation-delay: calc((var(--on, .12) - 1) * var(--ap-loop)); }
+    .sv-loop .a-grow { transform-origin: left center; animation: pd-grow var(--ap-loop) linear infinite; animation-delay: calc((var(--on, .12) - 1) * var(--ap-loop)); }
+    .sv-loop .a-growy { transform-origin: center bottom; animation: pd-growy var(--ap-loop) linear infinite; animation-delay: calc((var(--on, .12) - 1) * var(--ap-loop)); }
+    .sv-loop .a-scan { animation: pd-scan var(--ap-loop) linear infinite; animation-delay: calc((var(--ph, 0) - 1) * var(--ap-loop)); }
+    .sv-loop .a-switch { animation: pd-switch var(--ap-loop) linear infinite; animation-delay: calc((var(--on, .3) - 1) * var(--ap-loop)); }
+    .sv-loop .a-switchbg { animation: pd-switchbg var(--ap-loop) linear infinite; animation-delay: calc((var(--on, .3) - 1) * var(--ap-loop)); }
+    .sv-loop .a-key { animation: pd-key var(--ap-loop) linear infinite; animation-delay: calc((var(--on, .2) - 1) * var(--ap-loop)); }
+    .sv-loop .a-ping { transform-box: fill-box; transform-origin: center; animation: pd-ping calc(var(--ap-loop) / 2) linear infinite; animation-delay: calc((var(--ph, 0) - 1) * var(--ap-loop)); }
+  }
+  /* a knob steps one stop right (Draft → Act) at --on, back 66% later */
+  @keyframes pd-knob { 0% { translate: 0 0; animation-timing-function: var(--ap-spring); } 5%, 66% { translate: 88px 0; animation-timing-function: var(--ap-ease); } 72%, 100% { translate: 0 0; } }
+  /* the orange press: scale .96, 120ms */
+  @keyframes pd-press { 0% { scale: 1; } 1.5% { scale: .96; } 3%, 100% { scale: 1; } }
+  /* in with the steps at --on, lifted out .2 later, back at the wrap */
+  @keyframes pd-lift { 0% { opacity: 0; scale: .6; animation-timing-function: var(--ap-spring); } 4% { opacity: 1; scale: 1; } 20% { opacity: 1; translate: 0 0; animation-timing-function: var(--ap-ease); } 26%, 100% { opacity: 0; translate: 0 -40px; } }
+  @keyframes pd-reveal { 0% { clip-path: inset(-20% 100% -20% -2%); animation-timing-function: var(--ap-ease); } 14% { clip-path: inset(-20% -2% -20% -2%); } 68% { opacity: 1; clip-path: inset(-20% -2% -20% -2%); animation-timing-function: var(--ap-ease); } 72%, 100% { opacity: 0; clip-path: inset(-20% -2% -20% -2%); } }
+  @keyframes pd-grow { 0% { scale: 0 1; animation-timing-function: var(--ap-ease); } 10% { scale: 1 1; } 68% { scale: 1 1; opacity: 1; animation-timing-function: var(--ap-ease); } 72%, 100% { scale: 1 1; opacity: 0; } }
+  @keyframes pd-growy { 0% { scale: 1 0; animation-timing-function: var(--ap-ease); } 10% { scale: 1 1; } 68% { scale: 1 1; opacity: 1; animation-timing-function: var(--ap-ease); } 72%, 100% { scale: 1 1; opacity: 0; } }
+  @keyframes pd-scan { from { left: 0%; } to { left: 100%; } }
+  @keyframes pd-switch { 0% { translate: 0 0; animation-timing-function: var(--ap-spring); } 5%, 66% { translate: 46px 0; animation-timing-function: var(--ap-ease); } 72%, 100% { translate: 0 0; } }
+  @keyframes pd-switchbg { 0% { opacity: 0; } 5%, 66% { opacity: 1; } 72%, 100% { opacity: 0; } }
+  @keyframes pd-key { 0% { translate: 0 0; } 1.5% { translate: 0 10px; } 3.5%, 100% { translate: 0 0; } }
+  @keyframes pd-ping { 0% { scale: .4; opacity: .9; } 40%, 100% { scale: 2.6; opacity: 0; } }
+
+  .team { left: 60px; top: 700px; width: 1000px; --rx: 16deg; --ry: -14deg; --rz: -2deg; }
+  .dm { left: 150px; top: 960px; width: 820px; --rx: 12deg; --ry: -14deg; --rz: 2deg; }
+  .c-demo { display: inline-block; padding: 26px 30px; }
+  .c-url { font-size: 28px; font-weight: 600; color: var(--ap-grey-100); white-space: nowrap; }</style>
 </head>
-<body data-family="data" data-agent="nova" data-ground="navy">
-<div class="safe">
-  <div class="top"><span class="t-wm"><span class="a">agora</span><span class="p">pulse</span><span class="v2">v2</span></span></div>
-  <section class="fam story" data-fam="data">
-    <div class="copy"><h1 class="t-h">Every handoff stays on the card.</h1><p class="t-sub">Try it in the Fernway demo.</p></div>
-    <div class="stage sv"><div class="cta"><img src="../../../shared/marks/team-on-dark.svg" alt="Nova, Atlas, Iris, Echo, Sage and Juno" style="width:560px;height:auto"><span class="t-btn" style="--k:1.55">Try the demo</span><span class="url">mbousendorfer.github.io/protopulse</span></div></div>
-  </section>
-  <p class="t-legal" style="margin-top:28px;max-width:700px">Agorapulse v2 is a 2028 product concept. Fernway is a fictional demo brand.</p>
-</div>
-<span class="t-count" style="right:72px;bottom:72px">6 of 6</span>
-<span class="unsafe" style="right:0;bottom:0;width:220px;height:96px"></span>
-<script src="../../../brandbook/templates/templates.js"></script>
-<script>if (/[?&]play\b/.test(location.search)) setTimeout(() => document.querySelectorAll('svg.ap-scheme').forEach(s => s.classList.add('is-playing')), 600)</script>
+<body class="sv ap-navy" data-format="portrait" data-poster="0.6">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="sv-net-instagram" viewBox="0 0 256 256"><g> <path d="M127.999746,23.06353 C162.177385,23.06353 166.225393,23.1936027 179.722476,23.8094161 C192.20235,24.3789926 198.979853,26.4642218 203.490736,28.2166477 C209.464938,30.5386501 213.729395,33.3128586 218.208268,37.7917319 C222.687141,42.2706052 225.46135,46.5350617 227.782844,52.5092638 C229.535778,57.0201472 231.621007,63.7976504 232.190584,76.277016 C232.806397,89.7746075 232.93647,93.8226147 232.93647,128.000254 C232.93647,162.177893 232.806397,166.225901 232.190584,179.722984 C231.621007,192.202858 229.535778,198.980361 227.782844,203.491244 C225.46135,209.465446 222.687141,213.729903 218.208268,218.208776 C213.729395,222.687649 209.464938,225.461858 203.490736,227.783352 C198.979853,229.536286 192.20235,231.621516 179.722476,232.191092 C166.227425,232.806905 162.179418,232.936978 127.999746,232.936978 C93.8200742,232.936978 89.772067,232.806905 76.277016,232.191092 C63.7971424,231.621516 57.0196391,229.536286 52.5092638,227.783352 C46.5345536,225.461858 42.2700971,222.687649 37.7912238,218.208776 C33.3123505,213.729903 30.538142,209.465446 28.2166477,203.491244 C26.4637138,198.980361 24.3784845,192.202858 23.808908,179.723492 C23.1930946,166.225901 23.0630219,162.177893 23.0630219,128.000254 C23.0630219,93.8226147 23.1930946,89.7746075 23.808908,76.2775241 C24.3784845,63.7976504 26.4637138,57.0201472 28.2166477,52.5092638 C30.538142,46.5350617 33.3123505,42.2706052 37.7912238,37.7917319 C42.2700971,33.3128586 46.5345536,30.5386501 52.5092638,28.2166477 C57.0196391,26.4642218 63.7971424,24.3789926 76.2765079,23.8094161 C89.7740994,23.1936027 93.8221066,23.06353 127.999746,23.06353 M127.999746,0 C93.2367791,0 88.8783247,0.147348072 75.2257637,0.770274749 C61.601148,1.39218523 52.2968794,3.55566141 44.1546281,6.72008828 C35.7374966,9.99121548 28.5992446,14.3679613 21.4833489,21.483857 C14.3674532,28.5997527 9.99070739,35.7380046 6.71958019,44.1551362 C3.55515331,52.2973875 1.39167714,61.6016561 0.769766653,75.2262718 C0.146839975,88.8783247 0,93.2372872 0,128.000254 C0,162.763221 0.146839975,167.122183 0.769766653,180.774236 C1.39167714,194.398852 3.55515331,203.703121 6.71958019,211.845372 C9.99070739,220.261995 14.3674532,227.400755 21.4833489,234.516651 C28.5992446,241.632547 35.7374966,246.009293 44.1546281,249.28042 C52.2968794,252.444847 61.601148,254.608323 75.2257637,255.230233 C88.8783247,255.85316 93.2367791,256 127.999746,256 C162.762713,256 167.121675,255.85316 180.773728,255.230233 C194.398344,254.608323 203.702613,252.444847 211.844864,249.28042 C220.261995,246.009293 227.400247,241.632547 234.516143,234.516651 C241.632039,227.400755 246.008785,220.262503 249.279912,211.845372 C252.444339,203.703121 254.607815,194.398852 255.229725,180.774236 C255.852652,167.122183 256,162.763221 256,128.000254 C256,93.2372872 255.852652,88.8783247 255.229725,75.2262718 C254.607815,61.6016561 252.444339,52.2973875 249.279912,44.1551362 C246.008785,35.7380046 241.632039,28.5997527 234.516143,21.483857 C227.400247,14.3679613 220.261995,9.99121548 211.844864,6.72008828 C203.702613,3.55566141 194.398344,1.39218523 180.773728,0.770274749 C167.121675,0.147348072 162.762713,0 127.999746,0 Z M127.999746,62.2703115 C91.698262,62.2703115 62.2698034,91.69877 62.2698034,128.000254 C62.2698034,164.301738 91.698262,193.730197 127.999746,193.730197 C164.30123,193.730197 193.729689,164.301738 193.729689,128.000254 C193.729689,91.69877 164.30123,62.2703115 127.999746,62.2703115 Z M127.999746,170.667175 C104.435741,170.667175 85.3328252,151.564259 85.3328252,128.000254 C85.3328252,104.436249 104.435741,85.3333333 127.999746,85.3333333 C151.563751,85.3333333 170.666667,104.436249 170.666667,128.000254 C170.666667,151.564259 151.563751,170.667175 127.999746,170.667175 Z M211.686338,59.6734287 C211.686338,68.1566129 204.809755,75.0337031 196.326571,75.0337031 C187.843387,75.0337031 180.966297,68.1566129 180.966297,59.6734287 C180.966297,51.1902445 187.843387,44.3136624 196.326571,44.3136624 C204.809755,44.3136624 211.686338,51.1902445 211.686338,59.6734287 Z" style="fill:var(--ink)"></path> </g></symbol><symbol id="sv-net-tiktok" viewBox="0 0 256 290"><g> <path d="M189.720224,104.421475 C208.398189,117.766281 231.279538,125.618095 255.992548,125.618095 L255.992548,78.0872726 C251.315611,78.0882654 246.650588,77.6008156 242.074913,76.6318726 L242.074913,114.045382 C217.363889,114.045382 194.485518,106.193568 175.80259,92.8497541 L175.80259,189.846306 C175.80259,238.368905 136.447224,277.701437 87.902784,277.701437 C69.7897057,277.701437 52.9543216,272.228299 38.9691786,262.841664 C54.9309256,279.153859 77.1908018,289.273158 101.81744,289.273158 C150.364858,289.273158 189.72221,249.940626 189.72221,201.416041 L189.72221,104.421475 L189.720224,104.421475 Z M206.889179,56.4687254 C197.343701,46.0456391 191.076347,32.5757434 189.720224,17.6842019 L189.720224,11.5707278 L176.531282,11.5707278 C179.851103,30.497877 191.174632,46.6681056 206.889179,56.4687254 L206.889179,56.4687254 Z M69.6735517,225.606854 C64.3403943,218.617757 61.4583846,210.068027 61.4712906,201.277053 C61.4712906,179.084685 79.472186,161.090739 101.680438,161.090739 C105.819294,161.089747 109.933331,161.723134 113.877603,162.974023 L113.877603,114.380938 C109.268175,113.749536 104.616057,113.481488 99.9659254,113.579773 L99.9659254,151.402303 C96.0186741,150.151413 91.9026521,149.516041 87.7628035,149.520012 C65.5545513,149.520012 47.5546487,167.511972 47.5546487,189.707318 C47.5546487,205.401018 56.552118,218.98806 69.6735517,225.606854 Z" fill="#FF004F"></path> <path d="M175.80259,92.8487613 C194.485518,106.192575 217.363889,114.044389 242.074913,114.044389 L242.074913,76.6308799 C228.281375,73.6942679 216.070311,66.4897401 206.889179,56.4687254 C191.173639,46.6671128 179.851103,30.4968842 176.531282,11.5707278 L141.8876,11.5707278 L141.8876,201.414056 C141.809172,223.545865 123.839052,241.466346 101.678453,241.466346 C88.6195635,241.466346 77.0180599,235.24466 69.6705734,225.606854 C56.5501325,218.98806 47.5526631,205.400025 47.5526631,189.708311 C47.5526631,167.51495 65.5525657,149.521004 87.760818,149.521004 C92.0158278,149.521004 96.1169583,150.183182 99.9639399,151.403295 L99.9639399,113.580765 C52.272289,114.565593 13.9166419,153.513923 13.9166419,201.415048 C13.9166419,225.326893 23.4680767,247.004014 38.9701714,262.842657 C52.9553144,272.228299 69.7906985,277.70243 87.9037768,277.70243 C136.449209,277.70243 175.803582,238.367912 175.803582,189.846306 L175.803582,92.8487613 L175.80259,92.8487613 Z" style="fill:var(--ink)"></path> <path d="M242.074913,76.6308799 L242.074913,66.5145593 C229.636505,66.5334219 217.442318,63.0517795 206.889179,56.4677326 C216.231139,66.6902795 228.532545,73.7389425 242.074913,76.6308799 Z M176.531282,11.5707278 C176.214589,9.76190185 175.971361,7.9411627 175.80259,6.11347418 L175.80259,0 L127.968973,0 L127.968973,189.845313 C127.89253,211.974144 109.923403,229.894625 87.760818,229.894625 C81.2542071,229.894625 75.1109499,228.350869 69.6705734,225.607847 C77.0180599,235.24466 88.6195635,241.465353 101.678453,241.465353 C123.837066,241.465353 141.810164,223.546857 141.8876,201.415048 L141.8876,11.5707278 L176.531282,11.5707278 Z M99.9659254,113.580765 L99.9659254,102.811203 C95.9690357,102.265179 91.9393845,101.991175 87.9047695,101.99315 C39.3553659,101.99315 0,141.326686 0,189.845313 C0,220.263769 15.4673478,247.071522 38.9711641,262.840672 C23.4690694,247.003021 13.9176347,225.324907 13.9176347,201.414056 C13.9176347,153.513923 52.272289,114.565593 99.9659254,113.580765 Z" fill="#00F2EA"></path> </g></symbol><symbol id="sv-net-linkedin" viewBox="0 0 256 256"><g> <path d="M218.123122,218.127392 L180.191928,218.127392 L180.191928,158.724263 C180.191928,144.559023 179.939053,126.323993 160.463756,126.323993 C140.707926,126.323993 137.685284,141.757585 137.685284,157.692986 L137.685284,218.123441 L99.7540894,218.123441 L99.7540894,95.9665207 L136.168036,95.9665207 L136.168036,112.660562 L136.677736,112.660562 C144.102746,99.9650027 157.908637,92.3824528 172.605689,92.9280076 C211.050535,92.9280076 218.138927,118.216023 218.138927,151.114151 L218.123122,218.127392 Z M56.9550587,79.2685282 C44.7981969,79.2707099 34.9413443,69.4171797 34.9391618,57.260052 C34.93698,45.1029244 44.7902948,35.2458562 56.9471566,35.2436736 C69.1040185,35.2414916 78.9608713,45.0950217 78.963054,57.2521493 C78.9641017,63.090208 76.6459976,68.6895714 72.5186979,72.8184433 C68.3913982,76.9473153 62.7929898,79.26748 56.9550587,79.2685282 M75.9206558,218.127392 L37.94995,218.127392 L37.94995,95.9665207 L75.9206558,95.9665207 L75.9206558,218.127392 Z M237.033403,0.0182577091 L18.8895249,0.0182577091 C8.57959469,-0.0980923971 0.124827038,8.16056231 -0.001,18.4706066 L-0.001,237.524091 C0.120519052,247.839103 8.57460631,256.105934 18.8895249,255.9977 L237.033403,255.9977 C247.368728,256.125818 255.855922,247.859464 255.999,237.524091 L255.999,18.4548016 C255.851624,8.12438979 247.363742,-0.133792868 237.033403,0.000790807055" fill="#0A66C2"></path> </g></symbol><symbol id="sv-net-facebook" viewBox="0 0 256 256"><g> <path d="M256,128 C256,57.3075 198.6925,0 128,0 C57.3075,0 0,57.3075 0,128 C0,191.8885 46.80775,244.8425 108,254.445 L108,165 L75.5,165 L75.5,128 L108,128 L108,99.8 C108,67.72 127.1095,50 156.3475,50 C170.35175,50 185,52.5 185,52.5 L185,84 L168.8595,84 C152.95875,84 148,93.86675 148,103.98925 L148,128 L183.5,128 L177.825,165 L148,165 L148,254.445 C209.19225,244.8425 256,191.8885 256,128" fill="#1877F2"></path> <path d="M177.825,165 L183.5,128 L148,128 L148,103.98925 C148,93.86675 152.95875,84 168.8595,84 L185,84 L185,52.5 C185,52.5 170.35175,50 156.3475,50 C127.1095,50 108,67.72 108,99.8 L108,128 L75.5,128 L75.5,165 L108,165 L108,254.445 C114.51675,255.4675 121.196,256 128,256 C134.804,256 141.48325,255.4675 148,254.445 L148,165 L177.825,165" fill="#FFFFFF"></path> </g></symbol><symbol id="sv-net-youtube" viewBox="0 0 256 180"><g> <path d="M250.346231,28.0746923 C247.358133,17.0320558 238.732098,8.40602109 227.689461,5.41792308 C207.823743,0 127.868333,0 127.868333,0 C127.868333,0 47.9129229,0.164179487 28.0472049,5.58210256 C17.0045684,8.57020058 8.37853373,17.1962353 5.39043571,28.2388718 C-0.618533519,63.5374615 -2.94988224,117.322662 5.5546152,151.209308 C8.54271322,162.251944 17.1687479,170.877979 28.2113844,173.866077 C48.0771024,179.284 128.032513,179.284 128.032513,179.284 C128.032513,179.284 207.987923,179.284 227.853641,173.866077 C238.896277,170.877979 247.522312,162.251944 250.51041,151.209308 C256.847738,115.861464 258.801474,62.1091 250.346231,28.0746923 Z" fill="#FF0000"></path> <polygon fill="#FFFFFF" points="102.420513 128.06 168.749025 89.642 102.420513 51.224"></polygon> </g></symbol><symbol id="sv-net-x" viewBox="0 0 24 24"><g style="fill:var(--ink)"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></g></symbol><symbol id="sv-net-google" viewBox="0 0 256 262"><g> <path d="M255.878,133.451 C255.878,122.717 255.007,114.884 253.122,106.761 L130.55,106.761 L130.55,155.209 L202.497,155.209 C201.047,167.249 193.214,185.381 175.807,197.565 L175.563,199.187 L214.318,229.21 L217.003,229.478 C241.662,206.704 255.878,173.196 255.878,133.451" fill="#4285F4"></path> <path d="M130.55,261.1 C165.798,261.1 195.389,249.495 217.003,229.478 L175.807,197.565 C164.783,205.253 149.987,210.62 130.55,210.62 C96.027,210.62 66.726,187.847 56.281,156.37 L54.75,156.5 L14.452,187.687 L13.925,189.152 C35.393,231.798 79.49,261.1 130.55,261.1" fill="#34A853"></path> <path d="M56.281,156.37 C53.525,148.247 51.93,139.543 51.93,130.55 C51.93,121.556 53.525,112.853 56.136,104.73 L56.063,103 L15.26,71.312 L13.925,71.947 C5.077,89.644 0,109.517 0,130.55 C0,151.583 5.077,171.455 13.925,189.152 L56.281,156.37" fill="#FBBC05"></path> <path d="M130.55,50.479 C155.064,50.479 171.6,61.068 181.029,69.917 L217.873,33.943 C195.245,12.91 165.798,0 130.55,0 C79.49,0 35.393,29.301 13.925,71.947 L56.136,104.73 C66.726,73.253 96.027,50.479 130.55,50.479" fill="#EB4335"></path> </g></symbol><symbol id="sv-net-trustpilot" viewBox="0 0 24 24"><g fill="#00B67A"><path d="M17.227 16.67l2.19 6.742-7.413-5.388 5.223-1.354zM24 9.31h-9.165L12.005.589l-2.84 8.723L0 9.3l7.422 5.397-2.84 8.714 7.422-5.388 4.583-3.326L24 9.311z"/></g></symbol></defs></svg>
+<div class="sv-ground" aria-hidden="true"><div class="sv-aurora" style="--x:50%;--y:66%;--s:1900px;--r:12deg;--b:70px"><i class="is-nova" style="--ph:0"></i><i class="is-atlas" style="--ph:0.167"></i><i class="is-iris" style="--ph:0.333"></i><i class="is-echo" style="--ph:0.5"></i><i class="is-sage" style="--ph:0.667"></i><i class="is-juno" style="--ph:0.833"></i></div><i class="sv-glow sv-glow--steel" style="--x:6%;--y:2%;--s:1100px;--a:.42;--ph:.5"></i><div class="sv-vignette"></div></div>
+<div class="sv-stage" aria-hidden="true"><div class="sv-plane team"><div class="sv-z" style="--z:40px"><div class="sv-team" style="--size:120px;--gap:46px"><div class="sv-sig sv-hover is-nova" style="--sig:0.06;--ph:0;--hy:-10px"><i class="sv-mark__glow"></i><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="mark-motion m-nova"><style>@media (prefers-reduced-motion:no-preference){.m-nova .b{transform-origin:6px 20px}.m-nova .d{transform-box:fill-box;transform-origin:center}
+.m-nova.is-playing .b{animation:m-nova-pop 480ms cubic-bezier(.34,1.56,.64,1) 0ms both}
+.m-nova.is-playing .d0{animation:m-nova-dot 520ms cubic-bezier(.23,1,.32,1) 380ms both}
+.m-nova.is-playing .d1{animation:m-nova-dot 520ms cubic-bezier(.23,1,.32,1) 470ms both}
+.m-nova.is-playing .d2{animation:m-nova-dot 520ms cubic-bezier(.23,1,.32,1) 560ms both}
+@keyframes m-nova-pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+@keyframes m-nova-dot{0%{transform:scale(0)}55%{transform:translateY(-1.25px) scale(1)}100%{transform:none}}}</style><defs><mask id="m-nova-cut"><path d="M8 4H16A5 5 0 0 1 21 9V12A5 5 0 0 1 16 17H11.2L7.3 20.4C6.65 20.95 5.7 20.5 5.75 19.65L5.95 16.4A5 5 0 0 1 3 12V9A5 5 0 0 1 8 4Z" fill="#fff"/><circle class="d d0" cx="8" cy="10.5" r="1.5" fill="#000"/><circle class="d d1" cx="12" cy="10.5" r="1.5" fill="#000"/><circle class="d d2" cx="16" cy="10.5" r="1.5" fill="#000"/></mask></defs>
+<g class="b"><rect width="24" height="24" fill="#D24288" mask="url(#m-nova-cut)"/></g></svg></div><div class="sv-sig sv-hover is-atlas" style="--sig:0.095;--ph:0.167;--hy:-10px"><i class="sv-mark__glow"></i><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="mark-motion m-atlas"><style>@media (prefers-reduced-motion:no-preference){.m-atlas .p{transform-box:fill-box;transform-origin:center}
+.m-atlas.is-playing .t{animation:m-atlas-draw 560ms cubic-bezier(.23,1,.32,1) 0ms both}
+.m-atlas.is-playing .p{animation:m-atlas-fly 760ms cubic-bezier(.23,1,.32,1) 220ms both}
+@keyframes m-atlas-draw{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+@keyframes m-atlas-fly{from{transform:translate(-7px,7px) scale(.6) rotate(-14deg);opacity:0}60%{transform:translate(1px,-1px);opacity:1}to{transform:none;opacity:1}}}</style><path class="t" d="M3.5 20.5C4.25 17 6.5 14.75 9.75 14.25" stroke="#E07C49" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path class="p" d="M20 3.05C20.8 2.8 21.25 3.25 20.95 4.05L16.1 17.25C15.85 17.95 14.9 18 14.6 17.3L12.1 11.9 6.75 9.45C6.05 9.15 6.1 8.2 6.85 7.95Z" fill="#E07C49"/></svg></div><div class="sv-sig sv-hover is-iris" style="--sig:0.13;--ph:0.333;--hy:-10px"><i class="sv-mark__glow"></i><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="mark-motion m-iris"><style>@media (prefers-reduced-motion:no-preference){.m-iris .l,.m-iris .g{transform-origin:12px 12px}
+.m-iris.is-playing .l{animation:m-iris-focus 560ms cubic-bezier(.34,1.56,.64,1) 0ms both}
+.m-iris.is-playing .g{animation:m-iris-sweep 820ms cubic-bezier(.23,1,.32,1) 200ms both}
+@keyframes m-iris-focus{from{transform:scale(.72);opacity:0}to{transform:none;opacity:1}}
+@keyframes m-iris-sweep{from{transform:rotate(-110deg)}to{transform:none}}}</style><defs><mask id="m-iris-cut"><path d="M2.5 12a9.5 9.5 0 1 1 19 0a9.5 9.5 0 1 1 -19 0Z" fill="#fff"/><g class="g"><path d="M4.91 10.49L4.91 10.49A1 1 0 0 0 6.86 10.91A5.25 5.25 0 0 1 11.63 6.76A1 1 0 0 0 11.49 4.77A7.25 7.25 0 0 0 4.91 10.49Z" fill="#000"/></g></mask></defs>
+<g class="l"><rect width="24" height="24" fill="#9875D2" mask="url(#m-iris-cut)"/></g></svg></div><div class="sv-sig sv-hover is-echo" style="--sig:0.165;--ph:0.5;--hy:-10px"><i class="sv-mark__glow"></i><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="mark-motion m-echo"><style>@media (prefers-reduced-motion:no-preference){.m-echo path{transform-origin:12px 12px}
+.m-echo.is-playing .o{animation:m-echo-pop 360ms cubic-bezier(.34,1.56,.64,1) 0ms both}
+.m-echo.is-playing .r1{animation:m-echo-wave 560ms cubic-bezier(.23,1,.32,1) 160ms both}
+.m-echo.is-playing .r2{animation:m-echo-wave 600ms cubic-bezier(.23,1,.32,1) 320ms both}
+@keyframes m-echo-pop{from{transform:scale(0)}to{transform:none}}
+@keyframes m-echo-wave{from{transform:scale(.45);opacity:0}to{transform:none;opacity:1}}}</style><path class="o" d="M9.5 12a2.5 2.5 0 1 1 5 0a2.5 2.5 0 1 1 -5 0Z" fill="#2EB4C2"/><path class="r1" d="M5.5 12a6.5 6.5 0 1 1 13 0a6.5 6.5 0 1 1 -13 0ZM7.5 12a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0Z" fill="#2EB4C2"/><path class="r2" d="M1.5 12a10.5 10.5 0 1 1 21 0a10.5 10.5 0 1 1 -21 0ZM3.5 12a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0 -17 0Z" fill="#2EB4C2"/></svg></div><div class="sv-sig sv-hover is-sage" style="--sig:0.2;--ph:0.667;--hy:-10px"><i class="sv-mark__glow"></i><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="mark-motion m-sage"><style>@media (prefers-reduced-motion:no-preference){.m-sage .f{transform-origin:7px 17px}
+.m-sage.is-playing .s{animation:m-sage-draw 300ms cubic-bezier(.23,1,.32,1) 0ms both}
+.m-sage.is-playing .f{animation:m-sage-grow 640ms cubic-bezier(.34,1.56,.64,1) 160ms both}
+.m-sage.is-playing .v{animation:m-sage-draw 380ms cubic-bezier(.23,1,.32,1) 640ms both}
+@keyframes m-sage-draw{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+@keyframes m-sage-grow{from{transform:scale(0) rotate(-20deg)}to{transform:none}}}</style><path class="s" d="M3.5 20.5L8 16" stroke="#59C16E" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>
+<defs><mask id="m-sage-cut"><path d="M7 17C7 9.5 11.5 4 20.5 3.5C20 12.5 14.5 17 7 17Z" fill="#fff"/><path class="v" d="M10 14L15.5 8.5" stroke="#000" stroke-width="2" stroke-linecap="round" pathLength="1"/></mask></defs>
+<g class="f"><rect width="24" height="24" fill="#59C16E" mask="url(#m-sage-cut)"/></g></svg></div><div class="sv-sig sv-hover is-juno" style="--sig:0.235;--ph:0.833;--hy:-10px"><i class="sv-mark__glow"></i><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="mark-motion m-juno"><style>@media (prefers-reduced-motion:no-preference){.m-juno .p{transform-box:fill-box;transform-origin:center}
+.m-juno.is-playing .c{animation:m-juno-frame 520ms cubic-bezier(.23,1,.32,1) 0ms both}
+.m-juno.is-playing .p{animation:m-juno-pop 440ms cubic-bezier(.34,1.56,.64,1) 360ms both}
+@keyframes m-juno-frame{from{transform:translate(var(--x),var(--y));opacity:0}to{transform:none;opacity:1}}
+@keyframes m-juno-pop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}}</style><path class="c c0" d="M3 8V5.5A2.5 2.5 0 0 1 5.5 3H8" stroke="#2EB28A" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="--x:-3px;--y:-3px"/><path class="c c1" d="M16 3H18.5A2.5 2.5 0 0 1 21 5.5V8" stroke="#2EB28A" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="--x:3px;--y:-3px"/><path class="c c2" d="M21 16V18.5A2.5 2.5 0 0 1 18.5 21H16" stroke="#2EB28A" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="--x:3px;--y:3px"/><path class="c c3" d="M8 21H5.5A2.5 2.5 0 0 1 3 18.5V16" stroke="#2EB28A" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="--x:-3px;--y:3px"/><path class="p" d="M9.5 8.6C9.5 7.85 10.3 7.4 10.95 7.8L16.6 11.2C17.2 11.57 17.2 12.43 16.6 12.8L10.95 16.2C10.3 16.6 9.5 16.15 9.5 15.4Z" fill="#2EB28A"/></svg></div></div></div></div><div class="sv-plane dm"><div class="sv-z" data-z="front" style="width:100%"><div class="sv-float" style="--fy:-12px"><div class="sv-card c-demo"><div class="c-btns" style="gap:26px"><span class="sv-btn a-press" style="--on:.3">Try the demo</span><span class="c-url">mbousendorfer.github.io/protopulse</span></div></div></div></div></div></div>
+<div class="sv-grain" aria-hidden="true"></div>
+<div class="sv-safe"><div class="sv-top"><span class="sv-wm"><span class="a">agora</span><span class="p">pulse</span><span class="v2">v2</span></span></div><h1 class="t-h sv-h" style="font-size:104px">Every handoff stays on the card.</h1><p class="t-sub sv-lead">Try it in the Fernway demo.</p><p class="sv-legal">Agorapulse v2 is a 2028 product concept. Fernway is a fictional demo brand.</p></div>
+<span class="sv-count">6 of 6</span>
 </body>
 </html>

@@ -2,6 +2,7 @@
   {
     "html": "product/feature-desk.html",
     "out": "../png/social/product/feature-desk.png",
+    "mp4": "../png/social/product/feature-desk.mp4",
     "width": 1080,
     "height": 1350,
     "scale": 1
@@ -9,6 +10,7 @@
   {
     "html": "product/feature-batch-undo.html",
     "out": "../png/social/product/feature-batch-undo.png",
+    "mp4": "../png/social/product/feature-batch-undo.mp4",
     "width": 1080,
     "height": 1350,
     "scale": 1
@@ -16,6 +18,7 @@
   {
     "html": "product/feature-autonomy.html",
     "out": "../png/social/product/feature-autonomy.png",
+    "mp4": "../png/social/product/feature-autonomy.mp4",
     "width": 1080,
     "height": 1350,
     "scale": 1
@@ -23,6 +26,7 @@
   {
     "html": "product/feature-explain.html",
     "out": "../png/social/product/feature-explain.png",
+    "mp4": "../png/social/product/feature-explain.mp4",
     "width": 1080,
     "height": 1350,
     "scale": 1
@@ -30,6 +34,7 @@
   {
     "html": "product/feature-plan.html",
     "out": "../png/social/product/feature-plan.png",
+    "mp4": "../png/social/product/feature-plan.mp4",
     "width": 1080,
     "height": 1350,
     "scale": 1
@@ -37,6 +42,7 @@
   {
     "html": "product/feature-playbook.html",
     "out": "../png/social/product/feature-playbook.png",
+    "mp4": "../png/social/product/feature-playbook.mp4",
     "width": 1080,
     "height": 1350,
     "scale": 1
@@ -44,6 +50,7 @@
   {
     "html": "product/feature-clips.html",
     "out": "../png/social/product/feature-clips.png",
+    "mp4": "../png/social/product/feature-clips.mp4",
     "width": 1080,
     "height": 1350,
     "scale": 1
@@ -51,6 +58,23 @@
   {
     "html": "product/feature-signal.html",
     "out": "../png/social/product/feature-signal.png",
+    "mp4": "../png/social/product/feature-signal.mp4",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "product/whats-new-focus.html",
+    "out": "../png/social/product/whats-new-focus.png",
+    "mp4": "../png/social/product/whats-new-focus.mp4",
+    "width": 1080,
+    "height": 1350,
+    "scale": 1
+  },
+  {
+    "html": "product/whats-new-promotion.html",
+    "out": "../png/social/product/whats-new-promotion.png",
+    "mp4": "../png/social/product/whats-new-promotion.mp4",
     "width": 1080,
     "height": 1350,
     "scale": 1
@@ -58,6 +82,7 @@
   {
     "html": "product/how-it-works-01.html",
     "out": "../png/social/product/how-it-works-01.png",
+    "mp4": "../png/social/product/how-it-works-01.mp4",
     "width": 1080,
     "height": 1350,
     "scale": 1
@@ -112,22 +137,9 @@
     "scale": 1
   },
   {
-    "html": "product/whats-new-focus.html",
-    "out": "../png/social/product/whats-new-focus.png",
-    "width": 1080,
-    "height": 1350,
-    "scale": 1
-  },
-  {
-    "html": "product/whats-new-promotion.html",
-    "out": "../png/social/product/whats-new-promotion.png",
-    "width": 1080,
-    "height": 1350,
-    "scale": 1
-  },
-  {
     "html": "data/number-142.html",
     "out": "../png/social/data/number-142.png",
+    "mp4": "../png/social/data/number-142.mp4",
     "width": 1080,
     "height": 1350,
     "scale": 1
@@ -135,6 +147,7 @@
   {
     "html": "data/number-14.html",
     "out": "../png/social/data/number-14.png",
+    "mp4": "../png/social/data/number-14.mp4",
     "width": 1080,
     "height": 1350,
     "scale": 1
@@ -142,6 +155,7 @@
   {
     "html": "data/number-64.html",
     "out": "../png/social/data/number-64.png",
+    "mp4": "../png/social/data/number-64.mp4",
     "width": 1080,
     "height": 1350,
     "scale": 1
@@ -149,6 +163,7 @@
   {
     "html": "data/number-48k.html",
     "out": "../png/social/data/number-48k.png",
+    "mp4": "../png/social/data/number-48k.mp4",
     "width": 1080,
     "height": 1350,
     "scale": 1
@@ -156,6 +171,7 @@
   {
     "html": "data/day-01.html",
     "out": "../png/social/data/day-01.png",
+    "mp4": "../png/social/data/day-01.mp4",
     "width": 1080,
     "height": 1350,
     "scale": 1
@@ -212,6 +228,7 @@
   {
     "html": "data/before-after.html",
     "out": "../png/social/data/before-after.png",
+    "mp4": "../png/social/data/before-after.mp4",
     "width": 1080,
     "height": 1350,
     "scale": 1
@@ -219,6 +236,7 @@
   {
     "html": "data/handoff-01.html",
     "out": "../png/social/data/handoff-01.png",
+    "mp4": "../png/social/data/handoff-01.mp4",
     "width": 1080,
     "height": 1350,
     "scale": 1

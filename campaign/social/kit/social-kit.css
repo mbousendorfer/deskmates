@@ -1,0 +1,269 @@
+/* Agorapulse v2 · Social kit v3: gradients and depth.
+   Rules: brand/BRAND.md §10.2.1 and brandbook/social.html#v3. API: campaign/social/kit/README.md.
+   Load after shared/tokens.css and shared/components.css, then kit.js (defer). Values are tokens; the few literal
+   numbers here are canvas geometry (px on the post canvas), not colours.
+
+   A post:
+   <body class="sv ap-navy is-nova" data-format="portrait" data-poster=".6">   (light ground: drop ap-navy, add sv--light)
+     <div class="sv-ground">…<i class="sv-glow" …></i>…</div>   the gradient, behind everything
+     <div class="sv-stage">…3D planes, floating cards, big marks…</div>
+     <div class="sv-grain"></div>                               film grain over ground and stage, under the text
+     <div class="sv-safe">…wordmark, headline, lockup, legal…</div>  the text layer, always on top, never moves
+   </body> */
+
+html, body { margin: 0; }
+*, *::before, *::after { box-sizing: border-box; }
+h1, h2, h3, p, ul, ol, figure, blockquote { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img, svg { display: block; }
+
+/* ---------- Canvas and formats (BRAND.md §10.2 table) ---------- */
+.sv {
+  --w: 1080; --h: 1350; --m: 72px;
+  --t-display: 96px; --t-number: 380px; --t-lead: 40px; --t-label: 30px; --t-small: 26px; --t-legal: 20px; --t-wm: 34px;
+  --k: 1.6; /* UI pieces inside floating cards: 1 = web size (16px body) */
+  position: relative; width: calc(var(--w) * 1px); height: calc(var(--h) * 1px); overflow: hidden; isolation: isolate;
+  font-family: var(--ap-font); color: var(--ap-grey-100); background: var(--ap-canvas);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+.sv.ap-navy { background: var(--ap-night); color: var(--ap-ink); }
+.sv--light { background: var(--ap-canvas); }
+.sv--white { background: var(--ap-white); }
+.sv[data-format="portrait"]  { --w: 1080; --h: 1350; }
+.sv[data-format="square"]    { --w: 1080; --h: 1080; --t-display: 88px; --t-number: 320px; --t-lead: 36px; --t-label: 28px; --t-small: 24px; }
+.sv[data-format="story"]     { --w: 1080; --h: 1920; --t-display: 104px; --t-number: 420px; --t-lead: 44px; }
+.sv[data-format="landscape"] { --w: 1200; --h: 627; --m: 56px; --t-display: 60px; --t-number: 200px; --t-lead: 26px; --t-label: 22px; --t-small: 20px; --t-legal: 16px; --t-wm: 26px; --k: 1.15; --ap-depth-perspective: 1900px; }
+.sv[data-format="cover"]     { --w: 1128; --h: 191; --m: 24px; --t-display: 30px; --t-lead: 18px; --t-label: 16px; --t-small: 16px; --t-legal: 13px; --t-wm: 22px; --k: .8; --ap-depth-perspective: 1200px; } /* LinkedIn company cover: live area from x 300 */
+.sv[data-format="wide"]      { --w: 1600; --h: 900; --m: 80px; --t-display: 80px; --t-number: 280px; --t-lead: 34px; --ap-depth-perspective: 2600px; }
+
+/* ---------- Ground: the gradient is light from the agents, on navy or on canvas ---------- */
+.sv-ground { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+/* One light: <i class="sv-glow is-nova" style="--x:80%;--y:20%;--s:1100px"></i>
+   --x/--y centre (% of the canvas), --s diameter, --e height/width ratio, --a alpha at the centre, --b blur.
+   Colour: the agent class (is-nova…) gives --c, the base. --hot uses the lighter ink, --steel a cool grey-80 counter-light. */
+.sv-glow {
+  --gc: var(--c, var(--ap-grey-80)); --a: var(--ap-glow-alpha);
+  position: absolute; left: var(--x, 50%); top: var(--y, 50%); width: var(--s, 900px); height: calc(var(--s, 900px) * var(--e, 1));
+  translate: -50% -50%; border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--gc) calc(var(--a) * 100%), transparent) 0%, color-mix(in oklab, var(--gc) calc(var(--a) * 45%), transparent) 45%, transparent 100%);
+  filter: blur(var(--b, var(--ap-glow-blur)));
+}
+.ap-navy .sv-glow { mix-blend-mode: screen; }
+.sv-glow--hot { --gc: var(--ink); }
+.sv-glow--steel { --gc: var(--ap-grey-80); --a: .5; }
+.sv--light .sv-glow, .sv--white .sv-glow { --gc: var(--agent-light, var(--wash)); --a: var(--ap-glow-alpha-light); }
+.sv--light .sv-glow--hot, .sv--white .sv-glow--hot { --gc: var(--agent-tint, var(--c)); --a: .7; }
+/* Light-ground glow colours: the agent's -light (soft) and -tint (hot) helpers from tokens.css */
+.is-nova  { --agent-light: var(--agent-nova-light);  --agent-tint: var(--agent-nova-tint); }
+.is-atlas { --agent-light: var(--agent-atlas-light); --agent-tint: var(--agent-atlas-tint); }
+.is-iris  { --agent-light: var(--agent-iris-light);  --agent-tint: var(--agent-iris-tint); }
+.is-echo  { --agent-light: var(--agent-echo-light);  --agent-tint: var(--agent-echo-tint); }
+.is-sage  { --agent-light: var(--agent-sage-light);  --agent-tint: var(--agent-sage-tint); }
+.is-juno  { --agent-light: var(--agent-juno-light);  --agent-tint: var(--agent-juno-tint); }
+
+/* The team aurora: six lights in department order, left to right (never in a circle). Put it in .sv-ground. */
+.sv-aurora { position: absolute; left: var(--x, 50%); top: var(--y, 70%); width: var(--s, 1400px); height: calc(var(--s, 1400px) * .42); translate: -50% -50%; rotate: var(--r, -8deg); display: flex; }
+.sv-aurora > i { flex: 1; margin: 0 -9%; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in oklab, var(--c) calc(var(--ap-glow-alpha) * 100%), transparent), transparent); filter: blur(var(--b, 56px)); }
+.ap-navy .sv-aurora > i { mix-blend-mode: screen; }
+.sv--light .sv-aurora > i, .sv--white .sv-aurora > i { background: radial-gradient(closest-side, var(--agent-light), transparent); }
+.sv-aurora > i:nth-child(even) { translate: 0 8%; }
+/* Light ground, hot: the six -tint colours (keep them away from text: grey-80 on a tint is under 4.5:1) */
+.sv--light .sv-aurora--hot > i, .sv--white .sv-aurora--hot > i { background: radial-gradient(closest-side, color-mix(in oklab, var(--agent-tint) 80%, transparent), transparent); }
+
+/* Vignette (navy only): darkens the frame edge so the light reads as depth */
+.sv-vignette { position: absolute; inset: 0; background: radial-gradient(120% 90% at 50% 45%, transparent 55%, color-mix(in oklab, var(--ap-night) 85%, transparent) 100%); }
+
+/* Film grain: static, over the ground only (under the stage, so floating UI stays crisp) and under the text. Also dithers the gradients against H.264 banding. */
+.sv-grain {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: var(--ap-grain-light); mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 240px 240px;
+}
+.ap-navy .sv-grain { opacity: var(--ap-grain); mix-blend-mode: soft-light; }
+
+/* ---------- Depth: stage, planes, layers, floating cards ---------- */
+.sv-stage { position: absolute; inset: 0; z-index: 2; perspective: var(--ap-depth-perspective); perspective-origin: var(--po, 50% 45%); pointer-events: none; }
+/* A plane is one tilted surface. Max rotateY ±18deg, rotateX ±12deg, rotateZ ±4deg. Place it with left/top/width. */
+.sv-plane, .sv-z, .sv-float { transform-style: preserve-3d; }
+.sv-plane { position: absolute; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) rotateZ(var(--rz, 0deg)); }
+/* A layer inside a plane: data-z="back" | "mid" | "front" (or style="--z:120px") */
+.sv-z { position: absolute; transform: translateZ(var(--z, var(--ap-depth-mid))); }
+.sv-z[data-z="back"] { --z: var(--ap-depth-back); }
+.sv-z[data-z="front"] { --z: var(--ap-depth-front); }
+
+/* Floating card: one elevation level. Nothing inside it has a shadow. */
+.sv-card {
+  position: relative; border-radius: calc(16px * var(--k)); padding: calc(20px * var(--k));
+  background: var(--ap-white); color: var(--ap-grey-100); box-shadow: var(--ap-depth-shadow);
+  font-size: calc(16px * var(--k)); line-height: 1.35;
+}
+.ap-navy .sv-card { box-shadow: var(--ap-depth-shadow-dark); }
+.sv-card--night { background: var(--ap-night-2); color: var(--ap-ink); box-shadow: var(--ap-depth-shadow-dark), inset 0 0 0 1px var(--ap-line); }
+.sv-card--wash { background: var(--wash); }
+/* A white card on navy is a light surface: the agents' light set comes back inside it (values = tokens.css :root),
+   so names in ink, tiles and lines read on white. A --night card keeps the on-dark set. */
+.ap-navy .sv-card:not(.sv-card--night) {
+  --agent-nova: #CC2878;  --agent-nova-wash: #F9E7F0;  --agent-nova-ink: #B8246C;
+  --agent-atlas: #DC6A30; --agent-atlas-wash: #FBEFE8; --agent-atlas-ink: #A75124;
+  --agent-iris: #8A62CC;  --agent-iris-wash: #F2EEF9;  --agent-iris-ink: #7956B4;
+  --agent-echo: #12AABA;  --agent-echo-wash: #E5F6F7;  --agent-echo-ink: #0C747E;
+  --agent-sage: #42B85A;  --agent-sage-wash: #EAF7ED;  --agent-sage-ink: #2C793B;
+  --agent-juno: #12A87A;  --agent-juno-wash: #E5F5F0;  --agent-juno-ink: #0D7655;
+  --ap-ink: var(--ap-grey-100); --ap-ink-2: var(--ap-grey-80); --ap-line: var(--ap-grey-20);
+  --ap-orange: #FF6726; --ap-orange-label: #FFFFFF;
+}
+/* Coloured glow under a card: a light, not a shadow. <i class="sv-halo is-nova"></i> as the card's previous sibling or inside .sv-float */
+.sv-halo { position: absolute; inset: 8% 6% -10%; border-radius: 40%; background: radial-gradient(closest-side, color-mix(in oklab, var(--c) 70%, transparent), transparent); filter: blur(48px); transform: translateZ(-40px); }
+.ap-navy .sv-halo { mix-blend-mode: screen; }
+
+/* ---------- UI pieces inside a card (BRAND.md §8.2 scheme layers at social scale; sizes follow --k) ---------- */
+.sv-row { display: flex; align-items: center; gap: calc(12px * var(--k)); min-height: calc(44px * var(--k)); }
+.sv-row + .sv-row { border-top: 1px solid var(--ap-grey-20); }
+.sv-card--night .sv-row + .sv-row { border-top-color: var(--ap-line); }
+.sv-rows { display: grid; }
+.sv-sk { display: block; flex: 1; height: calc(8px * var(--k)); border-radius: 99px; background: var(--ap-grey-10); max-width: var(--l, 100%); }
+.sv-sk--1 { background: var(--ap-grey-20); }
+.sv-card--night .sv-sk { background: var(--ap-night-3); }
+.sv-card--wash .sv-sk { background: var(--ap-white); }
+.sv-net { width: calc(20px * var(--k)); height: calc(20px * var(--k)); flex: none; }
+.sv-tile { display: grid; place-items: center; flex: none; width: calc(var(--ts, 32px) * var(--k)); height: calc(var(--ts, 32px) * var(--k)); border-radius: 25%; background: var(--wash); }
+.sv-tile > img, .sv-tile > svg { width: 60%; height: 60%; }
+.sv-mk { width: calc(20px * var(--k)); height: calc(20px * var(--k)); flex: none; }
+.sv-title { font-size: calc(16px * var(--k)); font-weight: 700; line-height: 1.2; }
+.sv-meta { font-size: calc(13px * var(--k)); font-weight: 600; color: var(--ink, var(--ap-grey-80)); }
+.sv-text { font-size: calc(15px * var(--k)); font-weight: 600; line-height: 1.35; color: var(--ap-grey-100); }
+.sv-card--night .sv-text { color: var(--ap-ink); }
+.sv-pill { display: inline-flex; align-items: center; height: calc(24px * var(--k)); padding: 0 calc(10px * var(--k)); border-radius: 99px; font-size: calc(13px * var(--k)); font-weight: 600; white-space: nowrap; background: var(--ap-grey-10); color: var(--ap-grey-100); flex: none; }
+.sv-pill--ok { background: var(--ap-green-wash); color: var(--ap-grey-100); } /* social: a green status dot + the word in grey-100 (8.6:1); ADS green text on its wash is 4.5:1 exactly and fails once tilted */
+.sv-pill--ok::before { content: ""; width: .5em; height: .5em; margin-right: .45em; border-radius: 50%; background: var(--ap-green-100); }
+.sv-pill--agent { background: var(--wash); color: var(--ink); }
+.sv-pill--you { background: var(--ap-grey-100); color: var(--ap-white); font-weight: 700; }
+.sv-tick { display: grid; place-items: center; flex: none; width: calc(22px * var(--k)); height: calc(22px * var(--k)); border-radius: 50%; background: var(--ap-green-100); }
+.sv-tick::after { content: ""; width: 40%; height: 22%; border: solid var(--ap-white); border-width: 0 0 calc(2.5px * var(--k)) calc(2.5px * var(--k)); transform: translateY(-15%) rotate(-45deg); }
+/* The one orange decision in the post (BRAND.md §3.2). Auto width, never full width. */
+.sv-btn { display: inline-flex; align-items: center; justify-self: start; height: calc(44px * var(--k)); padding: 0 calc(18px * var(--k)); border-radius: calc(10px * var(--k)); background: var(--ap-orange); color: var(--ap-white); font-size: calc(16px * var(--k)); font-weight: 600; white-space: nowrap; }
+.ap-navy .sv-card--night .sv-btn, .ap-navy .sv-safe .sv-btn { background: var(--ap-orange); color: var(--ap-orange-label); }
+
+/* ---------- Big marks (BRAND.md §6.3 social: 256–760px, glow, crop rules) ----------
+   <div class="sv-mark is-nova" style="--size:720px;left:…;top:…"><i class="sv-mark__glow"></i>{mark('nova',{dark})}</div> */
+.sv-mark { position: absolute; width: var(--size, 480px); height: var(--size, 480px); }
+.sv-mark > svg { position: relative; width: 100%; height: 100%; overflow: visible; }
+/* A ring of light behind the mark (bloom at its edge); the centre stays dark so the cut-outs read */
+.sv-mark__glow { position: absolute; inset: -24%; border-radius: 50%; background: radial-gradient(closest-side, transparent 30%, color-mix(in oklab, var(--c) 85%, transparent) 52%, color-mix(in oklab, var(--c) 30%, transparent) 72%, transparent); filter: blur(calc(var(--size, 480px) * .06)); }
+.ap-navy .sv-mark__glow { mix-blend-mode: screen; }
+.sv--light .sv-mark__glow, .sv--white .sv-mark__glow { background: radial-gradient(closest-side, var(--agent-light), transparent); }
+
+/* The team in a row, in depth: six marks in department order. Never in a circle, never with Claire. */
+.sv-team { position: absolute; display: flex; align-items: center; gap: var(--gap, 40px); transform-style: preserve-3d; }
+.sv-team > * { width: var(--size, 96px); height: var(--size, 96px); flex: none; position: relative; }
+.sv-team > * > svg, .sv-team > * > img { width: 100%; height: 100%; position: relative; }
+.sv-team .sv-mark__glow { filter: blur(18px); }
+
+/* ---------- Text layer: never moves ---------- */
+.sv-safe { position: absolute; inset: var(--m); z-index: 3; display: flex; flex-direction: column; }
+.sv-top { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.sv-wm { display: inline-flex; align-items: center; font-size: var(--t-wm); font-weight: 800; letter-spacing: -0.03em; line-height: 1; white-space: nowrap; }
+.sv-wm .a { color: var(--ap-orange); } .sv-wm .p { color: var(--ap-grey-100); }
+.sv-wm .v2 { margin-left: 0.33em; padding: 0.1em 0.45em; border-radius: 999px; font-size: 0.58em; font-weight: 700; letter-spacing: 0; line-height: 1.2; background: var(--ap-grey-10); color: var(--ap-grey-100); }
+.ap-navy .sv-wm .a { color: var(--ap-orange); } .ap-navy .sv-wm .p { color: var(--ap-ink); }
+.ap-navy .sv-wm .v2 { background: var(--ap-night-3); color: var(--ap-ink); }
+.sv-h { font-size: var(--t-display); font-weight: 800; letter-spacing: -0.035em; line-height: 1.02; text-wrap: balance; }
+.sv-h .soft { color: var(--ap-grey-80); } .ap-navy .sv-h .soft { color: var(--ap-ink-2); } /* a second sentence in the same headline */
+.sv-lead { font-size: var(--t-lead); font-weight: 400; line-height: 1.28; letter-spacing: -0.01em; text-wrap: pretty; color: var(--ap-grey-100); }
+.ap-navy .sv-lead { color: var(--ap-ink); }
+.sv-num { font-size: var(--t-number); font-weight: 800; letter-spacing: -0.055em; line-height: .86; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sv-label { font-size: var(--t-label); font-weight: 600; line-height: 1.3; }
+.sv-small { font-size: var(--t-small); font-weight: 400; line-height: 1.35; color: var(--ap-grey-80); }
+.ap-navy .sv-small { color: var(--ap-ink-2); }
+.sv-time { font-family: var(--ap-font-mono); font-variant-numeric: tabular-nums; font-weight: 500; } /* timestamps only */
+.sv-lock { display: inline-flex; align-items: center; gap: .45em; font-size: var(--t-label); font-weight: 700; line-height: 1; white-space: nowrap; }
+.sv-lock > svg, .sv-lock > img { width: 1.5em; height: 1.5em; }
+.sv-lock > span { font-weight: 600; color: var(--ink); }
+.sv-legal { font-size: var(--t-legal); line-height: 1.35; color: var(--ap-grey-80); }
+.ap-navy .sv-legal { color: var(--ap-ink-2); }
+.sv-count { position: absolute; right: var(--m); bottom: var(--m); z-index: 3; font-size: var(--t-small); font-weight: 600; color: var(--ap-grey-80); font-variant-numeric: tabular-nums; }
+.ap-navy .sv-count { color: var(--ap-ink-2); }
+.sv-push { margin-top: auto; }
+
+/* ---------- The loop (BRAND.md §10.2.1 "Motion loops") ----------
+   Every animation here lasts one period (--ap-loop) or an exact fraction of it, repeats forever and uses a NEGATIVE
+   delay, so frame(t) = frame(t + period): the loop is seamless by construction. kit.js drives the clock: it pauses
+   every animation and seeks them all to the same time (live in the browser, frame by frame in the recorder).
+   Phase knobs, as fractions of the period: --ph (ambient offset), --on (a step's entry), --sig (signature start). */
+@media (prefers-reduced-motion: no-preference) {
+  /* Ambient: whole period, there and back */
+  .sv-loop .sv-glow, .sv-loop .sv-aurora > i { animation: sv-breathe var(--ap-loop) ease-in-out infinite; animation-delay: calc((var(--ph, 0) - 1) * var(--ap-loop)); }
+  .sv-loop .sv-float { animation: sv-drift var(--ap-loop) ease-in-out infinite; animation-delay: calc((var(--ph, 0) - 1) * var(--ap-loop)); }
+  .sv-loop .sv-hover { animation: sv-hover var(--ap-loop) ease-in-out infinite; animation-delay: calc((var(--ph, 0) - 1) * var(--ap-loop)); }
+  .sv-loop .sv-orbit { animation: sv-spin var(--ap-loop) linear infinite; animation-delay: calc((var(--ph, 0) - 1) * var(--ap-loop)); }
+  .sv-loop .sv-orbit > * { animation: sv-spin var(--ap-loop) linear infinite reverse; animation-delay: calc((var(--ph, 0) - 1) * var(--ap-loop)); }
+  /* Steps: in at --on with a spring, out 68% of a period later; the empty state is the frame-0 state */
+  .sv-loop .sv-step { animation: sv-step var(--ap-loop) linear infinite; animation-delay: calc((var(--on, .15) - 1) * var(--ap-loop)); }
+  .sv-loop .sv-write { transform-origin: left center; animation: sv-write var(--ap-loop) linear infinite; animation-delay: calc((var(--on, .15) - 1) * var(--ap-loop)); }
+  .sv-loop .sv-countfade { animation: sv-countfade var(--ap-loop) linear infinite; animation-delay: calc((var(--on, .04) - 1) * var(--ap-loop)); }
+  /* A pulse travelling along a connector: <path pathLength="100" class="sv-pulse"> over a solid copy of the line */
+  .sv-loop .sv-pulse { stroke-dasharray: 14 186; animation: sv-pulse calc(var(--ap-loop) / var(--n, 2)) linear infinite; animation-delay: calc((var(--ph, 0) - 1) * var(--ap-loop)); }
+}
+@keyframes sv-breathe { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(var(--dx, 40px), var(--dy, -28px)) scale(var(--ds, 1.1)); } }
+@keyframes sv-drift { 0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); } 50% { transform: translate3d(var(--fx, 0px), var(--fy, -16px), var(--fz, 0px)) rotate(var(--fr, 0deg)); } }
+@keyframes sv-hover { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(var(--hy, -14px)); } }
+@keyframes sv-spin { to { rotate: 360deg; } }
+@keyframes sv-step {
+  0% { opacity: 0; scale: .6; animation-timing-function: var(--ap-spring); }
+  4% { opacity: 1; scale: 1; }
+  68% { opacity: 1; scale: 1; animation-timing-function: var(--ap-ease); }
+  72%, 100% { opacity: 0; scale: 1; }
+}
+@keyframes sv-write {
+  0% { scale: 0 1; animation-timing-function: var(--ap-ease); }
+  6% { scale: 1 1; }
+  68% { scale: 1 1; opacity: 1; animation-timing-function: var(--ap-ease); }
+  72%, 100% { scale: 1 1; opacity: 0; }
+}
+@keyframes sv-countfade {
+  0% { opacity: 0; translate: 0 24px; animation-timing-function: var(--ap-ease); }
+  5% { opacity: 1; translate: 0 0; }
+  84% { opacity: 1; translate: 0 0; animation-timing-function: cubic-bezier(.4, 0, 1, 1); }
+  90%, 100% { opacity: 0; translate: 0 -24px; }
+}
+@keyframes sv-pulse { from { stroke-dashoffset: 100; } to { stroke-dashoffset: -100; } }
+
+/* ---------- Loop signatures: each mark's signature replayed rest → beat → rest, once per period ----------
+   Same parts and easings as shared/marks/<id>-motion.svg (BRAND.md §6.5); the beat takes the first 12% of the
+   period (0.96 s at 8 s), starting at --sig (fraction, default .08). Inline the motion SVG with mark() from
+   scripts/lib-social.mjs and put .sv-sig on its wrapper (or on any ancestor). Without .sv-loop the mark rests. */
+@media (prefers-reduced-motion: no-preference) {
+  .sv-loop .sv-sig .mark-motion * { animation-duration: var(--ap-loop); animation-iteration-count: infinite; animation-timing-function: var(--ap-ease); animation-delay: calc((var(--sig, .08) - 1) * var(--ap-loop)); }
+  .sv-loop .sv-sig .m-nova .b { animation-name: sv-nova-b; }
+  .sv-loop .sv-sig .m-nova .d { animation-name: sv-nova-d; }
+  .sv-loop .sv-sig .m-nova .d1 { animation-delay: calc((var(--sig, .08) + .011 - 1) * var(--ap-loop)); }
+  .sv-loop .sv-sig .m-nova .d2 { animation-delay: calc((var(--sig, .08) + .022 - 1) * var(--ap-loop)); }
+  .sv-loop .sv-sig .m-atlas .t { animation-name: sv-atlas-t; }
+  .sv-loop .sv-sig .m-atlas .p { animation-name: sv-atlas-p; }
+  .sv-loop .sv-sig .m-iris .l { animation-name: sv-iris-l; }
+  .sv-loop .sv-sig .m-iris .g { animation-name: sv-iris-g; }
+  .sv-loop .sv-sig .m-echo .o { animation-name: sv-echo-o; }
+  .sv-loop .sv-sig .m-echo .r1, .sv-loop .sv-sig .m-echo .r2 { animation-name: sv-echo-r; }
+  .sv-loop .sv-sig .m-echo .r2 { animation-delay: calc((var(--sig, .08) + .02 - 1) * var(--ap-loop)); }
+  .sv-loop .sv-sig .m-sage .f { animation-name: sv-sage-f; }
+  .sv-loop .sv-sig .m-sage .v { animation-name: sv-sage-v; }
+  .sv-loop .sv-sig .m-juno .c { animation-name: sv-juno-c; }
+  .sv-loop .sv-sig .m-juno .p { animation-name: sv-juno-p; }
+  .sv-loop .sv-sig .m-claire .k { animation-name: sv-claire-k; }
+}
+@keyframes sv-nova-b { 0% { transform: none; } 3% { transform: scale(.9); animation-timing-function: var(--ap-spring); } 8% { transform: scale(1.03); } 12%, 100% { transform: none; } }
+@keyframes sv-nova-d { 0% { transform: none; } 2.5%, 5% { transform: scale(0); } 9% { transform: translateY(-1.25px) scale(1); } 12%, 100% { transform: none; } }
+@keyframes sv-atlas-t { 0% { stroke-dasharray: 1; stroke-dashoffset: 0; } 4% { stroke-dasharray: 1; stroke-dashoffset: -1; } 4.1% { stroke-dasharray: 1; stroke-dashoffset: 1; } 11%, 100% { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+@keyframes sv-atlas-p { 0% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.4, 0, 1, 1); } 4% { transform: translate(6px, -6px) scale(.7); opacity: 0; } 4.1% { transform: translate(-7px, 7px) scale(.6) rotate(-14deg); opacity: 0; } 9% { transform: translate(1px, -1px); opacity: 1; } 13%, 100% { transform: none; opacity: 1; } }
+@keyframes sv-iris-l { 0% { transform: none; } 3% { transform: scale(.88); animation-timing-function: var(--ap-spring); } 7% { transform: scale(1.03); } 11%, 100% { transform: none; } }
+@keyframes sv-iris-g { 0% { transform: none; } 12%, 100% { transform: rotate(360deg); } }
+@keyframes sv-echo-o { 0% { transform: none; } 2.5% { transform: scale(.6); animation-timing-function: var(--ap-spring); } 5.5% { transform: scale(1.18); } 8%, 100% { transform: none; } }
+@keyframes sv-echo-r { 0% { transform: none; opacity: 1; } 2.5% { transform: scale(1.12); opacity: 0; } 2.6% { transform: scale(.45); opacity: 0; } 9%, 100% { transform: none; opacity: 1; } }
+@keyframes sv-sage-f { 0% { transform: none; } 4% { transform: scale(.82) rotate(-12deg); animation-timing-function: var(--ap-spring); } 9% { transform: scale(1.03); } 12%, 100% { transform: none; } }
+@keyframes sv-sage-v { 0% { stroke-dasharray: 1; stroke-dashoffset: 0; } 3%, 7% { stroke-dasharray: 1; stroke-dashoffset: 1; } 12%, 100% { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+@keyframes sv-juno-c { 0% { transform: none; } 3% { transform: translate(var(--x), var(--y)); } 9%, 100% { transform: none; } }
+@keyframes sv-juno-p { 0% { transform: none; } 3% { transform: scale(.6); animation-timing-function: var(--ap-spring); } 7% { transform: scale(1.12); } 10%, 100% { transform: none; } }
+@keyframes sv-claire-k { 0% { stroke-dasharray: 1; stroke-dashoffset: 0; } 3%, 5% { stroke-dasharray: 1; stroke-dashoffset: 1; } 11%, 100% { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+
+/* Guides (?guides=1): the margin and the unsafe zones */
+.sv-guides .sv-safe { outline: 2px dashed rgba(23, 141, 254, .6); }

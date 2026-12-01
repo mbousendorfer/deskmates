@@ -21,10 +21,11 @@ const text = h => h.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&a
 const kb = async p => `${Math.round((await stat(join(C, p))).size / 1024)} KB`
 const mb = async p => `${((await stat(join(C, p))).size / 1048576).toFixed(1)} MB`
 
-// Sizes from the render manifests: "product/feature-desk" → { w, h }
+// Sizes and loops from the render manifests: "product/feature-desk" → { w, h, mp4 }
 const size = {}
 for (const m of ['social/manifest-product-data.json', 'social/manifest-edu-events.json'])
-  for (const j of JSON.parse(await readFile(join(C, m), 'utf8'))) size[j.html.replace(/\.html$/, '')] = { w: j.width, h: j.height }
+  for (const j of JSON.parse(await readFile(join(C, m), 'utf8'))) size[j.html.replace(/\.html$/, '')] = { w: j.width, h: j.height, mp4: !!j.mp4 }
+const nLoops = Object.values(size).filter(s => s.mp4).length
 
 // The words on the image: the headline (t-h, t-num, q, big) and the first support line (t-sub)
 async function words(id) {
@@ -41,13 +42,17 @@ const thumbW = 360
 
 // ---------- social -----------------------------------------------------------------------------------------------
 
-async function single(id, { name, format, mp4 } = {}) {
-  const s = size[id], { head, sub } = await words(id)
+// A seamless 8 s loop: muted, looping, inline, its PNG as poster; it plays while on screen (script at the end of the
+// page), never under reduced motion, and the Pause button beside it stops it
+const loop = (id, s, label) => `<video class="loop" muted loop playsinline preload="none" poster="${png(id)}" width="${s.w}" height="${s.h}" aria-label="${esc(label)}"><source src="png/social/${id}.mp4" type="video/mp4"></video>`
+
+async function single(id, { name, format } = {}) {
+  const s = size[id], { head, sub } = await words(id), mp4 = s.mp4
   const line = [head, sub].filter(Boolean).join(' ')
   const media = mp4
-    ? `<video controls muted playsinline preload="none" poster="${png(id)}" width="${s.w}" height="${s.h}"><source src="png/social/${id}.mp4" type="video/mp4"></video>`
+    ? loop(id, s, line || name)
     : `<img src="${png(id)}" width="${s.w}" height="${s.h}" alt="${esc(line || name)}" loading="lazy" decoding="async">`
-  const links = [`<a href="${png(id)}" download>PNG</a>`, mp4 && `<a href="png/social/${id}.mp4" download>MP4 · ${await mb(`png/social/${id}.mp4`)}</a>`, `<a href="social/${id}.html">HTML</a>`].filter(Boolean).join(' · ')
+  const links = [`<a href="${png(id)}" download>PNG</a>`, mp4 && `<a href="png/social/${id}.mp4" download>MP4 loop · ${await mb(`png/social/${id}.mp4`)}</a>`, `<a href="social/${id}.html">HTML</a>`, mp4 && '<button type="button" class="replay pause">Pause</button>'].filter(Boolean).join(' · ')
   return `<figure class="asset"><div class="frame">${media}</div>
   <figcaption><span class="name">${esc(name)}</span> <span class="dims">${dims(s)}${format ? ` · ${esc(format)}` : ''}</span><span class="line">${esc(line)}</span><span class="links">${links}</span></figcaption></figure>`
 }
@@ -56,11 +61,15 @@ async function series(prefix, n, { name, format, caption }) {
   const ids = Array.from({ length: n }, (_, i) => `${prefix}-${String(i + 1).padStart(2, '0')}`)
   const s = size[ids[0]]
   const slides = await Promise.all(ids.map(async (id, i) => {
-    const { head } = await words(id)
-    return `<li><a class="slide" href="${png(id)}" download><img src="${png(id)}" width="${s.w}" height="${s.h}" alt="Slide ${i + 1} of ${n}: ${esc(head)}" loading="lazy" decoding="async"></a><span class="dims">${i + 1} of ${n}</span></li>`
+    const { head } = await words(id), label = `Slide ${i + 1} of ${n}: ${head}`
+    // a cover with a loop plays it in place; the other slides link to their PNG
+    return size[id].mp4
+      ? `<li><div class="slide">${loop(id, size[id], label)}</div><span class="dims">${i + 1} of ${n} · loop</span></li>`
+      : `<li><a class="slide" href="${png(id)}" download><img src="${png(id)}" width="${s.w}" height="${s.h}" alt="${esc(label)}" loading="lazy" decoding="async"></a><span class="dims">${i + 1} of ${n}</span></li>`
   }))
+  const cover = size[ids[0]].mp4
   return `<article class="series"><header><h4>${esc(name)}</h4><p class="dims">${n} slides · ${dims(s)} · ${esc(format)}</p><p class="line">${esc(caption)}</p>
-  <p class="links">Each slide links to its PNG · <a href="social/${ids[0]}.html">HTML of slide 1</a></p></header>
+  <p class="links">Each slide links to its PNG${cover ? ` · <a href="png/social/${ids[0]}.mp4" download>Cover loop · MP4 · ${await mb(`png/social/${ids[0]}.mp4`)}</a> · <button type="button" class="replay pause">Pause</button>` : ''} · <a href="social/${ids[0]}.html">HTML of slide 1</a></p></header>
   <ol class="slides" style="--n:${Math.min(n, 8)}">${slides.join('')}</ol></article>`
 }
 
@@ -69,14 +78,15 @@ const grid = (cls, items) => `<div class="grid ${cls}">${items.join('')}</div>`
 const AG = [['nova', 'Nova', 'Community'], ['atlas', 'Atlas', 'Publishing'], ['iris', 'Iris', 'Insights'], ['echo', 'Echo', 'Listening'], ['sage', 'Sage', 'Strategy'], ['juno', 'Juno', 'Video']]
 
 const social = [
-  fam('agents', 'Agents', 'One post per agent on its wash, the team carousel and the launch post. Marks from <code>shared/marks/</code>, the six always in department order.',
+  fam('agents', 'Agents', 'One post per agent on navy, lit by its colour, its mark large and its work on floating cards; the team carousel, the launch post, its story and its X post. Marks from <code>shared/marks/</code>, the six always in department order.',
     grid('g-6', await Promise.all(AG.map(([id, n, d]) => single(`agents/instagram-${id}`, { name: `${n} · ${d}`, format: 'Instagram' })))) +
     `<div class="pair">` + await single('agents/launch', { name: 'Launch post', format: 'LinkedIn' }) +
-    await series('agents/meet-the-team', 8, { name: 'Meet the team', format: 'LinkedIn document, Instagram carousel', caption: 'Cover, one slide per agent with what it does on its own, what it brings you and what stays with you, then the team chart and the demo.' }) + `</div>`),
-  fam('product', 'Product &amp; features', 'One feature per post on white, each with the scheme that shows it. Three also ship as animated posts: the scheme plays once and holds its end state.',
+    await series('agents/meet-the-team', 8, { name: 'Meet the team', format: 'LinkedIn document, Instagram carousel', caption: 'Cover, one slide per agent with what it does on its own, what it brings you and what stays with you, then the team chart and the demo.' }) + `</div>` +
+    `<div class="pair">` + await single('agents/story-launch', { name: 'Launch story', format: 'Instagram story' }) + `<div class="stack">` +
+    await single('agents/x-launch', { name: 'Launch post', format: 'X' }) + `</div></div>`),
+  fam('product', 'Product &amp; features', 'One feature per post on navy, the scheme that shows it rebuilt as cards floating in depth under the agent’s light. Every post with a loop plays it here.',
     grid('g-4', [
-      ...await Promise.all([['feature-autonomy', 'Suggest, Draft or Act', 1], ['feature-batch-undo', 'Batch and Undo', 1], ['feature-plan', 'The weekly plan', 1]].map(([id, n, v]) => single(`product/${id}`, { name: n, format: 'Animated post', mp4: v }))),
-      ...await Promise.all([['feature-desk', 'The Desk'], ['feature-explain', 'Why you’re seeing this'], ['feature-playbook', 'The Playbook'], ['feature-clips', 'Clips'], ['feature-signal', 'Signals']].map(([id, n]) => single(`product/${id}`, { name: n, format: 'LinkedIn, Instagram' }))),
+      ...await Promise.all([['feature-autonomy', 'Suggest, Draft or Act'], ['feature-batch-undo', 'Batch and Undo'], ['feature-plan', 'The weekly plan'], ['feature-desk', 'The Desk'], ['feature-explain', 'Why you’re seeing this'], ['feature-playbook', 'The Playbook'], ['feature-clips', 'Clips'], ['feature-signal', 'Signals']].map(([id, n]) => single(`product/${id}`, { name: n, format: 'LinkedIn, Instagram' }))),
       ...await Promise.all([['whats-new-focus', 'What’s new · Focus mode'], ['whats-new-promotion', 'What’s new · Agents ask for more']].map(([id, n]) => single(`product/${id}`, { name: n, format: 'What’s new template' }))),
     ]) +
     await series('product/how-it-works', 8, { name: 'How Agorapulse v2 works', format: 'LinkedIn document, Instagram carousel', caption: 'The team, the Desk, autonomy per action, explanations, Undo and the Playbook, one idea per slide, ending on the Fernway demo.' })),
@@ -84,13 +94,14 @@ const social = [
     grid('g-5', await Promise.all([['number-142', 'Conversations handled'], ['number-14', 'Posts in the plan'], ['number-48k', 'Views on one clip'], ['number-64', 'Engagement rate'], ['before-after', 'Before and after']].map(([id, n]) => single(`data/${id}`, { name: n, format: 'LinkedIn, Instagram' })))) +
     await series('data/day', 8, { name: 'A day with the team', format: 'LinkedIn document, Instagram carousel', caption: 'One Tuesday in the Fernway demo, from the 07:00 brief to an empty Needs you in the evening, one agent per slide.' }) +
     await series('data/handoff', 6, { name: 'Spotted by Echo, drafted by Atlas, approved by Sam', format: 'LinkedIn document, Instagram carousel', caption: 'One trend, three hands, one card: the handoff in the Fernway demo, slide by slide.' })),
-  fam('education', 'Education &amp; opinion', 'How we think about agents and control, on the leading agent’s wash. Quote cards carry lines from <code>brand/MESSAGING.md</code>, signed by Agorapulse.',
+  fam('education', 'Education &amp; opinion', 'How we think about agents and control, on a light ground lit by the leading agent or the six together. Quote cards carry lines from <code>brand/MESSAGING.md</code>, signed by Agorapulse.',
     await series('education/ladder', 7, { name: 'The autonomy ladder: Suggest, Draft, Act', format: 'LinkedIn document', caption: 'Each setting with an example from the Fernway demo, how agents ask to move up, and what always stays with you.' }) +
     await series('education/autopilot', 6, { name: 'Why judgement calls come to you', format: 'LinkedIn document', caption: 'Drafts first for risky actions, locked actions, agents that step back on their own, and limits over every setting.' }) +
     await series('education/checklist', 6, { name: 'A checklist before you let an agent reply', format: 'LinkedIn document', caption: 'Four questions to ask any tool that writes to your customers, and how Nova answers each one.' }) +
     await series('education/morning', 6, { name: 'Your morning is eight tabs', format: 'LinkedIn document', caption: 'The same morning before and after: the brief, the three Desk tabs, one batch and Focus.' }) +
-    grid('g-3', await Promise.all([1, 2, 3].map(i => single(`education/quote-0${i}`, { name: `Quote card ${i}`, format: 'LinkedIn, Instagram' }))))),
-  fam('events', 'Events &amp; community', 'The launch webinar, its countdown, the AMA and the profile set, on canvas. Dates belong to the 2028 concept.',
+    grid('g-3', await Promise.all([1, 2, 3].map(i => single(`education/quote-0${i}`, { name: `Quote card ${i}`, format: 'LinkedIn, Instagram' })))) +
+    grid('g-2', await Promise.all([['x-autonomy-ladder', 'The autonomy ladder'], ['x-number-142', 'Conversations handled']].map(([id, n]) => single(`education/${id}`, { name: n, format: 'X' }))))),
+  fam('events', 'Events &amp; community', 'The launch webinar, its countdown, the AMA and the profile set, on a light ground under the six colours. Dates belong to the 2028 concept.',
     grid('g-4', await Promise.all([['webinar-square', 'Webinar'], ['countdown-3-days', 'Countdown · 3 days'], ['countdown-tomorrow', 'Countdown · tomorrow'], ['countdown-today', 'Countdown · today'], ['ama-square', 'Ask me anything'], ['profile-avatar', 'Profile picture']].map(([id, n]) => single(`events/${id}`, { name: n, format: id === 'profile-avatar' ? 'All networks, circle crop' : 'LinkedIn, Instagram' })))) +
     `<div class="pair">` + await single('events/webinar-story', { name: 'Webinar story', format: 'Instagram story' }) + `<div class="stack">` +
     await single('events/webinar-linkedin-event', { name: 'Webinar event cover', format: 'LinkedIn event' }) +
@@ -152,7 +163,7 @@ section.fam { margin-top: var(--ap-s12); }
 section.fam > h3 { margin: 0 0 4px; font-size: var(--ap-title); font-weight: 700; line-height: 1.2; }
 section.fam > .lead { margin-bottom: var(--ap-s6); }
 .grid { display: grid; gap: var(--ap-s8) var(--ap-s6); align-items: start; margin-bottom: var(--ap-s8); }
-.g-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); } .g-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); } .g-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } .g-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.g-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .g-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); } .g-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); } .g-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } .g-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--ap-s8); align-items: start; margin-bottom: var(--ap-s8); }
 .pair > .series { margin: 0; }
 .stack { display: grid; gap: var(--ap-s8); }
@@ -171,7 +182,7 @@ figcaption, .series header { padding-top: 12px; font-size: var(--ap-small); line
 .slides li { min-width: 0; font-size: var(--ap-caption); }
 .slide { display: block; border: 1px solid var(--ap-grey-20); border-radius: 8px; overflow: hidden; transition: border-color var(--ap-fast) var(--ap-ease); }
 .slide:hover { border-color: var(--ap-blue); }
-.slide img { display: block; width: 100%; height: auto; }
+.slide img, .slide video { display: block; width: 100%; height: auto; }
 .slides .dims { display: block; padding-top: 4px; }
 .banners { display: flex; flex-wrap: wrap; gap: var(--ap-s8); align-items: flex-start; margin-bottom: var(--ap-s8); }
 .banner { max-width: 100%; }
@@ -195,7 +206,7 @@ footer { padding: var(--ap-s10) 0 var(--ap-s12); font-size: var(--ap-small); col
 footer .wrap { display: flex; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; }
 @media (max-width: 1024px) { .g-6, .g-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .g-4, .g-ooh, .stills { grid-template-columns: repeat(2, minmax(0, 1fr)); } .slides, .pair .slides { grid-template-columns: repeat(4, minmax(0, 1fr)); } .pair { grid-template-columns: minmax(0, 1fr); } .emails { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 767px) { .g-6, .g-5, .g-3, .emails { grid-template-columns: repeat(2, minmax(0, 1fr)); } .films { grid-template-columns: minmax(0, 1fr); } .film.tall { max-width: 320px; } .series { padding: var(--ap-s4); } .slides, .pair .slides { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 480px) { .g-4, .g-3, .g-ooh, .emails, .stills { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) { .g-4, .g-3, .g-2, .g-ooh, .emails, .stills { grid-template-columns: minmax(0, 1fr); } }
 </style>
 </head>
 <body>
@@ -207,9 +218,9 @@ footer .wrap { display: flex; justify-content: space-between; gap: 8px 24px; fle
 <div class="wrap intro">
   <h1>They report to you: the launch campaign</h1>
   <p>Every asset of the Agorapulse v2 launch, built from the brandbook templates and checked against its list. Each shows its size, the words on it and its files.</p>
-  <p class="meta">${nSocial} social images and 3 animated posts, 5 static and 2 animated banners, 3 out-of-home boards, 3 emails, 2 films. Post text and alt text: <a href="../copy/social-product-data.md">copy/social-product-data.md</a>, <a href="../copy/social-edu-events.md">copy/social-edu-events.md</a>; display, OOH, email and film: <a href="../copy/campaign.md">copy/campaign.md</a>.</p>
+  <p class="meta">${nSocial} social images, ${nLoops} of them also as seamless 8 s loops, 5 static and 2 animated banners, 3 out-of-home boards, 3 emails, 2 films. Post text and alt text: <a href="../copy/social-product-data.md">copy/social-product-data.md</a>, <a href="../copy/social-edu-events.md">copy/social-edu-events.md</a>; display, OOH, email and film: <a href="../copy/campaign.md">copy/campaign.md</a>.</p>
 </div>
-<section class="medium" id="social"><div class="wrap"><h2>Social</h2><p class="lead">Five families, each with its own ground: agents on their wash, product on white, data on navy, education on the leading agent’s wash, events on canvas. Carousels show every slide in order.</p>
+<section class="medium" id="social"><div class="wrap"><h2>Social</h2><p class="lead">Social v3, gradients and depth: agents, product and data on navy, education and events on a light ground, each lit by the agents in its story, with cards floating in perspective. Posts with a loop play it here, muted. Carousels show every slide in order.</p>
 ${social.join('\n')}
 </div></section>
 <section class="medium" id="display"><div class="wrap"><h2>Display</h2><p class="lead">Shown at actual size. White ground, a grey-20 border, one agent or the team chart, one line, one orange button. The legal line sits on the landing page.</p>
@@ -234,7 +245,21 @@ ${social.join('\n')}
 </main>
 <footer><div class="wrap"><span>Agorapulse v2 is a 2028 product concept. Fernway is a fictional demo brand.</span><span><a href="../brandbook/index.html">Brandbook</a> · <a href="../index.html">Site</a></span></div></footer>
 <script>
-document.querySelectorAll('.replay').forEach(b => b.addEventListener('click', () => { const f = b.closest('figure').querySelector('iframe'); f.src = f.src }))
+document.querySelectorAll('.replay:not(.pause)').forEach(b => b.addEventListener('click', () => { const f = b.closest('figure').querySelector('iframe'); f.src = f.src }))
+// Social loops play while on screen, unless the viewer asked for less motion or paused them
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+const held = new WeakSet()
+const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting && !still && !held.has(v)) v.play().catch(() => {}); else v.pause() }), { rootMargin: '120px' })
+document.querySelectorAll('video.loop').forEach(v => io.observe(v))
+document.querySelectorAll('.pause').forEach(b => {
+  const vs = [...b.closest('figure, .series').querySelectorAll('video.loop')]
+  if (still) b.textContent = 'Play'
+  b.addEventListener('click', () => {
+    const stop = !vs[0].paused
+    vs.forEach(v => { if (stop) { held.add(v); v.pause() } else { held.delete(v); v.play().catch(() => {}) } })
+    b.textContent = stop ? 'Play' : 'Pause'
+  })
+})
 </script>
 </body>
 </html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Social · Brandbook · Agorapulse v2</title>
-<meta name="description" content="The Agorapulse v2 social template system: four families, every format, safe zones, caption voice, handles and hashtags.">
+<meta name="description" content="The Agorapulse v2 social system: Social v3 gradients, depth and seamless loops, four families, every format, safe zones, caption voice, handles and hashtags.">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" type="image/svg+xml" href="../site/img/favicon.svg">
 <link rel="stylesheet" href="../shared/tokens.css">
@@ -29,6 +29,27 @@
   .post__who b { font-size: var(--ap-small); }
   .post p + p { margin-top: var(--ap-s2); }
   @media (max-width: 760px) { .caption-spec { grid-template-columns: minmax(0, 1fr); } }
+  .v3-refs { display: grid; gap: var(--ap-s5); grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+  .v3-refs figure { display: grid; gap: var(--ap-s2); margin: 0; }
+  .v3-refs video, .v3-refs img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--ap-grey-20); background: var(--ap-night); }
+  .v3-refs .v3-wide { grid-column: 1 / -1; }
+  .v3-diagram { display: block; width: 100%; height: auto; }
+  .v3-recipes { display: grid; gap: var(--ap-s4); grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: var(--ap-s5); }
+  .v3-recipes figure { display: grid; gap: var(--ap-s2); margin: 0; }
+  .rx { aspect-ratio: 4 / 5; border-radius: 12px; overflow: hidden; position: relative; background: var(--ap-night); }
+  .rx::before, .rx::after { content: ""; position: absolute; border-radius: 50%; filter: blur(28px); }
+  .rx--navy::before { width: 120%; height: 100%; left: 20%; top: -30%; background: radial-gradient(closest-side, color-mix(in oklab, var(--l1) 80%, transparent), transparent); mix-blend-mode: screen; }
+  .rx--navy::after { width: 55%; height: 45%; left: 30%; top: 22%; background: radial-gradient(closest-side, color-mix(in oklab, var(--l2) 60%, transparent), transparent); mix-blend-mode: screen; }
+  .rx--pair::before { width: 110%; height: 80%; left: -35%; top: -20%; background: radial-gradient(closest-side, color-mix(in oklab, var(--l1) 65%, transparent), transparent); mix-blend-mode: screen; }
+  .rx--pair::after { width: 110%; height: 80%; left: 30%; top: 45%; background: radial-gradient(closest-side, color-mix(in oklab, var(--l2) 65%, transparent), transparent); mix-blend-mode: screen; }
+  .rx--team::before { inset: 45% -10% 5%; border-radius: 40%; background: linear-gradient(80deg, var(--agent-nova-dark), var(--agent-atlas-dark), var(--agent-iris-dark), var(--agent-echo-dark), var(--agent-sage-dark), var(--agent-juno-dark)); opacity: .55; filter: blur(30px); transform: rotate(-10deg); }
+  .rx--light, .rx--light-team { background: var(--ap-canvas); border: 1px solid var(--ap-grey-20); }
+  .rx--light::before { width: 120%; height: 90%; left: 10%; top: 30%; background: radial-gradient(closest-side, color-mix(in oklab, var(--l1) 85%, transparent), transparent); }
+  .rx--light::after { width: 50%; height: 40%; left: 50%; top: 60%; background: radial-gradient(closest-side, color-mix(in oklab, var(--l2) 75%, transparent), transparent); }
+  .rx--light-team::before { inset: 50% -10% 0; border-radius: 40%; background: linear-gradient(80deg, var(--agent-nova-light), var(--agent-atlas-light), var(--agent-iris-light), var(--agent-echo-light), var(--agent-sage-light), var(--agent-juno-light)); filter: blur(24px); transform: rotate(-8deg); }
+  .rx--light-team::after { inset: 62% 10% 12%; border-radius: 40%; background: linear-gradient(80deg, var(--agent-nova-tint), var(--agent-atlas-tint), var(--agent-iris-tint), var(--agent-echo-tint), var(--agent-sage-tint), var(--agent-juno-tint)); opacity: .7; filter: blur(26px); transform: rotate(-8deg); }
+  @media (max-width: 900px) { .v3-refs, .v3-recipes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .v3-refs, .v3-recipes { grid-template-columns: minmax(0, 1fr); } }
 </style>
 </head>
 <body class="bb">
@@ -52,7 +73,7 @@
     <li><a href="product.html">Product</a></li>
     <li><a href="marketing.html">Display, OOH, email, film</a></li>
     <li><a href="social.html" aria-current="page">Social</a>
-      <ul><li><a href="#families">Four families</a></li><li><a href="#formats">Formats</a></li><li><a href="#captions">Caption voice</a></li><li><a href="#handles">Handles and hashtags</a></li><li><a href="#examples">Examples</a></li></ul></li>
+      <ul><li><a href="#v3">Social v3: gradients and depth</a></li><li><a href="#families">Four families</a></li><li><a href="#formats">Formats</a></li><li><a href="#captions">Caption voice</a></li><li><a href="#handles">Handles and hashtags</a></li><li><a href="#examples">Examples</a></li></ul></li>
   </ul>
 </nav>
 <!-- /bb:side -->
@@ -60,12 +81,141 @@
 
 <header class="bb-hero">
   <h1 class="bb-h1">Social</h1>
-  <p class="lead">Four families, every format, one system. A post is one idea, set in Averta on a calm ground, with the agent who owns it and nothing else. Every social template takes <code>?family=</code>, <code>?agent=</code> and <code>?guides=1</code>.</p>
+  <p class="lead">Four families, every format, one system. A post is one idea, set in Averta, with the agent who owns it lighting the ground and its work floating in depth. Social v3 (below) is the current direction; the sections after it keep the formats, captions and handles, and the launch set as it shipped.</p>
 </header>
+
+<section class="bb-sec" id="v3">
+  <h2 class="bb-h2">Social v3: gradients and depth</h2>
+  <p class="bb-intro">The ground is light from the agents, the UI floats in depth, and most posts move. Same Averta, same marks, same copy and honesty rules; a richer stage. Social canvases and their MP4 loops only: the site, product, email, display and OOH stay flat. Rules in full: <a class="link" href="../brand/BRAND.md">BRAND.md §10.2.1</a>. Kit and API: <a class="link" href="../campaign/social/kit/README.md">campaign/social/kit/README.md</a>.</p>
+
+  <h3 class="bb-h3">The reference posts</h3>
+  <p class="bb-cap">The bar every rebuilt post meets. Loops play with their controls; the still beside each is its poster frame and its PNG post. Built by <code>scripts/build-social-reference.mjs</code>.</p>
+  <div class="v3-refs">
+    <figure><video src="../campaign/png/social/reference/nova-card.mp4" poster="../campaign/png/social/reference/nova-card.png" width="1080" height="1350" controls muted loop playsinline preload="none"></video><figcaption class="bb-cap"><b>Agent card</b> · Nova · 1080 × 1350 · MP4 8 s + PNG</figcaption></figure>
+    <figure><video src="../campaign/png/social/reference/number-48k.mp4" poster="../campaign/png/social/reference/number-48k.png" width="1080" height="1350" controls muted loop playsinline preload="none"></video><figcaption class="bb-cap"><b>Big number</b> · Juno · counts up · MP4 8 s + PNG</figcaption></figure>
+    <figure><video src="../campaign/png/social/reference/how-it-works-cover.mp4" poster="../campaign/png/social/reference/how-it-works-cover.png" width="1080" height="1350" controls muted loop playsinline preload="none"></video><figcaption class="bb-cap"><b>Carousel cover</b> · the team · MP4 8 s + PNG</figcaption></figure>
+    <figure><img src="../campaign/png/social/reference/how-it-works-05.png" width="1080" height="1350" alt="Every action says why: Nova's draft card with its explanation card floating in front of it" loading="lazy"><figcaption class="bb-cap"><b>Carousel inner slide</b> · Nova · PNG</figcaption></figure>
+    <figure><video src="../campaign/png/social/reference/webinar-square.mp4" poster="../campaign/png/social/reference/webinar-square.png" width="1080" height="1080" controls muted loop playsinline preload="none"></video><figcaption class="bb-cap"><b>Event</b> · light ground · 1080 × 1080 · MP4 + PNG</figcaption></figure>
+    <figure class="v3-wide"><video src="../campaign/png/social/reference/handoff-landscape.mp4" poster="../campaign/png/social/reference/handoff-landscape.png" width="1200" height="628" controls muted loop playsinline preload="none"></video><figcaption class="bb-cap"><b>LinkedIn landscape</b> · Echo → Atlas pair · 1200 × 627 (MP4 1200 × 628)</figcaption></figure>
+    <figure class="v3-wide"><img src="../campaign/png/social/reference/linkedin-cover.png" width="1128" height="191" alt="LinkedIn cover: the wordmark and 'A team that reports to you.' beside the six marks on the team aurora" loading="lazy"><figcaption class="bb-cap"><b>Profile surface</b> · LinkedIn cover 1128 × 191 · live area from x 300</figcaption></figure>
+  </div>
+
+  <h3 class="bb-h3">Four layers</h3>
+  <div class="bb-grid">
+    <div class="bb-plate bb-plate--canvas">
+      <svg viewBox="0 0 660 320" role="img" aria-label="Four layers from back to front: ground with the lights, grain, the 3D stage with cards and marks, the text" class="v3-diagram">
+        <g font-family="Averta, sans-serif" font-size="15" font-weight="600" fill="#344563">
+          <g transform="translate(40 40)"><path d="M0 40 L210 0 L330 40 L120 80Z" fill="#121A28"/><circle cx="210" cy="36" r="34" fill="#CC2878" opacity=".55"/><text x="350" y="46">1 · Ground: the lights</text></g>
+          <g transform="translate(40 100)"><path d="M0 40 L210 0 L330 40 L120 80Z" fill="#D6DAE0" opacity=".7"/><text x="350" y="46">2 · Grain</text></g>
+          <g transform="translate(40 160)"><path d="M0 40 L210 0 L330 40 L120 80Z" fill="none" stroke="#AEB5C1" stroke-width="1.5" stroke-dasharray="4 4"/><rect x="110" y="20" width="90" height="34" rx="6" fill="#FFFFFF" stroke="#D6DAE0" transform="skewX(-20)"/><text x="350" y="46">3 · Stage: planes, cards, marks</text></g>
+          <g transform="translate(40 220)"><path d="M0 40 L210 0 L330 40 L120 80Z" fill="none" stroke="#344563" stroke-width="1.5"/><text x="140" y="46" font-size="18" font-weight="800">Aa</text><text x="350" y="46">4 · Text: never moves</text></g>
+        </g>
+      </svg>
+    </div>
+    <ul class="bb-rules">
+      <li><b>One camera:</b> <code>--ap-depth-perspective</code> 1700px on a 1080 canvas (1900 at 1200, 2600 at 1600).</li>
+      <li><b>Planes</b> tilt rotateY ±18deg, rotateX ±12deg (20 for a card seen from above on light), rotateZ ±4deg; all planes of a post lean the same way.</li>
+      <li><b>Layers</b> inside a plane: back −360px, mid 0, front 220px (<code>--ap-depth-back|mid|front</code>).</li>
+      <li><b>Cards</b>: white (the light agent set comes back inside it) or night-2; one shadow, <code>--ap-depth-shadow</code> on light, <code>--ap-depth-shadow-dark</code> on navy; nothing inside has a shadow. A coloured <code>.sv-halo</code> is light, not a second shadow.</li>
+      <li><b>Never</b> a card under text, glass blur, a card crop that cuts words.</li>
+    </ul>
+  </div>
+
+  <h3 class="bb-h3">Gradient recipes</h3>
+  <p class="bb-cap">Two to four soft lights over the base, colour by who the post is about. Never blue, orange, status or data colours; nothing animates its colour.</p>
+  <div class="v3-recipes">
+    <figure><div class="rx rx--navy" style="--l1:var(--agent-nova-dark);--l2:var(--agent-nova-dark-ink)"></div><figcaption class="bb-cap"><b>Solo</b> · Nova on navy: base α .6, ink hot core, steel counter-light</figcaption></figure>
+    <figure><div class="rx rx--pair" style="--l1:var(--agent-iris-dark);--l2:var(--agent-echo-dark)"></div><figcaption class="bb-cap"><b>Pair</b> · Iris → Echo (violet → cyan)</figcaption></figure>
+    <figure><div class="rx rx--pair" style="--l1:var(--agent-nova-dark);--l2:var(--agent-atlas-dark)"></div><figcaption class="bb-cap"><b>Pair</b> · Nova → Atlas (peony → tangerine)</figcaption></figure>
+    <figure><div class="rx rx--team"></div><figcaption class="bb-cap"><b>Team</b> · six lights in department order on a tilted band</figcaption></figure>
+    <figure><div class="rx rx--light" style="--l1:var(--agent-echo-light);--l2:var(--agent-echo-tint)"></div><figcaption class="bb-cap"><b>Solo on light</b> · Echo: <code>-light</code> α .85, <code>-tint</code> core away from text</figcaption></figure>
+    <figure><div class="rx rx--light-team"></div><figcaption class="bb-cap"><b>Team on light</b> · six <code>-light</code>s, a hot band of <code>-tint</code>s under the card</figcaption></figure>
+  </div>
+  <div class="bb-table-wrap"><table class="bb-table">
+    <thead><tr><th>Agent</th><th class="num">Navy + base α .6 · grey-10 / grey-40</th><th class="num">α .3 · grey-10 / grey-40</th><th class="num">Hot core α .6 · grey-10</th><th class="num">Canvas + <code>-light</code> · grey-100 / grey-80</th><th class="num">Canvas + <code>-tint</code> · grey-100 / grey-80</th></tr></thead>
+    <tbody>
+      <tr><td>Nova</td><td class="num">6.05 / 3.47</td><td class="num">10.03 / 5.75</td><td class="num">4.68</td><td class="num">6.61 / 3.74</td><td class="num">4.68 / 2.65</td></tr>
+      <tr><td>Atlas</td><td class="num">4.63 / 2.66</td><td class="num">8.69 / 4.99</td><td class="num">3.92</td><td class="num">7.28 / 4.12</td><td class="num">5.69 / 3.22</td></tr>
+      <tr><td>Iris</td><td class="num">5.19 / 2.98</td><td class="num">9.11 / 5.22</td><td class="num">4.27</td><td class="num">7.08 / 4.00</td><td class="num">5.34 / 3.02</td></tr>
+      <tr><td>Echo</td><td class="num">4.12 / 2.36</td><td class="num">8.08 / 4.64</td><td class="num">3.60</td><td class="num">7.52 / 4.25</td><td class="num">6.07 / 3.43</td></tr>
+      <tr><td>Sage</td><td class="num">3.85 / 2.21</td><td class="num">7.80 / 4.48</td><td class="num">3.43</td><td class="num">7.72 / 4.37</td><td class="num">6.39 / 3.61</td></tr>
+      <tr><td>Juno</td><td class="num">4.32 / 2.48</td><td class="num">8.30 / 4.76</td><td class="num">3.74</td><td class="num">7.44 / 4.21</td><td class="num">5.90 / 3.34</td></tr>
+    </tbody>
+  </table></div>
+  <ul class="bb-rules" style="margin-top:var(--ap-s4)">
+    <li><b>Navy:</b> display text (48px+) may cross any light; body text where a light is at α .3 or less; grey-40 and the legal line on plain navy; no text over a hot core.</li>
+    <li><b>Light:</b> grey-100 over a <code>-light</code> (the legal line turns grey-100 there); grey-80 on plain canvas only; no text under 48px over a <code>-tint</code>.</li>
+    <li><b>Measure the real pixels:</b> <code>node scripts/lib-social.mjs audit &lt;post.html&gt; &lt;w&gt; &lt;h&gt;</code> checks every text box at the poster frame and six loop frames (body 4.5:1, display 3:1).</li>
+    <li><b>Grain:</b> static fractal noise (frequency .8, three octaves, grey), over the ground only: soft-light .11 on navy, multiply .07 on light. Dithers the lights against H.264 banding.</li>
+  </ul>
+
+  <h3 class="bb-h3">Marks, large</h3>
+  <ul class="bb-rules">
+    <li>One mark at 640–960px leads an agent card: on-dark base on navy, flat, upright, never on a tilted plane, on a ring of its own light with a dark centre so the cut-outs read.</li>
+    <li>Cropped by one or two frame edges, 35% of its width at most; the detail that names it stays inside (Nova's dots, Atlas's plane, Iris's glint, Echo's rings, Sage's vein, Juno's play). Cards pass in front of it.</li>
+    <li>The team: six marks in one row in department order, 96–132px, on a receding plane, each on its light. Never a circle, never orbiting, never with Claire. One or two marks may orbit, upright.</li>
+    <li>The agent's name is on the post as a lockup, always.</li>
+  </ul>
+
+  <h3 class="bb-h3">Type on social canvases</h3>
+  <div class="bb-table-wrap"><table class="bb-table">
+    <thead><tr><th>Format</th><th class="num">Display</th><th class="num">Big number</th><th class="num">Lead</th><th class="num">Label</th><th class="num">Small</th><th class="num">Legal</th></tr></thead>
+    <tbody>
+      <tr><td>1080 × 1350</td><td class="num">96–116 / 800</td><td class="num">380</td><td class="num">40–46</td><td class="num">30</td><td class="num">26</td><td class="num">20</td></tr>
+      <tr><td>1080 × 1080</td><td class="num">88–92</td><td class="num">320</td><td class="num">34–36</td><td class="num">28</td><td class="num">24</td><td class="num">20</td></tr>
+      <tr><td>1080 × 1920</td><td class="num">104</td><td class="num">420</td><td class="num">44</td><td class="num">30</td><td class="num">26</td><td class="num">20</td></tr>
+      <tr><td>1200 × 627</td><td class="num">52–60</td><td class="num">200</td><td class="num">26</td><td class="num">22</td><td class="num">20</td><td class="num">16</td></tr>
+      <tr><td>1600 × 900</td><td class="num">80</td><td class="num">280</td><td class="num">34</td><td class="num">30</td><td class="num">26</td><td class="num">20</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="bb-h3">Composition archetypes</h3>
+  <div class="bb-table-wrap"><table class="bb-table">
+    <thead><tr><th>Archetype</th><th>Layout</th><th>Reference</th></tr></thead>
+    <tbody>
+      <tr><td>Agent card</td><td>The mark at ~900px cropped top-right; two cards in front (the agent's work, then what goes to you); lockup, the line as display, its second sentence in grey-40; legal</td><td><code>nova-card</code></td></tr>
+      <tr><td>Big number</td><td>Number 380px top-left, its sentence under it, the work fanned in depth bottom-right, lockup and "Fernway demo workspace". Counts up in the loop</td><td><code>number-48k</code></td></tr>
+      <tr><td>Carousel cover</td><td>Display 112–116, lead, one card in depth, the team row receding on the aurora, "1 of 8"</td><td><code>how-it-works-cover</code></td></tr>
+      <tr><td>Inner slide, feature or scheme</td><td>Lockup top-right, display + lead, two cards stacked in depth (the work, its explanation in front), counter</td><td><code>how-it-works-05</code></td></tr>
+      <tr><td>Event, countdown</td><td>Light ground; event line, title, date; the agenda (or day cells) on a plane seen from above over the pastel aurora; tiles and "Register" bottom-right</td><td><code>webinar-square</code></td></tr>
+      <tr><td>Quote</td><td>The quote at display size alone on a solo or team light, signed by the wordmark or the agent's lockup, no card</td><td>type table + <code>webinar-square</code></td></tr>
+      <tr><td>Landscape</td><td>Text column left (520px), cards stepping down in depth on the right, lines with a travelling pulse</td><td><code>handoff-landscape</code></td></tr>
+      <tr><td>Profile and covers</td><td>Profile: the wordmark on navy with steel light, never an agent mark. Covers: the team aurora and the team row in the live area, no cards</td><td><code>linkedin-cover</code></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="bb-h3">Motion loops</h3>
+  <div class="bb-plate bb-plate--canvas">
+    <svg viewBox="0 0 900 230" role="img" aria-label="One 8-second period: reset 0 to 8 percent, act 8 to 40, hold 40 to 88 with the poster frame at 60, release 88 to 100; the last frame meets the first" class="v3-diagram">
+      <g font-family="Averta, sans-serif" font-size="14" font-weight="600" fill="#344563">
+        <rect x="40" y="40" width="820" height="14" rx="7" fill="#EAECEF"/>
+        <rect x="40" y="40" width="66" height="14" rx="7" fill="#AEB5C1"/><text x="40" y="30">Reset</text>
+        <rect x="106" y="40" width="262" height="14" fill="#CC2878"/><text x="110" y="30">Act</text>
+        <rect x="368" y="40" width="394" height="14" fill="#D6DAE0"/><text x="372" y="30">Hold</text>
+        <rect x="762" y="40" width="98" height="14" rx="7" fill="#AEB5C1"/><text x="766" y="30">Release</text>
+        <line x1="532" y1="34" x2="532" y2="66" stroke="#344563" stroke-width="2"/><text x="500" y="84">poster .6</text>
+        <g font-weight="400" fill="#5D6A82">
+          <rect x="106" y="108" width="98" height="10" rx="5" fill="#E389B5"/><text x="214" y="118">signature, 12% of the period</text>
+          <rect x="138" y="136" width="560" height="10" rx="5" fill="#97D8A4"/><text x="138" y="166">steps pop in at --on, leave 68% later</text>
+          <rect x="73" y="180" width="246" height="10" rx="5" fill="#7DCFB6"/><text x="330" y="190">count, 30% of the period</text>
+          <path d="M40 210 C 300 226 600 226 860 210" fill="none" stroke="#AEB5C1" stroke-width="1.5" stroke-dasharray="4 4"/><text x="370" y="226">lights breathe and cards drift over the whole period</text>
+        </g>
+        <text x="40" y="100" font-size="13">0 s</text><text x="836" y="100" font-size="13">8 s = 0 s</text>
+      </g>
+    </svg>
+  </div>
+  <ul class="bb-rules" style="margin-top:var(--ap-s4)">
+    <li><b>Period</b> <code>--ap-loop</code> 8000ms (6–10 s), 30fps. Every animation lasts the period or a fraction of it, repeats forever, with a negative delay: frame(t) = frame(t + period), so the last frame meets the first.</li>
+    <li><b>Moves:</b> lights breathe; cards drift (16px at most); marks hover (18px) and replay their signature once, rest to rest; steps pop in with the spring; numbers count with <code>--ap-ease</code>; a pulse runs a connector.</li>
+    <li><b>Never moves:</b> text, the wordmark, the counter, the legal line, the camera and plane angles, the grain, colours. Nothing flashes, nothing bounces after rest.</li>
+    <li><b>Export:</b> the recorder seeks the clock frame by frame (no screen capture): H.264 High, yuv420p, CRF 18, faststart, no audio, the post's size (odd sides +1 row). It checks the seam and the contrast.</li>
+    <li><b>Poster:</b> the frame at <code>data-poster</code> (.6): every step in, the count at its value, the mark at rest. It is the PNG of the same name.</li>
+  </ul>
+</section>
 
 <section class="bb-sec" id="families">
   <h2 class="bb-h2">Four families</h2>
-  <p class="bb-intro">Agent cards are one kind of post among four. Each family has its own ground, so a feed reads as a rhythm: white, wash, navy, canvas.</p>
+  <p class="bb-intro">Agent cards are one kind of post among four. In Social v3 the families take two bases, so a feed reads as a rhythm: navy with lights for agents, product and data; light for education and events. The flat templates below are the launch set (v2).</p>
   <div class="fams">
     <div><div class="bb-frame" style="--w:1080;--h:1080"><iframe src="templates/social-square.html?family=product&amp;agent=atlas" title="Product and features family" loading="lazy"></iframe></div><h3>Product and features</h3><p>White ground. A headline, one support line and one scheme in the agent's colour. Reuse the site's schemes.</p></div>
     <div><div class="bb-frame" style="--w:1080;--h:1080"><iframe src="templates/social-square.html?family=education&amp;agent=iris" title="Education and opinion family" loading="lazy"></iframe></div><h3>Education and opinion</h3><p>The agent's wash. One statement about how work changes with agents, signed by the agent's lockup.</p></div>
@@ -156,7 +306,7 @@
 
 <section class="bb-sec" id="examples">
   <h2 class="bb-h2">Examples</h2>
-  <div class="examples-slot" data-examples="social" data-filled><p class="bb-intro">The published launch posts, one row per family, each on its family’s ground. Every output below passed the checklist in <a href="PROCESS.md">PROCESS.md</a>; the full set, with sizes and files, is in the <a href="../campaign/index.html">campaign gallery</a>.</p><div class="ex-row"><p class="bb-label"><b>Agents</b><span>agent wash</span></p><div class="ex-grid" style="--cols:3"><figure class="ex"><a class="ex__img" href="../campaign/index.html#agents"><img src="../campaign/png/social/agents/instagram-atlas.png" width="1080" height="1350" alt="Atlas" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Atlas</b> · 1080 × 1350</figcaption></figure><figure class="ex"><a class="ex__img" href="../campaign/index.html#agents"><img src="../campaign/png/social/agents/meet-the-team-03.png" width="1080" height="1350" alt="Meet the team" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Meet the team</b> · 1080 × 1350</figcaption></figure><figure class="ex"><a class="ex__img" href="../campaign/index.html#agents"><img src="../campaign/png/social/agents/instagram-sage.png" width="1080" height="1350" alt="Sage" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Sage</b> · 1080 × 1350</figcaption></figure></div></div><div class="ex-row"><p class="bb-label"><b>Product &amp; features</b><span>white</span></p><div class="ex-grid" style="--cols:3"><figure class="ex"><a class="ex__img" href="../campaign/index.html#product"><img src="../campaign/png/social/product/feature-desk.png" width="1080" height="1350" alt="The Desk" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>The Desk</b> · 1080 × 1350</figcaption></figure><figure class="ex"><a class="ex__img" href="../campaign/index.html#product"><img src="../campaign/png/social/product/feature-batch-undo.png" width="1080" height="1350" alt="Batch and Undo" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Batch and Undo</b> · 1080 × 1350</figcaption></figure><figure class="ex"><a class="ex__img" href="../campaign/index.html#product"><img src="../campaign/png/social/product/whats-new-promotion.png" width="1080" height="1350" alt="What’s new" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>What’s new</b> · 1080 × 1350</figcaption></figure></div></div><div class="ex-row"><p class="bb-label"><b>Data &amp; story</b><span>navy</span></p><div class="ex-grid" style="--cols:3"><figure class="ex"><a class="ex__img" href="../campaign/index.html#data"><img src="../campaign/png/social/data/number-48k.png" width="1080" height="1350" alt="Demo number" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Demo number</b> · 1080 × 1350</figcaption></figure><figure class="ex"><a class="ex__img" href="../campaign/index.html#data"><img src="../campaign/png/social/data/day-01.png" width="1080" height="1350" alt="A day with the team" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>A day with the team</b> · 1080 × 1350</figcaption></figure><figure class="ex"><a class="ex__img" href="../campaign/index.html#data"><img src="../campaign/png/social/data/handoff-01.png" width="1080" height="1350" alt="Handoff" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Handoff</b> · 1080 × 1350</figcaption></figure></div></div><div class="ex-row"><p class="bb-label"><b>Education &amp; opinion</b><span>the leading agent’s wash</span></p><div class="ex-grid" style="--cols:3"><figure class="ex"><a class="ex__img" href="../campaign/index.html#education"><img src="../campaign/png/social/education/ladder-01.png" width="1080" height="1350" alt="The autonomy ladder" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>The autonomy ladder</b> · 1080 × 1350</figcaption></figure><figure class="ex"><a class="ex__img" href="../campaign/index.html#education"><img src="../campaign/png/social/education/checklist-01.png" width="1080" height="1350" alt="A checklist" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>A checklist</b> · 1080 × 1350</figcaption></figure><figure class="ex"><a class="ex__img" href="../campaign/index.html#education"><img src="../campaign/png/social/education/quote-01.png" width="1080" height="1350" alt="Quote card" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Quote card</b> · 1080 × 1350</figcaption></figure></div></div><div class="ex-row"><p class="bb-label"><b>Events &amp; community</b><span>canvas</span></p><div class="ex-grid" style="--cols:3"><figure class="ex"><a class="ex__img" href="../campaign/index.html#events"><img src="../campaign/png/social/events/webinar-square.png" width="1080" height="1350" alt="Webinar" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Webinar</b> · 1080 × 1350</figcaption></figure><figure class="ex"><a class="ex__img" href="../campaign/index.html#events"><img src="../campaign/png/social/events/countdown-today.png" width="1080" height="1350" alt="Countdown" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Countdown</b> · 1080 × 1350</figcaption></figure><figure class="ex"><a class="ex__img" href="../campaign/index.html#events"><img src="../campaign/png/social/events/ama-square.png" width="1080" height="1350" alt="Ask me anything" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Ask me anything</b> · 1080 × 1350</figcaption></figure></div></div></div>
+  <div class="examples-slot" data-examples="social" data-filled><p class="bb-intro">The published Social v3 posts, one row per family, each on its family’s base. Loops play here with their controls; each is a seamless 8 s MP4 with its PNG poster. Every output below passed the Social checklist in <a href="PROCESS.md">PROCESS.md</a> (contrast measured on its real pixels, seam checked); the full set, with sizes and files, is in the <a href="../campaign/index.html#social">campaign gallery</a>.</p><div class="ex-row"><p class="bb-label"><b>Agents</b><span>navy, the agent’s light</span></p><div class="ex-grid" style="--cols:3"><figure class="ex"><div class="ex__img"><video src="../campaign/png/social/agents/instagram-atlas.mp4" poster="../campaign/png/social/agents/instagram-atlas.png" width="1080" height="1350" controls muted loop playsinline preload="none" aria-label="Atlas"></video></div><figcaption class="bb-cap"><b>Atlas</b> · 1080 × 1350 · MP4 8 s + PNG</figcaption></figure><figure class="ex"><a class="ex__img" href="../campaign/index.html#agents"><img src="../campaign/png/social/agents/meet-the-team-02.png" width="1080" height="1350" alt="Meet the team · Nova" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Meet the team · Nova</b> · 1080 × 1350 · PNG</figcaption></figure><figure class="ex"><div class="ex__img"><video src="../campaign/png/social/agents/launch.mp4" poster="../campaign/png/social/agents/launch.png" width="1200" height="1200" controls muted loop playsinline preload="none" aria-label="Launch post"></video></div><figcaption class="bb-cap"><b>Launch post</b> · 1200 × 1200 · MP4 8 s + PNG</figcaption></figure></div></div><div class="ex-row"><p class="bb-label"><b>Product &amp; features</b><span>navy, the agent’s light</span></p><div class="ex-grid" style="--cols:3"><figure class="ex"><div class="ex__img"><video src="../campaign/png/social/product/feature-batch-undo.mp4" poster="../campaign/png/social/product/feature-batch-undo.png" width="1080" height="1350" controls muted loop playsinline preload="none" aria-label="Batch and Undo"></video></div><figcaption class="bb-cap"><b>Batch and Undo</b> · 1080 × 1350 · MP4 8 s + PNG</figcaption></figure><figure class="ex"><div class="ex__img"><video src="../campaign/png/social/product/feature-clips.mp4" poster="../campaign/png/social/product/feature-clips.png" width="1080" height="1350" controls muted loop playsinline preload="none" aria-label="Clips"></video></div><figcaption class="bb-cap"><b>Clips</b> · 1080 × 1350 · MP4 8 s + PNG</figcaption></figure><figure class="ex"><div class="ex__img"><video src="../campaign/png/social/product/whats-new-focus.mp4" poster="../campaign/png/social/product/whats-new-focus.png" width="1080" height="1350" controls muted loop playsinline preload="none" aria-label="What’s new · Focus mode"></video></div><figcaption class="bb-cap"><b>What’s new · Focus mode</b> · 1080 × 1350 · MP4 8 s + PNG</figcaption></figure></div></div><div class="ex-row"><p class="bb-label"><b>Data &amp; story</b><span>navy, the agents in the story</span></p><div class="ex-grid" style="--cols:3"><figure class="ex"><div class="ex__img"><video src="../campaign/png/social/data/number-142.mp4" poster="../campaign/png/social/data/number-142.png" width="1080" height="1350" controls muted loop playsinline preload="none" aria-label="Demo number · counts up"></video></div><figcaption class="bb-cap"><b>Demo number · counts up</b> · 1080 × 1350 · MP4 8 s + PNG</figcaption></figure><figure class="ex"><a class="ex__img" href="../campaign/index.html#data"><img src="../campaign/png/social/data/day-04.png" width="1080" height="1350" alt="A day with the team · 4 of 8" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>A day with the team · 4 of 8</b> · 1080 × 1350 · PNG</figcaption></figure><figure class="ex"><div class="ex__img"><video src="../campaign/png/social/data/handoff-01.mp4" poster="../campaign/png/social/data/handoff-01.png" width="1080" height="1350" controls muted loop playsinline preload="none" aria-label="Handoff · Echo → Atlas"></video></div><figcaption class="bb-cap"><b>Handoff · Echo → Atlas</b> · 1080 × 1350 · MP4 8 s + PNG</figcaption></figure></div></div><div class="ex-row"><p class="bb-label"><b>Education &amp; opinion</b><span>light, the leading agent or the six</span></p><div class="ex-grid" style="--cols:3"><figure class="ex"><div class="ex__img"><video src="../campaign/png/social/education/ladder-01.mp4" poster="../campaign/png/social/education/ladder-01.png" width="1080" height="1350" controls muted loop playsinline preload="none" aria-label="The autonomy ladder"></video></div><figcaption class="bb-cap"><b>The autonomy ladder</b> · 1080 × 1350 · MP4 8 s + PNG</figcaption></figure><figure class="ex"><a class="ex__img" href="../campaign/index.html#education"><img src="../campaign/png/social/education/checklist-03.png" width="1080" height="1350" alt="A checklist · 3 of 6" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>A checklist · 3 of 6</b> · 1080 × 1350 · PNG</figcaption></figure><figure class="ex"><a class="ex__img" href="../campaign/index.html#education"><img src="../campaign/png/social/education/quote-02.png" width="1080" height="1080" alt="Quote card" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Quote card</b> · 1080 × 1080 · PNG</figcaption></figure></div></div><div class="ex-row"><p class="bb-label"><b>Events &amp; community</b><span>light, the six</span></p><div class="ex-grid" style="--cols:3"><figure class="ex"><div class="ex__img"><video src="../campaign/png/social/events/webinar-square.mp4" poster="../campaign/png/social/events/webinar-square.png" width="1080" height="1080" controls muted loop playsinline preload="none" aria-label="Webinar"></video></div><figcaption class="bb-cap"><b>Webinar</b> · 1080 × 1080 · MP4 8 s + PNG</figcaption></figure><figure class="ex"><div class="ex__img"><video src="../campaign/png/social/events/countdown-3-days.mp4" poster="../campaign/png/social/events/countdown-3-days.png" width="1080" height="1080" controls muted loop playsinline preload="none" aria-label="Countdown"></video></div><figcaption class="bb-cap"><b>Countdown</b> · 1080 × 1080 · MP4 8 s + PNG</figcaption></figure><figure class="ex"><div class="ex__img"><video src="../campaign/png/social/events/webinar-story.mp4" poster="../campaign/png/social/events/webinar-story.png" width="1080" height="1920" controls muted loop playsinline preload="none" aria-label="Webinar story"></video></div><figcaption class="bb-cap"><b>Webinar story</b> · 1080 × 1920 · MP4 8 s + PNG</figcaption></figure></div></div></div>
 </section>
 
 </main>

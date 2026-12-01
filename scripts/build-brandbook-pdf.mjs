@@ -74,6 +74,22 @@ await page.evaluate(({ frames, shots }) => [...document.querySelectorAll('.bb-fr
   img.style.cssText = 'display:block;width:100%;height:100%'
   f.replaceWith(img)
 }), { frames, shots })
+// Videos print as their poster (no player chrome over the post), and campaign renders go in as 900px JPEGs: a
+// 1080px PNG per example would put tens of MB in the PDF for no visible gain at print size.
+await page.evaluate(async () => {
+  for (const v of document.querySelectorAll('video[poster]')) {
+    const img = document.createElement('img'); img.src = v.poster; img.width = v.width; img.height = v.height; img.alt = v.getAttribute('aria-label') || ''
+    v.replaceWith(img)
+  }
+  await Promise.all([...document.images].filter(i => /\/campaign\/png\//.test(i.src)).map(async i => {
+    if (!i.complete) await new Promise(r => { i.onload = i.onerror = r })
+    if (!i.naturalWidth) return
+    const k = Math.min(1, 900 / i.naturalWidth), c = document.createElement('canvas')
+    c.width = Math.round(i.naturalWidth * k); c.height = Math.round(i.naturalHeight * k)
+    c.getContext('2d').drawImage(i, 0, 0, c.width, c.height)
+    i.src = c.toDataURL('image/jpeg', .86); await i.decode().catch(() => {})
+  }))
+})
 await page.emulateMedia({ media: 'print', reducedMotion: 'reduce' })
 await page.waitForTimeout(500)
 await page.pdf({ path: OUT, preferCSSPageSize: true, printBackground: true, scale: 0.78 }) // lays out at about 1300px: desktop grids, not the tablet stack

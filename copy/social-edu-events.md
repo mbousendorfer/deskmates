@@ -1,8 +1,26 @@
 # Social copy · Education & opinion, Events & community, Agent series
 
-Captions and alt text for every PNG in `campaign/png/social/education/`, `events/` and `agents/`. The words on the
-images live in `scripts/build-social-edu-events.mjs`; change them there and here together. Lines quoted on quote cards
-come from `brand/MESSAGING.md` and are signed by Agorapulse, never by a person.
+Captions and alt text for every PNG and MP4 in `campaign/png/social/education/`, `events/` and `agents/`. The words on
+the images live in `scripts/build-social-edu-events.mjs`; change them there and here together. Lines quoted on quote
+cards come from `brand/MESSAGING.md` and are signed by Agorapulse, never by a person.
+
+Look: Social v3, gradients and depth (`brand/BRAND.md` §10.2.1). Education and events sit on the light ground, agents
+and profile surfaces on navy. **Loops:** a post with an MP4 ships it next to its PNG (same name, same size, 8 s,
+seamless, no sound; the PNG is its poster frame and the still version). Upload the MP4 where the network takes video,
+the PNG elsewhere. The alt text is the same for both.
+
+| MP4 loop | Size |
+|---|---|
+| `education/ladder-01`, `autopilot-01`, `morning-01`, `checklist-01` (carousel covers) | 1080 × 1350 |
+| `education/x-number-142` | 1600 × 900 |
+| `events/webinar-square`, `countdown-3-days`, `countdown-tomorrow`, `countdown-today` | 1080 × 1080 |
+| `events/webinar-story` | 1080 × 1920 |
+| `agents/instagram-nova` … `instagram-juno`, `meet-the-team-01` | 1080 × 1350 |
+| `agents/launch` | 1200 × 1200 |
+| `agents/story-launch` | 1080 × 1920 |
+
+On LinkedIn a document post takes PDF pages, so the carousels upload as stills; the cover MP4 goes out as its own
+video post or as the first frame of an Instagram carousel.
 
 Rules for every post (BRAND.md §2, §13):
 
@@ -36,13 +54,13 @@ Run the Fernway demo in your browser, no sign-up: https://mbousendorfer.github.i
 
 | Slide | Alt text |
 |---|---|
-| ladder-01 | Slide 1 of 7, on Nova's pink wash. Headline: "The autonomy ladder: Suggest, Draft, Act." A diagram lists the six agent marks, each with a three-step slider, beside a Suggest, Draft, Act switch set to Act and a reply marked Sent. |
-| ladder-02 | Slide 2 of 7, Echo. "Suggest: the agent proposes, you do it." A line chart labelled "Negative volume 3×" spikes, with three suggested moves below it from Nova, Atlas and Echo. |
-| ladder-03 | Slide 3 of 7, Nova. "Draft: the agent prepares, you approve." Four similar messages join into one batch card with an orange "Send 4 ready" button. |
-| ladder-04 | Slide 4 of 7, Atlas. "Act: the agent does it, within its limits." A post published to Instagram, TikTok and LinkedIn, with an "Undo · 9 min left" control. |
-| ladder-05 | Slide 5 of 7, Nova. "Agents ask to move up, with evidence." A grid of 50 squares with 46 filled, labelled "46 of 50 approved unchanged", and a Draft to Act switch. |
-| ladder-06 | Slide 6 of 7, Atlas. "Some actions stay with you." Atlas's mark connects to a locked list titled "Always you", with You above it. |
-| ladder-07 | Slide 7 of 7. "You set each action. You can take it back." An org chart: You at the top, Claire, Head of Brand, beside You, and the six agents below with their departments. Button: Try the live demo. |
+| ladder-01 | Slide 1 of 7, on a soft gradient of the six agent colours. Headline: "The autonomy ladder: Suggest, Draft, Act." A floating card lists three actions, each with a Suggest, Draft, Act switch: Competitor moves on Suggest (Echo), Complaint replies on Draft (Nova), Moving a post on Act (Atlas). Below it, the six agent marks in a row. |
+| ladder-02 | Slide 2 of 7, Echo, on a cyan glow. "Suggest: the agent proposes, you do it." A card titled "Competitor price cut" shows a mentions line with one spike; in front, a card "3 moves ready" from Nova, Atlas and Echo. |
+| ladder-03 | Slide 3 of 7, Nova, on a pink glow. "Draft: the agent prepares, you approve." Four network messages, each with Nova's mark; in front, a card "4 similar replies" with an orange "Send 4 ready" button and Review. |
+| ladder-04 | Slide 4 of 7, Atlas, on an orange glow. "Act: the agent does it, within its limits." A card shows Atlas's post sent to Instagram, TikTok and LinkedIn; in front, the Activity line with Undo and "9 min left". |
+| ladder-05 | Slide 5 of 7, Nova. "Agents ask to move up, with evidence." A card "46 of 50 approved unchanged" (Nova's complaint replies, Fernway demo) with 46 of 50 squares filled; in front, "Complaint replies: Draft to Act" with the buttons Allow, Try for a week and Not yet. |
+| ladder-06 | Slide 6 of 7, Atlas. "Some actions stay with you." A card titled "Always you", each line locked: Press and safety (Nova), Naming a competitor (Atlas), The editorial pillars (Sage). |
+| ladder-07 | Slide 7 of 7. "You set each action. You can take it back." An org chart floating in depth: You at the top, Claire, Head of Brand, beside You, and the six agents below with their departments. Button: Try the live demo. |
 
 ### 1.2 Why judgement calls come to you · `autopilot-01` … `autopilot-06` (1080 × 1350, LinkedIn document post)
 
@@ -61,11 +79,11 @@ See what reaches you on a Tuesday morning at Fernway: https://mbousendorfer.gith
 
 | Slide | Alt text |
 |---|---|
-| autopilot-01 | Slide 1 of 6. "Why judgement calls come to you." An approved draft connects to a check mark, with Claire's note below: "Claire: Go. Keep it short." |
-| autopilot-02 | Slide 2 of 6, Nova. "Risky actions start on Draft." A draft with a panel titled "Why you're seeing this": the reason, the rule, a confidence bar and two sources. |
-| autopilot-03 | Slide 3 of 6, Atlas. "Some actions never leave a person." Atlas's mark routes to You and to a locked list titled "Always you". |
+| autopilot-01 | Slide 1 of 6, on the six agent colours. "Why judgement calls come to you." Atlas's counter-post draft marked Approved, and in front Claire's note: "Go. Keep it short." The six agent marks in a row below. |
+| autopilot-02 | Slide 2 of 6, Nova. "Risky actions start on Draft." Nova's draft, and in front a panel "Why you're seeing this": rule, a confidence bar and the source "Order #48102 · Shopify". |
+| autopilot-03 | Slide 3 of 6, Atlas. "Some actions never leave a person." Atlas's counter-post as a suggestion with "You publish it", and in front a locked "Always you" line: Naming a competitor in public. |
 | autopilot-04 | Slide 4 of 6, Nova. "Agents step back on their own." A card quoting Nova: "You undid 2 of my shipping refunds today. I'll go back to drafting them until you say otherwise." Signed: Nova in the Fernway demo workspace. |
-| autopilot-05 | Slide 5 of 6. "Limits sit on top of every setting." The six agent marks inside a dashed zone with two cap gauges on its edge, a padlock, and You and Claire outside it next to "Always you". |
+| autopilot-05 | Slide 5 of 6. "Limits sit on top of every setting." A card "Limits, Nova, Fernway demo": public replies 200 a day, refunds €300 a day; in front, "Always you": press, legal, safety for You, and what needs Claire. |
 | autopilot-06 | Slide 6 of 6. "They report to you." The org chart with You, Claire and the six agents. Button: Try the live demo. |
 
 ### 1.3 Your morning is eight tabs · `morning-01` … `morning-06` (1080 × 1350, LinkedIn document post)
@@ -83,11 +101,11 @@ Sam has ten minutes before the first call. Try that Tuesday: https://mbousendorf
 
 | Slide | Alt text |
 |---|---|
-| morning-01 | Slide 1 of 6. "Your morning is eight tabs." On the left, a stack of eight network tabs and a clock, labelled "8 tabs". On the right, one screen with the six agent marks and three items, labelled "3 decisions". |
-| morning-02 | Slide 2 of 6, Iris. "Iris writes the brief at 07:00." Six coloured lines flow into a card titled "Morning brief 07:00" with a bar chart. |
-| morning-03 | Slide 3 of 6. "The Desk sorts the day into three tabs." A feed of network items on the left, the six agent marks on top, and a list titled "Needs you 3" on the right. |
-| morning-04 | Slide 4 of 6, Nova. "Similar items arrive as one batch." Four messages merge into one card with a "Send 4 ready" button. |
-| morning-05 | Slide 5 of 6. "Focus shows what needs you, one at a time." A list titled "Needs you 0" with three handled items, an empty panel with a check mark, and the keys A, E, R, S and C. |
+| morning-01 | Slide 1 of 6. "Your morning is eight tabs." Eight network tabs fan back in depth on the left; in front on the right, one card "Needs you 3" with Nova, Atlas and Echo. |
+| morning-02 | Slide 2 of 6, Iris, on a violet glow. "Iris writes the brief at 07:00." A bar chart "Conversations, overnight" (Fernway demo), and in front the "Morning brief" card from Iris at 07:00 with "Needs you 4" and Ready. |
+| morning-03 | Slide 3 of 6. "The Desk sorts the day into three tabs." A card with the tabs Needs you 3, Worth a look and Good news, and three items from Nova, Atlas and Echo, each ticked. |
+| morning-04 | Slide 4 of 6, Nova. "Similar items arrive as one batch." Four network messages, and in front one card "4 similar replies" with a "Send 4 ready" button. |
+| morning-05 | Slide 5 of 6. "Focus shows what needs you, one at a time." A card "Needs you 0" with three ticked items, and in front the Focus keys A Approve, E Edit, R Reject, S Snooze, C Claire. |
 | morning-06 | Slide 6 of 6. "Ten minutes, then your first call." The org chart with You, Claire and the six agents. Button: Try the live demo. |
 
 ### 1.4 A checklist before you let an agent reply · `checklist-01` … `checklist-06` (1080 × 1350, LinkedIn document post)
@@ -108,22 +126,31 @@ Put the questions to Nova yourself: https://mbousendorfer.github.io/protopulse/
 
 | Slide | Alt text |
 |---|---|
-| checklist-01 | Slide 1 of 6, on Nova's pink wash. "A checklist before you let an agent reply." Nova, Community, beside an inbox of five network messages, three of them answered. |
-| checklist-02 | Slide 2 of 6. "Can you see why it wrote that?" A draft with a "Why you're seeing this" panel: reason, rule, confidence bar and two sources. |
-| checklist-03 | Slide 3 of 6. "Does it say which word it isn't sure of?" A card quoting Nova: "Léa wrote GR20 but tagged the Tour du Mont Blanc in her story. Check before sending." GR20 is underlined in amber. Signed: Nova in the Fernway demo workspace. |
-| checklist-04 | Slide 4 of 6. "Are some topics off limits?" The six agent marks inside a dashed zone, a padlock at its edge, and a locked "Always you" item next to You and Claire. |
-| checklist-05 | Slide 5 of 6. "Does it ask before it does more?" A grid of 50 squares, 46 filled, labelled "46 of 50 approved unchanged", and a Draft to Act switch. |
+| checklist-01 | Slide 1 of 6, Nova, on a pink glow. "A checklist before you let an agent reply." Nova's speech-bubble mark, large, behind an inbox of five network messages, three of them marked Sent. |
+| checklist-02 | Slide 2 of 6, Nova. "Can you see why it wrote that?" Nova's draft and a "Why you're seeing this" panel: rule, confidence bar and the source "Order #48102 · Shopify". |
+| checklist-03 | Slide 3 of 6, Nova. "Does it say which word it isn't sure of?" A card quoting Nova: "Léa wrote GR20 but tagged the Tour du Mont Blanc in her story. Check before sending." GR20 is underlined in amber. Signed: Nova in the Fernway demo workspace. |
+| checklist-04 | Slide 4 of 6, Nova. "Are some topics off limits?" A locked "Always you" card: Press and legal, Safety and injuries; in front, Nova's holding reply marked Sent, routed to You with the context. |
+| checklist-05 | Slide 5 of 6, Nova. "Does it ask before it does more?" "46 of 50 approved unchanged" with 46 of 50 squares filled, and "Complaint replies: Draft to Act" with Allow, Try for a week and Not yet. |
 | checklist-06 | Slide 6 of 6. "Four yeses before an agent replies for you." The org chart with You, Claire and the six agents. Button: Try the live demo. |
 
 ### 1.5 Quote cards · `quote-01` … `quote-03` (1080 × 1080, LinkedIn and Instagram)
 
-Lines from `brand/MESSAGING.md`, signed by the Agorapulse wordmark and the six wash tiles.
+Lines from `brand/MESSAGING.md`, signed by the Agorapulse wordmark, on the six agent colours (01 and 03 on navy, 02 on light).
 
 | PNG | Caption | Alt text |
 |---|---|---|
-| quote-01 | Six agents, one department each, and you at the top of the chart. That's Agorapulse v2, our concept for 2028. Run it with Fernway, a fictional outdoor brand: https://mbousendorfer.github.io/protopulse/ + legal line | Quote card: "Agorapulse used to be your tool. Now it's your team." Agorapulse v2 wordmark and the six agent tiles. |
-| quote-02 | Risky actions start as drafts in Agorapulse v2, and each one shows its reason, sources and confidence before you send it. Try it with the Fernway demo: https://mbousendorfer.github.io/protopulse/ + legal line | Quote card: "Nothing goes out until you confirm." Agorapulse v2 wordmark and the six agent tiles. |
-| quote-03 | Nova answers the shipping questions. The journalist comes to you, with the draft and the reason. See a Tuesday at Fernway: https://mbousendorfer.github.io/protopulse/ + legal line | Quote card: "Your agents handle the routine and bring you the decisions, with the reason and an Undo." Agorapulse v2 wordmark and the six agent tiles. |
+| quote-01 | Six agents, one department each, and you at the top of the chart. That's Agorapulse v2, our concept for 2028. Run it with Fernway, a fictional outdoor brand: https://mbousendorfer.github.io/protopulse/ + legal line | Quote card: "Agorapulse used to be your tool. Now it's your team." Agorapulse v2 wordmark, on a soft gradient of the six agent colours. |
+| quote-02 | Risky actions start as drafts in Agorapulse v2, and each one shows its reason, sources and confidence before you send it. Try it with the Fernway demo: https://mbousendorfer.github.io/protopulse/ + legal line | Quote card: "Nothing goes out until you confirm." Agorapulse v2 wordmark, on a soft gradient of the six agent colours. |
+| quote-03 | Nova answers the shipping questions. The journalist comes to you, with the draft and the reason. See a Tuesday at Fernway: https://mbousendorfer.github.io/protopulse/ + legal line | Quote card: "Your agents handle the routine and bring you the decisions, with the reason and an Undo." Agorapulse v2 wordmark, on a soft gradient of the six agent colours. |
+
+### 1.6 X posts · `x-autonomy-ladder` (1600 × 900), `x-number-142` (1600 × 900, PNG + MP4)
+
+| PNG | Post (X) | Alt text |
+|---|---|---|
+| x-autonomy-ladder | Every action an agent takes in Agorapulse v2 is set to Suggest, Draft or Act, one action at a time. Press and safety stay with a person. Try the Fernway demo: https://mbousendorfer.github.io/protopulse/ Agorapulse v2 is a 2028 concept. Fernway is fictional. | "The autonomy ladder: Suggest, Draft, Act." Every action an agent takes has one of three settings. A floating card shows Competitor moves on Suggest, Complaint replies on Draft and Moving a post on Act. |
+| x-number-142 | In the Fernway demo, Nova handled 142 conversations on her own overnight. Four need you this morning. https://mbousendorfer.github.io/protopulse/ Agorapulse v2 is a 2028 concept. Fernway is fictional. | "142 conversations Nova handled on her own overnight. Four need you this morning." Fernway demo workspace. Nova, Community, with her inbox card and a "Needs you" card marked Always you. In the loop the number counts up from 0. |
+
+X posts are 280 characters at most, so they carry a short form of the legal line; the image carries the full line.
 
 ---
 
@@ -133,7 +160,7 @@ The event: **Launch webinar, "A Tuesday morning with six agents."** Tuesday 14 M
 We run the Fernway demo live, then take questions. Running order: 17:00 Iris, the 07:00 brief and the Desk ·
 17:15 Nova, Suggest, Draft and Act on live replies · 17:30 your questions.
 
-### 2.1 Webinar announcement · `webinar-square` (1080 × 1080), `webinar-story` (1080 × 1920), `webinar-linkedin-event` (1600 × 900)
+### 2.1 Webinar announcement · `webinar-square` (1080 × 1080), `webinar-story` (1080 × 1920, PNG + MP4), `webinar-linkedin-event` (1600 × 900)
 
 **Caption (LinkedIn post, with the square)**
 
@@ -144,13 +171,13 @@ Register: [registration link]
 
 **LinkedIn event**: title "A Tuesday morning with six agents", cover `webinar-linkedin-event.png`, description = the caption above.
 
-**Story**: no caption. Add a link sticker "Register" pointing to [registration link] in the band between the agenda and the tiles. Nothing important sits in the top 250 px or the bottom 340 px.
+**Story**: no caption. Add a link sticker "Register" pointing to [registration link] in the band between the details and the agenda card. Nothing important sits in the top 250 px or the bottom 340 px.
 
 | PNG | Alt text |
 |---|---|
-| webinar-square | Launch webinar: "A Tuesday morning with six agents." Tuesday 14 March 2028, 17:00 CET, online, 45 minutes. Agenda: 17:00 the 07:00 brief and the Desk, with Iris; 17:15 Suggest, Draft and Act on live replies, with Nova; 17:30 your questions. The six agent tiles. |
-| webinar-story | Same content as the square, set for a story. |
-| webinar-linkedin-event | Same content as the square, laid out wide: title and date on the left, agenda and the six agent tiles on the right. |
+| webinar-square | Launch webinar: "A Tuesday morning with six agents." Tuesday 14 March 2028, 17:00 CET. The agenda floats on a card seen from above, over a soft gradient of the six agent colours: 17:00 the 07:00 brief and the Desk, with Iris; 17:15 Suggest, Draft and Act on live replies, with Nova; 17:30 your questions. Online, 45 minutes. The six agent tiles and "Register: link in the post". |
+| webinar-story | Same content as the square, set for a story: the agenda card floats in the middle and the six agent marks stand below it in depth with their names, Nova (Community), Atlas (Publishing), Iris (Insights), Echo (Listening), Sage (Strategy) and Juno (Video). PNG + MP4 loop (the card drifts, each mark plays its signature). |
+| webinar-linkedin-event | Same content as the square, laid out wide: title, date and details on the left, the agenda card floating on the right, the six agent tiles and "Register: link in the post" bottom right. |
 
 ### 2.2 Live demo countdown · `countdown-3-days`, `countdown-tomorrow`, `countdown-today` (1080 × 1080)
 
@@ -158,9 +185,11 @@ Post on Saturday 11, Monday 13 and Tuesday 14 March.
 
 | PNG | Caption | Alt text |
 |---|---|---|
-| countdown-3-days | Tuesday, 17:00 CET: a Tuesday morning at Fernway, run live by six agents. Bring a question for the last 15 minutes. Register: [registration link] + legal line | "3 days to go." A Tuesday morning with six agents. Four day cells, Saturday 11 to Tuesday 14, today on Saturday, the event on Tuesday at 17:00 CET with the six agent tiles. Online, 45 minutes, live from the Fernway demo. |
-| countdown-tomorrow | Tomorrow at 17:00 CET. We start with Iris's 07:00 brief and end with your questions. Register: [registration link] + legal line | "Tomorrow." Same four day cells, Saturday and Sunday dashed as past, today on Monday 13. |
-| countdown-today | Today at 17:00 CET, 45 minutes, online. The link is in the post. + legal line | "Today." 17:00 CET. The three earlier days shown as past, Tuesday 14 marked Today with the six agent tiles. |
+| countdown-3-days | Tuesday, 17:00 CET: a Tuesday morning at Fernway, run live by six agents. Bring a question for the last 15 minutes. Register: [registration link] + legal line | "3 days to go." A Tuesday morning with six agents. Four day cards float seen from above over a soft gradient of the agent colours, Saturday 11 to Tuesday 14: Saturday marked Today, Tuesday at 17:00 CET with the six agent tiles. Online, 45 minutes, live from the Fernway demo. |
+| countdown-tomorrow | Tomorrow at 17:00 CET. We start with Iris's 07:00 brief and end with your questions. Register: [registration link] + legal line | "Tomorrow." The same four day cards, Saturday and Sunday dashed as past, Monday 13 marked Today. |
+| countdown-today | Today at 17:00 CET, 45 minutes, online. The link is in the post. + legal line | "Today." 17:00 CET. The three earlier days dashed as past, Tuesday 14 marked Today with the six agent tiles. |
+
+All three ship as MP4 loops: the Today mark and the six tiles pop in, the cards drift, the light breathes.
 
 ### 2.3 AMA · `ama-square` (1080 × 1080)
 
@@ -169,22 +198,22 @@ Post on Saturday 11, Monday 13 and Tuesday 14 March.
 Thursday 23 March, 17:00 CET, on LinkedIn Live: the Agorapulse product and design team answers your questions about the agents. Who sets Suggest, Draft and Act. What always stays with a person. How we built Fernway's Tuesday, and the crisis room we cut on the way. Leave your question in the comments now and we'll take it first.
 + legal line
 
-**Alt text**: "Ask the team behind the agents." Thursday 23 March 2028, 17:00 CET, LinkedIn Live, 45 minutes, with the Agorapulse product and design team. Three topics: Autonomy, who sets Suggest, Draft and Act; Limits, what always stays with a person; The demo, how we built Fernway's Tuesday. The six agent tiles. Questions in the comments.
+**Alt text**: "Ask the team behind the agents." Thursday 23 March 2028, 17:00 CET, LinkedIn Live, 45 minutes, with the Agorapulse product and design team. A card seen from above lists three topics: Autonomy, who sets Suggest, Draft and Act; Limits, what always stays with a person; The demo, how we built Fernway's Tuesday. The six agent tiles. Questions in the comments.
 
 ### 2.4 Profile surfaces
 
 | PNG | Size | Use | Alt text |
 |---|---|---|---|
-| linkedin-company-cover | 1128 × 191 | LinkedIn page cover. The left 300 px stay empty for the page logo. | Agorapulse v2 wordmark, "A team that reports to you.", the legal line and the six agent tiles. |
-| youtube-banner | 2560 × 1440 | YouTube channel art. Wordmark, line and tiles sit inside the centre 1546 × 423; the tile rows above and below show on TV only. | Agorapulse v2 wordmark, "A team that reports to you.", the six agent tiles and the legal line. |
-| profile-avatar | 400 × 400 | Profile picture on every network. The account is the brand, so it carries the wordmark, never an agent mark. | Agorapulse v2 wordmark. |
+| linkedin-company-cover | 1128 × 191 | LinkedIn page cover. The left 300 px stay empty for the page logo. | On navy, the Agorapulse v2 wordmark, "A team that reports to you." and the legal line; on the right, the six agent marks glowing in a row over a band of their colours. |
+| youtube-banner | 2560 × 1440 | YouTube channel art. Wordmark, line, legal line and the six marks sit inside the centre 1546 × 423; outside it only the gradient shows (TV). | On navy, the Agorapulse v2 wordmark, "A team that reports to you." and the legal line, beside the six agent marks with their names and departments, over a wide band of their colours. |
+| profile-avatar | 400 × 400 | Profile picture on every network. The account is the brand, so it carries the wordmark, never an agent mark. Inside the circle crop. | The Agorapulse wordmark with the v2 pill under it, on navy with a soft grey light. |
 
 ---
 
 ## 3. Agent series
 
-Replaces the v1 character cards. Each agent appears as its geometric mark on its own wash; personality comes from the
-line and the colour.
+Replaces the v1 character cards. Each agent appears as its geometric mark, large and lit by its own colour on navy;
+personality comes from the line and the colour.
 
 ### 3.1 Instagram agent posts · `instagram-<id>` (1080 × 1350)
 
@@ -192,12 +221,14 @@ Make sure the @agorapulse bio link points to the demo before these go out.
 
 | PNG | Caption | Alt text |
 |---|---|---|
-| instagram-nova | Nova runs Community in Agorapulse v2. She answers what the Playbook covers and drafts the rest. Press, legal and safety go to a person. Demo link in bio. + legal line | "I'll answer the shipping questions. The journalist is yours." Nova, Community, on a pink wash, beside an inbox of five network messages, three of them answered. |
-| instagram-atlas | Atlas runs Publishing. It plans next week across your networks and brings it to you as one plan to approve. It won't name a competitor. Demo link in bio. + legal line | "Your week, drafted by Thursday. You approve it once." Atlas, Publishing, on an orange wash, beside a week of posts across Instagram, TikTok, LinkedIn, Facebook and YouTube with one open slot. |
-| instagram-iris | Iris runs Insights. She writes the morning brief before you log in and flags the numbers that moved. Demo link in bio. + legal line | "The brief lands at 07:00. Before your coffee does." Iris, Insights, on a violet wash, beside a bar chart that feeds a written brief. |
-| instagram-echo | Echo runs Listening. She reads mentions, competitors and trends and hands each signal to the agent who can act on it. Demo link in bio. + legal line | "I read the feed. You get the conclusion." Echo, Listening, on a cyan wash, beside a volume line with one spike. |
-| instagram-sage | Sage runs Strategy. Give it a one-line brief and it returns a campaign plan with one number goal and who does what. The pillars stay yours. Demo link in bio. + legal line | "Give me the goal. I'll give you the plan." Sage, Strategy, on a green wash, beside a line climbing past a dashed target. |
-| instagram-juno | Juno runs Video. She cuts your long videos into captioned clips for each network and gives the reason for every cut. Demo link in bio. + legal line | "One video in. Clips for every network out." Juno, Video, on an emerald wash, beside a timeline with three highlighted moments and three vertical clips. |
+| instagram-nova | Nova runs Community in Agorapulse v2. She answers what the Playbook covers and drafts the rest. Press, legal and safety go to a person. Demo link in bio. + legal line | Nova, Community. "I'll answer the shipping questions. The journalist is yours." On navy lit pink, Nova's speech-bubble mark, large, behind an inbox card of five network messages, three marked Sent, and a "Needs you" card with a LinkedIn message marked Always you. |
+| instagram-atlas | Atlas runs Publishing. It plans next week across your networks and brings it to you as one plan to approve. It won't name a competitor. Demo link in bio. + legal line | Atlas, Publishing. "Your week, drafted by Thursday. You approve it once." On navy lit orange, Atlas's paper-plane mark, large, behind a "Next week" card of posts from Monday to Sunday across Instagram, TikTok, LinkedIn, Facebook and YouTube with one open slot, and a card "14 posts · 5 networks, Fernway demo" with an Approve plan button. |
+| instagram-iris | Iris runs Insights. She writes the morning brief before you log in and flags the numbers that moved. Demo link in bio. + legal line | Iris, Insights. "The brief lands at 07:00. Before your coffee does." On navy lit violet, Iris's lens mark, large, behind a bar chart "Reach, last 7 days" (Fernway demo) with the last bar highlighted, and the "Morning brief" card from Iris at 07:00. |
+| instagram-echo | Echo runs Listening. She reads mentions, competitors and trends and hands each signal to the agent who can act on it. Demo link in bio. + legal line | Echo, Listening. "I read the feed. You get the conclusion." On navy lit cyan, Echo's ring mark, large, behind a "Mentions" line chart (Fernway demo) with one spike, and a "Trend" card handed on to Atlas. |
+| instagram-sage | Sage runs Strategy. Give it a one-line brief and it returns a campaign plan with one number goal and who does what. The pillars stay yours. Demo link in bio. + legal line | Sage, Strategy. "Give me the goal. I'll give you the plan." On navy lit green, Sage's leaf mark, large, behind a "Trail Week" chart (goal, Fernway demo) with a line climbing past the dashed goal, and a "Campaign plan" card with tasks for Atlas, Nova and Juno. |
+| instagram-juno | Juno runs Video. She cuts your long videos into captioned clips for each network and gives the reason for every cut. Demo link in bio. + legal line | Juno, Video. "One video in. Clips for every network out." On navy lit emerald, Juno's frame-and-play mark, large, behind a "52-minute live" timeline with three highlighted moments, each with its timestamp and a Reason tag, and three vertical captioned clips for YouTube, Instagram and TikTok. |
+
+Each ships as an 8 s MP4 loop: the mark plays its signature, the cards drift in depth, the Sent pills and steps pop in.
 
 ### 3.2 Meet the team · `meet-the-team-01` … `meet-the-team-08` (1080 × 1350, LinkedIn document post)
 
@@ -214,14 +245,14 @@ Run their Tuesday at Fernway: https://mbousendorfer.github.io/protopulse/
 
 | Slide | Alt text |
 |---|---|
-| meet-the-team-01 | Slide 1 of 8. "Your new team reports to you." An org chart: You at the top, Claire, Head of Brand, beside You, and six agents below: Nova (Community), Atlas (Publishing), Iris (Insights), Echo (Listening), Sage (Strategy) and Juno (Video). |
-| meet-the-team-02 | Nova, Community, speech-bubble mark. "I'll answer the shipping questions. The journalist is yours." On her own: shipping questions, spam, shipping refunds up to €15. Brings you: complaints, exchanges and reviews, with the reply drafted. Always you: press, legal, safety, injuries. |
-| meet-the-team-03 | Atlas, Publishing, paper-plane mark. "I can't mention the Ridge 40L: it isn't announced." On its own: moving a post to a better slot the same day. Brings you: next week's plan, recycled winners, drafts for empty slots. Always you: anything that names a competitor. |
-| meet-the-team-04 | Iris, Insights, lens mark. "The brief is on your Desk at 07:00. I report to you. Literally." On her own: the morning brief at 07:00, alerts when a number moves. Brings you: the weekly report before it goes to your boss. Never: shares numbers beyond you and your approver. |
-| meet-the-team-05 | Echo, Listening, concentric-waves mark. "I read the feed so you get the conclusion." On her own: tagging mentions, flagging competitor moves. Brings you: trends for Atlas, negative spikes, creators worth a look. Always you: any public answer to a competitor. |
-| meet-the-team-06 | Sage, Strategy, leaf mark. "Give me the goal. I'll give you the plan, and who does what." On its own: moving campaign tasks between agents. Brings you: campaign plans with one number goal, cadence changes. Always you: the editorial pillars. |
-| meet-the-team-07 | Juno, Video, frame-and-play mark. "Your 52-minute live, cut into clips. Each one comes with its reason." On her own: caption fixes, framing, the brand kit. Brings you: clips with the reason for each, language versions, hook trials. Always you: changing words in someone's voice. |
-| meet-the-team-08 | Slide 8 of 8. "They report to you." The org chart again. Button: Try the live demo. |
+| meet-the-team-01 | Slide 1 of 8. "Your new team reports to you." On navy over a band of the six agent colours, an org chart floating in depth: You at the top, Claire, Head of Brand, beside You, and six agents below: Nova (Community), Atlas (Publishing), Iris (Insights), Echo (Listening), Sage (Strategy) and Juno (Video). |
+| meet-the-team-02 | Nova, Community, her speech-bubble mark large in the corner on pink light. "I'll answer the shipping questions. The journalist is yours." On her own: shipping questions, spam, shipping refunds up to €15. Brings you: complaints, exchanges and reviews, with the reply drafted. Always you: press, legal, safety, injuries. |
+| meet-the-team-03 | Atlas, Publishing, its paper-plane mark large in the corner on orange light. "I can't mention the Ridge 40L: it isn't announced." On its own: moving a post to a better slot the same day. Brings you: next week's plan, recycled winners, drafts for empty slots. Always you: anything that names a competitor. |
+| meet-the-team-04 | Iris, Insights, her lens mark large in the corner on violet light. "The brief is on your Desk at 07:00. I report to you. Literally." On her own: the morning brief at 07:00, alerts when a number moves. Brings you: the weekly report before it goes to your boss. Never: shares numbers beyond you and your approver. |
+| meet-the-team-05 | Echo, Listening, her ring mark large in the corner on cyan light. "I read the feed so you get the conclusion." On her own: tagging mentions, flagging competitor moves. Brings you: trends for Atlas, negative spikes, creators worth a look. Always you: any public answer to a competitor. |
+| meet-the-team-06 | Sage, Strategy, its leaf mark large in the corner on green light. "Give me the goal. I'll give you the plan, and who does what." On its own: moving campaign tasks between agents. Brings you: campaign plans with one number goal, cadence changes. Always you: the editorial pillars. |
+| meet-the-team-07 | Juno, Video, her frame-and-play mark large in the corner on emerald light. "Your 52-minute live, cut into clips. Each one comes with its reason." On her own: caption fixes, framing, the brand kit. Brings you: clips with the reason for each, language versions, hook trials. Always you: changing words in someone's voice. |
+| meet-the-team-08 | Slide 8 of 8. "They report to you." The org chart again, on navy. Button: Try the live demo. |
 
 ### 3.3 Launch post · `launch` (1200 × 1200, LinkedIn single image)
 
@@ -238,4 +269,16 @@ We cut one idea on the way, a separate crisis room. When negative mentions spike
 Sam's Tuesday is in your browser, no sign-up: https://mbousendorfer.github.io/protopulse/
 + legal line
 
-**Alt text**: "They report to you. Six AI agents run your social media, one department each. You lead them, and Claire approves what needs her." An org chart: You at the top, Claire, Head of Brand, beside You, and six agent tiles below: Nova (Community), Atlas (Publishing), Iris (Insights), Echo (Listening), Sage (Strategy) and Juno (Video).
+**Alt text**: "They report to you. Six AI agents run your social media, one department each. You lead them, and Claire approves what needs her." On navy over a band of the six agent colours, an org chart floating in depth: You at the top, Claire, Head of Brand, beside You, and the six agent marks below with their names: Nova (Community), Atlas (Publishing), Iris (Insights), Echo (Listening), Sage (Strategy) and Juno (Video). PNG + MP4 loop (light pulses run up the lines to You, each mark plays its signature).
+
+### 3.4 Launch story · `story-launch` (1080 × 1920, Instagram story, PNG + MP4)
+
+**Story**: no caption. Add a link sticker "Try the demo" pointing to https://mbousendorfer.github.io/protopulse/ in the band under the chart. Nothing important sits in the top 250 px or the bottom 340 px.
+
+**Alt text**: Same content as the launch post, set for a story: "They report to you.", the line, and the org chart with You, Claire and the six agents.
+
+### 3.5 Launch on X · `x-launch` (1600 × 900)
+
+**Post (X)**: Agorapulse v2: six AI agents run your social media, one department each. You lead them; Claire approves what needs her. Run Sam's Tuesday at Fernway, no sign-up: https://mbousendorfer.github.io/protopulse/ Agorapulse v2 is a 2028 concept. Fernway is fictional.
+
+**Alt text**: "They report to you. Six AI agents run your social media, one department each. You lead them, and Claire approves what needs her." On the right, the org chart: You, Claire, Head of Brand, and the six agents with their departments.

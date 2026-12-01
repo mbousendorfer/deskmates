@@ -140,6 +140,22 @@
   --ap-mark: 1200ms;  /* ceiling for an agent mark's motion signature */
   --ap-spring: cubic-bezier(.34, 1.56, .64, 1); /* pops: marks, ticks, pills */
 
+  /* ---------- Social v3: gradients and depth (BRAND.md §10.2.1, brandbook/social.html#v3) ----------
+     Social canvases, film frames and their MP4 loops only: never the site, product guidance, email or display.
+     Glow colours are the agent colours (no new hex); the rgba values below are grey-20 #D6DAE0, grey-150 #212E44 and
+     a navy one step under --ap-night, at an alpha. Kit: campaign/social/kit/social-kit.css. */
+  --ap-loop: 8000ms;                  /* one seamless loop period, always in ms; 6000–10000ms allowed */
+  --ap-depth-perspective: 1700px;     /* camera distance for a 1080-wide canvas (about 1.6 × the canvas width) */
+  --ap-depth-tilt: 18deg;             /* max rotateY of a plane; rotateX max 12deg, rotateZ max 4deg */
+  --ap-depth-back: -360px; --ap-depth-mid: 0px; --ap-depth-front: 220px; /* the three layers, translateZ */
+  --ap-depth-shadow: 0 0 0 1px rgba(214, 218, 224, 0.7), 0 56px 112px -40px rgba(33, 46, 68, 0.34), 0 18px 36px -18px rgba(33, 46, 68, 0.2); /* a floating card on a light ground */
+  --ap-depth-shadow-dark: 0 72px 140px -40px rgba(6, 9, 16, 0.9), 0 28px 56px -28px rgba(6, 9, 16, 0.7); /* a floating card on navy */
+  --ap-glow-alpha: 0.6;               /* agent glow at its centre on navy; text never sits on a glow core */
+  --ap-glow-alpha-light: 0.85;        /* agent -light / -tint glow on a light ground */
+  --ap-glow-blur: 64px;
+  --ap-grain: 0.11;                   /* film grain opacity on navy (soft-light) */
+  --ap-grain-light: 0.07;             /* on a light ground */
+
   /* ---------- Legal line (every surface that leaves the building) ---------- */
   --ap-legal: "Agorapulse v2 is a 2028 product concept. Fernway is a fictional demo brand.";
 }

@@ -38,7 +38,7 @@ Run the common checks on everything, then the checks for the medium.
 - [ ] Electric blue only on things you can click (links, controls, focus, card hover). No blue data or decoration.
 - [ ] One orange element per view, and it is the primary action or the AI spotlight.
 - [ ] Agent colours only say which agent: marks, tiles, names in ink, its scheme lines, its chart series.
-      Never a button, link, status, band or gradient.
+      Never a button, link, status, band or gradient (one exception: the lights of a Social v3 ground, BRAND.md §10.2.1).
 - [ ] Agent marks come from `shared/marks/`, unaltered: no face, limbs, expression, outline, rotation, recolour.
 - [ ] The six appear in department order (Nova, Atlas, Iris, Echo, Sage, Juno), never with Claire, never in a circle.
 - [ ] No v1 character (`shared/agents/`), no Annecy illustration, no photograph, no screenshot.
@@ -74,8 +74,16 @@ Run the common checks on everything, then the checks for the medium.
 
 ### Social
 
-- [ ] Built from the template for its format; content inside the safe area (check with `?guides=1`).
-- [ ] The family's ground: product white, education the agent's wash, data navy, event canvas.
+- [ ] Built with the Social v3 kit (`campaign/social/kit/README.md`, BRAND.md §10.2.1); content inside the margin
+      (check with `?guides=1`).
+- [ ] The family's base: navy for agents, product and data; light (canvas) for education and events. The lights
+      follow the recipe for who the post is about (solo, pair, team); no blue, orange or status colour in a light.
+- [ ] `node scripts/lib-social.mjs audit` says `contrast ok` (real pixels, poster + six loop frames): no text over a
+      hot core or a tint, no card under text.
+- [ ] Depth: one camera, one lean per post, tilt within ±18deg / ±12deg / ±4deg, one shadow per card and none inside.
+- [ ] Marks: flat, upright, on-dark base on navy; cropped 35% at most with the detail inside; the name in text.
+- [ ] Loop (if any): `seamless yes`, no `warn:` line, 6–10 s at 30fps, H.264, the poster PNG beside it; only lights,
+      cards, marks, steps, counts and pulses move; text never does. Looked at three frames.
 - [ ] One idea per post (per slide in a carousel); the carousel counter in its corner.
 - [ ] Caption: idea in the first 120 characters, numbers labelled as Fernway demo, one link at the end, legal line
       when the post shows the product or a number, two hashtags at most, alt text written.

@@ -134,7 +134,7 @@ code, .bb-code { font-family: var(--ap-font-mono); font-size: 0.86em; padding: 1
 .ex { margin: 0; min-width: 0; }
 .ex__img { display: block; border: 1px solid var(--ap-grey-20); border-radius: 12px; overflow: hidden; background: var(--ap-grey-05); transition: border-color var(--ap-fast) var(--ap-ease); }
 .ex__img:hover { border-color: var(--ap-blue); }
-.ex__img img { display: block; width: 100%; height: auto; }
+.ex__img img, .ex__img video { display: block; width: 100%; height: auto; }
 .ex .bb-cap { margin-top: var(--ap-s2); }
 .bb-pdf span { color: var(--ap-grey-80); font-size: var(--ap-small); }
 @media (max-width: 760px) { .ex-grid { --cols: 2 !important; } }
@@ -155,7 +155,7 @@ code, .bb-code { font-family: var(--ap-font-mono); font-size: 0.86em; padding: 1
   h2, h3, .bb-label { break-after: avoid; }
   .bb-table-wrap { overflow: visible; }
   .bb-table { min-width: 0 !important; }
-  .ex__img img { max-height: 120mm; width: auto; max-width: 100%; margin-inline: auto; }
+  .ex__img img, .ex__img video { max-height: 120mm; width: auto; max-width: 100%; margin-inline: auto; }
   a { text-decoration: none; }
   .bb-foot { break-before: avoid; background: none; }
 }
