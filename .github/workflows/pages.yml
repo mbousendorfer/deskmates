@@ -24,13 +24,6 @@ jobs:
       - uses: actions/checkout@v4
       # The repo root is the site: copy it without sources the browser never needs.
       - run: rsync -a --exclude .git --exclude .github --exclude node_modules --exclude 'campaign/video/src' --exclude 'campaign/video/public' ./ _site/
-      # The hub opens the root; the site's home moves to home.html and its home links follow.
-      # ponytail: deploy-time swap while the site pages are being rebuilt; rename index.html → home.html in the repo after.
-      - run: |
-          cd _site
-          mv index.html home.html && mv hub.html index.html
-          for f in home.html pricing.html agents.html; do sed -i 's|href="index.html"|href="home.html"|g' "$f"; done
-          find . -mindepth 2 -maxdepth 2 -name '*.html' -exec sed -i 's|href="\.\./index\.html"|href="../home.html"|g' {} +
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

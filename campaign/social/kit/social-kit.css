@@ -52,8 +52,7 @@ img, svg { display: block; }
 .sv-glow--hot { --gc: var(--ink); }
 .sv-glow--steel { --gc: var(--ap-grey-80); --a: .5; }
 .sv--light .sv-glow, .sv--white .sv-glow { --gc: var(--agent-light, var(--wash)); --a: var(--ap-glow-alpha-light); }
-.sv--light .sv-glow--hot, .sv--white .sv-glow--hot { --gc: var(--agent-tint, var(--c)); --a: .7; }
-/* Light-ground glow colours: the agent's -light (soft) and -tint (hot) helpers from tokens.css */
+/* Light-ground glow colour: the agent's -light helper from tokens.css (-tint is kept for scheme fills, never a light) */
 .is-nova  { --agent-light: var(--agent-nova-light);  --agent-tint: var(--agent-nova-tint); }
 .is-atlas { --agent-light: var(--agent-atlas-light); --agent-tint: var(--agent-atlas-tint); }
 .is-iris  { --agent-light: var(--agent-iris-light);  --agent-tint: var(--agent-iris-tint); }
@@ -65,10 +64,8 @@ img, svg { display: block; }
 .sv-aurora { position: absolute; left: var(--x, 50%); top: var(--y, 70%); width: var(--s, 1400px); height: calc(var(--s, 1400px) * .42); translate: -50% -50%; rotate: var(--r, -8deg); display: flex; }
 .sv-aurora > i { flex: 1; margin: 0 -9%; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in oklab, var(--c) calc(var(--ap-glow-alpha) * 100%), transparent), transparent); filter: blur(var(--b, 56px)); }
 .ap-navy .sv-aurora > i { mix-blend-mode: screen; }
-.sv--light .sv-aurora > i, .sv--white .sv-aurora > i { background: radial-gradient(closest-side, var(--agent-light), transparent); }
+.sv--light .sv-aurora > i, .sv--white .sv-aurora > i { background: radial-gradient(closest-side, color-mix(in oklab, var(--agent-light) calc(var(--ap-glow-alpha-light) * 50%), transparent), transparent); }
 .sv-aurora > i:nth-child(even) { translate: 0 8%; }
-/* Light ground, hot: the six -tint colours (keep them away from text: grey-80 on a tint is under 4.5:1) */
-.sv--light .sv-aurora--hot > i, .sv--white .sv-aurora--hot > i { background: radial-gradient(closest-side, color-mix(in oklab, var(--agent-tint) 80%, transparent), transparent); }
 
 /* Vignette (navy only): darkens the frame edge so the light reads as depth */
 .sv-vignette { position: absolute; inset: 0; background: radial-gradient(120% 90% at 50% 45%, transparent 55%, color-mix(in oklab, var(--ap-night) 85%, transparent) 100%); }
@@ -144,20 +141,21 @@ img, svg { display: block; }
 .sv-btn { display: inline-flex; align-items: center; justify-self: start; height: calc(44px * var(--k)); padding: 0 calc(18px * var(--k)); border-radius: calc(10px * var(--k)); background: var(--ap-orange); color: var(--ap-white); font-size: calc(16px * var(--k)); font-weight: 600; white-space: nowrap; }
 .ap-navy .sv-card--night .sv-btn, .ap-navy .sv-safe .sv-btn { background: var(--ap-orange); color: var(--ap-orange-label); }
 
-/* ---------- Big marks (BRAND.md §6.3 social: 256–760px, glow, crop rules) ----------
+/* ---------- Big marks (BRAND.md §6.3 social: 256–960px, a faint bloom, crop rules) ----------
    <div class="sv-mark is-nova" style="--size:720px;left:…;top:…"><i class="sv-mark__glow"></i>{mark('nova',{dark})}</div> */
 .sv-mark { position: absolute; width: var(--size, 480px); height: var(--size, 480px); }
 .sv-mark > svg { position: relative; width: 100%; height: 100%; overflow: visible; }
-/* A ring of light behind the mark (bloom at its edge); the centre stays dark so the cut-outs read */
-.sv-mark__glow { position: absolute; inset: -24%; border-radius: 50%; background: radial-gradient(closest-side, transparent 30%, color-mix(in oklab, var(--c) 85%, transparent) 52%, color-mix(in oklab, var(--c) 30%, transparent) 72%, transparent); filter: blur(calc(var(--size, 480px) * .06)); }
+/* A faint bloom behind the mark (BRAND.md §10.2.1): a soft disc at a third of the glow alpha, so the mark sits on its
+   ground with a breath of its colour, never in a blob; the corner it sits in stays navy (or canvas) */
+.sv-mark__glow { position: absolute; inset: -8%; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in oklab, var(--c) calc(var(--ap-glow-alpha) * 35%), transparent), transparent 80%); filter: blur(calc(var(--size, 480px) * .1)); }
 .ap-navy .sv-mark__glow { mix-blend-mode: screen; }
-.sv--light .sv-mark__glow, .sv--white .sv-mark__glow { background: radial-gradient(closest-side, var(--agent-light), transparent); }
+.sv--light .sv-mark__glow, .sv--white .sv-mark__glow { background: radial-gradient(closest-side, color-mix(in oklab, var(--agent-light) calc(var(--ap-glow-alpha-light) * 100%), transparent), transparent 80%); }
 
 /* The team in a row, in depth: six marks in department order. Never in a circle, never with Claire. */
 .sv-team { position: absolute; display: flex; align-items: center; gap: var(--gap, 40px); transform-style: preserve-3d; }
 .sv-team > * { width: var(--size, 96px); height: var(--size, 96px); flex: none; position: relative; }
 .sv-team > * > svg, .sv-team > * > img { width: 100%; height: 100%; position: relative; }
-.sv-team .sv-mark__glow { filter: blur(18px); }
+.sv-team .sv-mark__glow { filter: blur(18px); opacity: .5; } /* the row: half the bloom, six marks never read as six blobs */
 
 /* ---------- Text layer: never moves ---------- */
 .sv-safe { position: absolute; inset: var(--m); z-index: 3; display: flex; flex-direction: column; }

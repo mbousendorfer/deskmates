@@ -39,17 +39,18 @@ const g = (cls, s) => `<i class="sv-glow ${cls}" style="${s}"></i>`
 const V = '<div class="sv-vignette"></div>'
 
 /* ---------- Lights (BRAND §10.2.1 recipes) ---------- */
-// Light centres stay above 68% of the height: the legal line and the counter sit on plain navy at the bottom
+// Light centres stay above 68% of the height: the legal line and the counter sit on plain navy at the bottom.
+// With a big mark, the lights sit off the mark (hs: 0, no hot core): the mark keeps only its faint bloom (BRAND §10.2.1)
 const solo = (a, { x = 72, y = 66, s = 1400, hx = x, hy = y, hs = 560, sx = 0, sy = 2, ss = 1000 } = {}) => (y = Math.min(y, 68), hy = Math.min(hy, 66),
   g(`is-${a}`, `--x:${x}%;--y:${y}%;--s:${s}px;--a:.62;--dx:-40px;--dy:24px`) +
-  g(`sv-glow--hot is-${a}`, `--x:${hx}%;--y:${hy}%;--s:${hs}px;--a:.55;--b:90px;--ph:.3;--ds:1.12`) +
+  (hs ? g(`sv-glow--hot is-${a}`, `--x:${hx}%;--y:${hy}%;--s:${hs}px;--a:.55;--b:90px;--ph:.3;--ds:1.12`) : '') +
   g('sv-glow--steel', `--x:${sx}%;--y:${Math.min(sy, 60)}%;--s:${ss}px;--a:.42;--ph:.6;--dx:30px;--dy:20px`) + V)
 const pair = (a, b, { ax = 10, ay = 60, bx = 96, by = 92, s = 1150 } = {}) => (by = Math.min(by, 74), ay = Math.min(ay, 66),
   g(`is-${a}`, `--x:${ax}%;--y:${ay}%;--s:${s}px;--a:.62;--dx:40px`) +
   g(`is-${b}`, `--x:${bx}%;--y:${by}%;--s:${s}px;--a:.66;--ph:.5;--dx:-40px`) +
   g('sv-glow--steel', '--x:4%;--y:0%;--s:1000px;--a:.42;--ph:.25') + V)
 const band = ({ x = 50, y = 70, s = 1800, r = 10, b = 70, style = '' } = {}) =>
-  `<div class="sv-aurora" style="--x:${x}%;--y:${y}%;--s:${s}px;--r:${r}deg;--b:${b}px${style}">${ORDER.map((a, i) => `<i class="is-${a}" style="--ph:${f2(i / 6)}"></i>`).join('')}</div>`
+  `<div class="sv-aurora" style="--x:${x}%;--y:${y}%;--s:${s}px;--r:${r}deg;--b:${b}px;--ap-glow-alpha:.42${style}">${ORDER.map((a, i) => `<i class="is-${a}" style="--ph:${f2(i / 6)}"></i>`).join('')}</div>`
 const aurora = (o = {}) => band({ ...o, y: Math.min(o.y ?? 66, 68) }) + g('sv-glow--steel', '--x:6%;--y:2%;--s:1100px;--a:.42;--ph:.5') + V
 
 /* ---------- Stage ---------- */
@@ -474,7 +475,7 @@ add('product', 'feature-batch-undo', true, {
   .who { margin-top: auto; }
   .who + .sv-h { margin-top: 24px; }
   .sv-legal { margin-top: 36px; }`,
-  ground: solo('nova', { x: 78, y: 22, hx: 66, hy: 30, sx: 0, sy: 96 }),
+  ground: solo('nova', { x: 20, y: 24, s: 1300, hs: 0, sx: 100, sy: 96 }),
   stage: bigMark('nova', 'big') + plane('ff', -80, '--fy:-10px;--ph:.6', fifth()) + plane('bt', 60, '--fy:-14px;--ph:.15', batch({ on: .12 })),
   safe: `${top()}<p class="who">${lock('nova')}</p>${H('Four replies, one click, one Undo.', 100)}${L('Nova groups the drafts she is sure of. The fifth has one word to check, so it waits for you.')}${legal}`,
 })
@@ -539,7 +540,7 @@ add('product', 'feature-clips', true, {
   .lv .sv-card { padding: 24px 26px 30px; } .lv .c-video { height: 200px; }
   .cl { left: 420px; top: 830px; width: 640px; height: 360px; --rx: 8deg; --ry: -18deg; --rz: 3deg; }
   .cl .c-clip { width: 196px; height: 330px; padding: 10px; border-radius: 24px; gap: 12px; }`,
-  ground: solo('juno', { x: 40, y: 58, s: 1300, hx: 10, hy: 60, hs: 440, sx: 100, sy: 0 }),
+  ground: solo('juno', { x: 60, y: 46, s: 1300, hs: 0, sx: 100, sy: 0 }),
   stage: bigMark('juno', 'big') + plane('lv', 'back', '--fy:-10px', longVideo({ on: .1 })) +
     clipFan('cl', [['tiktok', 0, 40, 0, .5, { barOn: .2 }], ['instagram', 200, 20, 40, .25, { barOn: .24 }], ['youtube', 400, 0, 80, 0, { barOn: .24, pill: 'Ready', on: .26 }]]),
   safe: `${top(lock('juno'))}${H('Your long video, cut into clips.', 100)}${L('Juno finds the moments, captions them and frames one version per network. A customer on screen waits for a signed release.', 'font-size:38px')}${legal}`,
@@ -553,7 +554,7 @@ add('product', 'feature-signal', true, {
   .sg .sv-card { padding: 28px 30px 26px; }
   .mv { left: 480px; top: 820px; width: 450px; --rx: 8deg; --ry: 18deg; --rz: -3deg; }
   .mv .sv-float { display: grid; gap: 14px; } .mv .sv-card { padding: 18px 22px; }`,
-  ground: solo('echo', { x: 78, y: 64, hx: 82, hy: 58, sx: 0, sy: 0 }),
+  ground: solo('echo', { x: 44, y: 50, s: 1300, hs: 0, sx: 0, sy: 0 }),
   stage: bigMark('echo', 'big', .16) + plane('sg', -60, '--fy:-10px', signal()) + plane('mv', 100, '--fy:-14px;--ph:.4', [['nova', .18], ['atlas', .22], ['echo', .26]].map(([a, on]) => moveCard(a, on)).join('')),
   safe: `${top(lock('echo'))}${H('Echo brings you the conclusion.', 104)}${L('When negative mentions run at 3× the usual rate, she raises it with three moves ready.')}${legal}`,
 })
@@ -578,7 +579,7 @@ add('product', 'whats-new-promotion', true, {
   .an { left: 380px; top: 990px; width: 640px; --rx: 10deg; --ry: 16deg; --rz: -3deg; }
   .an .sv-card { padding: 20px; display: inline-block; }
   .sv-lead { font-size: 36px; }`,
-  ground: solo('nova', { x: 88, y: 68, s: 1000, hx: 90, hy: 66, hs: 480, sx: 0, sy: 0 }),
+  ground: solo('nova', { x: 48, y: 56, s: 1200, hs: 0, sx: 0, sy: 0 }),
   stage: bigMark('nova', 'big', .2) + plane('pr', -40, '--fy:-10px', promotion()) + plane('an', 100, '--fy:-14px;--ph:.4', answer()),
   safe: `${top('<span class="wn">What’s new</span>')}<p class="wn-name">Agents ask for more</p>${H('Nova asks before she does more.', 100)}${L('In the Fernway demo, 46 of her last 50 complaint replies went out unchanged. You answer Allow, Try for a week or Not yet.')}${legal}`,
 })

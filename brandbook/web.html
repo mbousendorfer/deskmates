@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Website · Brandbook · Agorapulse v2</title>
-<meta name="description" content="The Agorapulse v2 website patterns: grid, nav, hero, feature block, cards, pricing, FAQ, buttons, forms and page templates.">
+<meta name="description" content="The Agorapulse v2 website patterns, Web v4: real product captures in a flat frame, light heroes, chapters, the team tour, the Fernway demo strip, pricing, FAQ, forms and page templates.">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" type="image/svg+xml" href="../site/img/favicon.svg">
 <link rel="stylesheet" href="../shared/tokens.css">
@@ -34,15 +34,55 @@
   .tmpl ol li + li { margin-top: 4px; }
   .tmpl h3 { font-size: var(--ap-title); font-weight: var(--ap-weight-bold); }
   .tmpl .meta { font-size: var(--ap-caption); color: var(--ap-grey-80); }
+  /* Web v4 specimens */
+  .v4-shot { margin: 0; border: 1px solid var(--ap-grey-20); border-radius: 12px; overflow: hidden; background: var(--ap-white); }
+  .v4-shot img { display: block; width: 100%; height: auto; }
+  .v4-shot--lift { box-shadow: 0 1px 2px rgba(33,46,68,.06), 0 16px 40px -20px rgba(33,46,68,.18); }
+  .v4-plate { position: relative; border-radius: var(--ap-r-panel); padding: clamp(20px, 1rem + 2vw, 48px); background: var(--ap-canvas); overflow: hidden; }
+  .v4-plate--nova { background: var(--agent-nova-wash); } .v4-plate--atlas { background: var(--agent-atlas-wash); }
+  .v4-plate--bleed { padding-bottom: 0; padding-right: 0; }
+  .v4-plate--bleed .v4-shot { border-bottom-right-radius: 0; border-right: 0; border-bottom: 0; }
+  .v4-over { position: absolute; left: clamp(20px, 1rem + 2vw, 48px); bottom: clamp(20px, 1rem + 2vw, 48px); width: 52%; }
+  .v4-hero { text-align: center; padding: clamp(24px, 3vw, 56px) clamp(16px, 3vw, 48px) 0; background: linear-gradient(to bottom, var(--ap-white) 58%, var(--ap-canvas) 58%); }
+  .v4-hero .v4-h1 { max-width: 880px; margin: 0 auto; font-size: clamp(30px, 1rem + 2.4vw, 56px); font-weight: var(--ap-weight-extrabold); line-height: 1.05; letter-spacing: -0.025em; text-wrap: balance; }
+  .v4-hero .lead { max-width: 640px; margin: var(--ap-s4) auto 0; }
+  .v4-hero .actions { justify-content: center; margin-top: var(--ap-s6); }
+  .v4-hero .v4-fact { margin-top: var(--ap-s3); font-size: var(--ap-small); color: var(--ap-grey-80); }
+  .v4-hero .v4-shot { margin: clamp(24px, 3vw, 48px) auto 0; max-width: 1200px; border-bottom-left-radius: 0; border-bottom-right-radius: 0; border-bottom: 0; }
+  .v4-split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
+  .v4-split h3 { font-size: clamp(24px, 1rem + 1.2vw, 36px); font-weight: var(--ap-weight-bold); line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; }
+  .v4-split .lead { margin-top: var(--ap-s3); font-size: var(--ap-body); }
+  .v4-bul { display: grid; gap: var(--ap-s3); margin: var(--ap-s5) 0; padding: 0; list-style: none; font-size: var(--ap-small); }
+  .v4-bul b { font-weight: var(--ap-weight-semibold); }
+  @media (max-width: 900px) { .v4-split { grid-template-columns: minmax(0, 1fr); } }
+  .v4-tabs { display: flex; flex-wrap: wrap; gap: var(--ap-s1) var(--ap-s5); border-bottom: 1px solid var(--ap-grey-20); margin-bottom: var(--ap-s5); }
+  .v4-tab { display: flex; align-items: center; gap: var(--ap-s2); padding: var(--ap-s3) 0; font-size: var(--ap-small); font-weight: var(--ap-weight-semibold); color: var(--ap-grey-100); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .v4-tab[aria-selected="true"] { border-bottom-color: var(--ap-grey-100); }
+  .v4-tab small { font-weight: var(--ap-weight-regular); color: var(--ap-grey-80); }
+  .v4-tab .mark { width: 20px; height: 20px; }
+  .v4-tour { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: clamp(20px, 3vw, 48px); align-items: center; }
+  @media (max-width: 900px) { .v4-tour { grid-template-columns: minmax(0, 1fr); } }
+  .v4-marker { position: absolute; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--ap-grey-100); color: var(--ap-white); font-size: 13px; font-weight: var(--ap-weight-bold); }
+  .v4-grounds { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border: 1px solid var(--ap-grey-20); border-radius: var(--ap-r-card); overflow: hidden; }
+  .v4-grounds > div { display: grid; align-content: end; min-height: 120px; padding: var(--ap-s3); font-size: var(--ap-caption); font-weight: var(--ap-weight-semibold); border-right: 1px solid var(--ap-grey-20); }
+  .v4-grounds > div:last-child { border-right: 0; }
+  @media (max-width: 760px) { .v4-grounds { grid-template-columns: repeat(2, minmax(0, 1fr)); } .v4-grounds > div { border-bottom: 1px solid var(--ap-grey-20); } }
+  .v4-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--ap-grey-20); border-radius: var(--ap-r-card); background: var(--ap-white); }
+  .v4-stats > div { padding: var(--ap-s5); border-right: 1px solid var(--ap-grey-20); }
+  .v4-stats > div:last-child { border-right: 0; }
+  .v4-stats b { display: block; font-size: clamp(24px, 1rem + 0.8vw, 32px); font-weight: var(--ap-weight-extrabold); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+  .v4-stats span { display: block; margin-top: var(--ap-s1); font-size: var(--ap-small); }
+  @media (max-width: 760px) { .v4-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .v4-stats > div { border-bottom: 1px solid var(--ap-grey-20); } }
+  .v4-list { margin: 0; padding-left: 1.2em; display: grid; gap: var(--ap-s2); }
 </style>
 </head>
 <body class="bb">
 <!-- bb:top -->
 <a class="skip" href="#main">Skip to content</a>
 <header class="bb-top"><div class="bb-top__bar">
-  <a class="wordmark" href="../index.html" aria-label="Agorapulse v2, home"><span class="wordmark__agora">agora</span><span class="wordmark__pulse">pulse</span><span class="v2">v2</span></a>
+  <a class="wordmark" href="../home.html" aria-label="Agorapulse v2, home"><span class="wordmark__agora">agora</span><span class="wordmark__pulse">pulse</span><span class="v2">v2</span></a>
   <a class="bb-top__title" href="index.html">Brandbook</a>
-  <a class="link bb-top__site" href="../index.html">Back to the site</a>
+  <a class="link bb-top__site" href="../home.html">Back to the site</a>
 </div></header>
 <!-- /bb:top -->
 <div class="bb-shell">
@@ -54,7 +94,7 @@
     <li><a href="agents.html">Agent marks</a></li>
     <li><a href="schemes.html">Schemes and motion</a></li>
     <li><a href="web.html" aria-current="page">Website</a>
-      <ul><li><a href="#grid">Grid</a></li><li><a href="#buttons">Buttons and links</a></li><li><a href="#nav">Navigation</a></li><li><a href="#hero">Hero</a></li><li><a href="#feature">Feature block</a></li><li><a href="#cards">Cards</a></li><li><a href="#pricing">Pricing card</a></li><li><a href="#faq">FAQ</a></li><li><a href="#forms">Forms</a></li><li><a href="#templates">Page templates</a></li><li><a href="#examples">Examples</a></li></ul></li>
+      <ul><li><a href="#v4">Web v4 at a glance</a></li><li><a href="#grid">Grid</a></li><li><a href="#type">Type on the site</a></li><li><a href="#grounds">Grounds</a></li><li><a href="#buttons">Buttons and links</a></li><li><a href="#nav">Navigation</a></li><li><a href="#hero">Hero</a></li><li><a href="#frame">Product frame and plate</a></li><li><a href="#chapter">Chapter</a></li><li><a href="#tour">Team tour</a></li><li><a href="#cards">Cards</a></li><li><a href="#proof">Fernway demo strip</a></li><li><a href="#pricing">Pricing card</a></li><li><a href="#faq">FAQ</a></li><li><a href="#forms">Forms</a></li><li><a href="#templates">Page templates</a></li><li><a href="#examples">Examples</a></li></ul></li>
     <li><a href="product.html">Product</a></li>
     <li><a href="marketing.html">Display, OOH, email, film</a></li>
     <li><a href="social.html">Social</a></li>
@@ -65,17 +105,73 @@
 
 <header class="bb-hero">
   <h1 class="bb-h1">Website</h1>
-  <p class="lead">The patterns every page of the sales site is built from. The shell and its class vocabulary live in <code>site/SHELL.md</code> and <code>site/styles.css</code>; brand pieces (marks, tiles, lockups, pills, fields) in <code>shared/components.css</code>.</p>
+  <p class="lead">The patterns every page of the sales site is built from. Web v4 shows the real product, flat and framed, on light grounds, with almost no motion. The page-by-page brief is <code>brand/SITE-DIRECTION.md</code>; the rules are in <code>brand/BRAND.md</code> §10.1.1. The shell and its classes live in <code>site/SHELL.md</code> and <code>site/styles.css</code>; brand pieces in <code>shared/components.css</code>.</p>
 </header>
+
+<section class="bb-sec" id="v4">
+  <h2 class="bb-h2">Web v4 at a glance</h2>
+  <p class="bb-intro">v3 drew the product as grey skeleton bars, and the depth attempt staged it in perspective with glows. Both read as less finished than the competitors, who show their real product. v4 keeps the system and changes how it shows things.</p>
+  <div class="bb-grid">
+    <div class="bb-plate"><p class="bb-label"><b>Do</b></p><ul class="v4-list">
+      <li>Real captures from <code>site/img/product/</code>, straight-on, in a grey-20 frame on a flat plate.</li>
+      <li>A light hero: centred headline, two buttons, a fact line, one capture across 1200px.</li>
+      <li>One recipe per section type, repeated: hero, chapter, tour, grid, closing band.</li>
+      <li>Grounds that alternate white and canvas; agent washes only behind that agent's screen.</li>
+      <li>Numbers with their name and "Fernway demo" beside them, matching the capture.</li>
+      <li>Motion on load once, then only when the visitor acts.</li>
+    </ul></div>
+    <div class="bb-plate"><p class="bb-label"><b>Never</b></p><ul class="v4-list">
+      <li>Tilt, perspective, floating stacks, glows, grain or gradient grounds.</li>
+      <li>Skeleton bars or placeholder lines standing in for words.</li>
+      <li>Navy heroes or any dark section.</li>
+      <li>A capture showing an agent with a face: the capture script swaps in the marks.</li>
+      <li>Scroll reveals, count-ups, autoplaying tabs, loops.</li>
+      <li>Logos, quotes, ratings, badges, or trial and availability claims.</li>
+    </ul></div>
+  </div>
+</section>
 
 <section class="bb-sec" id="grid">
   <h2 class="bb-h2">Grid</h2>
-  <p class="bb-intro">12 columns, 1200px content, 24px column gap (16px under 768px), 16px side gutter at phone width up to 48px. Breakpoints 375, 768, 1024, 1440. Sections breathe with <code>--ap-section</code> (72 to 160px).</p>
+  <p class="bb-intro">12 columns, 1200px content, 24px column gap (16px under 768px), 16px side gutter at phone width up to 48px. Breakpoints 375, 768, 1024, 1440. Heroes centre their text (880px headline, 640px subhead). A split chapter puts text over 5 columns and the plate over 7; a wide chapter puts the headline over 6, the lead and bullets over 6, then the plate across 12.</p>
   <div class="bb-plate">
     <div class="cols" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="cols cols--split" aria-hidden="true"><div style="grid-column:1 / 6">Hero text · 5</div><div style="grid-column:6 / 13">Scheme · 7</div></div>
-    <div class="cols cols--split" aria-hidden="true"><div style="grid-column:1 / 5">Card · 4</div><div style="grid-column:5 / 9">Card · 4</div><div style="grid-column:9 / 13">Card · 4</div></div>
-    <div class="cols cols--split" aria-hidden="true"><div style="grid-column:3 / 11">Reading column · 680px max</div></div>
+    <div class="cols cols--split" aria-hidden="true"><div style="grid-column:3 / 11">Hero text · centred · 880px</div></div>
+    <div class="cols cols--split" aria-hidden="true"><div style="grid-column:1 / 13">Hero capture · 1200px</div></div>
+    <div class="cols cols--split" aria-hidden="true"><div style="grid-column:1 / 6">Chapter text · 5</div><div style="grid-column:6 / 13">Plate · 7</div></div>
+    <div class="cols cols--split" aria-hidden="true"><div style="grid-column:1 / 7">Wide chapter headline · 6</div><div style="grid-column:7 / 13">Lead and bullets · 6</div></div>
+    <div class="cols cols--split" aria-hidden="true"><div style="grid-column:1 / 13">Plate · 12</div></div>
+  </div>
+</section>
+
+<section class="bb-sec" id="type">
+  <h2 class="bb-h2">Type on the site</h2>
+  <p class="bb-intro">Averta from ADS. Premium comes from size steps and air, not mass: the 88px display size is retired on the site, and every hero uses 64px. Ink is grey-100, grey-80 for secondary lines, nothing lighter. Two-tone headings, twice a page at most, split by weight (700 then 400 grey-80), never by colour.</p>
+  <div class="bb-table-wrap"><table class="bb-table">
+    <thead><tr><th>Role</th><th>Token</th><th>375 → 1440</th><th>Weight</th><th>Line-height</th></tr></thead>
+    <tbody>
+      <tr><td>Hero H1, every page</td><td><code>--ap-display-lg</code></td><td>36 → 64</td><td>800</td><td>1.05</td></tr>
+      <tr><td>Section H2</td><td><code>--ap-display-md</code></td><td>30 → 48</td><td>700</td><td>1.1</td></tr>
+      <tr><td>Tour panel and card title</td><td><code>--ap-display-sm</code></td><td>24 → 32</td><td>700</td><td>1.2</td></tr>
+      <tr><td>Stat number</td><td><code>--ap-display-sm</code></td><td>24 → 32</td><td>800, tabular</td><td>1.1</td></tr>
+      <tr><td>Lead</td><td><code>--ap-lead</code></td><td>18 → 21</td><td>400</td><td>1.5</td></tr>
+      <tr><td>Bullet: label, then text</td><td><code>--ap-body</code></td><td>16</td><td>600, then 400</td><td>1.6</td></tr>
+      <tr><td>Fact line, notes</td><td><code>--ap-small</code></td><td>14</td><td>400</td><td>1.5</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="bb-sec" id="grounds">
+  <h2 class="bb-h2">Grounds</h2>
+  <p class="bb-intro">The home page, top to bottom. Heroes are light. Sections alternate white and canvas; a run of chapters can stay on white because their plates carry the colour. Agent washes appear only on a plate behind that agent's screen and in the "A day with" section of its page. No dark section anywhere in v4.</p>
+  <div class="v4-grounds" aria-hidden="true">
+    <div style="background:linear-gradient(to bottom,var(--ap-white) 50%,var(--ap-canvas) 50%)">Hero</div>
+    <div style="background:var(--ap-canvas)">Today vs agents</div>
+    <div style="background:var(--ap-white)">Chapters · washed plates</div>
+    <div style="background:var(--ap-canvas)">Team tour</div>
+    <div style="background:var(--ap-white)">Fernway demo</div>
+    <div style="background:var(--ap-canvas)">Limits · pricing</div>
+    <div style="background:var(--ap-canvas)">Closing band</div>
   </div>
 </section>
 
@@ -118,32 +214,93 @@
 
 <section class="bb-sec" id="hero">
   <h2 class="bb-h2">Hero</h2>
-  <p class="bb-intro">Text over 5 columns, the scheme over 7, stacked text-first under 1024px. The headline names the category and the buyer; one hard fact sits on the first screen; two actions at most. The text enters once on load; the scheme plays itself. A scheme wider than its stage is cropped, never shrunk under the 13px text floor: the 1200 &times; 720 home and Desk scheme zooms on its middle under 1024px and on the Desk panel under 561px (<code>.stage--wide</code>); an agent page shows its 480 department scheme instead of the 960 day under 1024px.</p>
+  <p class="bb-intro">Centred headline that names the category and who decides, a two-sentence subhead, Try the live demo in orange and one stroked button, a fact line, then one real capture straight-on across the content width. The capture sits half on white, half on a canvas band. Text enters once on load; the capture fades in after it. Under 768px the full screen swaps to its crop.</p>
   <div class="bb-plate bb-plate--flush">
-    <div class="spec-hero"><div class="hero__grid">
-      <div class="hero__text">
-        <h3 class="h1"><span class="h1__pre">Agorapulse v2</span>Six agents run your social. You make the calls.</h3>
-        <p class="lead">Your agents handle the routine and bring you the decisions, each with its reason and an Undo.</p>
-        <div class="actions"><span class="btn btn--primary">Try the demo</span><span class="btn btn--secondary">Meet the team</span></div>
-      </div>
-      <div class="stage" data-play><div data-svg="templates/scheme-batch.svg"></div></div>
-    </div></div>
+    <div class="v4-hero">
+      <h3 class="v4-h1">Six AI agents run your social media. You make the calls.</h3>
+      <p class="lead">They answer the inbox, plan the week, write the reports and cut the clips, within limits you set per action. Each morning the Desk brings you what needs a person, with the reason and an Undo.</p>
+      <div class="actions"><span class="btn btn--primary">Try the live demo</span><span class="btn btn--secondary">Meet the agents</span></div>
+      <p class="v4-fact">The demo runs on Fernway, a fictional outdoor brand. No sign-up.</p>
+      <figure class="v4-shot v4-shot--lift"><img src="../site/img/product/desk.webp" width="2880" height="1800" alt="The Desk in the Fernway demo: 18 items need you, a journalist's question is open with its sources and three numbered options" loading="lazy" decoding="async"></figure>
+    </div>
   </div>
-  <p class="bb-cap">Specimen copy. Real headlines and leads come from <code>copy/site.md</code>.</p>
+  <p class="bb-cap">Home hero copy is final (<code>brand/SITE-DIRECTION.md</code> §1.2). The capture still shows the prototype's face avatars; it is re-shot with the agent marks before the site uses it.</p>
 </section>
 
-<section class="bb-sec" id="feature">
-  <h2 class="bb-h2">Feature block</h2>
-  <p class="bb-intro">A headline, one line and a link on one side, a scheme on the other. Alternate sides down a page with <code>.feature--flip</code>. Text first on phones. One scheme per section, one agent leads it.</p>
-  <div class="bb-plate bb-plate--flush">
-    <div class="spec-feature"><div class="feature feature--flip">
-      <div class="feature__text">
-        <h3 class="h2 h2--md">A signal becomes a draft before you see it.</h3>
-        <p>Echo spots the move, Atlas drafts the answer, and it waits in Needs you with both their reasons.</p>
-        <span class="link">How hand-offs work<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+<section class="bb-sec" id="frame">
+  <h2 class="bb-h2">Product frame and plate</h2>
+  <p class="bb-intro">A capture sits in a frame: 12px radius, grey-20 border, white, no window chrome. It sits on a plate: a flat panel in the agent's wash (or canvas), 20px radius, 48px padding, the capture bleeding off the bottom or right edge rather than floating. One shadow level, <code>--ap-shadow-frame</code>, only where a frame sits on a plate or a band. One overlay per frame at most, in the same plane, overlapping 20% at most, and held to the same scale rule as the frame under it. Captures show at 0.75 of their CSS size or more: a wider crop bleeds, it never shrinks. Crops are re-shot at pad 0 and drop the frame border, so the card's own edge is the only edge; the crops below are the current 8px-padded files.</p>
+  <div class="v4-plate v4-plate--nova v4-plate--bleed">
+    <figure class="v4-shot v4-shot--lift"><img src="../site/img/product/autonomy-crop.webp" width="2304" height="1238" alt="Nova's autonomy card: each action set to Suggest, Draft or Act, grouped by risk" loading="lazy" decoding="async"></figure>
+    <figure class="v4-shot v4-shot--lift v4-over"><img src="../site/img/product/promotion-request-crop.webp" width="1472" height="1024" alt="Nova asks to answer complaints on her own: 46 of her last 50 replies approved without changes" loading="lazy" decoding="async"></figure>
+  </div>
+  <div class="bb-grid" style="margin-top:var(--ap-s5)">
+    <div class="bb-plate">
+      <p class="bb-label"><b>Markers</b><span>product pages only, three per frame at most</span></p>
+      <div class="v4-plate" style="padding:24px">
+        <figure class="v4-shot" style="position:relative"><img src="../site/img/product/activity-crop.webp" width="2304" height="840" alt="The Activity ledger with Undo and the time left on each line" loading="lazy" decoding="async"><span class="v4-marker" style="right:16%;top:5%">1</span></figure>
       </div>
-      <div class="stage" data-play><div data-svg="templates/scheme-handoff.svg"></div></div>
-    </div></div>
+      <p class="bb-cap" style="margin-top:var(--ap-s3)">24px grey-100 circle, white 13/700 number, placed on the UI and explained in the text beside it. No arrows, leader lines or highlight boxes.</p>
+    </div>
+    <div class="bb-plate">
+      <p class="bb-label"><b>Frame tokens</b></p>
+      <div class="bb-table-wrap"><table class="bb-table">
+        <tbody>
+          <tr><td>Frame</td><td>12px radius · 1px grey-20 · white</td></tr>
+          <tr><td>Shadow</td><td><code>0 1px 2px rgba(33,46,68,.06), 0 16px 40px -20px rgba(33,46,68,.18)</code>, on a plate or band only</td></tr>
+          <tr><td>Plate</td><td><code>--ap-r-panel</code> · 48px padding (24 under 768) · agent wash or canvas</td></tr>
+          <tr><td>Scale</td><td>0.75 of CSS size or more; 0.5 or more on phones, crop only</td></tr>
+          <tr><td>Files</td><td><code>.webp</code>, width and height set, lazy except the hero</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<section class="bb-sec" id="chapter">
+  <h2 class="bb-h2">Chapter</h2>
+  <p class="bb-intro">The feature block of v4, the same recipe in every section: a headline that is a full sentence, a one or two sentence lead, three bullets (bold label, one line), a link, and one capture on its plate. Split chapters alternate sides; wide chapters put the plate under the text. Text first on phones.</p>
+  <div class="bb-plate">
+    <div class="v4-split">
+      <div>
+        <h3>Your morning fits on one screen.</h3>
+        <p class="lead">The Desk sorts the day into Needs you, Worth a look and Good news. Similar items arrive as one batch, so six replies take one decision.</p>
+        <ul class="v4-bul">
+          <li><b>Needs you</b> · decisions sorted by urgency, one open at a time.</li>
+          <li><b>Send 4 ready</b> · sends only the drafts Nova is sure of, with one Undo.</li>
+          <li><b>Focus</b> · press F and clear the queue from the keyboard.</li>
+        </ul>
+        <span class="link">More on the Desk<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+      </div>
+      <div class="v4-plate v4-plate--nova">
+        <figure class="v4-shot v4-shot--lift"><img src="../site/img/product/desk-batch-crop.webp" width="1472" height="1112" alt="A batch of 6 replies Nova drafted, 4 selected, with Send 4 selected" loading="lazy" decoding="async"></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bb-sec" id="tour">
+  <h2 class="bb-h2">Team tour</h2>
+  <p class="bb-intro">Six tabs, one per agent: the mark, the name, the department. The panel shows that agent's real screen on its wash plate, with its job line, two facts and a link. Tabs change on click or arrow keys only, never on a timer; the active tab is underlined, never marked with a side bar. Under 768px the six panels stack.</p>
+  <div class="bb-plate">
+    <div class="v4-tabs" role="tablist" aria-label="Agents">
+      <span class="v4-tab" role="tab" aria-selected="true"><img class="mark" src="../shared/marks/nova.svg" alt="">Nova <small>Community</small></span>
+      <span class="v4-tab" role="tab" aria-selected="false"><img class="mark" src="../shared/marks/atlas.svg" alt="">Atlas <small>Publishing</small></span>
+      <span class="v4-tab" role="tab" aria-selected="false"><img class="mark" src="../shared/marks/iris.svg" alt="">Iris <small>Insights</small></span>
+      <span class="v4-tab" role="tab" aria-selected="false"><img class="mark" src="../shared/marks/echo.svg" alt="">Echo <small>Listening</small></span>
+      <span class="v4-tab" role="tab" aria-selected="false"><img class="mark" src="../shared/marks/sage.svg" alt="">Sage <small>Strategy</small></span>
+      <span class="v4-tab" role="tab" aria-selected="false"><img class="mark" src="../shared/marks/juno.svg" alt="">Juno <small>Video</small></span>
+    </div>
+    <div class="v4-tour" role="tabpanel">
+      <div class="v4-plate v4-plate--nova v4-plate--bleed">
+        <figure class="v4-shot v4-shot--lift"><img src="../site/img/product/inbox-stack-crop.webp" width="1824" height="798" alt="Inbox Needs you pile: a creator request with Your call, Take over or Ask Claire" loading="lazy" decoding="async"></figure>
+      </div>
+      <div>
+        <h3 style="font-size:clamp(22px,1rem + .8vw,28px);font-weight:700;line-height:1.2">Nova answers comments, DMs and reviews.</h3>
+        <ul class="v4-bul"><li>Messages answered within 1 hour.</li><li>Rules from your labels.</li></ul>
+        <span class="link">Meet Nova<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -154,6 +311,17 @@
     <a class="card team-card is-nova" href="agents.html"><span class="tile tile--lg"><img class="mark" src="../shared/marks/nova.svg" alt=""></span><span class="team-card__name">Nova</span><span class="team-card__dept">Community</span><span class="team-card__role">Answers comments, DMs and reviews, and brings you the ones that need a person.</span></a>
     <a class="card team-card is-atlas" href="agents.html"><span class="tile tile--lg"><img class="mark" src="../shared/marks/atlas.svg" alt=""></span><span class="team-card__name">Atlas</span><span class="team-card__dept">Publishing</span><span class="team-card__role">Plans the week, writes the posts and picks the slots. You approve the plan once.</span></a>
     <div class="card" style="padding:var(--ap-s6);gap:var(--ap-s3)"><span class="pill pill--ok" style="align-self:flex-start">Reversible</span><b style="font-size:var(--ap-title);line-height:1.2">Undo · 9 min left</b><p>A plain card states a fact and has no hover. It never holds a second card with a shadow.</p></div>
+  </div>
+</section>
+
+<section class="bb-sec" id="proof">
+  <h2 class="bb-h2">Fernway demo strip</h2>
+  <p class="bb-intro">Honest proof without customers: numbers from the Fernway demo workspace, each with its name in text, in a hairline grid. The headline or lead says they are demo data. No count-up.</p>
+  <div class="v4-stats">
+    <div><b>275 of 303</b><span>messages a week Nova handled alone</span></div>
+    <div><b>46 of 50</b><span>complaint replies approved unchanged</span></div>
+    <div><b>14 posts</b><span>on 5 networks, approved as one plan</span></div>
+    <div><b>About 120</b><span>Activity lines over 3 days, each with its reason</span></div>
   </div>
 </section>
 
@@ -196,20 +364,20 @@
 
 <section class="bb-sec" id="templates">
   <h2 class="bb-h2">Page templates</h2>
-  <p class="bb-intro">Each page is a sequence of sections, one idea each, one scheme each. Copy, word counts and order come from <code>copy/site.md</code> and <code>copy/pricing.md</code>; the navy band appears once per page at most, usually as the closing call to action.</p>
+  <p class="bb-intro">Each page is a sequence of five section types: hero, chapter, tour, grid, closing band. One idea and one visual per section at most; one scheme per page at most, none on the home page. Section lists, copy and the capture for every visual are in <code>brand/SITE-DIRECTION.md</code> §2.</p>
   <div class="bb-grid">
-    <div class="bb-plate tmpl"><h3>Home</h3><p class="meta">900–1,100 words · hero scheme: the team around one card</p><ol><li>Hero: category + buyer, one hard fact, Try the demo</li><li>The Desk: your morning in ten minutes</li><li>The team: six team cards</li><li>Autonomy: Suggest · Draft · Act</li><li>Trust: every action shows its work</li><li>Video: Juno's clips</li><li>Closing band on navy</li></ol></div>
-    <div class="bb-plate tmpl"><h3>Product page</h3><p class="meta">600–800 words · The Desk, Autonomy, Trust</p><ol><li>Hero with its own scheme</li><li>Three or four feature blocks, alternating sides</li><li>Objection answered with a mechanic</li><li>Link to the agents involved</li><li>Closing band on navy</li></ol></div>
-    <div class="bb-plate tmpl"><h3>Agents overview</h3><p class="meta">300–400 words</p><ol><li>Hero: the team row, motion marks</li><li>Six team cards</li><li>Hand-off scheme</li><li>Claire and You, side by side</li><li>Closing band</li></ol></div>
-    <div class="bb-plate tmpl"><h3>Agent page</h3><p class="meta">400–500 words · one per agent</p><ol><li>Hero: 96px wash tile with the motion mark, name, department, signature line</li><li>While you sleep: one scheme</li><li>How it talks: three lines in its voice</li><li>Never does: the locked action</li><li>Works with: the agents it hands off to</li></ol></div>
-    <div class="bb-plate tmpl"><h3>Pricing</h3><p class="meta">700–900 words · labelled illustrative</p><ol><li>Hero with the illustrative note</li><li>Three plan cards</li><li>Enterprise line</li><li>Comparison table</li><li>FAQ</li></ol></div>
+    <div class="bb-plate tmpl"><h3>Home</h3><p class="meta">950–1,100 words · hero capture: the Desk, full screen</p><ol><li>Hero, then the networks you already run</li><li>How you work today vs with your agents</li><li>Four chapters: the Desk, autonomy, explains itself, plans</li><li>Team tour: six tabs, six real screens</li><li>Fernway demo strip</li><li>What always stays with a person</li><li>How it starts · pricing teaser · FAQ</li><li>Closing band on canvas</li></ol></div>
+    <div class="bb-plate tmpl"><h3>Product page</h3><p class="meta">600–800 words · The Desk, Autonomy, Trust</p><ol><li>Hero: label, H1, capture with up to three markers</li><li>Four or five chapters, alternating split and wide</li><li>Autonomy only: the live Suggest · Draft · Act control</li><li>Trust only: the handoff scheme</li><li>The small things · FAQ · closing band with Next</li></ol></div>
+    <div class="bb-plate tmpl"><h3>Agents overview</h3><p class="meta">300–400 words</p><ol><li>Hero with the org chart scheme: You, Claire, the six</li><li>Six cards, each with its screen on its wash</li><li>Handoffs in three steps</li><li>Claire · closing band</li></ol></div>
+    <div class="bb-plate tmpl"><h3>Agent page</h3><p class="meta">400–500 words · built by <code>scripts/build-agent-pages.mjs</code></p><ol><li>Hero on white: tile, name, H1, quote, its screen on its wash</li><li>What it handles, with a second screen</li><li>A day with it, on its wash</li><li>Autonomy tables · guardrails · works with</li><li>Closing band with previous and next</li></ol></div>
+    <div class="bb-plate tmpl"><h3>Pricing</h3><p class="meta">700–900 words · labelled illustrative</p><ol><li>Centred header with the toggle and the concept note</li><li>Three plan cards, Enterprise line</li><li>On every plan · add one agent</li><li>Comparison table · FAQ · closing band</li></ol></div>
     <div class="bb-plate tmpl"><h3>Every page</h3><p class="meta">Shell</p><ol><li>Nav and footer stamped by <code>scripts/shell.mjs</code></li><li>Relative paths only (<code>{root}</code>)</li><li>Footer legal line</li><li>One h1, headings one level at a time</li></ol></div>
   </div>
 </section>
 
 <section class="bb-sec" id="examples">
   <h2 class="bb-h2">Examples</h2>
-  <div class="examples-slot" data-examples="web" data-filled><p class="bb-intro">The finished site pages at 1440 and 375, each from the shell, one scheme per section. Every output below passed the checklist in <a href="PROCESS.md">PROCESS.md</a>; the full set, with sizes and files, is in the <a href="../campaign/index.html">campaign gallery</a>.</p><div class="ex-row"><p class="bb-label"><b>1440</b><span>first screen</span></p><div class="ex-grid" style="--cols:2"><figure class="ex"><a class="ex__img" href="../index.html"><img src="examples/site/home-1440.png" width="1440" height="900" alt="Home, first screen at 1440px" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Home</b> · 1440px</figcaption></figure><figure class="ex"><a class="ex__img" href="../agents/index.html"><img src="examples/site/agents-1440.png" width="1440" height="900" alt="Agents, first screen at 1440px" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Agents</b> · 1440px</figcaption></figure><figure class="ex"><a class="ex__img" href="../agents/nova.html"><img src="examples/site/agent-nova-1440.png" width="1440" height="900" alt="Nova, first screen at 1440px" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Nova</b> · 1440px</figcaption></figure><figure class="ex"><a class="ex__img" href="../pricing.html"><img src="examples/site/pricing-1440.png" width="1440" height="900" alt="Pricing, first screen at 1440px" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Pricing</b> · 1440px</figcaption></figure></div></div><div class="ex-row"><p class="bb-label"><b>375</b><span>first screen, 16px gutter, buttons at their own width</span></p><div class="ex-grid" style="--cols:4"><figure class="ex"><a class="ex__img" href="../index.html"><img src="examples/site/home-375.png" width="375" height="812" alt="Home, first screen at 375px" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Home</b> · 375px</figcaption></figure><figure class="ex"><a class="ex__img" href="../agents/index.html"><img src="examples/site/agents-375.png" width="375" height="812" alt="Agents, first screen at 375px" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Agents</b> · 375px</figcaption></figure><figure class="ex"><a class="ex__img" href="../product/desk.html"><img src="examples/site/product-desk-375.png" width="375" height="812" alt="The Desk, first screen at 375px" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>The Desk</b> · 375px</figcaption></figure><figure class="ex"><a class="ex__img" href="../pricing.html"><img src="examples/site/pricing-375.png" width="375" height="812" alt="Pricing, first screen at 375px" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Pricing</b> · 375px</figcaption></figure></div></div></div>
+  <div class="examples-slot" data-examples="web" data-filled><p class="bb-intro">The v3 site pages at 1440 and 375, kept for reference until the v4 rebuild is shot again: v4 replaces their schemes with real captures. Every output below passed the checklist in <a href="PROCESS.md">PROCESS.md</a>; the full set, with sizes and files, is in the <a href="../campaign/index.html">campaign gallery</a>.</p><div class="ex-row"><p class="bb-label"><b>1440</b><span>first screen</span></p><div class="ex-grid" style="--cols:2"><figure class="ex"><a class="ex__img" href="../home.html"><img src="examples/site/home-1440.png" width="1440" height="900" alt="Home, first screen at 1440px" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Home</b> · 1440px</figcaption></figure><figure class="ex"><a class="ex__img" href="../agents/index.html"><img src="examples/site/agents-1440.png" width="1440" height="900" alt="Agents, first screen at 1440px" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Agents</b> · 1440px</figcaption></figure><figure class="ex"><a class="ex__img" href="../agents/nova.html"><img src="examples/site/agent-nova-1440.png" width="1440" height="900" alt="Nova, first screen at 1440px" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Nova</b> · 1440px</figcaption></figure><figure class="ex"><a class="ex__img" href="../pricing.html"><img src="examples/site/pricing-1440.png" width="1440" height="900" alt="Pricing, first screen at 1440px" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Pricing</b> · 1440px</figcaption></figure></div></div><div class="ex-row"><p class="bb-label"><b>375</b><span>first screen, 16px gutter, buttons at their own width</span></p><div class="ex-grid" style="--cols:4"><figure class="ex"><a class="ex__img" href="../home.html"><img src="examples/site/home-375.png" width="375" height="812" alt="Home, first screen at 375px" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Home</b> · 375px</figcaption></figure><figure class="ex"><a class="ex__img" href="../agents/index.html"><img src="examples/site/agents-375.png" width="375" height="812" alt="Agents, first screen at 375px" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Agents</b> · 375px</figcaption></figure><figure class="ex"><a class="ex__img" href="../product/desk.html"><img src="examples/site/product-desk-375.png" width="375" height="812" alt="The Desk, first screen at 375px" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>The Desk</b> · 375px</figcaption></figure><figure class="ex"><a class="ex__img" href="../pricing.html"><img src="examples/site/pricing-375.png" width="375" height="812" alt="Pricing, first screen at 375px" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Pricing</b> · 375px</figcaption></figure></div></div></div>
 </section>
 
 </main>

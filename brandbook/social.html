@@ -42,12 +42,10 @@
   .rx--navy::after { width: 55%; height: 45%; left: 30%; top: 22%; background: radial-gradient(closest-side, color-mix(in oklab, var(--l2) 60%, transparent), transparent); mix-blend-mode: screen; }
   .rx--pair::before { width: 110%; height: 80%; left: -35%; top: -20%; background: radial-gradient(closest-side, color-mix(in oklab, var(--l1) 65%, transparent), transparent); mix-blend-mode: screen; }
   .rx--pair::after { width: 110%; height: 80%; left: 30%; top: 45%; background: radial-gradient(closest-side, color-mix(in oklab, var(--l2) 65%, transparent), transparent); mix-blend-mode: screen; }
-  .rx--team::before { inset: 45% -10% 5%; border-radius: 40%; background: linear-gradient(80deg, var(--agent-nova-dark), var(--agent-atlas-dark), var(--agent-iris-dark), var(--agent-echo-dark), var(--agent-sage-dark), var(--agent-juno-dark)); opacity: .55; filter: blur(30px); transform: rotate(-10deg); }
+  .rx--team::before { inset: 45% -10% 5%; border-radius: 40%; background: linear-gradient(80deg, var(--agent-nova-dark), var(--agent-atlas-dark), var(--agent-iris-dark), var(--agent-echo-dark), var(--agent-sage-dark), var(--agent-juno-dark)); opacity: .42; filter: blur(30px); transform: rotate(-10deg); }
   .rx--light, .rx--light-team { background: var(--ap-canvas); border: 1px solid var(--ap-grey-20); }
-  .rx--light::before { width: 120%; height: 90%; left: 10%; top: 30%; background: radial-gradient(closest-side, color-mix(in oklab, var(--l1) 85%, transparent), transparent); }
-  .rx--light::after { width: 50%; height: 40%; left: 50%; top: 60%; background: radial-gradient(closest-side, color-mix(in oklab, var(--l2) 75%, transparent), transparent); }
-  .rx--light-team::before { inset: 50% -10% 0; border-radius: 40%; background: linear-gradient(80deg, var(--agent-nova-light), var(--agent-atlas-light), var(--agent-iris-light), var(--agent-echo-light), var(--agent-sage-light), var(--agent-juno-light)); filter: blur(24px); transform: rotate(-8deg); }
-  .rx--light-team::after { inset: 62% 10% 12%; border-radius: 40%; background: linear-gradient(80deg, var(--agent-nova-tint), var(--agent-atlas-tint), var(--agent-iris-tint), var(--agent-echo-tint), var(--agent-sage-tint), var(--agent-juno-tint)); opacity: .7; filter: blur(26px); transform: rotate(-8deg); }
+  .rx--light::before { width: 110%; height: 80%; left: -5%; top: 20%; background: radial-gradient(closest-side, var(--l1), transparent); filter: blur(32px); }
+  .rx--light-team::before { inset: 50% -10% 0; border-radius: 40%; background: linear-gradient(80deg, var(--agent-nova-light), var(--agent-atlas-light), var(--agent-iris-light), var(--agent-echo-light), var(--agent-sage-light), var(--agent-juno-light)); opacity: .35; filter: blur(30px); transform: rotate(-8deg); }
   @media (max-width: 900px) { .v3-refs, .v3-recipes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 520px) { .v3-refs, .v3-recipes { grid-template-columns: minmax(0, 1fr); } }
 </style>
@@ -56,9 +54,9 @@
 <!-- bb:top -->
 <a class="skip" href="#main">Skip to content</a>
 <header class="bb-top"><div class="bb-top__bar">
-  <a class="wordmark" href="../index.html" aria-label="Agorapulse v2, home"><span class="wordmark__agora">agora</span><span class="wordmark__pulse">pulse</span><span class="v2">v2</span></a>
+  <a class="wordmark" href="../home.html" aria-label="Agorapulse v2, home"><span class="wordmark__agora">agora</span><span class="wordmark__pulse">pulse</span><span class="v2">v2</span></a>
   <a class="bb-top__title" href="index.html">Brandbook</a>
-  <a class="link bb-top__site" href="../index.html">Back to the site</a>
+  <a class="link bb-top__site" href="../home.html">Back to the site</a>
 </div></header>
 <!-- /bb:top -->
 <div class="bb-shell">
@@ -122,38 +120,38 @@
   </div>
 
   <h3 class="bb-h3">Gradient recipes</h3>
-  <p class="bb-cap">Two to four soft lights over the base, colour by who the post is about. Never blue, orange, status or data colours; nothing animates its colour.</p>
+  <p class="bb-cap">Two to four soft lights over the base, colour by who the post is about. Never blue, orange, status or data colours, never an agent <code>-tint</code>; nothing animates its colour. A light never sits behind a large mark: the mark brings its own faint bloom and its corner stays navy (or canvas). The light ground is the twin of the navy one: same staging, same type, one soft light behind the cards and canvas everywhere else.</p>
   <div class="v3-recipes">
     <figure><div class="rx rx--navy" style="--l1:var(--agent-nova-dark);--l2:var(--agent-nova-dark-ink)"></div><figcaption class="bb-cap"><b>Solo</b> · Nova on navy: base α .6, ink hot core, steel counter-light</figcaption></figure>
     <figure><div class="rx rx--pair" style="--l1:var(--agent-iris-dark);--l2:var(--agent-echo-dark)"></div><figcaption class="bb-cap"><b>Pair</b> · Iris → Echo (violet → cyan)</figcaption></figure>
     <figure><div class="rx rx--pair" style="--l1:var(--agent-nova-dark);--l2:var(--agent-atlas-dark)"></div><figcaption class="bb-cap"><b>Pair</b> · Nova → Atlas (peony → tangerine)</figcaption></figure>
-    <figure><div class="rx rx--team"></div><figcaption class="bb-cap"><b>Team</b> · six lights in department order on a tilted band</figcaption></figure>
-    <figure><div class="rx rx--light" style="--l1:var(--agent-echo-light);--l2:var(--agent-echo-tint)"></div><figcaption class="bb-cap"><b>Solo on light</b> · Echo: <code>-light</code> α .85, <code>-tint</code> core away from text</figcaption></figure>
-    <figure><div class="rx rx--light-team"></div><figcaption class="bb-cap"><b>Team on light</b> · six <code>-light</code>s, a hot band of <code>-tint</code>s under the card</figcaption></figure>
+    <figure><div class="rx rx--team"></div><figcaption class="bb-cap"><b>Team</b> · six lights in department order on a tilted band, restrained (α .42)</figcaption></figure>
+    <figure><div class="rx rx--light" style="--l1:var(--agent-echo-light)"></div><figcaption class="bb-cap"><b>Solo on light</b> · Echo: its <code>-light</code> alone, behind the cards; no core</figcaption></figure>
+    <figure><div class="rx rx--light-team"></div><figcaption class="bb-cap"><b>Team on light</b> · six <code>-light</code>s at half <code>--ap-glow-alpha-light</code> (α .35) on one band, never a rainbow</figcaption></figure>
   </div>
   <div class="bb-table-wrap"><table class="bb-table">
-    <thead><tr><th>Agent</th><th class="num">Navy + base α .6 · grey-10 / grey-40</th><th class="num">α .3 · grey-10 / grey-40</th><th class="num">Hot core α .6 · grey-10</th><th class="num">Canvas + <code>-light</code> · grey-100 / grey-80</th><th class="num">Canvas + <code>-tint</code> · grey-100 / grey-80</th></tr></thead>
+    <thead><tr><th>Agent</th><th class="num">Navy + base α .6 · grey-10 / grey-40</th><th class="num">α .3 · grey-10 / grey-40</th><th class="num">Hot core α .6 · grey-10</th><th class="num">Canvas + <code>-light</code> · grey-100 / grey-80</th></tr></thead>
     <tbody>
-      <tr><td>Nova</td><td class="num">6.05 / 3.47</td><td class="num">10.03 / 5.75</td><td class="num">4.68</td><td class="num">6.61 / 3.74</td><td class="num">4.68 / 2.65</td></tr>
-      <tr><td>Atlas</td><td class="num">4.63 / 2.66</td><td class="num">8.69 / 4.99</td><td class="num">3.92</td><td class="num">7.28 / 4.12</td><td class="num">5.69 / 3.22</td></tr>
-      <tr><td>Iris</td><td class="num">5.19 / 2.98</td><td class="num">9.11 / 5.22</td><td class="num">4.27</td><td class="num">7.08 / 4.00</td><td class="num">5.34 / 3.02</td></tr>
-      <tr><td>Echo</td><td class="num">4.12 / 2.36</td><td class="num">8.08 / 4.64</td><td class="num">3.60</td><td class="num">7.52 / 4.25</td><td class="num">6.07 / 3.43</td></tr>
-      <tr><td>Sage</td><td class="num">3.85 / 2.21</td><td class="num">7.80 / 4.48</td><td class="num">3.43</td><td class="num">7.72 / 4.37</td><td class="num">6.39 / 3.61</td></tr>
-      <tr><td>Juno</td><td class="num">4.32 / 2.48</td><td class="num">8.30 / 4.76</td><td class="num">3.74</td><td class="num">7.44 / 4.21</td><td class="num">5.90 / 3.34</td></tr>
+      <tr><td>Nova</td><td class="num">6.05 / 3.47</td><td class="num">10.03 / 5.75</td><td class="num">4.68</td><td class="num">6.61 / 3.74</td></tr>
+      <tr><td>Atlas</td><td class="num">4.63 / 2.66</td><td class="num">8.69 / 4.99</td><td class="num">3.92</td><td class="num">7.28 / 4.12</td></tr>
+      <tr><td>Iris</td><td class="num">5.19 / 2.98</td><td class="num">9.11 / 5.22</td><td class="num">4.27</td><td class="num">7.08 / 4.00</td></tr>
+      <tr><td>Echo</td><td class="num">4.12 / 2.36</td><td class="num">8.08 / 4.64</td><td class="num">3.60</td><td class="num">7.52 / 4.25</td></tr>
+      <tr><td>Sage</td><td class="num">3.85 / 2.21</td><td class="num">7.80 / 4.48</td><td class="num">3.43</td><td class="num">7.72 / 4.37</td></tr>
+      <tr><td>Juno</td><td class="num">4.32 / 2.48</td><td class="num">8.30 / 4.76</td><td class="num">3.74</td><td class="num">7.44 / 4.21</td></tr>
     </tbody>
   </table></div>
   <ul class="bb-rules" style="margin-top:var(--ap-s4)">
     <li><b>Navy:</b> display text (48px+) may cross any light; body text where a light is at α .3 or less; grey-40 and the legal line on plain navy; no text over a hot core.</li>
-    <li><b>Light:</b> grey-100 over a <code>-light</code> (the legal line turns grey-100 there); grey-80 on plain canvas only; no text under 48px over a <code>-tint</code>.</li>
+    <li><b>Light:</b> grey-100 over a <code>-light</code> (the legal line turns grey-100 there); grey-80 on plain canvas only.</li>
     <li><b>Measure the real pixels:</b> <code>node scripts/lib-social.mjs audit &lt;post.html&gt; &lt;w&gt; &lt;h&gt;</code> checks every text box at the poster frame and six loop frames (body 4.5:1, display 3:1).</li>
     <li><b>Grain:</b> static fractal noise (frequency .8, three octaves, grey), over the ground only: soft-light .11 on navy, multiply .07 on light. Dithers the lights against H.264 banding.</li>
   </ul>
 
   <h3 class="bb-h3">Marks, large</h3>
   <ul class="bb-rules">
-    <li>One mark at 640–960px leads an agent card: on-dark base on navy, flat, upright, never on a tilted plane, on a ring of its own light with a dark centre so the cut-outs read.</li>
+    <li>One mark at 640–960px leads an agent card: on-dark base on navy, flat, upright, never on a tilted plane, with at most a faint bloom of its own colour behind it (a third of <code>--ap-glow-alpha</code>); no ground light behind it, so it never sits in a coloured blob.</li>
     <li>Cropped by one or two frame edges, 35% of its width at most; the detail that names it stays inside (Nova's dots, Atlas's plane, Iris's glint, Echo's rings, Sage's vein, Juno's play). Cards pass in front of it.</li>
-    <li>The team: six marks in one row in department order, 96–132px, on a receding plane, each on its light. Never a circle, never orbiting, never with Claire. One or two marks may orbit, upright.</li>
+    <li>The team: six marks in one row in department order, 96–132px, on a receding plane, each with half the bloom, never a halo. Never a circle, never orbiting, never with Claire. One or two marks may orbit, upright.</li>
     <li>The agent's name is on the post as a lockup, always.</li>
   </ul>
 
@@ -177,8 +175,8 @@
       <tr><td>Big number</td><td>Number 380px top-left, its sentence under it, the work fanned in depth bottom-right, lockup and "Fernway demo workspace". Counts up in the loop</td><td><code>number-48k</code></td></tr>
       <tr><td>Carousel cover</td><td>Display 112–116, lead, one card in depth, the team row receding on the aurora, "1 of 8"</td><td><code>how-it-works-cover</code></td></tr>
       <tr><td>Inner slide, feature or scheme</td><td>Lockup top-right, display + lead, two cards stacked in depth (the work, its explanation in front), counter</td><td><code>how-it-works-05</code></td></tr>
-      <tr><td>Event, countdown</td><td>Light ground; event line, title, date; the agenda (or day cells) on a plane seen from above over the pastel aurora; tiles and "Register" bottom-right</td><td><code>webinar-square</code></td></tr>
-      <tr><td>Quote</td><td>The quote at display size alone on a solo or team light, signed by the wordmark or the agent's lockup, no card</td><td>type table + <code>webinar-square</code></td></tr>
+      <tr><td>Event, countdown</td><td>Light ground; event line, title, date; the agenda (or day cells) on a plane seen from above over the restrained team light; tiles and "Register" bottom-right</td><td><code>webinar-square</code></td></tr>
+      <tr><td>Quote</td><td>The quote at display size at the bottom, signed by the wordmark or the agent's lockup; above it, in depth, the team row or one or two cards that prove it, on the team or the agent's light</td><td><code>education/quote-01</code>…<code>03</code></td></tr>
       <tr><td>Landscape</td><td>Text column left (520px), cards stepping down in depth on the right, lines with a travelling pulse</td><td><code>handoff-landscape</code></td></tr>
       <tr><td>Profile and covers</td><td>Profile: the wordmark on navy with steel light, never an agent mark. Covers: the team aurora and the team row in the live area, no cards</td><td><code>linkedin-cover</code></td></tr>
     </tbody>

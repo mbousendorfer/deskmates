@@ -125,6 +125,9 @@
   --ap-r-panel: 20px; /* product shots, big panels */
   --ap-r-stage: 28px; /* the navy section and hero illustration frame */
 
+  /* ---------- Web v4 (BRAND.md §10.1.1): the one shadow, only on a product frame that sits on a plate or a band ---------- */
+  --ap-shadow-frame: 0 1px 2px rgba(33, 46, 68, 0.06), 0 16px 40px -20px rgba(33, 46, 68, 0.18);
+
   /* ---------- Elevation: flat. One level only, for product shots floating over illustration ---------- */
   --ap-shadow-float: 0 0 0 1px #D6DAE0, 0 24px 48px -24px rgba(33, 46, 68, 0.22);
 
@@ -151,10 +154,11 @@
   --ap-depth-shadow: 0 0 0 1px rgba(214, 218, 224, 0.7), 0 56px 112px -40px rgba(33, 46, 68, 0.34), 0 18px 36px -18px rgba(33, 46, 68, 0.2); /* a floating card on a light ground */
   --ap-depth-shadow-dark: 0 72px 140px -40px rgba(6, 9, 16, 0.9), 0 28px 56px -28px rgba(6, 9, 16, 0.7); /* a floating card on navy */
   --ap-glow-alpha: 0.6;               /* agent glow at its centre on navy; text never sits on a glow core */
-  --ap-glow-alpha-light: 0.85;        /* agent -light / -tint glow on a light ground */
+  --ap-glow-alpha-light: 0.7;         /* agent -light glow on a light ground: soft, the ground stays canvas */
   --ap-glow-blur: 64px;
   --ap-grain: 0.11;                   /* film grain opacity on navy (soft-light) */
   --ap-grain-light: 0.07;             /* on a light ground */
+
 
   /* ---------- Legal line (every surface that leaves the building) ---------- */
   --ap-legal: "Agorapulse v2 is a 2028 product concept. Fernway is a fictional demo brand.";

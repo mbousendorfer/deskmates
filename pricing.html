@@ -21,8 +21,65 @@
 <link rel="stylesheet" href="shared/tokens.css">
 <link rel="stylesheet" href="shared/components.css">
 <link rel="stylesheet" href="site/styles.css">
-<link rel="stylesheet" href="site/pricing.css">
 <script src="site/main.js" defer></script>
+<style>
+/* pricing.html only. The shared API (site/styles.css) has no rules for these details: the canvas band behind the plan
+   cards, the cards' aligned rows and agent list, the add-on rows on their agent's wash, the comparison table's group rows
+   and its one-plan-at-a-time picker on phones. Tokens only. */
+.pricing-ctl { display: grid; justify-items: center; gap: var(--ap-s3); margin-top: var(--ap-s8); }
+.pricing-plans { --band: 296px; }
+@media (max-width: 960px) { .pricing-plans { --band: 160px; } }
+
+/* Plan cards: the six rows line up across the three cards (subgrid) */
+.pricing-plans .plans { grid-auto-rows: auto; }
+.pricing-plans .plan { display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: var(--ap-s3); padding: var(--ap-s8); }
+.pricing-plans .plan__top { align-self: start; }
+.pricing-plans .plan__for { font-weight: var(--ap-weight-regular); }
+.pricing-plans .plan__price { margin-top: var(--ap-s3); }
+.pricing-plans .plan .btn { justify-self: start; align-self: start; margin-top: var(--ap-s3); }
+.plan__agents { margin-top: var(--ap-s4); padding-top: var(--ap-s5); border-top: 1px solid var(--ap-grey-20); }
+.plan__agents h3 { font-size: var(--ap-small); font-weight: var(--ap-weight-semibold); }
+.plan__agents ul { display: grid; gap: var(--ap-s3); margin-top: var(--ap-s4); padding: 0; list-style: none; }
+.plan__agents li { display: grid; grid-template-columns: 20px auto minmax(0, 1fr); align-items: center; gap: var(--ap-s3); font-size: var(--ap-small); line-height: 1.4; }
+.plan__agents li b { font-weight: var(--ap-weight-semibold); }
+.plan__agents li > span { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Add one agent: plain rows, not links. Each sits in its agent's wash with no border, so it never reads as a card
+   (cards are white with a hairline and a blue hover border). Mark, name, price, then what it adds. */
+.chapter__text > .note { margin-top: var(--ap-s4); }
+.price-row--agent { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "tile name price" "tile what what"; gap: var(--ap-s1) var(--ap-s4); background: var(--wash); border-radius: var(--ap-r-card); }
+.price-row--agent > .mark { grid-area: tile; align-self: start; }
+.price-row--agent > b { grid-area: name; }
+.price-row--agent > .price-row__price { grid-area: price; }
+.price-row--agent > .price-row__price small { display: inline; margin-left: var(--ap-s1); }
+.price-row--agent > p { grid-area: what; font-size: var(--ap-small); }
+@media (max-width: 479px) {
+  .price-row--agent { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "tile name" "tile what" "tile price"; }
+  .price-row--agent > .price-row__price { margin-top: var(--ap-s2); text-align: left; }
+}
+
+/* At capacity (navy statement): the three points close the band, so the band's own padding is the only space below */
+.statement > .points { margin-bottom: 0; }
+
+/* Comparison table. Phones: one plan column at a time, picked with a segmented control (CSS only, :has) */
+.compare .compare__group th { padding: var(--ap-s8) var(--ap-s5) var(--ap-s2); border-bottom: 0; font-size: var(--ap-body); font-weight: var(--ap-weight-bold); }
+.compare__agent { display: inline-flex; align-items: center; gap: var(--ap-s2); }
+.compare td .ic { display: inline-block; width: 16px; height: 16px; margin-right: 6px; vertical-align: -3px; }
+.compare-foot { margin-top: var(--ap-s4); }
+.compare-pick { display: none; margin-bottom: var(--ap-s4); }
+.compare-pick label { padding: 0 var(--ap-s4); }
+.compare-pick input:checked + label { background: var(--ap-white); box-shadow: inset 0 0 0 1px var(--ap-grey-20); }
+@media (max-width: 760px) {
+  .compare-pick { display: inline-flex; }
+  .table-wrap { overflow: visible; }
+  .compare { min-width: 0; }
+  .compare tr > :first-child { position: static; width: auto; min-width: 0; box-shadow: none; }
+  .compare td { width: 36%; }
+  section:has(#pick-core:checked) .compare tr > :is(:nth-child(3), :nth-child(4)),
+  section:has(#pick-full:checked) .compare tr > :is(:nth-child(2), :nth-child(4)),
+  section:has(#pick-multi:checked) .compare tr > :is(:nth-child(2), :nth-child(3)) { display: none; }
+}
+</style>
 </head>
 <body>
 <!-- shell:nav -->
@@ -39,14 +96,14 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav" data-nav>
   <div class="wrap nav__bar">
-    <a class="wordmark" href="index.html" aria-label="Agorapulse v2, home"><span class="wordmark__agora">agora</span><span class="wordmark__pulse">pulse</span><span class="v2">v2</span></a>
+    <a class="wordmark" href="home.html" aria-label="Agorapulse v2, home"><span class="wordmark__agora">agora</span><span class="wordmark__pulse">pulse</span><span class="v2">v2</span></a>
     <nav class="nav__menu" id="nav-menu" aria-label="Main" data-menu>
       <ul class="nav__list" role="list">
         <li class="nav__item" data-dd>
           <button class="nav__link" type="button" aria-expanded="false" aria-controls="dd-product">Product<svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></button>
           <div class="dd" id="dd-product">
             <ul role="list">
-              <li><a class="dd__row" href="product/desk.html"><span class="glyph" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M4 13h4l1.5 3h5l1.5-3h4"/><path d="M5.5 6.5 4 13v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5l-1.5-6.5A2 2 0 0 0 16.6 5H7.4a2 2 0 0 0-1.9 1.5Z"/></svg></span><span><b>The Desk</b><small>Your morning in ten minutes</small></span></a></li>
+              <li><a class="dd__row" href="product/desk.html"><span class="glyph" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M4 13h4l1.5 3h5l1.5-3h4"/><path d="M5.5 6.5 4 13v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5l-1.5-6.5A2 2 0 0 0 16.6 5H7.4a2 2 0 0 0-1.9 1.5Z"/></svg></span><span><b>The Desk</b><small>What needs you, on one screen</small></span></a></li>
               <li><a class="dd__row" href="product/autonomy.html"><span class="glyph" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></span><span><b>Autonomy</b><small>You set how far each agent goes</small></span></a></li>
               <li><a class="dd__row" href="product/trust.html"><span class="glyph" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></span><span><b>Trust</b><small>Every action shows its work</small></span></a></li>
             </ul>
@@ -71,249 +128,224 @@
       </ul>
       <a class="btn btn--primary nav__sheet-cta" href="https://mbousendorfer.github.io/protopulse/" target="_blank" rel="noopener">Try the demo<svg class="ic ic--out" aria-hidden="true"><use href="#i-out"/></svg><span class="sr">(opens in a new tab)</span></a>
     </nav>
-    <a class="btn btn--primary btn--sm nav__cta" href="https://mbousendorfer.github.io/protopulse/" target="_blank" rel="noopener">Try the demo<svg class="ic ic--out" aria-hidden="true"><use href="#i-out"/></svg><span class="sr">(opens in a new tab)</span></a>
+    <a class="btn btn--secondary btn--sm nav__cta" href="https://mbousendorfer.github.io/protopulse/" target="_blank" rel="noopener">Try the demo<svg class="ic ic--out" aria-hidden="true"><use href="#i-out"/></svg><span class="sr">(opens in a new tab)</span></a>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" data-menu-toggle><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg><span data-menu-label>Menu</span></button>
   </div>
 </header>
 <!-- /shell:nav -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M21 4h-7"/><path d="M10 4H3"/><path d="M21 12h-9"/><path d="M8 12H3"/><path d="M21 20h-5"/><path d="M12 20H3"/><path d="M14 2v4"/><path d="M8 10v4"/><path d="M16 18v4"/></symbol>
+  <symbol id="i-user-check" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></symbol>
+</svg>
 <main id="main">
 
-  <!-- 1 · Header -->
-  <section class="hero pricing-head" aria-labelledby="pricing-h">
-    <div class="wrap">
-      <div class="head enter">
-        <h1 class="h1" id="pricing-h">Hire your social media team.</h1>
-        <p class="lead">One price per workspace, with your people included. Nova, Atlas and Iris come with every plan. Add Echo, Sage and Juno when you need them.</p>
-        <div class="pricing-head__ctl">
-          <fieldset class="billing" data-billing>
-            <legend>Billing period</legend>
-            <span class="billing__thumb" aria-hidden="true"></span>
-            <input type="radio" name="billing" id="billing-monthly" value="monthly">
-            <label for="billing-monthly">Monthly</label>
-            <input type="radio" name="billing" id="billing-annual" value="annual" checked>
-            <label for="billing-annual">Annual, 2 months free</label>
-          </fieldset>
-          <p class="note">Illustrative pricing for a 2028 product concept. Agorapulse v2 is not for sale.</p>
-          <p class="sr" aria-live="polite" data-billing-status></p>
-        </div>
-      </div>
-
-      <!-- 2 · Plan cards -->
-      <ul class="plans" id="plans" role="list">
-        <li class="card plan">
-          <div class="plan__top"><h2 class="plan__name">Core team</h2></div>
-          <span class="plan__team" role="img" aria-label="Nova, Atlas and Iris">
-            <span class="tile tile--sm is-nova"><img class="mark" src="shared/marks/nova.svg" alt=""></span><span class="tile tile--sm is-atlas"><img class="mark" src="shared/marks/atlas.svg" alt=""></span><span class="tile tile--sm is-iris"><img class="mark" src="shared/marks/iris.svg" alt=""></span>
-          </span>
-          <p class="plan__price"><span class="plan__amount"><span data-price data-annual="$149" data-monthly="$179">$149</span></span><span class="plan__per">a month, <span data-billing-text data-annual="billed annually" data-monthly="billed monthly">billed annually</span></span></p>
-          <p class="plan__for">One brand that needs its inbox, posts and reports covered.</p>
-          <p class="plan__inc">2 seats · 10 social profiles</p>
-          <ul class="ticks" role="list">
-            <li><img class="mark mark--sm" src="shared/marks/nova.svg" alt=""><span>Nova: about 1,500 conversations a month</span></li>
-            <li><img class="mark mark--sm" src="shared/marks/atlas.svg" alt=""><span>Atlas: up to 100 posts a month</span></li>
-            <li><img class="mark mark--sm" src="shared/marks/iris.svg" alt=""><span>Iris: daily brief and weekly report</span></li>
-          </ul>
-          <a class="btn btn--secondary" href="https://mbousendorfer.github.io/protopulse/" target="_blank" rel="noopener">Try the demo<svg class="ic ic--out" aria-hidden="true"><use href="#i-out"/></svg><span class="sr">(opens in a new tab)</span></a>
-        </li>
-        <li class="card plan">
-          <div class="plan__top"><h2 class="plan__name">Full team</h2><span class="plan__badge">The team in the Fernway demo</span></div>
-          <span class="plan__team" role="img" aria-label="Nova, Atlas, Iris, Echo, Sage and Juno">
-            <span class="tile tile--sm is-nova"><img class="mark" src="shared/marks/nova.svg" alt=""></span><span class="tile tile--sm is-atlas"><img class="mark" src="shared/marks/atlas.svg" alt=""></span><span class="tile tile--sm is-iris"><img class="mark" src="shared/marks/iris.svg" alt=""></span><span class="tile tile--sm is-echo"><img class="mark" src="shared/marks/echo.svg" alt=""></span><span class="tile tile--sm is-sage"><img class="mark" src="shared/marks/sage.svg" alt=""></span><span class="tile tile--sm is-juno"><img class="mark" src="shared/marks/juno.svg" alt=""></span>
-          </span>
-          <p class="plan__price"><span class="plan__amount"><span data-price data-annual="$399" data-monthly="$479">$399</span></span><span class="plan__per">a month, <span data-billing-text data-annual="billed annually" data-monthly="billed monthly">billed annually</span></span></p>
-          <p class="plan__for">Adds listening, campaigns and video to the core team.</p>
-          <p class="plan__inc">3 seats · 20 social profiles</p>
-          <ul class="ticks" role="list">
-            <li><img class="mark mark--sm" src="shared/marks/nova.svg" alt=""><span>Nova: about 5,000 conversations a month</span></li>
-            <li><img class="mark mark--sm" src="shared/marks/echo.svg" alt=""><span>Echo: 5 listening topics</span></li>
-            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Sage: 3 live campaigns · Juno: 4 videos a month</span></li>
-          </ul>
-          <a class="btn btn--primary" href="https://mbousendorfer.github.io/protopulse/" target="_blank" rel="noopener">Try the demo<svg class="ic ic--out" aria-hidden="true"><use href="#i-out"/></svg><span class="sr">(opens in a new tab)</span></a>
-        </li>
-        <li class="card plan">
-          <div class="plan__top"><h2 class="plan__name">Multi-brand</h2></div>
-          <span class="plan__team" role="img" aria-label="All six agents, for each brand">
-            <span class="tile tile--sm is-nova"><img class="mark" src="shared/marks/nova.svg" alt=""></span><span class="tile tile--sm is-atlas"><img class="mark" src="shared/marks/atlas.svg" alt=""></span><span class="tile tile--sm is-iris"><img class="mark" src="shared/marks/iris.svg" alt=""></span><span class="tile tile--sm is-echo"><img class="mark" src="shared/marks/echo.svg" alt=""></span><span class="tile tile--sm is-sage"><img class="mark" src="shared/marks/sage.svg" alt=""></span><span class="tile tile--sm is-juno"><img class="mark" src="shared/marks/juno.svg" alt=""></span>
-          </span>
-          <p class="plan__price"><span class="plan__amount"><span data-price data-annual="$899" data-monthly="$1,079">$899</span></span><span class="plan__per">a month, <span data-billing-text data-annual="billed annually" data-monthly="billed monthly">billed annually</span></span></p>
-          <p class="plan__for">Up to 5 brands, each with its own Playbook.</p>
-          <p class="plan__inc">8 seats · 60 social profiles</p>
-          <ul class="ticks" role="list">
-            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>All six agents, working per brand</span></li>
-            <li><img class="mark mark--sm" src="shared/marks/iris.svg" alt=""><span>Iris writes one brief per brand</span></li>
-            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Three times the Full team capacity</span></li>
-          </ul>
-          <a class="btn btn--secondary" href="https://mbousendorfer.github.io/protopulse/" target="_blank" rel="noopener">Try the demo<svg class="ic ic--out" aria-hidden="true"><use href="#i-out"/></svg><span class="sr">(opens in a new tab)</span></a>
-        </li>
-      </ul>
-      <p class="plans-foot note">Every plan: Suggest, Draft and Act on every agent. Locked actions stay locked. Approvers are free.</p>
-
-      <!-- 3 · Enterprise strip (no CTA: no sales team behind a concept) -->
-      <div class="enterprise">
-        <h2>Enterprise</h2>
-        <p>More than 5 brands, single sign-on, audit log export and capacity sized to your volume. From $2,000 a month, billed annually.</p>
+  <!-- 1 · Header + 2 · Plan cards (the cards sit half on white, half on the canvas band, like the home hero frame) -->
+  <section class="hero" aria-labelledby="pricing-h">
+    <div class="wrap hero__text">
+      <h1 class="h1" id="pricing-h">One price per workspace. No AI credits.</h1>
+      <p class="lead">Nova, Atlas and Iris come with every plan. Add Echo, Sage and Juno when you need them. Each agent counts its own work, in conversations, posts or videos.</p>
+      <div class="pricing-ctl">
+        <fieldset class="billing" data-billing>
+          <legend>Billing period</legend>
+          <span class="billing__thumb" aria-hidden="true"></span>
+          <input type="radio" name="billing" id="billing-monthly" value="monthly">
+          <label for="billing-monthly">Monthly</label>
+          <input type="radio" name="billing" id="billing-annual" value="annual" checked>
+          <label for="billing-annual">Annual, 2 months free</label>
+        </fieldset>
+        <p class="note">Illustrative pricing for a 2028 product concept. Agorapulse v2 is not for sale.</p>
+        <p class="sr" aria-live="polite" data-billing-status></p>
       </div>
     </div>
-  </section>
-
-  <!-- 4 · Hire one more agent -->
-  <section class="section section--canvas" aria-labelledby="hire-h">
-    <div class="wrap feature">
-      <div class="feature__text">
-        <h2 class="h2 h2--md" id="hire-h">Hire one more agent.</h2>
-        <p class="lead">On Core team, add Echo, Sage or Juno for <span data-price data-annual="$99" data-monthly="$119">$99</span> a month each, with their Full team capacity.</p>
-        <p>Hiring all three costs more than Full team, so at that point the upgrade is the cheaper step.</p>
-      </div>
-      <div class="stage hire2" data-play role="img" aria-label="The Core team, Nova, Atlas and Iris, with Echo hired into the fourth seat. Sage and Juno can be hired the same way.">
-        <div class="hire2__row">
-          <span class="hire2__seat is-nova"><span class="tile tile--lg"><img class="mark" src="shared/marks/nova.svg" alt=""></span><b>Nova</b></span>
-          <span class="hire2__seat is-atlas"><span class="tile tile--lg"><img class="mark" src="shared/marks/atlas.svg" alt=""></span><b>Atlas</b></span>
-          <span class="hire2__seat is-iris"><span class="tile tile--lg"><img class="mark" src="shared/marks/iris.svg" alt=""></span><b>Iris</b></span>
-          <span class="hire2__seat hire2__slot is-echo"><span class="tile tile--lg hire2__new"><img class="mark" src="shared/marks/echo.svg" alt=""></span><b class="hire2__new">Echo</b></span>
-        </div>
-        <ul class="hire2__bench" role="list">
-          <li class="is-echo is-hired" title="On Full team: 5 listening topics"><span class="tile"><img class="mark" src="shared/marks/echo.svg" alt=""></span><span><b>Echo</b><small>Listening</small></span></li>
-          <li class="is-sage" title="On Full team: 3 live campaigns"><span class="tile"><img class="mark" src="shared/marks/sage.svg" alt=""></span><span><b>Sage</b><small>Strategy</small></span></li>
-          <li class="is-juno" title="On Full team: 4 videos a month"><span class="tile"><img class="mark" src="shared/marks/juno.svg" alt=""></span><span><b>Juno</b><small>Video</small></span></li>
+    <div class="hero__media pricing-plans">
+      <div class="wrap">
+        <ul class="plans" id="plans" role="list">
+          <li class="card plan">
+            <div class="plan__top"><h2 class="plan__name">Core team</h2></div>
+            <p class="plan__for">One brand that needs its inbox, posts and reports covered.</p>
+            <p class="plan__price"><span class="plan__amount"><span data-price data-annual="$149" data-monthly="$179">$149</span></span><span class="plan__per">a month, <span data-billing-text data-annual="billed annually" data-monthly="billed monthly">billed annually</span></span></p>
+            <p class="note">2 seats · 10 social profiles · 1 brand</p>
+            <a class="btn btn--secondary" href="https://mbousendorfer.github.io/protopulse/" target="_blank" rel="noopener">Try the demo<svg class="ic ic--out" aria-hidden="true"><use href="#i-out"/></svg><span class="sr">(opens in a new tab)</span></a>
+            <div class="plan__agents">
+              <h3>What each agent handles</h3>
+              <ul role="list">
+                <li><img class="mark mark--sm" src="shared/marks/nova.svg" alt=""><b>Nova</b><span>about 1,500 conversations</span></li>
+                <li><img class="mark mark--sm" src="shared/marks/atlas.svg" alt=""><b>Atlas</b><span>up to 100 posts</span></li>
+                <li><img class="mark mark--sm" src="shared/marks/iris.svg" alt=""><b>Iris</b><span>daily brief, weekly report</span></li>
+                <li><img class="mark mark--sm" src="shared/marks/echo.svg" alt=""><b>Echo</b><span>add for <span data-price data-annual="$99" data-monthly="$119">$99</span> a month</span></li>
+                <li><img class="mark mark--sm" src="shared/marks/sage.svg" alt=""><b>Sage</b><span>add for <span data-price data-annual="$99" data-monthly="$119">$99</span> a month</span></li>
+                <li><img class="mark mark--sm" src="shared/marks/juno.svg" alt=""><b>Juno</b><span>add for <span data-price data-annual="$99" data-monthly="$119">$99</span> a month</span></li>
+              </ul>
+            </div>
+          </li>
+          <li class="card plan">
+            <div class="plan__top"><h2 class="plan__name">Full team</h2><span class="plan__badge">In the Fernway demo</span></div>
+            <p class="plan__for">Adds listening, campaigns and video to the core team.</p>
+            <p class="plan__price"><span class="plan__amount"><span data-price data-annual="$399" data-monthly="$479">$399</span></span><span class="plan__per">a month, <span data-billing-text data-annual="billed annually" data-monthly="billed monthly">billed annually</span></span></p>
+            <p class="note">3 seats · 20 social profiles · 1 brand</p>
+            <a class="btn btn--primary" href="https://mbousendorfer.github.io/protopulse/" target="_blank" rel="noopener">Try the demo<svg class="ic ic--out" aria-hidden="true"><use href="#i-out"/></svg><span class="sr">(opens in a new tab)</span></a>
+            <div class="plan__agents">
+              <h3>What each agent handles</h3>
+              <ul role="list">
+                <li><img class="mark mark--sm" src="shared/marks/nova.svg" alt=""><b>Nova</b><span>about 5,000 conversations</span></li>
+                <li><img class="mark mark--sm" src="shared/marks/atlas.svg" alt=""><b>Atlas</b><span>up to 300 posts</span></li>
+                <li><img class="mark mark--sm" src="shared/marks/iris.svg" alt=""><b>Iris</b><span>daily brief, weekly report</span></li>
+                <li><img class="mark mark--sm" src="shared/marks/echo.svg" alt=""><b>Echo</b><span>5 listening topics</span></li>
+                <li><img class="mark mark--sm" src="shared/marks/sage.svg" alt=""><b>Sage</b><span>3 live campaigns</span></li>
+                <li><img class="mark mark--sm" src="shared/marks/juno.svg" alt=""><b>Juno</b><span>4 videos</span></li>
+              </ul>
+            </div>
+          </li>
+          <li class="card plan">
+            <div class="plan__top"><h2 class="plan__name">Multi-brand</h2></div>
+            <p class="plan__for">For agencies and groups that run several brands.</p>
+            <p class="plan__price"><span class="plan__amount"><span data-price data-annual="$899" data-monthly="$1,079">$899</span></span><span class="plan__per">a month, <span data-billing-text data-annual="billed annually" data-monthly="billed monthly">billed annually</span></span></p>
+            <p class="note">8 seats · 60 social profiles · up to 5 brands</p>
+            <a class="btn btn--secondary" href="https://mbousendorfer.github.io/protopulse/" target="_blank" rel="noopener">Try the demo<svg class="ic ic--out" aria-hidden="true"><use href="#i-out"/></svg><span class="sr">(opens in a new tab)</span></a>
+            <div class="plan__agents">
+              <h3>What each agent handles</h3>
+              <ul role="list">
+                <li><img class="mark mark--sm" src="shared/marks/nova.svg" alt=""><b>Nova</b><span>about 15,000 conversations</span></li>
+                <li><img class="mark mark--sm" src="shared/marks/atlas.svg" alt=""><b>Atlas</b><span>up to 900 posts</span></li>
+                <li><img class="mark mark--sm" src="shared/marks/iris.svg" alt=""><b>Iris</b><span>a brief per brand</span></li>
+                <li><img class="mark mark--sm" src="shared/marks/echo.svg" alt=""><b>Echo</b><span>15 listening topics</span></li>
+                <li><img class="mark mark--sm" src="shared/marks/sage.svg" alt=""><b>Sage</b><span>10 live campaigns</span></li>
+                <li><img class="mark mark--sm" src="shared/marks/juno.svg" alt=""><b>Juno</b><span>12 videos</span></li>
+              </ul>
+            </div>
+          </li>
         </ul>
+        <!-- No CTA on Enterprise: there is no sales team behind a concept -->
+        <div class="enterprise">
+          <h2>Enterprise</h2>
+          <p>More than 5 brands, single sign-on, audit log export and capacity sized to your volume. From $2,000 a month, billed annually.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 5 · Comparison table -->
+  <!-- 3 · On every plan · white, tight strip, centred head over the hairline grid -->
+  <section class="section section--tight" aria-labelledby="every-h">
+    <div class="wrap">
+      <div class="head head--center">
+        <h2 class="h2" id="every-h">Every plan has the same controls.</h2>
+        <p class="lead">You pay for capacity and seats. Autonomy, limits and Undo work the same way on all three plans.</p>
+      </div>
+      <ul class="tiles" role="list">
+        <li class="tile-cell"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg><h3 class="h4">Suggest, Draft and Act</h3><p>Set each action of each agent to Suggest, Draft or Act. New workspaces start on Cautious.</p></li>
+        <li class="tile-cell"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><h3 class="h4">Locked actions stay locked</h3><p>Press, legal, safety and competitor mentions go to a person, with a holding reply drafted.</p></li>
+        <li class="tile-cell"><svg class="ic" aria-hidden="true"><use href="#i-user-check"/></svg><h3 class="h4">Approvers are free</h3><p>People who only approve, like Claire in the demo, don't take a seat.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4 · Add one agent · canvas, split: text left, three wash panels right (plain rows, not links) -->
+  <section class="section section--canvas" aria-labelledby="add-h">
+    <div class="wrap chapter">
+      <div class="chapter__text">
+        <h2 class="h2" id="add-h">Add one agent at a time.</h2>
+        <p class="lead">On Core team, add Echo, Sage or Juno for <span data-price data-annual="$99" data-monthly="$119">$99</span> a month each. Each one arrives with its Full team capacity.</p>
+        <p class="note">Core team with all three comes to <span data-price data-annual="$446" data-monthly="$536">$446</span> a month, so at that point Full team costs less.</p>
+      </div>
+      <ul class="price-rows" role="list">
+        <li class="price-row price-row--agent is-echo"><img class="mark" src="shared/marks/echo.svg" alt=""><b>Echo · Listening</b><span class="price-row__price"><span data-price data-annual="$99" data-monthly="$119">$99</span><small>a month</small></span><p>Watches competitors, mentions and trends. 5 listening topics.</p></li>
+        <li class="price-row price-row--agent is-sage"><img class="mark" src="shared/marks/sage.svg" alt=""><b>Sage · Strategy</b><span class="price-row__price"><span data-price data-annual="$99" data-monthly="$119">$99</span><small>a month</small></span><p>Turns a brief into a campaign. 3 live campaigns at a time.</p></li>
+        <li class="price-row price-row--agent is-juno"><img class="mark" src="shared/marks/juno.svg" alt=""><b>Juno · Video</b><span class="price-row__price"><span data-price data-annual="$99" data-monthly="$119">$99</span><small>a month</small></span><p>Cuts your videos into captioned clips. 4 videos a month.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5 · Comparison table · white, wide head over the full-width table -->
   <section class="section" aria-labelledby="compare-h">
     <div class="wrap">
-      <div class="head head--start">
-        <h2 class="h2 h2--md" id="compare-h">Compare the plans.</h2>
-        <p class="lead">Capacity is counted per month, in each agent's own unit.</p>
+      <div class="head head--wide">
+        <h2 class="h2" id="compare-h">Compare the plans.</h2>
+        <p class="lead">Each agent's capacity is counted per month, in its own unit. Sage counts live campaigns at a time.</p>
       </div>
-      <div class="table-wrap" role="region" aria-labelledby="compare-h" tabindex="0">
+      <fieldset class="billing compare-pick">
+        <legend>Plan to show in the table</legend>
+        <input type="radio" name="compare-pick" id="pick-core" value="core"><label for="pick-core">Core team</label>
+        <input type="radio" name="compare-pick" id="pick-full" value="full" checked><label for="pick-full">Full team</label>
+        <input type="radio" name="compare-pick" id="pick-multi" value="multi"><label for="pick-multi">Multi-brand</label>
+      </fieldset>
+      <div class="table-wrap">
         <table class="compare">
           <thead>
             <tr><td></td><th scope="col">Core team</th><th scope="col">Full team</th><th scope="col">Multi-brand</th></tr>
           </thead>
           <tbody>
-            <tr class="compare__group"><th scope="colgroup" colspan="4"><span>Agents</span></th></tr>
+            <tr class="compare__group"><th scope="colgroup" colspan="4">Agents</th></tr>
             <tr><th scope="row"><span class="compare__agent"><img class="mark mark--sm" src="shared/marks/nova.svg" alt=""><span><b>Nova</b> · conversations handled</span></span></th><td>about 1,500</td><td>about 5,000</td><td>about 15,000</td></tr>
             <tr><th scope="row"><span class="compare__agent"><img class="mark mark--sm" src="shared/marks/atlas.svg" alt=""><span><b>Atlas</b> · posts drafted and scheduled</span></span></th><td>up to 100</td><td>up to 300</td><td>up to 900</td></tr>
             <tr><th scope="row"><span class="compare__agent"><img class="mark mark--sm" src="shared/marks/iris.svg" alt=""><span><b>Iris</b> · morning brief and weekly report</span></span></th><td>daily</td><td>daily</td><td>daily, per brand</td></tr>
-            <tr><th scope="row"><span class="compare__agent"><img class="mark mark--sm" src="shared/marks/echo.svg" alt=""><span><b>Echo</b> · listening topics</span></span></th><td><span data-price data-annual="$99" data-monthly="$119">$99</span> to hire, 5</td><td>5</td><td>15</td></tr>
-            <tr><th scope="row"><span class="compare__agent"><img class="mark mark--sm" src="shared/marks/sage.svg" alt=""><span><b>Sage</b> · live campaigns at a time</span></span></th><td><span data-price data-annual="$99" data-monthly="$119">$99</span> to hire, 3</td><td>3</td><td>10</td></tr>
-            <tr><th scope="row"><span class="compare__agent"><img class="mark mark--sm" src="shared/marks/juno.svg" alt=""><span><b>Juno</b> · videos cut into clips, up to 5 each</span></span></th><td><span data-price data-annual="$99" data-monthly="$119">$99</span> to hire, 4</td><td>4</td><td>12</td></tr>
-            <tr class="compare__group"><th scope="colgroup" colspan="4"><span>Workspace</span></th></tr>
+            <tr><th scope="row"><span class="compare__agent"><img class="mark mark--sm" src="shared/marks/echo.svg" alt=""><span><b>Echo</b> · listening topics</span></span></th><td>5, for <span data-price data-annual="$99" data-monthly="$119">$99</span> more</td><td>5</td><td>15</td></tr>
+            <tr><th scope="row"><span class="compare__agent"><img class="mark mark--sm" src="shared/marks/sage.svg" alt=""><span><b>Sage</b> · live campaigns at a time</span></span></th><td>3, for <span data-price data-annual="$99" data-monthly="$119">$99</span> more</td><td>3</td><td>10</td></tr>
+            <tr><th scope="row"><span class="compare__agent"><img class="mark mark--sm" src="shared/marks/juno.svg" alt=""><span><b>Juno</b> · videos cut into clips, up to 5 each</span></span></th><td>4, for <span data-price data-annual="$99" data-monthly="$119">$99</span> more</td><td>4</td><td>12</td></tr>
+            <tr class="compare__group"><th scope="colgroup" colspan="4">Workspace</th></tr>
             <tr><th scope="row">Seats</th><td>2</td><td>3</td><td>8</td></tr>
             <tr><th scope="row">Approver seats</th><td>free</td><td>free</td><td>free</td></tr>
             <tr><th scope="row">Social profiles</th><td>10</td><td>20</td><td>60</td></tr>
             <tr><th scope="row">Brands, one Playbook each</th><td>1</td><td>1</td><td>up to 5</td></tr>
-            <tr class="compare__group"><th scope="colgroup" colspan="4"><span>On every plan</span></th></tr>
-            <tr><th scope="row">The Desk, the brief and Focus mode</th><td class="yes"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Included</td><td class="yes"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Included</td><td class="yes"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Included</td></tr>
-            <tr><th scope="row">Suggest, Draft and Act on every action</th><td class="yes"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Included</td><td class="yes"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Included</td><td class="yes"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Included</td></tr>
-            <tr><th scope="row">Locked actions, always with a person</th><td class="yes"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Included</td><td class="yes"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Included</td><td class="yes"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Included</td></tr>
-            <tr><th scope="row">Playbook: rules, facts, words and voice</th><td class="yes"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Included</td><td class="yes"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Included</td><td class="yes"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Included</td></tr>
-            <tr><th scope="row">Activity log with Undo</th><td class="yes"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Included</td><td class="yes"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Included</td><td class="yes"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Included</td></tr>
-            <tr><th scope="row">Chats and ⌘K briefs to any agent</th><td class="yes"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Included</td><td class="yes"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Included</td><td class="yes"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Included</td></tr>
-            <tr><th scope="row">Exports: CSV and Markdown</th><td class="yes"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Included</td><td class="yes"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Included</td><td class="yes"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Included</td></tr>
+            <tr class="compare__group"><th scope="colgroup" colspan="4">On every plan</th></tr>
+            <tr><th scope="row">The Desk, the brief and Focus mode</th><td><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Included</td><td><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Included</td><td><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Included</td></tr>
+            <tr><th scope="row">Suggest, Draft and Act on every action</th><td><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Included</td><td><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Included</td><td><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Included</td></tr>
+            <tr><th scope="row">Locked actions, always with a person</th><td><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Included</td><td><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Included</td><td><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Included</td></tr>
+            <tr><th scope="row">Playbook: rules, facts, words and voice</th><td><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Included</td><td><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Included</td><td><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Included</td></tr>
+            <tr><th scope="row">Activity log with Undo</th><td><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Included</td><td><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Included</td><td><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Included</td></tr>
+            <tr><th scope="row">Chats and ⌘K briefs to any agent</th><td><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Included</td><td><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Included</td><td><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Included</td></tr>
+            <tr><th scope="row">Exports: CSV and Markdown</th><td><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Included</td><td><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Included</td><td><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Included</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="compare-foot note">Extra seat <span data-price data-annual="$29" data-monthly="$35">$29</span> a month. Double one agent's capacity: <span data-price data-annual="$59" data-monthly="$71">$59</span> a month. Nova counts a conversation once, whether she answers, hides or routes it.</p>
+      <p class="compare-foot note">Extra seat: <span data-price data-annual="$29" data-monthly="$35">$29</span> a month. Double one agent's capacity: <span data-price data-annual="$59" data-monthly="$71">$59</span> a month.</p>
     </div>
   </section>
 
-  <!-- 6 · At capacity -->
-  <section class="section section--canvas" aria-labelledby="capacity-h">
-    <div class="wrap feature feature--flip">
-      <div class="feature__text">
-        <h2 class="h2 h2--md" id="capacity-h">At capacity, an agent drafts instead of acting.</h2>
-        <p class="lead">No agent stops working, and no plan bills overage.</p>
-        <ul class="ticks" role="list">
-          <li><img class="mark mark--sm" src="shared/marks/nova.svg" alt=""><span>At 80%, the agent says so on the Desk: "4,000 of 5,000 conversations this month."</span></li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>At 100%, it switches to Draft until the 1st. It keeps reading, sorting and drafting, and you send.</span></li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Double its capacity for the rest of the month, upgrade, or wait. Nothing is charged without a click.</span></li>
-        </ul>
-      </div>
-      <div class="stage"><!-- scene:capacity --><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" class="ap-scene ap-scheme sc-capacity" role="img" aria-label="Nova reaches her monthly capacity; her setting moves from Act to Draft and new replies wait as drafts until the 1st"><title>Nova reaches her monthly capacity; her setting moves from Act to Draft and new replies wait as drafts until the 1st</title><style>.ap-scheme{--c:var(--ap-surface-2,#FFFFFF);--ln:var(--ap-line,#D6DAE0);--l2:var(--ap-surface-3,#EAECEF);--well:var(--ap-grey-05,#F5F5F7);--ink:var(--ap-ink,#344563);--ink2:var(--ap-ink-2,#5D6A82);--dk:var(--ap-grey-150,#212E44);--e:cubic-bezier(.23,1,.32,1);--em:cubic-bezier(.77,0,.175,1);--sp:cubic-bezier(.34,1.56,.64,1);font-family:var(--ap-font,'Averta',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif);overflow:visible}
-.ap-navy .ap-scheme{--c:#1B2538;--ln:rgba(214,218,224,.14);--l2:#232F45;--well:#232F45;--ink:#EAECEF;--ink2:#AEB5C1;--dk:#EAECEF}
-.ap-scheme .c{fill:var(--c);stroke:var(--ln);stroke-width:1}.ap-scheme .cw{fill:var(--well)}.ap-scheme .l1{fill:var(--ln)}.ap-scheme .l2{fill:var(--l2)}.ap-scheme .wb{fill:var(--c)}
-.ap-scheme .hl{fill:none;stroke:var(--ln);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ap-scheme .dash{stroke-dasharray:2 7}.ap-scheme .plan{fill:none;stroke:var(--ap-grey-40,#AEB5C1);stroke-width:2;stroke-dasharray:6 6;stroke-linecap:round}
-.ap-scheme .wr{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ap-scheme .tk{fill:none;stroke:#FFFFFF;stroke-linecap:round;stroke-linejoin:round}
-.ap-scheme .tx{fill:var(--ink);font-weight:600}.ap-scheme .tm{fill:var(--ink2);font-family:var(--ap-font-mono,ui-monospace,'SF Mono',Menlo,monospace);font-weight:500}
-.ap-scheme .f-ink{fill:var(--ink)}.ap-scheme .s-ink{stroke:var(--ink)}.ap-scheme .dk{fill:var(--dk)}.ap-scheme .ok{fill:var(--ap-green-100,#45B854)}.ap-scheme .s-ok{stroke:var(--ap-green-100,#45B854)}.ap-scheme .red{fill:var(--ap-red,#E81313)}
-.ap-scheme .cta{fill:var(--ap-orange,#FF6726)}.ap-scheme .cta-t{fill:var(--ap-orange-label,#FFFFFF);font-weight:600}.ap-scheme .ctl-s{stroke:var(--ap-blue,#178DFE)}.ap-scheme .ctl-t{fill:var(--ap-blue-ink,#0E72D6);font-weight:600}
-.ap-scheme .p-ok{fill:var(--ap-green-wash,#ECF7ED)}.ap-scheme .p-ok-t{fill:var(--ap-green,#0F821D);font-weight:600}.ap-scheme .s-warn{stroke:var(--ap-amber,#A66200)}
-.ap-navy .ap-scheme .p-ok{fill:#232F45}.ap-navy .ap-scheme .p-ok-t{fill:#EAECEF}
-.ap-scheme .f-nova{fill:var(--agent-nova,#CC2878)}.ap-scheme .w-nova{fill:var(--agent-nova-wash,#F9E7F0)}.ap-scheme .t-nova{fill:var(--agent-nova-tint,#E389B5)}.ap-scheme .i-nova{fill:var(--agent-nova-ink,#B8246C)}.ap-scheme .s-nova{stroke:var(--agent-nova,#CC2878)}.ap-scheme .f-atlas{fill:var(--agent-atlas,#DC6A30)}.ap-scheme .w-atlas{fill:var(--agent-atlas-wash,#FBEFE8)}.ap-scheme .t-atlas{fill:var(--agent-atlas-tint,#ECAD8D)}.ap-scheme .i-atlas{fill:var(--agent-atlas-ink,#A75124)}.ap-scheme .s-atlas{stroke:var(--agent-atlas,#DC6A30)}.ap-scheme .f-iris{fill:var(--agent-iris,#8A62CC)}.ap-scheme .w-iris{fill:var(--agent-iris-wash,#F2EEF9)}.ap-scheme .t-iris{fill:var(--agent-iris-tint,#BFA9E3)}.ap-scheme .i-iris{fill:var(--agent-iris-ink,#7956B4)}.ap-scheme .s-iris{stroke:var(--agent-iris,#8A62CC)}.ap-scheme .f-echo{fill:var(--agent-echo,#12AABA)}.ap-scheme .w-echo{fill:var(--agent-echo-wash,#E5F6F7)}.ap-scheme .t-echo{fill:var(--agent-echo-tint,#7DD0D9)}.ap-scheme .i-echo{fill:var(--agent-echo-ink,#0C747E)}.ap-scheme .s-echo{stroke:var(--agent-echo,#12AABA)}.ap-scheme .f-sage{fill:var(--agent-sage,#42B85A)}.ap-scheme .w-sage{fill:var(--agent-sage-wash,#EAF7ED)}.ap-scheme .t-sage{fill:var(--agent-sage-tint,#97D8A4)}.ap-scheme .i-sage{fill:var(--agent-sage-ink,#2C793B)}.ap-scheme .s-sage{stroke:var(--agent-sage,#42B85A)}.ap-scheme .f-juno{fill:var(--agent-juno,#12A87A)}.ap-scheme .w-juno{fill:var(--agent-juno-wash,#E5F5F0)}.ap-scheme .t-juno{fill:var(--agent-juno-tint,#7DCFB6)}.ap-scheme .i-juno{fill:var(--agent-juno-ink,#0D7655)}.ap-scheme .s-juno{stroke:var(--agent-juno,#12A87A)}.ap-scheme .f-claire{fill:var(--agent-claire,#5D6A82)}.ap-scheme .w-claire{fill:var(--agent-claire-wash,#EAECEF)}.ap-scheme .t-claire{fill:var(--agent-claire-tint,#AEB5C1)}.ap-scheme .i-claire{fill:var(--agent-claire-ink,#344563)}.ap-scheme .s-claire{stroke:var(--agent-claire,#5D6A82)}
-.ap-scheme [class*="i-"]{font-weight:600}.ap-scheme .gone{opacity:0}.ap-scheme .dim{opacity:.4}
-.ap-scheme :is(.a-in,.a-pop,.a-write,.a-grow,.a-down,.a-press,.a-bump,.a-ping,.a-thru,.a-fly,.a-away,.a-shrink,.a-move,.sg){transform-box:fill-box;transform-origin:50% 50%}
-.ap-scheme .a-write{transform-origin:0 50%}.ap-scheme .a-grow{transform-origin:50% 100%}.ap-scheme .a-down{transform-origin:50% 0}
-.ap-scheme .sg-nova-b{transform-origin:17% 94%}.ap-scheme .sg-sage-f{transform-origin:0 100%}
-@media (prefers-reduced-motion:no-preference){
-.ap-scheme.is-playing .a-in{animation:sc-in var(--t,520ms) var(--e) var(--d,0ms) both}
-.ap-scheme.is-playing .a-fade{animation:sc-fade var(--t,500ms) var(--e) var(--d,0ms) both}
-.ap-scheme.is-playing .a-pop{animation:sc-pop var(--t,480ms) var(--sp) var(--d,0ms) both}
-.ap-scheme.is-playing .a-draw{animation:sc-draw var(--t,600ms) var(--e) var(--d,0ms) both}
-.ap-scheme.is-playing .a-write{animation:sc-write var(--t,420ms) var(--e) var(--d,0ms) both}
-.ap-scheme.is-playing .a-grow{animation:sc-grow var(--t,520ms) var(--e) var(--d,0ms) both}
-.ap-scheme.is-playing .a-down{animation:sc-down var(--t,480ms) var(--e) var(--d,0ms) both}
-.ap-scheme.is-playing .a-press{animation:sc-press var(--t,260ms) var(--e) var(--d,0ms) both}
-.ap-scheme.is-playing .a-bump{animation:sc-bump var(--t,420ms) var(--e) var(--d,0ms) both}
-.ap-scheme.is-playing .a-ping{animation:sc-ping var(--t,900ms) var(--e) var(--d,0ms) both}
-.ap-scheme.is-playing .a-thru{animation:sc-thru var(--t,900ms) var(--em) var(--d,0ms) both}
-.ap-scheme.is-playing .a-fly{animation:sc-fly var(--t,760ms) var(--em) var(--d,0ms) both}
-.ap-scheme.is-playing .a-move{animation:sc-move var(--t,700ms) var(--em) var(--d,0ms) both}
-.ap-scheme.is-playing .a-away{animation:sc-away var(--t,520ms) var(--em) var(--d,0ms) both}
-.ap-scheme.is-playing .a-shrink{animation:sc-shrink var(--t,360ms) var(--e) var(--d,0ms) both}
-.ap-scheme.is-playing .a-out{animation:sc-out var(--t,300ms) var(--e) var(--d,0ms) both}
-.ap-scheme.is-playing .a-dim{animation:sc-dim var(--t,500ms) var(--e) var(--d,0ms) both}
-.ap-scheme.is-playing .a-shut{animation:sc-shut var(--t,420ms) var(--sp) var(--d,0ms) both}
-.ap-scheme.is-playing .a-win{animation:sc-show var(--t,400ms) var(--e) var(--d,0ms) both,sc-out 300ms var(--e) var(--x,0ms) forwards}
-.ap-scheme.is-playing .sg-nova-b{animation:sc-pop 480ms var(--sp) var(--d) both}
-.ap-scheme.is-playing .sg-atlas-t{animation:sc-draw 560ms var(--e) var(--d) both}.ap-scheme.is-playing .sg-atlas-p{animation:sc-sg-fly 760ms var(--e) calc(var(--d) + 220ms) both}
-.ap-scheme.is-playing .sg-iris-l{animation:sc-sg-focus 900ms var(--e) var(--d) both}
-.ap-scheme.is-playing .sg-echo-o{animation:sc-pop 360ms var(--sp) var(--d) both}.ap-scheme.is-playing .sg-echo-r1{animation:sc-sg-wave 560ms var(--e) calc(var(--d) + 160ms) both}.ap-scheme.is-playing .sg-echo-r2{animation:sc-sg-wave 600ms var(--e) calc(var(--d) + 320ms) both}
-.ap-scheme.is-playing .sg-sage-s{animation:sc-draw 420ms var(--e) var(--d) both}.ap-scheme.is-playing .sg-sage-f{animation:sc-pop 620ms var(--sp) calc(var(--d) + 200ms) both}
-.ap-scheme.is-playing .sg-juno-c{animation:sc-sg-close 520ms var(--e) var(--d) both}.ap-scheme.is-playing .sg-juno-p{animation:sc-pop 420ms var(--sp) calc(var(--d) + 380ms) both}
-.ap-scheme.is-playing .sg-claire-r{animation:sc-draw 560ms var(--e) var(--d) both}.ap-scheme.is-playing .sg-claire-t{animation:sc-draw 340ms var(--e) calc(var(--d) + 520ms) both}
-}
-@keyframes sc-in{from{opacity:0;transform:translateY(8px)}}@keyframes sc-fade{from{opacity:0}}@keyframes sc-show{from{opacity:0}to{opacity:1}}@keyframes sc-out{from{opacity:1}to{opacity:0}}@keyframes sc-dim{from{opacity:1}}
-@keyframes sc-pop{from{opacity:0;transform:scale(.4)}}@keyframes sc-draw{0%{stroke-dasharray:1;stroke-dashoffset:1;opacity:0}.1%{opacity:1}100%{stroke-dasharray:1;stroke-dashoffset:0;opacity:1}}
-@keyframes sc-write{from{transform:scaleX(0)}}@keyframes sc-grow{from{transform:scaleY(0)}}@keyframes sc-down{from{opacity:0;transform:scaleY(.2)}}
-@keyframes sc-press{0%,100%{transform:none}45%{transform:scale(.96)}}@keyframes sc-bump{0%,100%{transform:none}40%{transform:scale(1.08)}}
-@keyframes sc-ping{0%{opacity:0;transform:scale(.5)}25%{opacity:1}100%{opacity:0;transform:scale(1.7)}}
-@keyframes sc-thru{0%{opacity:0;transform:translate(var(--fx,0),var(--fy,0))}15%{opacity:1}80%{opacity:1;transform:none}100%{opacity:0;transform:scale(.4)}}
-@keyframes sc-fly{from{opacity:0;transform:translate(var(--fx,0),var(--fy,0)) scale(var(--s,1))}30%{opacity:1}to{opacity:1;transform:none}}
-@keyframes sc-move{from{transform:translate(var(--fx,0),var(--fy,0))}}@keyframes sc-away{from{opacity:1;transform:none}to{opacity:0;transform:translate(var(--fx,0),var(--fy,0))}}
-@keyframes sc-shrink{from{opacity:1;transform:none}to{opacity:0;transform:scale(.3)}}@keyframes sc-shut{from{transform:translateY(-4px)}}
-@keyframes sc-sg-fly{from{opacity:0;transform:translate(-7px,7px) scale(.6) rotate(-14deg)}60%{opacity:1;transform:translate(1px,-1px)}to{opacity:1;transform:none}}
-@keyframes sc-sg-focus{from{opacity:0;transform:scale(.72) rotate(-110deg)}45%{opacity:1}to{transform:none}}
-@keyframes sc-sg-wave{from{opacity:0;transform:scale(.45)}to{opacity:1;transform:none}}@keyframes sc-sg-close{from{opacity:0;transform:scale(1.3)}to{opacity:1;transform:none}}
-.sc-capacity .th{transform-box:view-box}@media (prefers-reduced-motion:no-preference){.sc-capacity.is-playing .th{animation:sc-cap-th 2600ms var(--em) both}}@keyframes sc-cap-th{0%{transform:translateX(110px)}73.08%{transform:translateX(110px)}87.69%{transform:translateX(0px)}100%{transform:translateX(0px)}}</style><g class="a-pop" style="--d:0ms"><rect class="w-nova" x="40" y="40" width="40" height="40" rx="10"/><g transform="translate(48 48) scale(1)"><path class="f-nova sg sg-nova-b" d="M8 4H16A5 5 0 0 1 21 9V12A5 5 0 0 1 16 17H11.2L7.3 20.4C6.65 20.95 5.7 20.5 5.75 19.65L5.95 16.4A5 5 0 0 1 3 12V9A5 5 0 0 1 8 4ZM6.5 10.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM10.5 10.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM14.5 10.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0Z" fill-rule="evenodd" style="--d:0ms"/></g></g><g class="a-fade" style="--d:200ms"><text class="i-nova" x="92" y="66" font-size="19">Nova</text></g><g class="a-in" style="--d:100ms"><rect class="l2" x="40" y="108" width="640" height="12" rx="6"/></g><rect class="f-nova a-write" x="40" y="108" width="640" height="12" rx="6" style="--d:300ms;--t:1400ms"/><rect class="wb" x="551" y="108" width="2" height="12"/><g class="a-in" style="--d:200ms"><rect class="cw" x="40" y="152" width="338" height="52" rx="14"/><rect class="hl" x="40.5" y="152.5" width="337" height="51" rx="14" style="stroke-width:1"/><g class="th"><rect class="c ctl-s" x="155" y="157" width="108" height="42" rx="10" style="stroke-width:2"/></g><text class="tx" x="99" y="183.6" font-size="16" text-anchor="middle">Suggest</text><text class="tx" x="209" y="183.6" font-size="16" text-anchor="middle">Draft</text><text class="tx" x="319" y="183.6" font-size="16" text-anchor="middle">Act</text></g><g class="a-in" style="--d:300ms"><rect class="c" x="40.5" y="240.5" width="147" height="135" rx="12"/><rect class="l1" x="60" y="262" width="96" height="8" rx="4"/><rect class="l2" x="60" y="278" width="72" height="8" rx="4"/><rect class="l2" x="60" y="294" width="84" height="8" rx="4"/><path class="wr s-ok" d="M65 346L68.5 349.5L75.5 342" style="stroke-width:2"/></g><g class="a-in" style="--d:360ms"><rect class="c" x="204.5" y="240.5" width="147" height="135" rx="12"/><rect class="l1" x="224" y="262" width="96" height="8" rx="4"/><rect class="l2" x="224" y="278" width="72" height="8" rx="4"/><rect class="l2" x="224" y="294" width="84" height="8" rx="4"/><path class="wr s-ok" d="M229 346L232.5 349.5L239.5 342" style="stroke-width:2"/></g><g class="a-in" style="--d:2300ms"><rect class="w-nova" x="368" y="240" width="148" height="136" rx="12"/><rect class="wb" x="388" y="262" width="96" height="8" rx="4"/><rect class="wb" x="388" y="278" width="72" height="8" rx="4"/><rect class="wb" x="388" y="294" width="84" height="8" rx="4"/><g class=""><rect class="w-nova" x="384" y="328" width="62" height="30" rx="15"/><text class="i-nova" x="398" y="348.3" font-size="15">Draft</text></g></g><g class="a-in" style="--d:2450ms"><rect class="w-nova" x="532" y="240" width="148" height="136" rx="12"/><rect class="wb" x="552" y="262" width="96" height="8" rx="4"/><rect class="wb" x="552" y="278" width="72" height="8" rx="4"/><rect class="wb" x="552" y="294" width="84" height="8" rx="4"/><g class=""><rect class="w-nova" x="548" y="328" width="62" height="30" rx="15"/><text class="i-nova" x="562" y="348.3" font-size="15">Draft</text></g></g><g class="a-in" style="--d:2800ms"><rect class="c" x="40.5" y="408.5" width="639" height="91" rx="16"/><g transform="translate(64 430) scale(1)"><path class="f-nova" d="M8 4H16A5 5 0 0 1 21 9V12A5 5 0 0 1 16 17H11.2L7.3 20.4C6.65 20.95 5.7 20.5 5.75 19.65L5.95 16.4A5 5 0 0 1 3 12V9A5 5 0 0 1 8 4ZM6.5 10.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM10.5 10.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM14.5 10.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0Z" fill-rule="evenodd"/></g><text class="tx" x="104" y="446" font-size="18">5,000 conversations this month.</text><text class="tx" x="104" y="474" font-size="18">I'll draft the rest until the 1st.</text></g></svg><!-- /scene --></div>
+  <!-- 6 · At capacity · the page's one navy band (the limits chapter), loose statement, three points under it.
+       Text only: no screen in the prototype shows it. -->
+  <section class="section section--navy ap-navy section--loose" aria-labelledby="capacity-h">
+    <div class="wrap statement">
+      <h2 class="h2" id="capacity-h">At capacity, an agent drafts instead of acting.</h2>
+      <p class="lead">No agent stops working, and no plan bills overage.</p>
+      <ul class="points" role="list">
+        <li><b>At 80%.</b> The agent says so on the Desk: "4,000 of 5,000 conversations this month."</li>
+        <li><b>At 100%.</b> It switches to Draft until the 1st. It keeps reading, sorting and drafting, and you send.</li>
+        <li><b>Your call.</b> Double its capacity for the rest of the month, upgrade, or wait. We charge nothing without your click.</li>
+      </ul>
     </div>
   </section>
 
-  <!-- 7 · FAQ -->
+  <!-- 7 · FAQ · white, split -->
   <section class="section" aria-labelledby="faq-h">
     <div class="wrap faq-split">
-      <h2 class="h2 h2--md" id="faq-h">Questions about pricing</h2>
+      <div class="head"><h2 class="h2" id="faq-h">Questions about pricing</h2></div>
       <div class="faq">
-        <details><summary>What happens when an agent reaches its capacity?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>It drafts until the 1st, and tells you at 80% and at 100%. No overage charges.</p></details>
+        <details><summary>Can I buy Agorapulse v2?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>No. It's a 2028 product concept, and these prices show how it could be sold. The live demo is free and needs no sign-up.</p></details>
         <details><summary>Why no AI credits?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>With credits, you can't tell what a reply costs. Here each agent counts its own work: conversations for Nova, posts for Atlas, videos for Juno.</p></details>
         <details><summary>What counts as a conversation?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>One thread Nova deals with, counted once, whether she answers it, hides it or routes it to you.</p></details>
-        <details><summary>Do higher plans give agents more freedom?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>No. Autonomy works the same on every plan, and press, legal, safety, competitor mentions and the pillars always go to a person.</p></details>
-        <details><summary>Who needs a seat?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Anyone who works the Desk. People who only approve, like Claire in the demo, are free.</p></details>
-        <details><summary>How does the trial work?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>14 days, no card, all six agents, with your recent history imported so the Desk isn't empty on day 1. On day 15 your team goes back to Suggest and waits for you to pick a plan.</p></details>
-        <details><summary>What happens to our data after the trial?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>We keep it 30 days, in case you pick a plan, then delete it.</p></details>
-        <details><summary>Can I buy Agorapulse v2?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>No. It's a 2028 product concept, and these prices show how it could be sold. The live demo is free and needs no sign-up.</p></details>
+        <details><summary>Who needs a seat?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Anyone who works the Desk, like Sam in the demo. Claire only approves, so she doesn't take one.</p></details>
+        <details><summary>Is the price per brand?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>It's per workspace. Core team and Full team cover one brand and its Playbook. Multi-brand covers up to 5 brands, each with its own Playbook.</p></details>
       </div>
     </div>
   </section>
+
+  <!-- 8 · Closing band · canvas, loose, centred -->
+  <section class="section section--canvas section--loose" aria-labelledby="close-h">
+    <div class="wrap band">
+      <img class="band__team" src="shared/marks/team.svg" alt="" width="204" height="24">
+      <h2 class="h2" id="close-h">Run a morning with the Full team.</h2>
+      <p class="lead">The demo runs all six agents on Fernway, a fictional outdoor brand. No sign-up.</p>
+      <div class="actions"><a class="btn btn--primary" href="https://mbousendorfer.github.io/protopulse/" target="_blank" rel="noopener">Try the live demo<svg class="ic ic--out" aria-hidden="true"><use href="#i-out"/></svg><span class="sr">(opens in a new tab)</span></a></div>
+    </div>
+  </section>
+
 </main>
 <!-- shell:footer -->
 <footer class="footer">
   <div class="wrap">
     <div class="footer__grid">
       <div class="footer__brand">
-        <a class="wordmark" href="index.html" aria-label="Agorapulse v2, home"><span class="wordmark__agora">agora</span><span class="wordmark__pulse">pulse</span><span class="v2">v2</span></a>
+        <a class="wordmark" href="home.html" aria-label="Agorapulse v2, home"><span class="wordmark__agora">agora</span><span class="wordmark__pulse">pulse</span><span class="v2">v2</span></a>
       </div>
       <nav class="footer__col" aria-labelledby="f-product">
         <h2 class="footer__h" id="f-product">Product</h2>

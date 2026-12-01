@@ -67,10 +67,9 @@ P.push({ id: 'nova-card', w: 1080, h: 1350, mp4: true, html: doc({
   .needs .sv-pill { height: 44px; font-size: 22px; padding: 0 18px; }
   .sv-legal { margin-top: 40px; max-width: 620px; }`,
   ground: `
-    <i class="sv-glow is-nova" style="--x:70%;--y:18%;--s:1500px;--e:1;--a:.62;--dx:-40px;--dy:30px"></i>
-    <i class="sv-glow sv-glow--hot is-nova" style="--x:52%;--y:38%;--s:620px;--a:.6;--b:90px;--ph:.25;--ds:1.12"></i>
+    <i class="sv-glow is-nova" style="--x:18%;--y:20%;--s:1400px;--e:1;--a:.42;--dx:40px;--dy:30px"></i>
     <i class="sv-glow is-nova" style="--x:0%;--y:104%;--s:1000px;--a:.2;--ph:.5"></i>
-    <i class="sv-glow sv-glow--steel" style="--x:0%;--y:30%;--s:900px;--a:.36;--ph:.7;--dx:30px;--dy:20px"></i>
+    <i class="sv-glow sv-glow--steel" style="--x:0%;--y:12%;--s:900px;--a:.36;--ph:.7;--dx:30px;--dy:20px"></i>
     <div class="sv-vignette"></div>`,
   stage: `
     <div class="sv-mark sv-sig sv-hover is-nova big"><i class="sv-mark__glow"></i>${mark('nova', { dark: true })}</div>
@@ -141,7 +140,7 @@ P.push({ id: 'how-it-works-cover', w: 1080, h: 1350, mp4: true, html: doc({
   .team .sv-team { --size: 112px; --gap: 48px; }
   .sv-legal { margin-top: auto; max-width: 620px; }`,
   ground: `
-    <div class="sv-aurora" style="--x:50%;--y:64%;--s:1800px;--r:-12deg;--b:70px">${ORDER.map((a, i) => `<i class="is-${a}" style="--ph:${i / 6}"></i>`).join('')}</div>
+    <div class="sv-aurora" style="--x:50%;--y:64%;--s:1800px;--r:-12deg;--b:70px;--ap-glow-alpha:.42">${ORDER.map((a, i) => `<i class="is-${a}" style="--ph:${i / 6}"></i>`).join('')}</div>
     <i class="sv-glow sv-glow--steel" style="--x:6%;--y:2%;--s:1100px;--a:.42;--ph:.5"></i>
     <div class="sv-vignette"></div>`,
   stage: `
@@ -202,7 +201,7 @@ P.push({ id: 'how-it-works-05', w: 1080, h: 1350, mp4: false, html: doc({
   extra: '<span class="sv-count">5 of 8</span>',
 }) })
 
-/* (d) Event · launch webinar · 1080 × 1080 · light ground, team aurora in tints, the agenda floating */
+/* (d) Event · launch webinar · 1080 × 1080 · light ground, the restrained team light, the agenda floating */
 const agenda = [['17:00', 'iris', 'The 07:00 brief and the Desk'], ['17:15', 'nova', 'Suggest, Draft and Act on live replies'], ['17:30', null, 'Your questions']]
 P.push({ id: 'webinar-square', w: 1080, h: 1080, mp4: true, html: doc({
   title: 'Launch webinar · square', cls: 'sv--light', format: 'square', poster: .6,
@@ -225,7 +224,7 @@ P.push({ id: 'webinar-square', w: 1080, h: 1080, mp4: true, html: doc({
   .sv-legal { margin-top: 20px; color: var(--ap-grey-100); }`,
   ground: `
     <div class="sv-aurora" style="--x:50%;--y:80%;--s:1700px;--r:-8deg;--b:40px">${ORDER.map((a, i) => `<i class="is-${a}" style="--ph:${i / 6}"></i>`).join('')}</div>
-    <div class="sv-aurora sv-aurora--hot" style="--x:55%;--y:68%;--s:1100px;--r:-8deg;--b:50px">${ORDER.map((a, i) => `<i class="is-${a}" style="--ph:${((i + 3) % 6) / 6}"></i>`).join('')}</div>`,
+`,
   stage: `
     <div class="sv-plane agenda"><div class="sv-z" style="width:100%"><div class="sv-float" style="--fy:-12px">
       <div class="sv-card sv-rows">${agenda.map(([t, a, what], i) => `<div class="sv-row"><span class="sv-time">${t}</span>${a ? tileImg(a, false) : '<span class="you">You</span>'}<span>${what}</span></div>`).join('')}</div>
@@ -288,7 +287,7 @@ P.push({ id: 'linkedin-cover', w: 1128, h: 191, mp4: false, html: doc({
   .team .sv-team { --size: 44px; --gap: 22px; }
   .team .sv-mark__glow { filter: blur(10px); }`,
   ground: `
-    <div class="sv-aurora" style="--x:82%;--y:62%;--s:760px;--r:-6deg;--b:30px">${ORDER.map((a, i) => `<i class="is-${a}" style="--ph:${i / 6}"></i>`).join('')}</div>
+    <div class="sv-aurora" style="--x:82%;--y:62%;--s:760px;--r:-6deg;--b:30px;--ap-glow-alpha:.42">${ORDER.map((a, i) => `<i class="is-${a}" style="--ph:${i / 6}"></i>`).join('')}</div>
     <i class="sv-glow sv-glow--steel" style="--x:30%;--y:0%;--s:500px;--a:.4"></i>
     <div class="sv-vignette"></div>`,
   stage: `

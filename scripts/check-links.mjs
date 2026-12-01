@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 // Static checks over every site page (not brandbook/): each relative href/src lands on a file, each #fragment on
-// an id; no absolute site path, no "agorapulse-v2" in a URL, no v1 characters (shared/agents) and no screenshots
-// (site/img/product); nav and footer are byte-identical across pages once {root} is put back.
+// an id; no absolute site path, no "agorapulse-v2" in a URL, no v1 characters (shared/agents); product captures
+// (site/img/product) are allowed since Web v4; nav and footer are byte-identical across pages once {root} is put back.
 //   node scripts/check-links.mjs
 import { readFile, access } from 'node:fs/promises'
 import { dirname, join, normalize } from 'node:path'
 
-const PAGES = ['index.html', 'pricing.html', 'agents.html', 'product/desk.html', 'product/autonomy.html', 'product/trust.html',
+const PAGES = ['home.html', 'pricing.html', 'agents.html', 'product/desk.html', 'product/autonomy.html', 'product/trust.html',
   'agents/index.html', ...['nova', 'atlas', 'iris', 'echo', 'sage', 'juno'].map(a => `agents/${a}.html`)]
 const exists = f => access(f).then(() => true, () => false)
 const ids = new Map()
@@ -28,7 +28,6 @@ for (const page of PAGES) {
     if (/^(https?:|mailto:|tel:|data:)/.test(url)) { if (!url.startsWith('https://mbousendorfer.github.io/deskmates/')) external.add(url); continue }
     if (url.startsWith('/')) { fail(`${page}: absolute path ${url}`); continue }
     if (/shared\/agents\//.test(url)) fail(`${page}: v1 character ${url}`)
-    if (/site\/img\/product/.test(url)) fail(`${page}: screenshot ${url}`)
     const [file, frag] = url.split('#')
     let target = file ? normalize(join(dirname(page), file)) : page
     if (file.endsWith('/') || target === '.' ) target = join(target, 'index.html')

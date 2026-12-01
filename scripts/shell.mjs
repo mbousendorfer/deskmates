@@ -2,7 +2,7 @@
 // Stamps the site shell (nav + footer) from site/SHELL.md into pages, between empty or stale markers:
 //   <!-- shell:nav --><!-- /shell:nav -->   <!-- shell:footer --><!-- /shell:footer -->
 // {root} becomes "../" per folder level of the page, so every link stays relative. Idempotent.
-//   node scripts/shell.mjs index.html pricing.html product/desk.html agents/nova.html
+//   node scripts/shell.mjs home.html pricing.html product/desk.html agents/nova.html
 import { readFile, writeFile } from 'node:fs/promises'
 
 const doc = await readFile('site/SHELL.md', 'utf8')

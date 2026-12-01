@@ -28,7 +28,7 @@ breathe, numbers count up, steps pop in and out; the last frame leads back into 
 
 **feature-batch-undo.png** (also as `feature-batch-undo.mp4`)
 - Caption: Four replies, one click, one Undo. Nova groups the drafts she is sure of into one batch. The fifth has one word to check, so it waits for you. Sent by mistake? Undo stays open while it can be undone. Agorapulse v2 is a 2028 product concept. Fernway is a fictional demo brand.
-- Alt text: "Four replies, one click, one Undo." Nova's speech-bubble mark glows large, top right, on a peony light. In front, Nova's card with four ticked replies (Instagram, Facebook, Google, TikTok) and an orange "Send 4 ready" button; behind it, a fifth Trustpilot draft with one word marked waits. Nova, Community.
+- Alt text: "Four replies, one click, one Undo." Nova's speech-bubble mark sits large, top right, on a peony light. In front, Nova's card with four ticked replies (Instagram, Facebook, Google, TikTok) and an orange "Send 4 ready" button; behind it, a fifth Trustpilot draft with one word marked waits. Nova, Community.
 - First comment (LinkedIn): Try a batch in the Fernway demo: https://mbousendorfer.github.io/protopulse/
 
 **feature-autonomy.png** (also as `feature-autonomy.mp4`)
@@ -53,12 +53,12 @@ breathe, numbers count up, steps pop in and out; the last frame leads back into 
 
 **feature-clips.png** (also as `feature-clips.mp4`)
 - Caption: Your long video, cut into clips. Juno finds the moments, captions them and frames one version per network, and tells you why she picked each one. A customer on screen without a signed release waits for you. Agorapulse v2 is a 2028 product concept. Fernway is a fictional demo brand.
-- Alt text: "Your long video, cut into clips." Juno's mark glows at the left edge on an emerald light. A long YouTube video card reads "3 clips ready", three moments marked on its timeline; three vertical clips for TikTok, Instagram and YouTube fan out in depth, the last marked Ready. Juno, Video.
+- Alt text: "Your long video, cut into clips." Juno's mark sits at the left edge on an emerald light. A long YouTube video card reads "3 clips ready", three moments marked on its timeline; three vertical clips for TikTok, Instagram and YouTube fan out in depth, the last marked Ready. Juno, Video.
 - First comment (LinkedIn): Review Juno's clips in the Fernway demo: https://mbousendorfer.github.io/protopulse/
 
 **feature-signal.png** (also as `feature-signal.mp4`)
 - Caption: Echo brings you the conclusion. When negative mentions run at 3× the usual rate, she puts one card on the Desk with three moves ready, and you pick. Agorapulse v2 is a 2028 product concept. Fernway is a fictional demo brand.
-- Alt text: "Echo brings you the conclusion." Echo's ring mark glows on the right on a cyan light. A "Negative volume 3×" chart spikes above its dashed usual line; three proposed moves from Nova, Atlas and Echo float in front. Echo, Listening.
+- Alt text: "Echo brings you the conclusion." Echo's ring mark sits on the right on a cyan light. A "Negative volume 3×" chart spikes above its dashed usual line; three proposed moves from Nova, Atlas and Echo float in front. Echo, Listening.
 - First comment (LinkedIn): See the signal in the Fernway demo: https://mbousendorfer.github.io/protopulse/
 
 ### Carousel · How Agorapulse v2 works (how-it-works-01 … 08, LinkedIn document and Instagram carousel)
@@ -68,14 +68,14 @@ Upload in order 01 to 08.
 - Caption: How Agorapulse v2 works, in eight slides. Six agents run the routine of a social team: Nova the Inbox, Atlas publishing, Iris the reports, Echo listening, Sage campaigns and Juno video. You set how far each one goes, every action says why, and what can be undone shows its window. The last slide opens the Fernway demo. Agorapulse v2 is a 2028 product concept. Fernway is a fictional demo brand.
 - First comment (LinkedIn): The Fernway demo, nothing to install: https://mbousendorfer.github.io/protopulse/
 - Alt text per slide:
-  1. "How Agorapulse v2 works. Six agents run the routine. You make the calls." A Needs you · 3 card with Nova, Atlas and Echo floats over the six agent marks in a row, each glowing in its colour. Also as `how-it-works-01.mp4` (the marks play their signatures in turn).
+  1. "How Agorapulse v2 works. Six agents run the routine. You make the calls." A Needs you · 3 card with Nova, Atlas and Echo floats over the six agent marks in a row. Also as `how-it-works-01.mp4` (the marks play their signatures in turn).
   2. "Six agents. They report to you." Six agent tiles connect by coloured lines to three cards: You, Claire's glyph, and the team (L, Y).
   3. "One screen tells you what needs you." The Desk card: Needs you · 3 with three items marked You, then Worth a look and Good news.
   4. "You set how far each one goes." Six agent rows with Suggest, Draft and Act tracks and a blue knob, two locked.
   5. "Every action says why." Nova's draft and, in front, "Why you're seeing this": rule, confidence and "Order #48102 · Shopify".
   6. "What can be undone shows its window." Atlas's sent Instagram post with a blue "Undo · 9 min left" control; in front, an "Always you" card with padlocks.
   7. "Correct it once. The team remembers." The Playbook card with a new rule; three drafts in front follow it, each ticked.
-  8. "Meet your team in the Fernway demo." The six agent marks in a row, glowing, over a card with an orange "Try the demo" button and mbousendorfer.github.io/protopulse.
+  8. "Meet your team in the Fernway demo." The six agent marks in a row over a card with an orange "Try the demo" button and mbousendorfer.github.io/protopulse.
 
 ### What's new (template `brandbook/templates/social-whats-new.html`, two filled examples)
 
@@ -89,7 +89,7 @@ depth; a number names the Fernway demo in its line. One feature per post; the sc
 
 **whats-new-promotion.png** (also as `whats-new-promotion.mp4`)
 - Caption: What's new: agents ask for more. Nova asks before she does more, with her track record. In the Fernway demo workspace, 46 of her last 50 complaint replies went out unchanged. You answer Allow, Try for a week or Not yet. Agorapulse v2 is a 2028 product concept. Fernway is a fictional demo brand.
-- Alt text: "What's new. Agents ask for more. Nova asks before she does more." A card labelled "46 of 50 approved unchanged": 50 squares, 46 filled in peony, 4 empty, and a blue switch moved from Draft to Act; in front, Allow (orange), Try for a week and Not yet. Nova's mark glows behind.
+- Alt text: "What's new. Agents ask for more. Nova asks before she does more." A card labelled "46 of 50 approved unchanged": 50 squares, 46 filled in peony, 4 empty, and a blue switch moved from Draft to Act; in front, Allow (orange), Try for a week and Not yet. Nova's mark sits behind.
 - First comment (LinkedIn): Answer Nova in the Fernway demo: https://mbousendorfer.github.io/protopulse/
 
 ### Loops (Instagram Reels and feed, LinkedIn video)
@@ -160,4 +160,4 @@ First comment for all four (LinkedIn): Every number above is in the Fernway demo
   3. "Drafted by Atlas. Atlas drafts a Ridge version." Echo's trend card (4×) joined to Atlas's draft, which lands in Needs you.
   4. "Needs you. The card says who did what, and why." Atlas's draft and its "Why you're seeing this" card with a confidence bar and the source "Echo · 4× this week".
   5. "Approved by Sam. Sam approves it in one click." The same chain, with You ticked and "Approved".
-  6. "Every handoff stays on the card." The six agent marks in a row, glowing, over an orange "Try the demo" button and mbousendorfer.github.io/protopulse.
+  6. "Every handoff stays on the card." The six agent marks in a row over an orange "Try the demo" button and mbousendorfer.github.io/protopulse.

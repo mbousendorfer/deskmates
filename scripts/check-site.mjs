@@ -14,7 +14,7 @@ import { mkdir } from 'node:fs/promises'
 const BASE = `http://127.0.0.1:${process.env.PORT || 4178}/`
 const AGENTS = ['nova', 'atlas', 'iris', 'echo', 'sage', 'juno']
 const PAGES = [
-  ['home', 'index.html', [900, 1100]],
+  ['home', 'home.html', [900, 1100]],
   ['pricing', 'pricing.html', [700, 900]],
   ...['desk', 'autonomy', 'trust'].map(p => [`product-${p}`, `product/${p}.html`, [600, 800]]),
   ['agents', 'agents/', [300, 400]],

@@ -67,7 +67,7 @@ const LOCAL = `
   .r6i { position: relative; width: var(--size); height: var(--size); flex: none; }
   .r6i > .sv-hover { position: absolute; inset: 0; }
   .r6i svg { position: relative; width: 100%; height: 100%; overflow: visible; }
-  .r6i .sv-mark__glow { filter: blur(calc(var(--size) * .16)); }
+  .r6i .sv-mark__glow { filter: blur(calc(var(--size) * .16)); opacity: .5; }
   .r6n { position: absolute; top: calc(100% + var(--size) * .26); left: 50%; translate: -50% 0; text-align: center; white-space: nowrap; line-height: 1.15; }
   .r6n b { display: block; font-size: var(--nm); font-weight: 700; }
   .r6n span { display: block; margin-top: .2em; font-size: calc(var(--nm) * .8); font-weight: 600; } /* grey-100 / grey-10: agent ink over the aurora is under 4.5:1 */
@@ -192,14 +192,17 @@ function org({ dark, size = 104, gap = 44, nm = 24, you = 30, drop = 64, uid = '
 /* ---------- Lights (BRAND.md §10.2.1 recipes) ---------- */
 const glow = (a, { x, y, s, e, al, b, ph = 0, dx = 40, dy = -28, ds, hot, steel }) =>
   `<i class="sv-glow${hot ? ' sv-glow--hot' : ''}${steel ? ' sv-glow--steel' : ''}${a ? ` is-${a}` : ''}" style="--x:${x}%;--y:${y}%;--s:${s}px${e ? `;--e:${e}` : ''}${al != null ? `;--a:${al}` : ''}${b ? `;--b:${b}px` : ''};--ph:${ph};--dx:${dx}px;--dy:${dy}px${ds ? `;--ds:${ds}` : ''}"></i>`
-// one agent: base large, hot core smaller (keep text off it), steel counter-light opposite (navy)
+// one agent on navy: base large, hot core smaller (keep text off it), steel counter-light opposite. On light: the agent's
+// -light alone at full strength (it is already a pastel), behind the cards, so the rest of the ground stays canvas; no
+// -tint core (BRAND.md §10.2.1)
 const solo = (a, dark, { x = 70, y = 72, s = 1400, cx, cy, cs, sx = 0, sy = 4, extra = '' } = {}) => dark
   ? glow(a, { x, y, s, al: .62, dx: -40, dy: 30 }) + glow(a, { x: cx ?? x, y: cy ?? y, s: cs ?? Math.round(s * .4), al: .55, b: 90, ph: .25, ds: 1.12, hot: 1 })
     + glow('', { x: sx, y: sy, s: 1000, al: .4, ph: .6, dx: 30, dy: 20, steel: 1 }) + extra + '<div class="sv-vignette"></div>'
-  : glow(a, { x, y, s, dx: -40, dy: 30 }) + glow(a, { x: cx ?? x, y: cy ?? y, s: cs ?? Math.round(s * .55), al: .8, b: 90, ph: .25, ds: 1.12, hot: 1 }) + extra
-const aurora = (dark, { x = 50, y = 72, s = 1800, r = -10, b = 70, hot = !dark, hx, hy, hs, steel = [6, 2], al } = {}) =>
+  : glow(a, { x, y, s, al: 1, b: 90, dx: -40, dy: 30 }) + extra
+// the team light: the six in department order on a tilted band, restrained (α .42 on navy, half --ap-glow-alpha-light
+// on canvas, set in the kit), never a second hot band: a breath of the six, not a rainbow
+const aurora = (dark, { x = 50, y = 72, s = 1800, r = -10, b = 70, steel = [6, 2], al = dark ? .42 : 0 } = {}) =>
   `<div class="sv-aurora" style="--x:${x}%;--y:${y}%;--s:${s}px;--r:${r}deg;--b:${b}px${al ? `;--ap-glow-alpha:${al}` : ''}">${ORDER.map((a, i) => `<i class="is-${a}" style="--ph:${(i / 6).toFixed(3)}"></i>`).join('')}</div>`
-  + (hot ? `<div class="sv-aurora sv-aurora--hot" style="--x:${hx ?? x + 4}%;--y:${hy ?? y - 4}%;--s:${hs ?? Math.round(s * .62)}px;--r:${r}deg;--b:50px">${ORDER.map((a, i) => `<i class="is-${a}" style="--ph:${(((i + 3) % 6) / 6).toFixed(3)}"></i>`).join('')}</div>` : '')
   + (dark ? glow('', { x: steel[0], y: steel[1], s: 1100, al: .42, ph: .5, steel: 1 }) + '<div class="sv-vignette"></div>' : '')
 
 /* ---------- Card bodies (the scheme vocabulary, BRAND.md §8.3: one real line plus labels) ---------- */
@@ -306,7 +309,7 @@ const H = (h, sub, { hs, ls } = {}) => `<h1 class="t-h sv-h"${hs ? ` style="font
 
 function inner(key, series, n, of, s) {
   const a = s.agent, L = s.lean ?? (n % 2 ? 1 : -1)
-  const lights = a ? solo(a, false, { x: L > 0 ? 34 : 66, y: 80, s: 1500, cx: L > 0 ? 40 : 60, cy: 78 }) : aurora(false, { y: 78, s: 1800, r: -8 * L, hy: 66, hs: 1000 })
+  const lights = a ? solo(a, false, { x: L > 0 ? 38 : 62, y: 68, s: 1300 }) : aurora(false, { y: 74, s: 1800, r: -8 * L })
   add(`education/${key}-0${n}.html`, {
     format: 'portrait', title: `${series} · ${n} of ${of}`, cls: `sv--light${a ? ` is-${a}` : ''}`,
     css: `.sv-h { margin-top: 64px; font-size: 92px; max-width: 920px; } .sv-lead { margin-top: 24px; max-width: 880px; } .sv-legal { margin-top: auto; }${s.css || ''}`,
@@ -330,7 +333,7 @@ function end(path, title, n, of, h, sub, { format = 'portrait', mp4 = false } = 
     format, mp4, title: `${title} · ${n} of ${of}`, cls: 'sv--light',
     css: `.sv-h { margin-top: 64px; font-size: 104px; max-width: 940px; } .sv-lead { margin-top: 24px; max-width: 880px; } .cta { margin-top: auto; } .sv-legal { margin-top: 36px; }
       .chart-pl { left: 80px; top: 650px; width: 920px; --rx: 16deg; --ry: -8deg; --rz: 1deg; }`,
-    ground: aurora(false, { y: 74, s: 1900, r: -8, hy: 72, hs: 1000 }),
+    ground: aurora(false, { y: 74, s: 1900, r: -8 }),
     stage: `<div class="sv-plane chart-pl"><div class="sv-z" style="--z:40px">${org({ dark: false, size: 104, gap: 46, nm: 24, you: 30 })}</div></div>`,
     safe: `<div class="sv-top">${wordmark()}</div>${H(h, sub)}<div class="cta"><span class="sv-btn">Try the live demo</span><span class="note">Link in the post</span></div>${legal}`,
     extra: count(n, of),
@@ -355,7 +358,7 @@ function education() {
   let [S, N] = SERIES.ladder
   cover('ladder', S, N, {
     h: 'The autonomy ladder: Suggest, Draft, Act.', sub: 'Every action an agent takes has one of three settings. You pick it, one action at a time.',
-    ground: aurora(false, { y: 86, s: 1900, r: -10, hy: 84, hs: 1100 }),
+    ground: aurora(false, { y: 86, s: 1900, r: -10 }),
     stage: card({ x: 150, y: 690, w: 780, rx: 14, ry: -14, rz: 2, z: 'back', fy: -14, ph: .2, cls: 'c', body: B.autonomy() })
       + `<div class="sv-plane" style="left:84px;top:1050px;width:1000px;--rx:18deg;--ry:-14deg;--rz:-2deg"><div class="sv-z" style="--z:80px">${row6({ dark: false, size: 100, gap: 54 })}</div></div>`,
   })
@@ -378,7 +381,7 @@ function education() {
   ;[S, N] = SERIES.autopilot
   cover('autopilot', S, N, {
     h: 'Why judgement calls come to you.', sub: 'Our six agents do the routine. Every call with judgement in it comes to a person.',
-    ground: aurora(false, { y: 86, s: 1900, r: 8, hy: 86, hs: 1100 }),
+    ground: aurora(false, { y: 86, s: 1900, r: 8 }),
     stage: card({ x: 80, y: 640, w: 560, rx: 12, ry: 16, rz: -3, z: 'back', fy: -12, cls: 'c', body: B.approved() })
       + card({ x: 470, y: 800, w: 470, rx: 10, ry: 12, rz: -2, z: 'mid', fy: -18, ph: .35, cls: 'c', body: B.claire() })
       + `<div class="sv-plane" style="left:100px;top:1060px;width:1000px;--rx:18deg;--ry:16deg;--rz:2deg"><div class="sv-z" style="--z:60px">${row6({ dark: false, size: 96, gap: 56 })}</div></div>`,
@@ -401,7 +404,7 @@ function education() {
   cover('morning', S, N, {
     h: 'Your morning is eight tabs.', sub: 'Inbox, calendar, reports, then a look at what the competition did overnight. Here is the same morning on one screen.',
     css: '.tabcard { padding: calc(12 * var(--u)) calc(16 * var(--u)); }',
-    ground: aurora(false, { y: 88, s: 1900, r: -8, hy: 86, hs: 1100 }),
+    ground: aurora(false, { y: 88, s: 1900, r: -8 }),
     stage: `<div class="sv-plane" style="left:60px;top:700px;width:420px;--rx:12deg;--ry:18deg;--rz:-3deg">${tabs8.map((n, i) => `<div class="sv-z" style="left:${i * 14}px;top:${i * 50}px;width:100%;--z:${-300 + i * 40}px"><div class="sv-float" style="--fy:${-6 - i}px;--ph:${(i / 8).toFixed(3)}"><div class="sv-card tabcard">${B.tab8(n, i)}</div></div></div>`).join('')}</div>`
       + card({ x: 480, y: 760, w: 520, rx: 10, ry: 14, rz: -2, z: 'front', fy: -18, ph: .4, cls: 'c', body: B.desk3() }),
   })
@@ -422,7 +425,7 @@ function education() {
   cover('checklist', S, N, {
     agent: 'nova', h: 'A checklist before you let an agent reply.', sub: 'Four questions to ask any tool that writes to your customers, and how Nova answers each one.',
     css: '.sv-h { font-size: 96px; } .sv-lead { font-size: 40px; max-width: 760px; } .big { left: 500px; top: 690px; --size: 760px; --sig: .08; --hy: -16px; }',
-    ground: solo('nova', false, { x: 80, y: 74, s: 1500, cx: 76, cy: 70 }),
+    ground: solo('nova', false, { x: 26, y: 62, s: 1400 }),
     stage: `<div class="sv-mark sv-sig sv-hover is-nova big"><i class="sv-mark__glow"></i>${mark('nova')}</div>`
       + card({ x: 60, dy: 40, w: 560, rx: 10, ry: 18, rz: -4, z: 'mid', fy: -14, ph: .15, cls: 'c sv-rows', body: B.inbox() }),
   })
@@ -438,16 +441,26 @@ function education() {
   ].forEach((s, i) => inner('checklist', S, i + 2, N, s))
   end('education/checklist-06.html', S, 6, 6, 'Four yeses before an agent replies for you.', 'Put the questions to Nova in the Fernway demo, a fictional outdoor brand. In your browser, no sign-up.')
 
-  /* Brand quote cards (1080 × 1080): the quote alone at display size on the team light, signed by the wordmark */
-  ;[
-    ['Agorapulse used to be your tool. Now it’s your team.', true, 104],
-    ['Nothing goes out until you confirm.', false, 112],
-    ['Your agents handle the routine and bring you the decisions, with the reason and an Undo.', true, 84],
-  ].forEach(([q, dark, px], i) => add(`education/quote-0${i + 1}.html`, {
-    format: 'square', title: `Quote card ${i + 1}`, cls: dark ? 'ap-navy' : 'sv--light',
+  /* Brand quote cards (1080 × 1080): the quote at display size at the bottom, signed by the wordmark; above it, in depth,
+     what the line is about (the team row, or the card that proves it) on the team light or the leading agent's light */
+  const QS = [
+    { q: 'Agorapulse used to be your tool. Now it’s your team.', dark: true, px: 104,
+      ground: aurora(true, { x: 54, y: 26, s: 2100, r: -10, b: 90, steel: [0, 100] }),
+      stage: `<div class="sv-plane" style="left:84px;top:170px;width:920px;--rx:18deg;--ry:-14deg;--rz:1deg"><div class="sv-z" style="--z:40px">${row6({ dark: true, size: 112, gap: 50, uid: 'q1' })}</div></div>` },
+    { q: 'Nothing goes out until you confirm.', dark: false, px: 112, cls: ' is-nova',
+      ground: solo('nova', false, { x: 64, y: 22, s: 1300 }),
+      stage: card({ x: 60, y: 70, w: 520, k: 1.5, rx: 10, ry: 16, rz: -3, z: 'back', fy: -12, cls: 'c sv-rows', body: B.msgs() })
+        + card({ x: 470, y: 190, w: 520, k: 1.6, rx: 8, ry: 12, rz: -2, z: 'front', fy: -18, ph: .35, cls: 'c', body: B.batch() }) },
+    { q: 'Your agents handle the routine and bring you the decisions, with the reason and an Undo.', dark: true, px: 84,
+      ground: aurora(true, { x: 50, y: 18, s: 2100, r: 8, b: 90, steel: [0, 100] }),
+      stage: card({ x: 50, y: 60, w: 600, k: 1.55, rx: 10, ry: -14, rz: 2, fy: -12, cls: 'c', body: B.why() })
+        + card({ x: 560, y: 230, w: 470, k: 1.6, rx: 8, ry: -12, rz: 2, z: 'front', fy: -18, ph: .35, cls: 'c', body: B.undo() }) },
+  ]
+  QS.forEach(({ q, dark, px, cls = '', ground, stage }, i) => add(`education/quote-0${i + 1}.html`, {
+    format: 'square', title: `Quote card ${i + 1}`, cls: (dark ? 'ap-navy' : 'sv--light') + cls,
     css: `.q { margin-top: auto; font-size: ${px}px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.04; text-wrap: balance; max-width: 920px; }
-      .by { margin-top: 48px; } .sv-legal { margin-top: 20px; }`,
-    ground: dark ? aurora(true, { x: 60, y: 12, s: 2300, r: -10, b: 90, steel: [0, 100] }) : aurora(false, { x: 50, y: 12, s: 2200, r: 8, hy: 8, hs: 1300 }),
+      .by { margin-top: 40px; } .sv-legal { margin-top: 20px; }`,
+    ground, stage,
     safe: `<p class="q">“${q}”</p><p class="by">${wordmark()}</p>${legal}`,
   }))
 
@@ -455,7 +468,7 @@ function education() {
   add('education/x-autonomy-ladder.html', {
     format: 'wide', title: 'The autonomy ladder · X', cls: 'sv--light',
     css: `.sv-h { margin-top: 56px; font-size: 80px; max-width: 700px; } .sv-lead { margin-top: 24px; max-width: 640px; } .sv-legal { margin-top: auto; }`,
-    ground: aurora(false, { x: 78, y: 70, s: 1800, r: -14, hx: 82, hy: 62, hs: 1000 }),
+    ground: aurora(false, { x: 78, y: 70, s: 1800, r: -14 }),
     stage: card({ x: 720, y: 290, w: 800, k: 1.9, rx: 12, ry: -16, rz: 2, fy: -14, cls: 'c', body: B.autonomy() }),
     safe: `<div class="sv-top">${wordmark()}</div>${H('The autonomy ladder: Suggest, Draft, Act.', 'Every action an agent takes has one of three settings. You pick it, one action at a time.')}${legal}`,
   })
@@ -495,7 +508,7 @@ function events() {
       .foot { margin-top: auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
       .where { max-width: 520px; font-size: 26px; font-weight: 600; line-height: 1.3; }
       .reg { display: grid; justify-items: end; gap: 16px; font-size: 26px; font-weight: 600; white-space: nowrap; } .sv-legal { margin-top: 20px; max-width: none; }`,
-    ground: aurora(false, { y: 80, s: 1700, r: -8, b: 40, hx: 55, hy: 68, hs: 1100 }),
+    ground: aurora(false, { y: 80, s: 1700, r: -8, b: 40 }),
     stage: `<div class="sv-plane ag"><div class="sv-z" style="width:100%"><div class="sv-float" style="--fy:-12px"><div class="sv-card sv-rows">${B.agenda(AGENDA)}</div></div></div></div>`,
     safe: `<div class="sv-top">${wordmark()}<span class="handle">@agorapulse</span></div><p class="kind">${EV.what}</p><h1 class="t-h sv-h">${EV.title}</h1><p class="when">${EV.when}</p>
       <div class="foot"><p class="where">${EV.where}</p><div class="reg">${tiles6()}Register: link in the post</div></div>${legal}`,
@@ -507,7 +520,7 @@ function events() {
       .ag { left: 110px; top: 950px; width: 860px; --rx: 20deg; --ry: -10deg; --rz: 2deg; }
       .team { left: 96px; top: 1290px; width: 900px; --rx: 16deg; --ry: -10deg; --rz: 1deg; }
       .sv-legal { margin-top: auto; max-width: none; }`,
-    ground: aurora(false, { y: 66, s: 2100, r: -10, b: 50, hx: 56, hy: 60, hs: 1300 }),
+    ground: aurora(false, { y: 66, s: 2100, r: -10, b: 50 }),
     stage: `<div class="sv-plane ag"><div class="sv-z" style="width:100%"><div class="sv-float" style="--fy:-12px"><div class="sv-card sv-rows">${B.agenda(AGENDA)}</div></div></div></div>`
       + `<div class="sv-plane team"><div class="sv-z" style="--z:60px">${row6({ dark: false, size: 104, gap: 50, nm: 22, uid: 'ws' })}</div></div>`,
     safe: `<div class="sv-top">${wordmark()}<span class="handle">@agorapulse</span></div><p class="kind">${EV.what}</p><h1 class="t-h sv-h">${EV.title}</h1><p class="when">${EV.when}</p><p class="where">${EV.where}</p>${legal}`,
@@ -517,12 +530,12 @@ function events() {
     css: EVCSS + `.kind { margin-top: 56px; } .sv-h { margin-top: 12px; font-size: 80px; max-width: 760px; } .when { margin-top: 24px; } .where { margin-top: 14px; max-width: 640px; font-size: 26px; font-weight: 600; line-height: 1.3; }
       .ag { left: 830px; top: 300px; width: 700px; --rx: 16deg; --ry: -14deg; --rz: 2deg; } .ag .sv-card { --k: 1.9; --u: 1.9px; } .ag .sv-row { font-size: calc(15 * var(--u)); }
       .side { position: absolute; right: 0; bottom: 0; display: grid; justify-items: end; gap: 16px; font-size: 26px; font-weight: 600; } .sv-legal { margin-top: auto; }`,
-    ground: aurora(false, { x: 70, y: 74, s: 1900, r: -10, b: 50, hx: 74, hy: 66, hs: 1100 }),
+    ground: aurora(false, { x: 70, y: 74, s: 1900, r: -10, b: 50 }),
     stage: `<div class="sv-plane ag"><div class="sv-z" style="width:100%"><div class="sv-float" style="--fy:-12px"><div class="sv-card sv-rows">${B.agenda(AGENDA)}</div></div></div></div>`,
     safe: `${wordmark()}<p class="kind">${EV.what}</p><h1 class="t-h sv-h">${EV.title}</h1><p class="when">${EV.when}</p><p class="where">${EV.where}</p>${legal}<div class="side">${tiles6()}Register: link in the post</div>`,
   })
 
-  // Countdown: the four day cells on a plane seen from above over the pastel aurora; today pops, the event day carries the team
+  // Countdown: the four day cells on a plane seen from above over the restrained team light; today pops, the event day carries the team
   const DAYS = ['Sat 11', 'Sun 12', 'Mon 13', 'Tue 14']
   ;[['countdown-3-days', '3 days to go.', 0], ['countdown-tomorrow', 'Tomorrow.', 2], ['countdown-today', 'Today.', 3]].forEach(([id, big, now]) => add(`events/${id}.html`, {
     format: 'square', mp4: true, title: `Countdown · ${big}`, cls: 'sv--light',
@@ -538,7 +551,7 @@ function events() {
       .day .t3 { display: grid; grid-template-columns: repeat(3, 34px); gap: 6px; } .day .t3 .sv-tile { --k: 1; --ts: 34px; }
       .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; font-size: 26px; font-weight: 600; line-height: 1.3; } .foot p:last-child { white-space: nowrap; }
       .sv-legal { margin-top: 18px; max-width: none; }`,
-    ground: aurora(false, { y: 78, s: 1800, r: -8, b: 44, hx: 56, hy: 64, hs: 1100 }),
+    ground: aurora(false, { y: 78, s: 1800, r: -8, b: 44 }),
     stage: `<div class="sv-plane days"><div class="sv-z" style="width:100%"><div class="grid">${DAYS.map((d, i) => `<div class="sv-float" style="--fy:${-8 - i * 3}px;--ph:${(i / 4).toFixed(2)}"><div class="sv-card day${i < now ? ' past' : ''}"><p>${d}</p>${i === now ? step(.14, 'Today', 'sv-pill sv-pill--you') : ''}${i === 3 ? `<div style="display:grid;gap:10px"><span class="sv-time">17:00 CET</span><span class="t3">${ORDER.map((a, j) => `<span class="sv-step" style="--on:${(.18 + j * .02).toFixed(2)}">${tileImg(a, 34)}</span>`).join('')}</span></div>` : ''}</div></div>`).join('')}</div></div></div>`,
     safe: `<div class="sv-top">${wordmark()}<span class="handle">@agorapulse</span></div><p class="big">${big}</p><p class="rest">${now === 3 ? '17:00 CET · ' : ''}${EV.title}</p>
       <div class="foot"><p>Online, 45 minutes, live from the Fernway demo.</p><p>Register: link in the post.</p></div>${legal}`,
@@ -550,7 +563,7 @@ function events() {
       .ag { left: 130px; top: 590px; width: 820px; --rx: 20deg; --ry: 10deg; --rz: -2deg; }
       .ag .sv-row b { flex: none; width: calc(96 * var(--u)); font-weight: 700; }
       .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; font-size: 26px; font-weight: 600; } .sv-legal { margin-top: 18px; max-width: none; }`,
-    ground: aurora(false, { y: 82, s: 1800, r: 8, b: 44, hx: 46, hy: 70, hs: 1100 }),
+    ground: aurora(false, { y: 82, s: 1800, r: 8, b: 44 }),
     stage: `<div class="sv-plane ag"><div class="sv-z" style="width:100%"><div class="sv-float" style="--fy:-12px"><div class="sv-card sv-rows">${[['Autonomy', 'who sets Suggest, Draft and Act'], ['Limits', 'what always stays with a person'], ['The demo', 'how we built Fernway’s Tuesday']].map(([b, t]) => `<div class="sv-row"><b>${b}</b><span>${t}</span></div>`).join('')}</div></div></div></div>`,
     safe: `<div class="sv-top">${wordmark()}<span class="handle">@agorapulse</span></div><p class="kind">Ask me anything</p><h1 class="t-h sv-h">Ask the team behind the agents.</h1><p class="when">Thursday 23 March 2028 · 17:00 CET</p><p class="where">LinkedIn Live, 45 minutes, with the Agorapulse product and design team.</p>
       <div class="foot">${tiles6()}<span>Questions in the comments</span></div>${legal}`,
@@ -606,8 +619,9 @@ function agents() {
         .lead2 { margin-top: 18px; font-size: 54px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.05; color: var(--ap-ink-2); }
         .big { left: ${mx}px; top: ${my}px; --size: 940px; --sig: .1; --hy: -18px; } .sv-legal { margin-top: 40px; }
         .cl { padding: calc(10 * var(--u)); }`,
-      ground: glow(a, { x: 70, y: 18, s: 1500, al: .62, dx: -40, dy: 30 }) + glow(a, { x: 52, y: 38, s: 620, al: .6, b: 90, ph: .25, ds: 1.12, hot: 1 })
-        + glow(a, { x: 0, y: 104, s: 1000, al: .2, ph: .5 }) + glow('', { x: 0, y: 30, s: 900, al: .36, ph: .7, dx: 30, dy: 20, steel: 1 }) + '<div class="sv-vignette"></div>',
+      // the agent's light sits behind the cards, off the mark: the mark's corner stays navy, the mark keeps only its bloom
+      ground: glow(a, { x: 18, y: 22, s: 1400, al: .44, dx: 40, dy: 30 })
+        + glow(a, { x: 0, y: 104, s: 1000, al: .2, ph: .5 }) + glow('', { x: 0, y: 12, s: 900, al: .36, ph: .7, dx: 30, dy: 20, steel: 1 }) + '<div class="sv-vignette"></div>',
       stage: `<div class="sv-mark sv-sig sv-hover is-${a} big"><i class="sv-mark__glow"></i>${mark(a, { dark: true })}</div>`
         + card({ x: 56, y: 250, w: A.w, rx: 10, ry: 18, rz: -4, z: 'mid', fy: -14, ph: .15, cls: `c ${A.cls || ''}`, body: A.body })
         + card({ x: 970 - Bc.w, y: 640, fit: 1, w: Bc.w, rx: 8, ry: 14, rz: -3, z: 'front', fy: -20, fx: 6, ph: .4, cls: `c ${Bc.cls || ''}`, body: Bc.body }),
@@ -636,7 +650,7 @@ function agents() {
         .job > div { display: grid; grid-template-columns: 220px 1fr; gap: 24px; padding: 24px 0; align-items: baseline; border-top: 1px solid var(--ap-line); }
         .job span { font-size: 26px; font-weight: 600; color: var(--ap-ink-2); } .job p { font-size: 32px; font-weight: 600; line-height: 1.28; }
         .sv-legal { margin-top: 28px; }`,
-      ground: glow(a, { x: 78, y: 12, s: 1300, al: .6, dx: -40, dy: 30 }) + glow(a, { x: 76, y: 16, s: 480, al: .5, b: 90, ph: .25, hot: 1 })
+      ground: glow(a, { x: 58, y: 50, s: 1300, al: .38, dx: 40, dy: 30 })
         + glow('', { x: 0, y: 70, s: 1100, al: .4, ph: .6, steel: 1 }) + '<div class="sv-vignette"></div>',
       stage: `<div class="sv-mark sv-hover is-${a} big"><i class="sv-mark__glow"></i>${mark(a, { dark: true })}</div>`,
       safe: `<div class="sv-top">${wordmark()}</div>

@@ -21,9 +21,8 @@ ${head({ root, title })}                      <!-- tokens, components, social-ki
 <body class="sv ap-navy is-nova" data-format="portrait" data-poster=".6">
 ${netSprite()}                                 <!-- network glyphs, used with net('instagram') -->
 <div class="sv-ground" aria-hidden="true">     <!-- 1 · the light -->
-  <i class="sv-glow is-nova" style="--x:70%;--y:18%;--s:1500px;--a:.62"></i>
-  <i class="sv-glow sv-glow--hot is-nova" style="--x:52%;--y:38%;--s:620px;--a:.6;--b:90px;--ph:.25"></i>
-  <i class="sv-glow sv-glow--steel" style="--x:0%;--y:30%;--s:900px;--a:.36;--ph:.7"></i>
+  <i class="sv-glow is-nova" style="--x:18%;--y:22%;--s:1400px;--a:.44"></i>   <!-- behind the cards, off the big mark -->
+  <i class="sv-glow sv-glow--steel" style="--x:0%;--y:12%;--s:900px;--a:.36;--ph:.7"></i>
   <div class="sv-vignette"></div>
 </div>
 <div class="sv-stage" aria-hidden="true">      <!-- 3 · depth: big mark, planes, cards -->
@@ -50,9 +49,9 @@ agent class (`is-nova` … `is-juno`) when one agent leads. `data-format`: `port
 | Class | Knobs | Notes |
 |---|---|---|
 | `.sv-glow` + `is-<agent>` | `--x --y` centre (%), `--s` diameter, `--e` height ratio, `--a` alpha at the centre, `--b` blur, `--gc` any colour token | Navy: the on-dark base, `screen` blend. Light: the agent's `-light` |
-| `.sv-glow--hot` | same | Navy: the on-dark ink (a hot core). Light: the `-tint`. Never under text |
+| `.sv-glow--hot` | same | Navy only: the on-dark ink (a hot core). Never under text, never behind a big mark. Not used on light |
 | `.sv-glow--steel` | same | grey-80 counter-light, any ground |
-| `.sv-aurora` + six `<i class="is-<agent>">` in department order | `--x --y --s`, `--r` band angle, `--b` | The team. `.sv-aurora--hot` on light uses the `-tint`s |
+| `.sv-aurora` + six `<i class="is-<agent>">` in department order | `--x --y --s`, `--r` band angle, `--b` | The team, restrained: pass `--ap-glow-alpha:.42` on navy; on light it takes half `--ap-glow-alpha-light`. One band only, never a rainbow |
 | `.sv-vignette` | | Navy only |
 | `.sv-grain` | `--ap-grain`, `--ap-grain-light` | Static; over the ground, under the stage |
 
@@ -79,9 +78,9 @@ orange decision, auto width). Never a shadow on any of these.
 
 - `mark(id, { dark, uid })` (lib-social) inlines `shared/marks/<id>-motion.svg`, recoloured to its on-dark base when
   `dark`, decorative (the name is written on the post). Pass `uid` if the same agent appears twice (unique mask ids).
-- `.sv-mark is-<agent>` with `--size` (640–960px for a hero) and `left/top`; `<i class="sv-mark__glow">` inside, then
-  the SVG. Crop it by the frame (35% of its width at most, its detail inside). Add `.sv-hover` (`--hy`) and `.sv-sig`.
-- `.sv-team` row: six `<div class="is-<agent>">` (glow + mark) in department order, `--size` 96–132, `--gap` 40–56,
+- `.sv-mark is-<agent>` with `--size` (640–960px for a hero) and `left/top`; `<i class="sv-mark__glow">` inside (a faint
+  bloom, never a halo: put no `.sv-glow` behind the mark), then the SVG. Crop it by the frame (35% of its width at most, its detail inside). Add `.sv-hover` (`--hy`) and `.sv-sig`.
+- `.sv-team` row: six `<div class="is-<agent>">` (bloom at half strength + mark) in department order, `--size` 96–132, `--gap` 40–56,
   on a `.sv-plane`. Never a circle, never Claire.
 - `.sv-orbit` (one or two marks at most, the children stay upright).
 - Lockups in text: `<span class="sv-lock is-nova"><img src="${markSrc('nova', { root, dark: true })}" alt=""><b>Nova</b><span>Community</span></span>`.

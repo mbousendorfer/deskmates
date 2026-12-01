@@ -17,9 +17,9 @@ const PAGES = [
 
 const top = `<a class="skip" href="#main">Skip to content</a>
 <header class="bb-top"><div class="bb-top__bar">
-  <a class="wordmark" href="../index.html" aria-label="Agorapulse v2, home"><span class="wordmark__agora">agora</span><span class="wordmark__pulse">pulse</span><span class="v2">v2</span></a>
+  <a class="wordmark" href="../home.html" aria-label="Agorapulse v2, home"><span class="wordmark__agora">agora</span><span class="wordmark__pulse">pulse</span><span class="v2">v2</span></a>
   <a class="bb-top__title" href="index.html">Brandbook</a>
-  <a class="link bb-top__site" href="../index.html">Back to the site</a>
+  <a class="link bb-top__site" href="../home.html">Back to the site</a>
 </div></header>`
 const foot = `<footer class="bb-foot"><div class="bb-foot__bar">
   <p>Agorapulse v2 is a 2028 product concept. Fernway is a fictional demo brand.</p>

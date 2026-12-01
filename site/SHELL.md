@@ -1,8 +1,8 @@
 # Site shell
 
-The nav, footer, page template, class vocabulary and scene contract every page of the marketing site shares.
-Styles: `site/styles.css`. Behaviour: `site/main.js` (one file, every block guards on its own markup).
-Copy: `copy/site.md`, `copy/pricing.md`. Scenes: `shared/scenes/README.md`.
+The nav, footer, page template and class vocabulary every page of the marketing site shares (Web v4).
+Styles: `site/styles.css` (class API at its top). Behaviour: `site/main.js` (one file, every block guards on its own
+markup). Direction and copy: `brand/SITE-DIRECTION.md`, then `copy/site.md`, `copy/pricing.md`.
 
 ## Paths and the `{root}` rule
 
@@ -13,14 +13,13 @@ The site deploys to `https://mbousendorfer.github.io/deskmates/`. Every link and
 ## Build a page
 
 1. Copy the page template below, set `{root}`, title, description, canonical and og tags.
-2. Leave the two shell markers empty and the scene/agent markers empty, then run, from the repo root:
+2. Leave the two shell markers empty, then run, from the repo root:
 
 ```sh
 node scripts/shell.mjs product/desk.html          # stamps nav + footer from this file, {root} computed from depth
-node scripts/inline-agents.mjs product/desk.html  # inlines <!-- scene:x --> and <!-- agent:x --> markers
 ```
 
-Both scripts are idempotent: re-run them whenever this file, a scene or a character changes.
+The script is idempotent: re-run it on every page whenever this file changes.
 The current page is marked automatically (`aria-current="page"` on its link, `.is-current` on its dropdown
 trigger) by `main.js`; do not hand-edit the nav.
 
@@ -47,7 +46,7 @@ trigger) by `main.js`; do not hand-edit the nav.
 <link rel="apple-touch-icon" href="{root}site/img/apple-touch-icon.png">
 <link rel="stylesheet" href="{root}shared/tokens.css">
 <link rel="stylesheet" href="{root}shared/components.css"> <!-- marks, wash tiles, lockups, pills (brandbook) -->
-<link rel="stylesheet" href="{root}site/styles.css">
+<link rel="stylesheet" href="{root}site/styles.css"> <!-- the only site stylesheet: no page CSS -->
 <script src="{root}site/main.js" defer></script>
 </head>
 <body>
@@ -65,7 +64,7 @@ Images inside `<main>` use `{root}` too (`{root}shared/marks/nova-tile.svg`). `s
 
 ## Nav (stamped by `scripts/shell.mjs`)
 
-Wordmark · Product ▾ · Agents ▾ · Pricing · Try the demo (orange, new tab) · Menu (below 960px).
+Wordmark · Product ▾ · Agents ▾ · Pricing · Try the demo (stroked, new tab) · Menu (below 960px).
 The Agents dropdown shows each agent as its 32px wash tile (the mark inlined, so `.dd__row img` never rounds it);
 the Product rows carry a neutral 24u line icon, never an agent colour (a feature is not an agent).
 Dropdowns are disclosure buttons (`aria-expanded`); Esc closes and returns focus to the trigger, focus leaving
@@ -86,14 +85,14 @@ full-screen sheet; the dropdowns become accordions in it; `main` and `footer` ar
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav" data-nav>
   <div class="wrap nav__bar">
-    <a class="wordmark" href="{root}index.html" aria-label="Agorapulse v2, home"><span class="wordmark__agora">agora</span><span class="wordmark__pulse">pulse</span><span class="v2">v2</span></a>
+    <a class="wordmark" href="{root}home.html" aria-label="Agorapulse v2, home"><span class="wordmark__agora">agora</span><span class="wordmark__pulse">pulse</span><span class="v2">v2</span></a>
     <nav class="nav__menu" id="nav-menu" aria-label="Main" data-menu>
       <ul class="nav__list" role="list">
         <li class="nav__item" data-dd>
           <button class="nav__link" type="button" aria-expanded="false" aria-controls="dd-product">Product<svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></button>
           <div class="dd" id="dd-product">
             <ul role="list">
-              <li><a class="dd__row" href="{root}product/desk.html"><span class="glyph" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M4 13h4l1.5 3h5l1.5-3h4"/><path d="M5.5 6.5 4 13v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5l-1.5-6.5A2 2 0 0 0 16.6 5H7.4a2 2 0 0 0-1.9 1.5Z"/></svg></span><span><b>The Desk</b><small>Your morning in ten minutes</small></span></a></li>
+              <li><a class="dd__row" href="{root}product/desk.html"><span class="glyph" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M4 13h4l1.5 3h5l1.5-3h4"/><path d="M5.5 6.5 4 13v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5l-1.5-6.5A2 2 0 0 0 16.6 5H7.4a2 2 0 0 0-1.9 1.5Z"/></svg></span><span><b>The Desk</b><small>What needs you, on one screen</small></span></a></li>
               <li><a class="dd__row" href="{root}product/autonomy.html"><span class="glyph" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></span><span><b>Autonomy</b><small>You set how far each agent goes</small></span></a></li>
               <li><a class="dd__row" href="{root}product/trust.html"><span class="glyph" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></span><span><b>Trust</b><small>Every action shows its work</small></span></a></li>
             </ul>
@@ -118,7 +117,7 @@ full-screen sheet; the dropdowns become accordions in it; `main` and `footer` ar
       </ul>
       <a class="btn btn--primary nav__sheet-cta" href="https://mbousendorfer.github.io/protopulse/" target="_blank" rel="noopener">Try the demo<svg class="ic ic--out" aria-hidden="true"><use href="#i-out"/></svg><span class="sr">(opens in a new tab)</span></a>
     </nav>
-    <a class="btn btn--primary btn--sm nav__cta" href="https://mbousendorfer.github.io/protopulse/" target="_blank" rel="noopener">Try the demo<svg class="ic ic--out" aria-hidden="true"><use href="#i-out"/></svg><span class="sr">(opens in a new tab)</span></a>
+    <a class="btn btn--secondary btn--sm nav__cta" href="https://mbousendorfer.github.io/protopulse/" target="_blank" rel="noopener">Try the demo<svg class="ic ic--out" aria-hidden="true"><use href="#i-out"/></svg><span class="sr">(opens in a new tab)</span></a>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" data-menu-toggle><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg><span data-menu-label>Menu</span></button>
   </div>
 </header>
@@ -131,7 +130,7 @@ full-screen sheet; the dropdowns become accordions in it; `main` and `footer` ar
   <div class="wrap">
     <div class="footer__grid">
       <div class="footer__brand">
-        <a class="wordmark" href="{root}index.html" aria-label="Agorapulse v2, home"><span class="wordmark__agora">agora</span><span class="wordmark__pulse">pulse</span><span class="v2">v2</span></a>
+        <a class="wordmark" href="{root}home.html" aria-label="Agorapulse v2, home"><span class="wordmark__agora">agora</span><span class="wordmark__pulse">pulse</span><span class="v2">v2</span></a>
       </div>
       <nav class="footer__col" aria-labelledby="f-product">
         <h2 class="footer__h" id="f-product">Product</h2>
@@ -170,56 +169,40 @@ full-screen sheet; the dropdowns become accordions in it; `main` and `footer` ar
 </footer>
 ```
 
-## Class vocabulary
+## Class vocabulary (Web v4)
 
-| Class | What it is |
+The full class API is the comment at the top of `site/styles.css`; `index.html` uses every pattern. Pages add no CSS
+and no inline style except the data variables the API names (`--w`, `--full`, `--crop`, `--ratio`, `--x`, `--y`).
+The v3 pieces are gone: `.stage`, `.feature`, `.hero__grid`, `.hero--stack`, `.closing`, `.ticks`, `.seg`, scenes,
+`[data-play]`, page CSS files (`site/home.css`). `.ap-navy` stays in `shared/tokens.css` for films and social only:
+no dark section on the site.
+
+| Section type | Markup |
 |---|---|
-| `.wrap` | The content column: 1200px max, `--ap-gutter` sides (16px on phones). One per section. |
-| `.section` | Vertical rhythm (`--ap-section` top and bottom). `.section--canvas` = grey-bg band. |
-| `.ap-navy` | The one dramatic navy band of a page (tokens flip: ink, lines, agent colours). Usually the closing CTA. |
-| `.hero` + `.hero__grid` + `.hero__text` | Page hero: text (5 cols) + scene (7 cols), stacked under 1024px. Add `.enter` on `.hero__text` for the one load entrance. |
-| `.hero--stack` + `.hero__top` + `.hero__aside` | Stacked hero (home, the Desk): headline over 7 columns, lead, actions and `.hero__fact` (the one hard fact) over 5, then the wide scheme. |
-| `.stage--wide` | The 1200 × 720 hero scheme's stage: cropped to its middle under 1024px and to the Desk panel under 561px (BRAND §8.1). |
-| `.faq-split` | FAQ with its title on the left (home, pricing). |
-| `.head` / `.head--start` | Section head: `h2` + one `.lead`, centred (or left). An `.actions` row may follow. |
-| `.feature` / `.feature--flip` | Headline + one line + link on one side, a `.stage` scene on the other. Text first on phones. Children: `.feature__text`, `.stage`. |
-| `.stage` | Scene frame (canvas fill, 28px radius; white on `.section--canvas`). Holds one inlined scene SVG. |
-| `.h1` (+ `.h1__pre`) · `.h2` · `.h2--md` · `.h3` · `.lead` · `.note` | Type. `.h1__pre` is the smaller grey line set inside the `h1` (never an eyebrow label). Use `.h2--md` for feature headlines, `.h2` for section openers. |
-| `.btn.btn--primary` | Orange: Try the demo. One per view. `.btn--secondary`: stroked. `.btn--sm`: 40px. Buttons are never full width. |
-| `.link` + `<svg class="ic"><use href="#i-arrow"/></svg>` | Blue text link with arrow ("More on the Desk"). |
-| `.actions` | A row of buttons. |
-| `.card` | White, grey-20 border, 16px radius. `a.card` hover = blue border, no lift. |
-| `.card.team-card` (+ `.is-<agent>`) | The v2 agent card from `shared/components.css`: wash tile with the mark, name, department in ink, one line. Replaces `.agent-card` (retired with the characters). |
-| `.is-nova` … `.is-juno`, `.is-claire` | Set `--c`, `--wash`, `--ink` for that agent on any element. |
-| `.team-row` | The six marks or tiles in department order (`shared/components.css`). Never Claire, never in a circle. |
-| `.closing` | Navy closing band. The team shows as `shared/marks/<id>-tile-on-dark.svg`, in order. |
-| `.sr` | Visually hidden. |
-| `.num` | Tabular numerals. |
-| `.ticks` | Bullet facts: a 20px mark when the line is about that agent, a neutral sprite icon otherwise. |
-| `.seg` + `.seg__thumb` | Suggest · Draft · Act: three radios in a fieldset; the script sets `--i` (0–2) to move the thumb. Home and Autonomy. |
-| `.faq` | Native `<details>`, hairlines between questions, the plus turns. |
-| Pricing only | `.billing`, `.plans`, `.plan`, `.enterprise`, `.table-wrap` + `.compare` in `site/styles.css`; `.hire2` and the table's group rows in `site/pricing.css`. |
+| Hero | `section.hero` > `.wrap.hero__text` + `.hero__media` > `.wrap` > `figure.shot.shot--hero` |
+| Chapter | `.chapter` (split 5/7) · `.chapter--flip` · `.chapter--wide` · `.chapter--text` |
+| Tour | `.tour` > `.tour__tabs[role=tablist]` + `.tour__panel[role=tabpanel]` (main.js wires it) |
+| Grid | `.tiles` · `.steps` · `.stats` · `.price-rows` |
+| Band | `section.section--canvas` > `.wrap.band` |
+
+Product captures: `figure.shot` with `style="--w:<png width / 2>"`, on a `.plate` (`.is-<agent>` for that agent's
+wash). `.shot--crop` only when the crop's own card border is its edge (desk-batch, autonomy, plan-review,
+insights-report, strategy-campaign, video-clips, promotion-request, focus-mode); other crops keep the frame border.
+Captures: `site/img/product/README.md`.
 
 Icons in the sprite: `i-chev`, `i-arrow`, `i-out` (new tab), `i-menu`, `i-close`, `i-plus`, `i-lock`, `i-check`:
-`<svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>`.
+`<svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>`. A page that needs more line icons adds its own
+`<svg class="sprite">` after the nav (index.html: `i-gauge`, `i-undo`, `i-list`, `i-pause`, `i-key`).
 
-## Scenes and motion
+## Motion
 
-- Inline, never `<img>`: `<div class="stage"><!-- scene:desk-batch --><!-- /scene --></div>`, then run
-  `node scripts/inline-agents.mjs <page>`.
-- **Static = end state.** `main.js` adds `.is-playing` once, when 35% of the scene is in view. Under reduced motion
-  the keyframes don't exist, so the finished, readable frame stays.
-- Anything you animate yourself: put `data-play` on its container, write the keyframes under
-  `@media (prefers-reduced-motion: no-preference)` as `.x.is-playing …`, and make the un-played CSS the end state
-  (keyframes go `from` the start, with `both`). Transform and opacity only.
-- Marks: `<img class="mark" src="{root}shared/marks/<id>.svg" alt="">` beside the name, or the tile file. To play a
-  signature once, inline `shared/marks/<id>-motion.svg` (once per agent per page: it holds a masked id) and give the
-  `<svg>` `data-play`; `main.js` adds `is-playing` when it scrolls into view.
-- One scene per section. Its only words are the one line from the copy deck.
-- Text in a 480-wide scene is 16–19 units: keep a scene at least ~400px wide on desktop. On phones `.stage`
-  bleeds into half the gutter to win width.
+The hero text enters once (CSS), the hero frame fades in 120ms later. Tabs crossfade 180ms, hovers answer the
+pointer, the FAQ plus turns 45°. Nothing moves on scroll, nothing loops, nothing counts up. Under
+`prefers-reduced-motion: reduce` every element renders in its end state with no transition.
 
 ## Rules that the CSS already enforces (keep them)
 
 Text grey-80 to grey-100 only; lines grey-20; electric blue only on links and controls; orange only for the primary
-CTA; no uppercase labels; no side accent bars; buttons auto width; card hover = blue border; one navy band per page.
+CTA (the nav's "Try the demo" is stroked, so the hero's orange button is the one per view); no uppercase labels; no
+side accent bars (tabs use an underline); buttons auto width; card hover = blue border; one shadow, on a frame that
+sits on a plate or band; no dark section.

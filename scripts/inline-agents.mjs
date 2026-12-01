@@ -3,10 +3,10 @@
 // Scenes:  <!-- scene:desk-batch --><!-- /scene -->  inlines shared/scenes/desk-batch.svg as is (it keeps
 // its role="img" and aria-label). Re-run after `node scripts/build-scenes.mjs`.
 // Marks:  <!-- mark:nova-motion --><!-- /mark -->  (see below).
-//   node scripts/inline-agents.mjs [index.html agents.html]
+//   node scripts/inline-agents.mjs [home.html agents.html]
 import { readFile, writeFile } from 'node:fs/promises'
 
-const pages = process.argv.slice(2).length ? process.argv.slice(2) : ['index.html', 'agents.html']
+const pages = process.argv.slice(2).length ? process.argv.slice(2) : ['home.html', 'agents.html']
 
 for (const page of pages) {
   const html = await readFile(page, 'utf8')

@@ -76,18 +76,32 @@
     })
   }
 
-  /* ---------- Scene player ----------
-     Scenes (svg.ap-scene) and page-made motion ([data-play]) show their end state until they scroll into view,
-     then get .is-playing once. Under reduced motion their keyframes don't exist, so the end state stays. */
-  const playable = $$('svg.ap-scene, [data-play]')
-  if (playable.length) {
-    const player = new IntersectionObserver(entries => entries.forEach(e => {
-      if (!e.isIntersecting) return
-      e.target.classList.add('is-playing')
-      player.unobserve(e.target)
-    }), { threshold: 0.35 })
-    playable.forEach(el => player.observe(el))
-  }
+  /* ---------- Tour: ARIA tabs ----------
+     .tour__tabs[role=tablist] > button[role=tab][aria-controls] and their [role=tabpanel]s. Click, or arrows/Home/End
+     on a focused tab, switches; the new panel crossfades in (180ms, CSS .is-in). Nothing autoplays, nothing reacts to
+     scroll. Static HTML: the first tab is selected, the other panels carry hidden. */
+  $$('.tour__tabs[role="tablist"]').forEach(list => {
+    const tabs = $$('[role="tab"]', list)
+    const select = (tab, focus) => {
+      tabs.forEach(t => {
+        const on = t === tab
+        t.setAttribute('aria-selected', String(on))
+        t.tabIndex = on ? 0 : -1
+        const panel = document.getElementById(t.getAttribute('aria-controls'))
+        if (!panel) return
+        panel.hidden = !on
+        panel.classList.toggle('is-in', on && !reduce.matches)
+      })
+      if (focus) tab.focus()
+    }
+    list.addEventListener('click', e => { const t = e.target.closest('[role="tab"]'); if (t) select(t) })
+    list.addEventListener('keydown', e => {
+      const i = tabs.indexOf(document.activeElement), n = tabs.length
+      const to = i < 0 ? undefined : { ArrowRight: (i + 1) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key]
+      if (to === undefined) return
+      e.preventDefault(); select(tabs[to], true)
+    })
+  })
 
   /* ---------- Pricing: Monthly / Annual ----------
      <fieldset data-billing> with two radios (value annual|monthly). Every [data-price] holds data-annual and

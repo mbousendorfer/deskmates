@@ -309,7 +309,7 @@ a seventh agent.
 Scale uniformly only. Never below 16px. Never outlined, rotated, skewed, cropped, gradient-filled, shadowed, 3D,
 combined into a new symbol or used as a letter. Social v3 (§10.2.1) allows two things on social canvases only: a large
 mark (256–960px) may be cropped by the frame edge (35% of its width at most, its detail inside the frame, its name in
-text on the post), and it may sit on a ring of its own light behind it. It stays flat, upright and in its base colour.
+text on the post), and it may carry a faint bloom of its own colour behind it, never a halo. It stays flat, upright and in its base colour.
 
 ### 6.4 Variants
 
@@ -478,6 +478,41 @@ don'ts all still hold.
   no lift, no shadow, no scale. Nothing nests a shadow.
 - Buttons: auto width, never full width, even on phones. One orange per view.
 
+#### 10.1.1 Web v4: real product, calm pages
+
+The v4 site replaces the skeleton-bar schemes and the depth staging with the real product, shown flat. The full
+brief, page by page, is `brand/SITE-DIRECTION.md`; spec plates are in `brandbook/web.html#v4`. Where this
+section and §10.1 differ, v4 wins on the website.
+
+- **Hero:** centred H1 on a light ground (never navy) at `--ap-display-lg` (64px at 1440; `--ap-display-xl` is
+  retired on the site), subhead, two buttons, a fact line, then one real capture straight-on across the 1200px
+  content width, half on white, half on a canvas band. Home H1: "Six AI agents run your social media. You make
+  the calls."
+- **Product UI:** captures from `site/img/product/`, in a frame with a 12px radius and a grey-20 border (a crop,
+  shot at pad 0, keeps only its card's own edge), on a flat
+  plate (the agent's wash or canvas, 20px radius) or straight on a wash or navy band. One shadow level, `--ap-shadow-frame`, only on a frame that
+  sits on a plate or band. One overlay per frame at most, flat; numbered grey-100 markers (three at most) on
+  product pages only. Shown at 0.75 of CSS size or more; wider crops bleed off the plate instead of shrinking.
+  Agents appear as their marks: the capture script swaps the prototype's face avatars before shooting.
+- **Section types:** hero, statement, chapter (split 5/7, wide or full-width shot), tour (tabs), grid (tiles or
+  3-up cards), numbers band, closing band. Never more than two sections in a row with the same layout; split
+  chapters alternate sides.
+- **Grounds:** full-bleed bands, never a tinted box inside white. White, canvas, an agent wash (a whole band only
+  for that agent's chapter, its own screen on it, and its "A day with" section) and at most one navy band, low on
+  the page (limits, trust or the close), never the hero. The ground changes at almost every section; never three
+  neighbours alike. On a wash or navy band the frame sits on the band without a plate and takes the one shadow. On
+  a wash, an onward link is a small stroked button (blue-ink text falls under 4.5:1 there). On navy: grey-10 text,
+  grey-40 secondary, night-3 hairlines, blue-60 links.
+- **Rhythm:** three section heights on purpose: loose (×1.25 `--ap-section`) for the statement and the close,
+  normal for chapters, tight (×0.5) for strips such as numbers and steps. Inside a section: 16px H2 to lead, 24px
+  lead to content, 32 to 48px head to visual. A frame may run into the next band, never twice in a row. Classes:
+  `site/styles.css` header (Grounds, Rhythm).
+- **Schemes:** one per page at most, none on the home page, flat line drawings with real words. No skeleton bars.
+- **Motion:** the hero enters once; tabs, controls and hovers answer the pointer; nothing moves on scroll,
+  nothing loops.
+- **Banned on the site:** tilt, perspective, floating stacks, glows, grain, gradients, the `--ap-depth-*`,
+  `--ap-glow-*` and `--ap-grain*` tokens, navy heroes, scroll reveals, count-ups, trial or availability claims.
+
 ### 10.2 Social safe zones
 
 | Format | Canvas | Margin | Unsafe zones |
@@ -505,38 +540,42 @@ reference posts `campaign/social/kit/reference/` (renders in `campaign/png/socia
 
 **Grounds.** Two bases, by family, so a feed alternates. **Navy** (`--ap-night`, class `ap-navy`): agents, product
 and features, data and story. **Light** (`--ap-canvas`, class `sv--light`): education and opinion, events and
-community (a quote may take either). This replaces the four flat family grounds of the launch set (white, wash, navy,
-canvas). Never white and navy in one post.
+community (a quote may take either). The light ground is the light twin of the navy one, not another style: the same
+staging (floating cards, large marks, the team row), the same type scale, the same composition grammar, one soft light
+behind the cards and canvas everywhere else. This replaces the four flat family grounds of the launch set (white, wash,
+navy, canvas). Never white and navy in one post.
 
 **Gradient recipes.** A gradient is two to four soft lights (`.sv-glow`: radial, blurred 64px, `screen`-blended on
 navy) over the base, never a linear stripe and never a fill on anything else. The colour says who:
 
 | Post is about | Lights on navy | Lights on light |
 |---|---|---|
-| One agent (solo) | Its on-dark base, large (α .55–.7) + its on-dark ink as a smaller hot core (α .5–.6) + a grey-80 steel counter-light in the opposite corner (α .35–.45) | Its `-light` large (α .85) + its `-tint` as the core (α .7–.8) |
+| One agent (solo) | Its on-dark base, large (α .55–.7) + its on-dark ink as a smaller hot core (α .5–.6) + a grey-80 steel counter-light in the opposite corner (α .35–.45). With a large mark: the base sits off the mark, behind the cards (α .4–.5), no hot core | Its `-light` alone, 1300–1500px, behind the cards; canvas everywhere else. No `-tint` core |
 | A handoff between two agents (pair) | Agent A's base on the side the story starts, agent B's on the side it ends. Named pairs: Nova → Atlas (peony → tangerine), Iris → Echo (violet → cyan), Echo → Atlas (cyan → tangerine). Never Sage with Juno (lime and emerald merge) | The two `-light`s, same rule |
-| The team | `.sv-aurora`: six lights in department order, left to right, on a band tilted 6–14deg (never a circle) | The six `-light`s, plus a `--hot` band of the six `-tint`s kept away from text |
+| The team | `.sv-aurora`, restrained: six lights in department order, left to right, on a band tilted 6–14deg (never a circle), at α .42 | The same band of the six `-light`s at half `--ap-glow-alpha-light` (α .35), behind the stage, no second band: a breath of the six, never a rainbow |
 | Claire | No light of her own: steel only | Steel only |
 
-Never in a light: electric blue, orange (`--ap-orange`), status colours, data colours. Nothing animates its colour.
+Never in a light: electric blue, orange (`--ap-orange`), status colours, data colours, an agent's `-tint`. Nothing
+animates its colour. A light never doubles up behind a large mark: the mark carries its own faint bloom, and the
+corner it sits in stays navy (or canvas).
 
 **Text over a gradient.** Contrast is measured on the actual pixels behind the text (`node scripts/lib-social.mjs
 audit`, at the poster frame and six frames of the loop): body ≥ 4.5:1, display (48px or more on the canvas) ≥ 3:1.
 Glow centres before blur (worst case), computed:
 
-| Agent | Navy + base α .6: grey-10 / grey-40 | Navy + base α .3: grey-10 / grey-40 | Navy + hot core α .6: grey-10 | Canvas + `-light` α .85: grey-100 / grey-80 | Canvas + `-tint` α .8: grey-100 / grey-80 |
-|---|---|---|---|---|---|
-| Nova | 6.05 / 3.47 | 10.03 / 5.75 | 4.68 | 6.61 / 3.74 | 4.68 / 2.65 |
-| Atlas | 4.63 / 2.66 | 8.69 / 4.99 | 3.92 | 7.28 / 4.12 | 5.69 / 3.22 |
-| Iris | 5.19 / 2.98 | 9.11 / 5.22 | 4.27 | 7.08 / 4.00 | 5.34 / 3.02 |
-| Echo | 4.12 / 2.36 | 8.08 / 4.64 | 3.60 | 7.52 / 4.25 | 6.07 / 3.43 |
-| Sage | 3.85 / 2.21 | 7.80 / 4.48 | 3.43 | 7.72 / 4.37 | 6.39 / 3.61 |
-| Juno | 4.32 / 2.48 | 8.30 / 4.76 | 3.74 | 7.44 / 4.21 | 5.90 / 3.34 |
+| Agent | Navy + base α .6: grey-10 / grey-40 | Navy + base α .3: grey-10 / grey-40 | Navy + hot core α .6: grey-10 | Canvas + `-light` α .85: grey-100 / grey-80 |
+|---|---|---|---|---|
+| Nova | 6.05 / 3.47 | 10.03 / 5.75 | 4.68 | 6.61 / 3.74 |
+| Atlas | 4.63 / 2.66 | 8.69 / 4.99 | 3.92 | 7.28 / 4.12 |
+| Iris | 5.19 / 2.98 | 9.11 / 5.22 | 4.27 | 7.08 / 4.00 |
+| Echo | 4.12 / 2.36 | 8.08 / 4.64 | 3.60 | 7.52 / 4.25 |
+| Sage | 3.85 / 2.21 | 7.80 / 4.48 | 3.43 | 7.72 / 4.37 |
+| Juno | 4.32 / 2.48 | 8.30 / 4.76 | 3.74 | 7.44 / 4.21 |
 
 So: on navy, display text in grey-10 may cross any light; body text sits where a light is at α .3 or less; grey-40
 secondary text (and the legal line) sits on plain navy or a faint edge; **no text over a hot core**. On light,
-text is grey-100 over a `-light` glow (the legal line goes grey-100 there); grey-80 stays on plain canvas; **no text
-over a `-tint`** under 48px. Place the lights first, then the text in the dark (or pale) part, then audit.
+text is grey-100 over a `-light` glow (the legal line goes grey-100 there); grey-80 stays on plain canvas. Place the
+lights first, then the text in the dark (or pale) part, then audit.
 
 **Grain.** A static `feTurbulence` tile (fractal noise, base frequency .8, three octaves, desaturated, 240px), over
 the ground only, under the stage and the text: `soft-light` at `--ap-grain` .11 on navy, `multiply` at
@@ -555,11 +594,12 @@ text, never carry more than one real line plus labels from the scheme vocabulary
 edge only where they hold no words. Two or three cards per post; one is enough on a 1200 × 627.
 
 **Marks, large.** One agent mark at 640–960px is the hero of an agent card: on-dark base on navy, flat, upright,
-never tilted with a plane, on a ring of its own light (`.sv-mark__glow`, dark centre so the cut-outs read). It may be
+never tilted with a plane, with at most a faint bloom of its own colour behind it (`.sv-mark__glow`: a soft disc at a
+third of `--ap-glow-alpha`, the team row at half that); no ground light is placed behind it. It may be
 cropped by one or two frame edges (35% of its width at most; the detail that names it stays in: Nova's dots, Atlas's
 plane, Iris's glint, Echo's rings, Sage's vein, Juno's play). Cards may pass in front of it: that is the depth. The
 team appears as the six marks in one row in department order (96–132px each, 40–56px apart), receding on a plane,
-each on its light; never in a circle, never with Claire. One mark or two may orbit (`.sv-orbit`, kept upright);
+each with half the bloom, never a halo; never in a circle, never with Claire. One mark or two may orbit (`.sv-orbit`, kept upright);
 the team never orbits. The name is always on the post as a lockup.
 
 **Type on social canvases** (canvas px; the margin is §10.2's):
@@ -583,8 +623,8 @@ light. No gradient text, no outlined text, no uppercase. Mono only for timestamp
 | Big number | The number at 380px top-left with its sentence under it, the agent's work fanned in depth bottom-right, the lockup and "Fernway demo workspace", legal. The number counts up in the loop | `number-48k` (PNG + MP4) |
 | Carousel cover | Display at 112–116px, lead, one card in depth, the team row receding under it on the aurora, counter "1 of 8" | `how-it-works-cover` (PNG + MP4) |
 | Carousel inner slide | Lockup top-right, display + lead, two cards stacked in depth (the work, then its explanation in front), the counter. Inner slides may be stills | `how-it-works-05` (PNG) |
-| Event, countdown | Light ground, the event line, title, date; the agenda (or the four day cells) on a plane seen from above over the pastel aurora; tiles and "Register" bottom-right | `webinar-square` (PNG + MP4) |
-| Quote | Light or navy; the quote at display size alone on the solo or team light; signed by the wordmark (brand quotes) or the agent's lockup; no card | follow `webinar-square` (light) and the type table |
+| Event, countdown | Light ground, the event line, title, date; the agenda (or the four day cells) on a plane seen from above over the restrained team light; tiles and "Register" bottom-right | `webinar-square` (PNG + MP4) |
+| Quote | Light or navy; the quote at display size at the bottom, signed by the wordmark (brand quotes) or the agent's lockup; above it, in depth, what the line is about: the team row receding on a plane, or one or two floating cards that prove it, on the team or the leading agent's light | `education/quote-01` … `quote-03` |
 | Feature or scheme | The scheme's cards rebuilt as HTML cards on one plane (2–3 cards, the one real line), the agent's light behind | `how-it-works-05` |
 | Landscape 1200 × 627 | Text column left (520px), the stage right: cards stepping down in depth, joined by lines with a travelling pulse | `handoff-landscape` (PNG + MP4) |
 | Profile and covers | Profile 400 × 400: the wordmark on navy with a steel light, never an agent mark. LinkedIn cover and YouTube banner: the team aurora across the live area, the team row in its centre, no cards | `brandbook/social.html#v3` |
@@ -610,7 +650,8 @@ light. No gradient text, no outlined text, no uppercase. Mono only for timestamp
   step in, the count at its value, the signature at rest. That PNG is also the still post.
 - Reduced motion (live preview): the page rests on the poster frame.
 
-**Don't.** A gradient on a mark, card, button or text; electric blue or orange in a light; glass blur; a shadow
+**Don't.** A gradient on a mark, card, button or text; electric blue or orange in a light; a light behind a large mark, a mark in
+a coloured blob, a six-colour band behind content that reads as a rainbow; glass blur; a shadow
 inside a card; text over a hot core or a tint; a mark tilted, recoloured, outlined or cropped past its detail; the
 six in a circle or orbiting; a card over text; a loop that cuts (a positive delay, a finite animation); a count that
 snaps back on screen; a post without its name in text, its "Fernway demo" label on a number or the legal line.
@@ -643,7 +684,8 @@ line at 22px. Schemes run at 960 × 540 scaled to the frame.
 ## 11. Photography
 
 None. No stock photos, no people, no product shots, no screenshots. Schemes and type do the work. Fernway is
-fictional and never shown as a photographed place.
+fictional and never shown as a photographed place. One exception: the website (Web v4, §10.1.1) shows real
+captures of the prototype's UI as product proof, framed and unedited except for the agent marks.
 
 ## 12. Accessibility
 

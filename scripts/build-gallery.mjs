@@ -101,7 +101,7 @@ const social = [
     await series('education/morning', 6, { name: 'Your morning is eight tabs', format: 'LinkedIn document', caption: 'The same morning before and after: the brief, the three Desk tabs, one batch and Focus.' }) +
     grid('g-3', await Promise.all([1, 2, 3].map(i => single(`education/quote-0${i}`, { name: `Quote card ${i}`, format: 'LinkedIn, Instagram' })))) +
     grid('g-2', await Promise.all([['x-autonomy-ladder', 'The autonomy ladder'], ['x-number-142', 'Conversations handled']].map(([id, n]) => single(`education/${id}`, { name: n, format: 'X' }))))),
-  fam('events', 'Events &amp; community', 'The launch webinar, its countdown, the AMA and the profile set, on a light ground under the six colours. Dates belong to the 2028 concept.',
+  fam('events', 'Events &amp; community', 'The launch webinar, its countdown, the AMA and the profile set, on a light ground under a faint light of the six. Dates belong to the 2028 concept.',
     grid('g-4', await Promise.all([['webinar-square', 'Webinar'], ['countdown-3-days', 'Countdown · 3 days'], ['countdown-tomorrow', 'Countdown · tomorrow'], ['countdown-today', 'Countdown · today'], ['ama-square', 'Ask me anything'], ['profile-avatar', 'Profile picture']].map(([id, n]) => single(`events/${id}`, { name: n, format: id === 'profile-avatar' ? 'All networks, circle crop' : 'LinkedIn, Instagram' })))) +
     `<div class="pair">` + await single('events/webinar-story', { name: 'Webinar story', format: 'Instagram story' }) + `<div class="stack">` +
     await single('events/webinar-linkedin-event', { name: 'Webinar event cover', format: 'LinkedIn event' }) +
@@ -211,7 +211,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 8px 24px; fle
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="wordmark" href="../index.html" aria-label="Agorapulse v2, site home"><span class="agora">agora</span><span class="pulse">pulse</span><span class="v2">v2</span></a>
+  <a class="wordmark" href="../home.html" aria-label="Agorapulse v2, site home"><span class="agora">agora</span><span class="pulse">pulse</span><span class="v2">v2</span></a>
   <nav class="fams" aria-label="Media"><a href="#social">Social</a><a href="#display">Display</a><a href="#ooh">Out of home</a><a href="#email">Email</a><a href="#film">Film</a><a href="../brandbook/index.html">Brandbook</a></nav>
 </div></header>
 <main>
@@ -243,7 +243,7 @@ ${social.join('\n')}
 <div class="grid stills">${[['01', 'Iris writes the brief'], ['02', 'Nova handles the night'], ['03', 'Sage tracks Trail Week'], ['04', 'The team chart']].map(([n, l]) => `<figure class="asset"><div class="frame"><img src="png/film/still-${n}.png" width="1920" height="1080" alt="Film still: ${l}" loading="lazy" decoding="async"></div><figcaption><span class="name">Still ${Number(n)}</span> <span class="dims">1920 × 1080</span><span class="line">${l}</span><span class="links"><a href="png/film/still-${n}.png" download>PNG</a></span></figcaption></figure>`).join('')}</div>
 </div></section>
 </main>
-<footer><div class="wrap"><span>Agorapulse v2 is a 2028 product concept. Fernway is a fictional demo brand.</span><span><a href="../brandbook/index.html">Brandbook</a> · <a href="../index.html">Site</a></span></div></footer>
+<footer><div class="wrap"><span>Agorapulse v2 is a 2028 product concept. Fernway is a fictional demo brand.</span><span><a href="../brandbook/index.html">Brandbook</a> · <a href="../home.html">Site</a></span></div></footer>
 <script>
 document.querySelectorAll('.replay:not(.pause)').forEach(b => b.addEventListener('click', () => { const f = b.closest('figure').querySelector('iframe'); f.src = f.src }))
 // Social loops play while on screen, unless the viewer asked for less motion or paused them

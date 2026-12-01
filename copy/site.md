@@ -108,7 +108,7 @@ Legal line: Agorapulse v2 is a 2028 product concept. Fernway is a fictional demo
 
 ## 5 · The Desk
 
-- **Headline:** Your morning in ten minutes.
+- **Headline:** Everything that needs you, on one screen.
 - **Body:** Open one screen: Iris has written the brief, and only what needs you is waiting.
 - **Bullets:**
   - Iris's brief at 07:00, every count named.
@@ -200,10 +200,10 @@ Legal line: Agorapulse v2 is a 2028 product concept. Fernway is a fictional demo
 - **Headline:** One month in the Fernway demo.
 - **Body:** A fictional outdoor brand, 30 days into its demo workspace.
 - **Stats** (number, then its name):
-  - **275 of 303** · messages a week Nova handled alone
+  - **478 of 526** · messages a week Nova answers on her own
   - **46 of 50** · complaint replies approved unchanged
-  - **14 posts** · on 5 networks, approved in one go
-  - **10 minutes** · Sam's morning on the Desk
+  - **14 posts** · on 5 networks, approved as one plan
+  - **123** · Activity lines, each with its reason: 88 done alone, 34 your calls, 1 undone
 - **Note:** Demo data, not customer results.
 - **Scheme:** NEW `demo-counters` (960×200). Each number counts up once; under "46 of 50" a 50-cell grid fills with 4 cells left grey; under "14 posts" five network glyphs light in turn.
 
@@ -286,7 +286,7 @@ Build: disclosure list, all items closed.
 ## 1 · Hero
 
 - **Kicker:** The Desk
-- **Headline:** Your morning in ten minutes.
+- **Headline:** Everything that needs you, on one screen.
 - **Body:** The Desk is the one screen you open in the morning. Your agents handled the routine overnight, and only what needs you is waiting, sorted by urgency.
 - **CTA:** Try the live demo · See pricing (→ ../pricing.html)
 - **Note:** In the Fernway demo, Nova handled 142 conversations on her own.
@@ -394,7 +394,7 @@ Build: disclosure list, all items closed.
 - **Headline:** You set how far each agent goes.
 - **Body:** Every action has its own setting: Suggest, Draft or Act. Raise it when an agent earns it, lower it when it slips.
 - **CTA:** Try the live demo · See pricing (→ ../pricing.html)
-- **Note:** In the Fernway demo, 275 of 303 messages a week run on their own.
+- **Note:** In the Fernway demo, 478 of Nova's 526 messages a week run on their own.
 - **Scheme text:** Suggest · Draft · Act
 - **Scheme:** NEW `autonomy-hero` (1200×640). Six rows, one per agent, each with its character at the left and a three-stop track; knobs slide in and settle on different stops; four rows close on a padlock; a volume line writes itself under Nova's row.
 
@@ -417,7 +417,7 @@ Build: disclosure list, all items closed.
   - Cautious, Balanced or Autonomous, per agent or for the whole team, with Undo.
   - New workspaces start on Cautious.
   - Set one action by hand and the preset reads Custom.
-  - One line gives the volume. In the Fernway demo: "275 of 303 messages a week run on their own."
+  - One line gives the volume. In the Fernway demo: "478 of 526 messages a week run on their own."
 - **Scheme text:** Cautious · Balanced · Autonomous
 - **Scheme:** NEW `presets` (720×480). Nine Nova action rows in three bands (Low risk, Medium risk, Always you); the preset switch moves from Cautious to Balanced and the Low risk knobs slide to Act together while the locked band does not move.
 
@@ -475,7 +475,7 @@ Build: disclosure list, all items closed.
   - **Pause.** One button stops an agent's work until you resume it.
   - **Track record.** 30 days per agent: handled alone, escalated, approved unchanged, undone.
   - **Per-action example.** Open any action to see what each step does for Fernway, and how often you approved it unchanged.
-  - **Schedules.** Nova and Echo work 24/7. Atlas works Monday to Friday.
+  - **Schedules.** Each agent keeps its own hours: Nova and Echo cover every day, Atlas works Monday to Friday.
   - **Response targets.** Messages 1 hour, comments 4 hours, reviews 24 hours.
   - **Alert rules.** Iris and Echo's alerts, editable, sent to the Desk or to Claire.
 
@@ -622,11 +622,11 @@ Build: disclosure list, all items closed.
 
 - **Headline:** Meet the team that reports to you.
 - **Body:** Six agents, one department each, and every one has a job, a schedule, a setting per action and a 30-day track record.
-- **Scheme:** NEW `team-desks` (1200×480). The six characters in a row in idle pose; each lifts a small job card in its colour, in turn, then lowers it.
+- **Scheme:** the org chart (static HTML): You on top with Claire beside, the six below, one line from You to each.
 
 ## 2 · The six
 
-Build: one card per agent: signature scheme, name · department, job, three bullets, link. Card hover: blue border.
+Build: one card per agent: its screen on its wash, name · department, job, three bullets, link. Whole card links; hover: blue border.
 
 - **Cards:**
   - **Nova · Community** · Answers comments, DMs and reviews across 8 inboxes.
@@ -659,7 +659,7 @@ Build: one card per agent: signature scheme, name · department, job, three bull
     - Frames one version per network
     - Dubs in four languages
     - Meet Juno
-- **Scheme:** `shared/scenes/<id>-signature.svg` on each card.
+- **Captures:** inbox-stack, plan-review, insights-report, listening-benchmark, strategy-campaign, video-clips (crops, 0.6 scale).
 
 ## 3 · How they hand off
 
@@ -669,20 +669,16 @@ Build: one card per agent: signature scheme, name · department, job, three bull
   - Echo sees the "packing my bag" format grow 4× in a week and hands it to Atlas.
   - Atlas drafts a Ridge version and slots it at Iris's best time.
   - The card reaches your Desk: Spotted by Echo → drafted by Atlas → needs you.
-- **Scheme text:** Spotted by Echo → drafted by Atlas
-- **Scheme:** `shared/scenes/handoff.svg` at 720 wide.
 
 ## 4 · Claire
 
 - **Headline:** And a person for the hard calls.
 - **Body:** Claire approves what the team escalates: press, sensitive topics, statements, prices and promo codes. In the demo she's Fernway's Head of Brand, and she usually replies in about a minute.
-- **Scheme text:** Claire: Go. Keep it short.
-- **Scheme:** `shared/scenes/claire.svg`.
 
 ## 5 · CTA
 
 - **Headline:** Run a morning with all six.
-- **Body:** Ten minutes as Sam, with Nova, Atlas, Iris, Echo, Sage and Juno on shift.
+- **Body:** You play Sam, Fernway's social media lead, on a Tuesday with all six at work. No sign-up.
 - **CTA:** Try the live demo · See pricing (→ ../pricing.html)
 
 ---
@@ -691,13 +687,12 @@ Build: one card per agent: signature scheme, name · department, job, three bull
 
 Each page, in order:
 
-1. **Hero:** Kicker (name · department), Headline, Body (two sentences), Quote (signature line in the agent's voice, with the avatar), CTA. Scheme: the agent's signature scene beside a larger feature scene.
-2. **What <name> handles:** 4 or 5 bullets.
+1. **Hero:** Kicker (name · department), Headline, Body (two sentences), Quote (signature line in the agent's voice, with its mark), CTA. Visual: the agent's hero capture on its wash plate (SITE-DIRECTION §2.6).
+2. **What <name> handles:** 4 to 6 bullets, beside the second capture when there is one.
 3. **A day with <name>:** 5 timestamped moments from the Fernway demo. Build: a vertical timeline; the time is bold text in grey-100, the agent colour only on the timeline dot.
-4. **Autonomy:** a table of every action with its risk and its starting step. Locked actions sit in a second table, **Always yours**, with the reason.
-5. **Guardrails:** 3 or 4 limits.
-6. **Works with:** the handoffs to other agents.
-7. **CTA:** Try the live demo, then prev / next (Nova, Atlas, Iris, Echo, Sage, Juno, wrapping).
+4. **Autonomy, action by action:** a table of every action with its risk and its starting step. Locked actions sit in a second table, **Always yours**, with the reason.
+5. **Guardrails** and **Works with**, side by side: 3 or 4 limits, then the handoffs to other agents.
+6. **CTA:** the overview's closing line, Try the live demo, then previous / next (Nova, Atlas, Iris, Echo, Sage, Juno, wrapping).
 
 Every visible heading and line is written out on each page below, so each page's count is complete.
 
@@ -714,11 +709,10 @@ Every visible heading and line is written out on each page below, so each page's
 
 - **Kicker:** Nova · Community
 - **Headline:** Nova answers comments, DMs and reviews.
-- **Body:** She answers what the Playbook covers and drafts the rest with the order already looked up. She works 24/7 across 8 inboxes, with a team of four people behind her.
+- **Body:** She answers what the Playbook covers and drafts the rest with the order already looked up. She covers 8 inboxes, with a team of four people behind her.
 - **Quote:** "I'll answer the shipping questions. The journalist is yours."
 - **CTA:** Try the live demo
-- **Scheme text:** Order #48102 · Shopify
-- **Scheme:** `shared/scenes/nova-signature.svg` at 400 wide, beside NEW `nova-hero` (720×480): peony bubbles drop in from eight channel glyphs, grey spam bubbles fade out, most bubbles tick and stack aside, one complaint bubble pulls an order chip toward it.
+- **Captures:** inbox-stack (hero), desk-batch (beside Handles)
 
 ## Handles
 
@@ -745,7 +739,7 @@ Every visible heading and line is written out on each page below, so each page's
 ## Autonomy
 
 - **Heading:** Autonomy
-- **Line:** Starting settings. Change any step except the locked one. In the Fernway demo, 275 of 303 messages a week run on her own.
+- **Line:** Starting settings. Change any step except the locked one. In the Fernway demo, 478 of 526 messages a week run on her own.
 
 | Action | Risk | Starts on |
 |---|---|---|
@@ -799,8 +793,7 @@ Every visible heading and line is written out on each page below, so each page's
 - **Body:** It writes posts, picks slots and recycles winners, with numbered evidence behind each idea. It works Monday to Friday and drafts next week every Thursday.
 - **Quote:** "Your week is drafted by Thursday. You approve it once."
 - **CTA:** Try the live demo
-- **Scheme text:** Approve plan (12 of 14)
-- **Scheme:** `shared/scenes/atlas-signature.svg` at 400 wide, beside `shared/scenes/plan.svg` at 720 wide.
+- **Captures:** plan-review (hero), ideas-panel (beside Handles)
 
 ## Handles
 
@@ -821,7 +814,7 @@ Every visible heading and line is written out on each page below, so each page's
   - **Tue 09:10** · Refuses a line in a draft: "I can't mention the Ridge 40L: it isn't announced."
   - **Tue 11:00** · Fills an empty Friday slot with a repair tip and a photo from Media.
   - **Tue 15:20** · Asks once for the weekend sale promo code and saves it to the Playbook facts.
-  - **Thu 16:00** · "Next week's plan is ready: 14 posts on 5 networks." Sam approves 12 of 14.
+  - **Thu 16:00** · "Next week's plan is ready: 14 posts on 5 networks." Sam approves the plan.
 
 ## Autonomy
 
@@ -875,11 +868,10 @@ Every visible heading and line is written out on each page below, so each page's
 
 - **Kicker:** Iris · Insights
 - **Headline:** Iris turns your numbers into a brief.
-- **Body:** Every number she writes has its name and its source, and every brief ends with one thing to do. She checks her alert rules all night and writes before you arrive, in plain sentences.
+- **Body:** Every number she writes has its name and its source, and every brief ends with one thing to do. She writes the brief at 07:00, in plain sentences.
 - **Quote:** "The brief is on your Desk at 07:00. I report to you. Literally."
 - **CTA:** Try the live demo
-- **Scheme text:** Morning brief
-- **Scheme:** `shared/scenes/iris-signature.svg` at 400 wide, beside `shared/scenes/brief.svg` at 720 wide.
+- **Captures:** insights-report (hero), command (beside Handles)
 
 ## Handles
 
@@ -896,7 +888,7 @@ Every visible heading and line is written out on each page below, so each page's
 - **Heading:** A day with Iris
 - **Line:** From the Fernway demo workspace.
 - **Moments:**
-  - **07:00** · Writes the brief: "Nova handled 142 conversations on her own. Four need you this morning."
+  - **07:00** · Writes the brief: 231 items handled alone since 18:40 yesterday, and 18 that need you, 3 of them urgent.
   - **07:05** · Raises an anomaly: TikTok views per video are down 38% since Thursday. All four videos open with a 5 to 7 second intro. She suggests a fix for Atlas.
   - **09:30** · Flags the Storm Jacket carousel as the best post this month: 6.4% engagement rate, 214 saves. Worth showing Claire.
   - **11:00** · Notes that 62% of your TikTok audience is under 25 and offers to brief Atlas.
@@ -952,11 +944,10 @@ Every visible heading and line is written out on each page below, so each page's
 
 - **Kicker:** Echo · Listening
 - **Headline:** Echo watches competitors, mentions and trends.
-- **Body:** She brings the conclusion first, then the evidence, then the move and the agent who should make it. She listens 24/7 across your mentions, 4 competitors and 11 saved searches.
+- **Body:** She brings the conclusion first, then the evidence, then the move and the agent who should make it. She listens across your mentions, 4 competitors and 11 saved searches.
 - **Quote:** "I read the feed so you get the conclusion."
 - **CTA:** Try the live demo
-- **Scheme text:** Negative volume 3×
-- **Scheme:** `shared/scenes/echo-signature.svg` at 400 wide, beside `shared/scenes/signal.svg` at 720 wide.
+- **Captures:** listening-benchmark (hero); Handles stands alone
 
 ## Handles
 
@@ -1036,8 +1027,7 @@ Every visible heading and line is written out on each page below, so each page's
 - **Body:** It asks for one number goal, then returns phases, posts and which agent does what. It tracks live campaigns day by day and raises calendar moments three weeks ahead. In the Fernway demo, Trail Week aims for 300 challenge sign-ups.
 - **Quote:** "Give me the goal. I'll give you the plan, and who does what."
 - **CTA:** Try the live demo
-- **Scheme text:** Trail Week · TikTok at 118% of target
-- **Scheme:** `shared/scenes/sage-signature.svg` at 400 wide, beside `shared/scenes/campaign.svg` at 720 wide.
+- **Captures:** strategy-campaign (hero); Handles stands alone
 
 ## Handles
 
@@ -1113,8 +1103,7 @@ Every visible heading and line is written out on each page below, so each page's
 - **Body:** She captions each clip, frames one version per network, dubs it in your languages and says why she picked it. She checks your YouTube channel every 15 minutes.
 - **Quote:** "Your 52-minute live, cut into clips. Each one comes with its reason."
 - **CTA:** Try the live demo
-- **Scheme text:** 3 clips ready
-- **Scheme:** `shared/scenes/juno-signature.svg` at 400 wide, beside `shared/scenes/clip.svg` at 720 wide.
+- **Captures:** video-editor (hero), video-clips (beside Handles)
 
 ## Handles
 
