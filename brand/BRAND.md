@@ -179,7 +179,7 @@ One dramatic band per page at most, never both the hero and the footer. Class `.
 ## 4. Typography
 
 **Averta**, from ADS on jsDelivr: `@agorapulse/ui-theme@latest/assets/style/css-ui/font-face.css` (400, 600,
-700, 800, 900). Fallback `-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif`. One family for everything.
+700, 800, 900). Fallback `-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif`. One family for everything (the product is the exception: §4.4).
 Mono only for timestamps, keyboard shortcuts and code in documentation (the brandbook), never a sentence.
 
 Sentence case. No uppercase or small-caps labels, no letter-spaced eyebrows, no word picked out in a different
@@ -224,6 +224,14 @@ Reading width 680px (`--ap-max-text`).
 - Times in 24h with a colon (07:00). Durations with digits ("9 min left"). Currency symbol before the amount (€15).
 
 ---
+
+### 4.4 Inside the product (exception)
+
+The product keeps **Geist** (and Geist Mono for timestamps and shortcuts) and tighter radii: 4px chips, 6px controls,
+8px cards, 12px panels. It is a dense working tool: Geist is narrower than Averta and keeps more information on
+screen, and small radii read as precise rather than soft. Everything else in this file applies unchanged inside the
+product: colours, agent marks and tiles, voice, motion, accessibility. Averta and the radii of §10.1 stay the rule for
+the website, campaign, email, social, display, OOH and films. Decided 1 Dec 2026.
 
 ## 5. Wordmark and lockup
 
@@ -464,7 +472,8 @@ don'ts all still hold.
   The home hero stacks instead, because its scheme is the 1200 × 720 one: the headline over 7 columns with the lead,
   actions and the hard fact over 5 beside it (bottom-aligned), then the scheme across the full content width.
 - Section padding `--ap-section` (72 → 160px). Space on a 4px base: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96, 128.
-- Radius: 10px controls, 16px cards, 20px panels, 28px stages and the navy band, full for pills.
+- Radius: 10px controls, 16px cards, 20px panels, 28px stages and the navy band, full for pills. The product is
+  tighter (4 chips, 6 controls, 8 cards, 12 panels): see §4.4.
 - Elevation: flat. Cards are bounded by a grey-20 border. A linked card's hover turns its border electric blue:
   no lift, no shadow, no scale. Nothing nests a shadow.
 - Buttons: auto width, never full width, even on phones. One orange per view.
