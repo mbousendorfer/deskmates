@@ -613,90 +613,111 @@ Build: disclosure list, all items closed.
 
 # agents/index.html
 
+Structure and layout: brand/AGENTS-BLOCKS.md §2. Each section is one text fence, read verbatim by scripts/build-agent-pages.mjs.
+
 ## Meta
 
 - Title: The agents · Agorapulse v2
 - Description: Nova, Atlas, Iris, Echo, Sage and Juno: one department each, a setting for every action, and they report to you.
 
-## 1 · Intro
+## Hero
 
-- **Headline:** Meet the team that reports to you.
-- **Body:** Six agents, one department each, and every one has a job, a schedule, a setting per action and a 30-day track record.
-- **Scheme:** the org chart (static HTML): You on top with Claire beside, the six below, one line from You to each.
+```text
+One team, six departments.
+Meet the team that reports to you.
+Each agent owns one Agorapulse module, works within the limits you set per action, and brings the decisions to your Desk.
+In the Fernway demo, the six handle 231 items alone and 18 wait for you.
+```
 
-## 2 · The six
+## Six
 
-Build: one card per agent: its screen on its wash, name · department, job, three bullets, link. Whole card links; hover: blue border.
+```text
+One department each.
+Each agent owns one module, shows its work and has a setting for every action.
+Nova · Community. Answers comments, DMs and reviews across 8 inboxes.
+  Answers product and shipping questions alone.
+  Drafts complaint replies with the order attached.
+  Routes press, legal and injuries to you.
+Atlas · Publishing. Plans the week and publishes it.
+  Drafts next week every Thursday.
+  Moves posts to better slots the same day.
+  Refuses what the Playbook rules out.
+Iris · Insights. Turns your numbers into a brief.
+  Writes the brief at 07:00.
+  Writes the weekly report on Mondays.
+  Raises anomalies with the likely cause.
+Echo · Listening. Watches competitors, mentions and trends.
+  Tags and files every mention.
+  Raises competitor price changes overnight.
+  Hands trends to Atlas.
+Sage · Strategy. Turns a brief into a campaign.
+  Asks for one number goal.
+  Tracks live campaigns day by day.
+  Keeps the pillars and the cadence.
+Juno · Video. Cuts your videos and lives into clips.
+  Cuts 15 to 60 second captioned clips.
+  Frames one version per network.
+  Dubs in four languages.
+```
 
-- **Cards:**
-  - **Nova · Community** · Answers comments, DMs and reviews across 8 inboxes.
-    - Answers product and shipping questions on her own
-    - Drafts complaint replies with the order attached
-    - Routes press, legal and injuries to you
-    - Meet Nova
-  - **Atlas · Publishing** · Plans the week and publishes it.
-    - Drafts next week every Thursday
-    - Moves posts to better slots the same day
-    - Refuses what the Playbook rules out
-    - Meet Atlas
-  - **Iris · Insights** · Turns your numbers into a brief.
-    - Writes the morning brief at 07:00
-    - Writes the weekly report on Mondays
-    - Raises anomalies with the likely cause
-    - Meet Iris
-  - **Echo · Listening** · Watches competitors, mentions and trends.
-    - Tags and files every mention
-    - Raises competitor price changes overnight
-    - Hands trends to Atlas
-    - Meet Echo
-  - **Sage · Strategy** · Turns a brief into a campaign.
-    - Asks for one number goal
-    - Tracks live campaigns day by day
-    - Keeps the pillars and the cadence
-    - Meet Sage
-  - **Juno · Video** · Cuts your videos and lives into clips.
-    - Cuts 15 to 60 second captioned clips
-    - Frames one version per network
-    - Dubs in four languages
-    - Meet Juno
-- **Captures:** inbox-stack, plan-review, insights-report, listening-benchmark, strategy-campaign, video-clips (crops, 0.6 scale).
+Alt (crops, in card order): "Nova's Inbox in the Fernway demo" / "Atlas's plan for the week" / "Iris's signals on the Desk" / "Echo's competitor benchmark" / "Sage's Trail Week campaign" / "Juno's clips"
 
-## 3 · How they hand off
+## Handoffs
 
-- **Headline:** Echo spots it, Atlas drafts it, you decide.
-- **Body:** Agents pass work to each other in the open, and the card shows every step, with Undo on each.
-- **Bullets:**
-  - Echo sees the "packing my bag" format grow 4× in a week and hands it to Atlas.
-  - Atlas drafts a Ridge version and slots it at Iris's best time.
-  - The card reaches your Desk: Spotted by Echo → drafted by Atlas → needs you.
+```text
+Echo spots it, Atlas drafts it, you decide.
+Agents pass work to each other in the open, and the card shows every step.
+Echo. Sees the "packing my bag" format grow 4× in a week and hands it over.
+Atlas. Drafts a Ridge version and slots it at Iris's best time.
+You. The card reaches your Desk: spotted by Echo, drafted by Atlas, needs you.
+```
 
-## 4 · Claire
+## Claire
 
-- **Headline:** And a person for the hard calls.
-- **Body:** Claire approves what the team escalates: press, sensitive topics, statements, prices and promo codes. In the demo she's Fernway's Head of Brand, and she usually replies in about a minute.
+```text
+And a person for the hard calls.
+Claire approves what the team escalates: press, sensitive topics, statements, prices and promo codes. In the Fernway demo she is Head of Brand and replies in about a minute.
+```
 
-## 5 · CTA
+## Human
 
-- **Headline:** Run a morning with all six.
-- **Body:** You play Sam, Fernway's social media lead, on a Tuesday with all six at work. No sign-up.
-- **CTA:** Try the live demo · See pricing (→ ../pricing.html)
+```text
+Some calls always stay with a person.
+Locked actions sit on Suggest. No preset, plan or promotion moves them.
+Nova. Press, legal, safety and injuries go to you with a holding reply.
+Atlas. Any post that names a competitor. It drafts, you publish.
+Echo. An answer to a competitor, and the first message to a creator.
+Sage. The editorial pillars. It shows the data, you reweigh them.
+Juno. Words in someone's voice. She points out the word, you decide.
+```
+
+## Faq
+
+```text
+Questions about the team
+Who does an agent answer to?
+To you. Claire approves what you escalate, and every action has a setting you choose.
+Do the agents work together?
+Yes, in the open. The card keeps the chain, and each step has its own Undo.
+Can I stop one?
+One button pauses an agent, and its work waits for you on the Desk.
+```
+
+## Close
+
+```text
+Run a morning with all six.
+You play Sam, Fernway's social media lead, on a Tuesday with all six at work.
+No sign-up. Your first Desk opens in the demo.
+```
 
 ---
 
-# Agent pages · shared structure
+# Agent pages · structure (Web v7, brand/AGENTS-BLOCKS.md)
 
-Each page, in order:
-
-1. **Hero:** Kicker (name · department), Headline, Body (two sentences), Quote (signature line in the agent's voice, with its mark), CTA. Visual: the agent's hero capture on its wash plate (SITE-DIRECTION §2.6).
-2. **What <name> handles:** 4 to 6 bullets, beside the second capture when there is one.
-3. **A day with <name>:** 5 timestamped moments from the Fernway demo. Build: a vertical timeline; the time is bold text in grey-100, the agent colour only on the timeline dot.
-4. **Autonomy, action by action:** a table of every action with its risk and its starting step. Locked actions sit in a second table, **Always yours**, with the reason.
-5. **Guardrails** and **Works with**, side by side: 3 or 4 limits, then the handoffs to other agents.
-6. **CTA:** the overview's closing line, Try the live demo, then previous / next (Nova, Atlas, Iris, Echo, Sage, Juno, wrapping).
-
-Every visible heading and line is written out on each page below, so each page's count is complete.
-
----
+Each agent page has 8 blocks: hero, handles, feature (the distinctive block, the page's one wash), day, autonomy, works,
+faq, close. The order differs per agent (set in scripts/agent-pages.mjs, not here). Each section below is a text fence
+read verbatim by the generator; "Alt" lines under a fence are the alt text of the capture that fence goes with.
 
 # agents/nova.html
 
@@ -707,42 +728,56 @@ Every visible heading and line is written out on each page below, so each page's
 
 ## Hero
 
-- **Kicker:** Nova · Community
-- **Headline:** Nova answers comments, DMs and reviews.
-- **Body:** She answers what the Playbook covers and drafts the rest with the order already looked up. She covers 8 inboxes, with a team of four people behind her.
-- **Quote:** "I'll answer the shipping questions. The journalist is yours."
-- **CTA:** Try the live demo
-- **Captures:** inbox-stack (hero), desk-batch (beside Handles)
+```text
+Comments, DMs and reviews used to wait for you.
+Nova answers what the Playbook covers.
+She drafts the rest with the order already looked up, and routes press, legal and injuries to a person.
+In the Fernway demo, 478 of Nova's 526 messages a week run on their own.
+```
+
+Alt (hero): "The Inbox in the Fernway demo: Nova handled 23 of today's 42 alone; the first of 13 waiting is a creator asking €1,800 for 3 reels, marked Your call."
 
 ## Handles
 
-- **Heading:** What Nova handles
-- **Bullets:**
-  - Product and shipping questions, answered from the Playbook facts: returns in 30 days, free exchanges, a lifetime warranty on bottles.
-  - Spam and bots, hidden before you open the Inbox, each with an Undo.
-  - Complaints and reviews, drafted with the Shopify order and her reason attached.
-  - Inbox rules: label, assign, hide and mark reviewed, plus a new rule after you label the same thing three times.
-  - Assignments to your team: customer service to Léo, wholesale to Yanis.
-  - Response targets: she warns you 15 minutes before one is missed.
+```text
+What Nova handles
+Product and shipping questions, from the Playbook facts: returns in 30 days, free exchanges, a lifetime warranty on bottles.
+Spam and bots, hidden before you open the Inbox, each with an Undo.
+Complaints and reviews, drafted with the Shopify order and her reason attached.
+Inbox rules: label, assign, hide and mark reviewed.
+Assignments to your team: customer service to Léo, wholesale to Yanis.
+Response targets: a warning 15 minutes before one is missed.
+```
+
+## Feature
+
+```text
+Similar replies arrive as one batch.
+Nova groups drafts that look alike, so you check the set once.
+1 Four of six selected. Send 4 selected sends the drafts at 80 or more confidence.
+2 Two passages to check. The doubtful word is underlined, so you read it first.
+3 One Undo. The batch writes one line in Activity and comes back as one.
+```
+
+Alt: "A batch in the Fernway demo: 6 replies Nova drafted, 4 of 6 selected, Send 4 selected; two carry Passage to check."
 
 ## Day
 
-- **Heading:** A day with Nova
-- **Line:** From the Fernway demo workspace.
-- **Moments:**
-  - **02:14** · Hides 12 spam comments under the Storm Jacket reel.
-  - **06:30** · Answers 9 shipping questions from the Playbook facts.
-  - **07:41** · Drafts a reply to a broken strap on a 3-week-old Ridge 28L, with Order #48102 attached.
-  - **08:12** · Asks for more: "You approved 46 of my last 50 complaint replies without changes."
-  - **10:05** · Routes a journalist's DM to you with a holding reply.
+```text
+A day with Nova
+From the Fernway demo workspace.
+02:14 Hides 12 spam comments under the Storm Jacket reel.
+06:30 Answers 9 shipping questions from the Playbook facts.
+07:41 Drafts a reply to a broken strap on a Ridge 28L, with Order #48102 attached.
+08:12 Asks for more: "You approved 46 of my last 50 complaint replies without changes."
+10:05 Routes a journalist's DM to you with a holding reply.
+```
 
 ## Autonomy
 
-- **Heading:** Autonomy
-- **Line:** Starting settings. Change any step except the locked one. In the Fernway demo, 478 of 526 messages a week run on her own.
-
-| Action | Risk | Starts on |
-|---|---|---|
+```text
+Autonomy, action by action.
+Starting settings. Change any step except the locked one.
 | Answer product and shipping questions | Low | Act |
 | Hide spam and bots | Low | Act |
 | Apply Inbox rules | Low | Act |
@@ -751,31 +786,45 @@ Every visible heading and line is written out on each page below, so each page's
 | Send an exchange or a replacement, up to €150 | Medium | Draft |
 | Send a discount code, up to 15% | Medium | Draft |
 | Reply to reviews on Google and Trustpilot | Medium | Draft |
+Always yours
+Reply to press, legal, safety or injuries. They always go through a person: Nova routes it to you with context and a holding reply.
+Limits
+200 public replies a day at most.
+€300 of refunds a day at most.
+Creators over 50k followers, refunds over €150 and prices go to a person first.
+```
 
-- **Heading:** Always yours
+## Works
 
-| Action | Why |
-|---|---|
-| Reply to press, legal, safety or injuries | Press, legal and safety always go through a person. Nova routes it to you with context and a suggested holding reply. |
+```text
+How Nova hands off
+"I'll answer the shipping questions. The journalist is yours."
+Echo shortlists creators, and Nova drafts the first DM as a card for you.
+Sage asks her to label every Trail Week conversation.
+Iris counts the shop visits her replies bring.
+Léo and Yanis answer what she assigns them, and she stays out of their threads.
+```
 
-## Guardrails
+## Faq
 
-- **Heading:** Guardrails
-- **Bullets:**
-  - 200 public replies a day at most.
-  - No LinkedIn replies between 23:00 and 07:00.
-  - €300 of refunds a day at most.
-  - Creators over 50k followers, refunds over €150 and prices go to a person first.
+```text
+Questions about Nova
+What does Nova never answer alone?
+Press, legal, safety and injuries. She routes them to you with context and a holding reply.
+How does she know what is true?
+From the Playbook facts. When one is missing, she asks once and saves your answer.
+Can I take back a reply?
+Every reply sent on Act shows its Undo with the time left, and what can't be undone says so first.
+```
 
-## Works with
+## Close
 
-- **Heading:** Works with
-- **Bullets:**
-  - **Echo** shortlists creators, and Nova drafts the first DM as a card for you.
-  - **Sage** asks her to label every Trail Week conversation.
-  - **Iris** counts the shop visits her replies bring.
-  - **Léo and Yanis** answer what she assigns them, and she stays out of their threads.
-- **CTA:** Try the live demo · Juno · Atlas
+```text
+Hand Nova the shipping questions.
+Open the Inbox in the Fernway demo and see what she answers and what she sends to you.
+[Try the live demo]  [Next: Atlas]
+New workspaces start on Cautious.
+```
 
 ---
 
@@ -788,72 +837,102 @@ Every visible heading and line is written out on each page below, so each page's
 
 ## Hero
 
-- **Kicker:** Atlas · Publishing
-- **Headline:** Atlas plans the week and publishes it.
-- **Body:** It writes posts, picks slots and recycles winners, with numbered evidence behind each idea. It works Monday to Friday and drafts next week every Thursday.
-- **Quote:** "Your week is drafted by Thursday. You approve it once."
-- **CTA:** Try the live demo
-- **Captures:** plan-review (hero), ideas-panel (beside Handles)
+```text
+Monday used to start with a blank calendar.
+Atlas drafts the week by Thursday.
+It writes posts, picks slots and recycles winners, with the numbers behind each idea. You approve the plan once.
+In the Fernway demo, next week's plan holds 14 posts on 5 networks.
+```
+
+Alt (hero): "Atlas's plan for the week of 1 December, Trail Week, in the Fernway demo: 14 posts on 5 networks, coverage per network and Approve plan (14 of 14)."
+
+## Feature
+
+```text
+A week you approve in one move.
+On Thursday Atlas builds the plan from what worked and the cadence Sage set.
+1 The plan. Trail Week, with coverage per network and what changes if you approve.
+2 The calendar. Approved posts land in Publishing, with Needs you and Draft states in view.
+3 The Undo. On Act, a 30-minute Undo puts the calendar back as it was.
+```
+
+Alt: "The Publishing calendar in the Fernway demo, 24 to 30 November: posts per day with their networks, and Needs you and Draft states."
 
 ## Handles
 
-- **Heading:** What Atlas handles
-- **Bullets:**
-  - Next week's plan, built on Thursday from what worked and the cadence Sage set.
-  - Ideas: 8 open at most, each with its strongest number and a link to its source. A stronger idea replaces the weakest.
-  - Same-day moves to a better slot, using Iris's best times.
-  - Empty slots and queues, filled with visuals from your Media library.
-  - Failed posts, retried with a safe fix once you say yes.
+```text
+What Atlas handles
+Next week's plan, built on Thursday from what worked.
+Ideas: 8 open at most, each with its strongest number and a link to its source.
+Same-day moves to a better slot, using Iris's best times.
+Empty slots, filled with visuals from your Media library.
+Failed posts, retried with a safe fix once you say yes.
+```
+
+Alt (handles): "Why Atlas suggests this, in the Fernway demo: the rain-test carousel at 6.4% engagement, 3 times the usual, with a link to Insights."
 
 ## Day
 
-- **Heading:** A day with Atlas
-- **Line:** From the Fernway demo workspace.
-- **Moments:**
-  - **Tue 07:30** · Moves the Storm Jacket post to 20:00, Iris's best time for Instagram.
-  - **Tue 09:10** · Refuses a line in a draft: "I can't mention the Ridge 40L: it isn't announced."
-  - **Tue 11:00** · Fills an empty Friday slot with a repair tip and a photo from Media.
-  - **Tue 15:20** · Asks once for the weekend sale promo code and saves it to the Playbook facts.
-  - **Thu 16:00** · "Next week's plan is ready: 14 posts on 5 networks." Sam approves the plan.
+```text
+A day with Atlas
+From the Fernway demo workspace.
+Tue 07:30 Moves the Storm Jacket post to 20:00, Iris's best time for Instagram.
+Tue 09:10 Refuses a line in a draft: "I can't mention the Ridge 40L: it isn't announced."
+Tue 11:00 Fills an empty Friday slot with a repair tip and a photo from Media.
+Tue 15:20 Asks once for the weekend sale promo code and saves it to the Playbook facts.
+Thu 16:00 "Next week's plan is ready: 14 posts on 5 networks." Sam approves the plan.
+```
 
 ## Autonomy
 
-- **Heading:** Autonomy
-- **Line:** Starting settings. Change any step except the locked one. On Act, Atlas keeps a 30-minute Undo that puts the calendar back as it was.
-
-| Action | Risk | Starts on |
-|---|---|---|
+```text
+Autonomy, action by action.
+Starting settings. On Act, Atlas keeps a 30-minute Undo.
 | Move a post to a better slot, same day | Low | Act |
 | Retry a failed post with a safe fix | Low | Draft |
 | Build next week's plan | Medium | Draft |
 | Recycle a top post, rewritten | Medium | Draft |
 | Fill a slot left empty | Medium | Draft |
 | Publish trend posts | Medium | Suggest |
+Always yours
+Publish anything that names a competitor. Atlas drafts it, and you publish it.
+Limits
+3 posts per profile per day at most.
+No stock photos and no visual with an expired licence.
+During a critical alert from Echo or Iris, the next 24 hours of posts pause.
+```
 
-- **Heading:** Always yours
+## Works
 
-| Action | Why |
-|---|---|
-| Publish anything that names a competitor | Naming a competitor in public is always your call. Atlas drafts it, and you publish it. |
+```text
+How Atlas hands off
+"Your week is drafted by Thursday. You approve it once."
+Iris gives it the best time for each network.
+Sage sets the pillars and the cadence it plans to.
+Echo hands it trends, and Juno sends her best clips to its calendar.
+Claire gets any post that quotes a price.
+```
 
-## Guardrails
+## Faq
 
-- **Heading:** Guardrails
-- **Bullets:**
-  - 3 posts per profile per day at most, in the composer, the plan and the calendar.
-  - No stock photos and no visual with an expired licence.
-  - During a critical alert from Echo or Iris, the next 24 hours of posts pause.
-  - A day marked quiet stays empty, and Atlas moves what was on it.
+```text
+Questions about Atlas
+Can Atlas post without me?
+On Act it moves a post to a better slot the same day. Next week's plan starts on Draft: you approve it.
+Why is it suggesting this idea?
+Every idea shows its strongest number and a link to its source. Eight stay open at most.
+Will it name a competitor?
+Never alone. Atlas drafts it, and you publish.
+```
 
-## Works with
+## Close
 
-- **Heading:** Works with
-- **Bullets:**
-  - **Iris** gives it the best time for each network, from a day-by-slot heatmap.
-  - **Sage** sets the pillars and the cadence it plans to.
-  - **Echo** hands it trends, and **Juno** sends her best clips to its calendar.
-  - **Claire** gets any post that quotes a price, under the price escalation rule.
-- **CTA:** Try the live demo · Nova · Iris
+```text
+Approve a week.
+Open Atlas's plan in the Fernway demo, move one post and approve.
+[Try the live demo]  [Next: Iris]
+New workspaces start on Cautious.
+```
 
 ---
 
@@ -866,70 +945,100 @@ Every visible heading and line is written out on each page below, so each page's
 
 ## Hero
 
-- **Kicker:** Iris · Insights
-- **Headline:** Iris turns your numbers into a brief.
-- **Body:** Every number she writes has its name and its source, and every brief ends with one thing to do. She writes the brief at 07:00, in plain sentences.
-- **Quote:** "The brief is on your Desk at 07:00. I report to you. Literally."
-- **CTA:** Try the live demo
-- **Captures:** insights-report (hero), command (beside Handles)
+```text
+Numbers used to start with an export.
+Iris writes the brief at 07:00.
+Every number has its name and its source, and every brief ends with one thing to do.
+In the Fernway demo, Iris spots TikTok views per video down 38% since Thursday.
+```
 
-## Handles
+Alt (hero): "Worth a look in the Fernway demo: Iris flags TikTok views per video down 38% since Thursday, with what to test next."
 
-- **Heading:** What Iris handles
-- **Bullets:**
-  - The morning brief, ready after 07:00, with named counts and one thing to do.
-  - The weekly report on Mondays, and the reports you schedule for 08:00.
-  - Anomalies, each with the likely cause, her confidence and the rule that raised it.
-  - Reports on request: "A monthly report for Claire on Instagram and TikTok."
-  - Audience and ROI: who follows you, and the sessions, orders and revenue each network brings.
+## Feature
+
+```text
+A brief with its sources.
+The brief, the reports and Explore read the same numbers, so they always match.
+1 Named counts. Need you 18, 3 urgent, and handled alone 231 since 18:40 yesterday, in the Fernway demo.
+2 A source on every number. Reach is up 8% to 412k for 17 to 23 November, with its chart.
+3 One thing to do. Each report ends with a next step, like Ask Atlas to test hooks.
+```
+
+Alts: "The morning brief in the Fernway demo: counts by name and one row per agent." / "Iris's weekly report, 17 to 23 November: reach up 8% to 412k, engagement steady at 3.1%, a reach chart, Shared with Claire."
 
 ## Day
 
-- **Heading:** A day with Iris
-- **Line:** From the Fernway demo workspace.
-- **Moments:**
-  - **07:00** · Writes the brief: 231 items handled alone since 18:40 yesterday, and 18 that need you, 3 of them urgent.
-  - **07:05** · Raises an anomaly: TikTok views per video are down 38% since Thursday. All four videos open with a 5 to 7 second intro. She suggests a fix for Atlas.
-  - **09:30** · Flags the Storm Jacket carousel as the best post this month: 6.4% engagement rate, 214 saves. Worth showing Claire.
-  - **11:00** · Notes that 62% of your TikTok audience is under 25 and offers to brief Atlas.
-  - **Mon 08:00** · Writes the weekly report and waits for you before sharing it with Claire.
+```text
+A day with Iris
+From the Fernway demo workspace.
+07:00 Writes the brief: 231 items handled alone since 18:40 yesterday, and 18 that need you.
+07:05 Raises an anomaly: TikTok views per video down 38%, all four videos open with a 5 to 7 second intro.
+09:30 Flags the Storm Jacket carousel as the best post this month: 6.4% engagement, 214 saves.
+11:00 Notes that 62% of your TikTok audience is under 25 and offers to brief Atlas.
+Mon 08:00 Writes the weekly report and waits for you before sharing it with Claire.
+```
+
+## Handles
+
+```text
+What Iris handles
+The morning brief, ready after 07:00, with named counts and one thing to do.
+The weekly report on Mondays, and the reports you schedule for 08:00.
+Anomalies, each with the likely cause, her confidence and the rule that raised it.
+Reports on request: "A monthly report for Claire on Instagram and TikTok."
+Audience and ROI: who follows you, and the sessions, orders and revenue each network brings.
+```
+
+Alt (handles): "The command bar in the Fernway demo: How did TikTok do last week? Iris answers 1,840 views per video, down 38%, with a chart and her sources."
+
+## Works
+
+```text
+How Iris hands off
+"The brief is on your Desk at 07:00. I report to you. Literally."
+Atlas gets her best times and her audience briefs.
+Juno gets each clip's performance against the network average.
+Sage gets her numbers for the end-of-campaign recap.
+Echo gives her your share of voice against competitors.
+```
 
 ## Autonomy
 
-- **Heading:** Autonomy
-- **Line:** Starting settings. Change any step you like: Iris has no locked action. On Act, she takes the option she recommends for an anomaly, like briefing Atlas, with Undo.
-
-| Action | Risk | Starts on |
-|---|---|---|
+```text
+Autonomy, action by action.
+Starting settings. Iris has no locked action. On Act, she takes the option she recommends for an anomaly, with Undo.
 | Write and share the morning brief | Low | Act |
 | Raise anomalies | Low | Act |
 | Recommend content from your audience | Low | Draft |
 | Write and share the weekly report with Claire | Medium | Draft |
+Starts with you
+Sending the weekly report to Claire starts on Draft, so what reaches your boss, and when, stays your call.
+Limits
+Reports go to you and Claire only.
+A paused alert rule never fires.
+Each alert rule goes to the Desk or straight to Claire, as you set it.
+```
 
-- **Heading:** Starts with you
+## Faq
 
-| Action | Why |
-|---|---|
-| Sending the weekly report to Claire | It starts on Draft, so what reaches your boss, and when, stays your call until you change it. |
+```text
+Questions about Iris
+Who gets the reports?
+You and Claire only.
+Can I ask her something between briefs?
+Press ⌘K: "How did TikTok do last week?" She answers with a chart and her sources.
+What does she do on an anomaly?
+She names the likely cause, her confidence and the rule that raised it, and suggests a fix for Atlas.
+```
 
-## Guardrails
+## Close
 
-- **Heading:** Guardrails
-- **Bullets:**
-  - Reports go to you and Claire only.
-  - A paused alert rule never fires.
-  - The brief, the reports and Explore read the same numbers, so they always match.
-  - Each alert rule goes to the Desk or straight to Claire, as you set it.
-
-## Works with
-
-- **Heading:** Works with
-- **Bullets:**
-  - **Atlas** gets her best times and her audience briefs.
-  - **Juno** gets each clip's performance against the network average, so she knows what to recut.
-  - **Sage** gets her numbers for the end-of-campaign recap.
-  - **Echo** gives her your share of voice against competitors.
-- **CTA:** Try the live demo · Atlas · Echo
+```text
+Read tomorrow's brief.
+Open the Desk in the Fernway demo at 07:00 and read what Iris wrote overnight.
+[Try the live demo]  [Next: Echo]
+Your first brief arrives the morning after you connect.
+```
 
 ---
 
@@ -942,41 +1051,65 @@ Every visible heading and line is written out on each page below, so each page's
 
 ## Hero
 
-- **Kicker:** Echo · Listening
-- **Headline:** Echo watches competitors, mentions and trends.
-- **Body:** She brings the conclusion first, then the evidence, then the move and the agent who should make it. She listens across your mentions, 4 competitors and 11 saved searches.
-- **Quote:** "I read the feed so you get the conclusion."
-- **CTA:** Try the live demo
-- **Captures:** listening-benchmark (hero); Handles stands alone
+```text
+Your feed used to be a tab you checked.
+Echo brings the conclusion first.
+She listens across your mentions, 4 competitors and 11 saved searches, then names the move and the agent who makes it.
+In the Fernway demo, Echo raised Peakline's Aero 30 cut to €99 at 00:40.
+```
+
+Alt (hero): "Listening, Competitors, in the Fernway demo: four competitor moves Echo spotted, from Peakline to Basecamp Co., and a side-by-side table."
 
 ## Handles
 
-- **Heading:** What Echo handles
-- **Bullets:**
-  - Mentions, tagged and filed by product, press, creator and competitor.
-  - Competitor launches, price changes and posts that take off.
-  - Trends that fit your brand, handed to Atlas with examples.
-  - Creators who talk about you. One fits when the mentions are positive, the audience is 10k or more and nobody else has signed them.
-  - Negative spikes, raised with three moves ready.
+```text
+What Echo handles
+Mentions, tagged and filed by product, press, creator and competitor.
+Competitor launches, price changes and posts that take off.
+Trends that fit your brand, handed to Atlas with examples.
+Creators who talk about you, when the audience is 10k or more and nobody else has signed them.
+```
+
+## Feature
+
+```text
+A signal arrives with its moves.
+When negative volume reaches 3× the usual in an hour, Echo raises it with three moves ready.
+1 The spike. It lands on the Desk with the likely cause and the rule that fired.
+2 Three moves ready. Each names the agent who makes it, like pausing Atlas.
+3 Your call. A negative spike starts on Draft, so the pause and the statement wait for you.
+```
+
+Alt: "Echo's item in the Fernway demo: a creator with 84k followers keeps posting the Ridge; creators above 50k always go to you, 80% confident, three numbered options."
+
+## Works
+
+```text
+How Echo hands off
+"I read the feed so you get the conclusion."
+Atlas gets her trends and counter-post ideas.
+Nova gets the mentions waiting for a reply: 36 this morning in the Fernway demo.
+Claire gets a statement request when a spike hits.
+Sage gets a campaign brief when a signal calls for one.
+```
 
 ## Day
 
-- **Heading:** A day with Echo
-- **Line:** From the Fernway demo workspace.
-- **Moments:**
-  - **00:40** · Peakline cuts the Aero 30 to €99. Echo raises it with a counter-move ready.
-  - **03:00** · Tags and files the night's mentions by product, press and creator, each with Undo.
-  - **08:20** · "Three of your followers asked if you'll match."
-  - **10:15** · @camille.outdoors posts the Ridge in 3 unpaid stories. She has 84k followers, so she comes to you.
-  - **14:00** · The "packing my bag" format grew 4× this week. Echo hands it to Atlas.
+```text
+A day with Echo
+From the Fernway demo workspace.
+00:40 Peakline cuts the Aero 30 to €99. Echo raises it with a counter-move ready.
+03:00 Tags and files the night's mentions by product, press and creator, each with Undo.
+08:20 "Three of your followers asked if you'll match."
+10:15 @camille.outdoors posts the Ridge in 3 unpaid stories. At 84k followers, she comes to you.
+14:00 The "packing my bag" format grew 4× this week. Echo hands it to Atlas.
+```
 
 ## Autonomy
 
-- **Heading:** Autonomy
-- **Line:** Starting settings. Change any step except the locked ones. On Act, a negative spike makes Echo pause Atlas and ask Claire for a statement, with a 30-minute Undo.
-
-| Action | Risk | Starts on |
-|---|---|---|
+```text
+Autonomy, action by action.
+Starting settings. On Act, a negative spike makes Echo pause Atlas and ask Claire for a statement, with a 30-minute Undo.
 | Tag and file mentions | Low | Act |
 | Raise competitor events | Low | Act |
 | Hand a trend to Atlas | Low | Draft |
@@ -984,32 +1117,35 @@ Every visible heading and line is written out on each page below, so each page's
 | Handle a negative spike | Medium | Draft |
 | Tell the sales team by email | Medium | Draft |
 | Propose a counter-move to a competitor | Medium | Suggest |
+Always yours
+Publish an answer to a competitor. Echo proposes the move, and you publish it through Atlas.
+The first message to a creator. Nova drafts the DM as a card, and you send it.
+Limits
+Each alert rule fires once an hour at most.
+Up to 6 competitors and 15 searches.
+Past the cap, a new one is refused, with a link to the limit.
+```
 
-- **Heading:** Always yours
+## Faq
 
-| Action | Why |
-|---|---|
-| Publish an answer to a competitor | Answering a competitor in public is always your call. Echo proposes the move, and you publish it through Atlas. |
-| The first message to a creator | Nova drafts the DM as a card, and you send it. Creators over 50k followers come to you first. |
+```text
+Questions about Echo
+What counts as a spike?
+3× the usual negative volume in an hour. Each alert rule fires once an hour at most.
+Can Echo answer a competitor?
+She proposes the move. You publish it through Atlas.
+How many competitors can she watch?
+Up to 6, with 15 saved searches. Past the cap, a new one is refused with a link to the limit.
+```
 
-## Guardrails
+## Close
 
-- **Heading:** Guardrails
-- **Bullets:**
-  - A spike means 3× the usual negative volume in an hour.
-  - Up to 6 competitors and 15 searches.
-  - Each alert rule fires once an hour at most.
-  - Past the cap, a new competitor or search is refused, with a link to the limit.
-
-## Works with
-
-- **Heading:** Works with
-- **Bullets:**
-  - **Atlas** gets her trends and counter-post ideas.
-  - **Nova** gets the mentions waiting for a reply: 36 this morning in the demo.
-  - **Claire** gets a statement request when a spike hits.
-  - **Sage** gets a campaign brief when a signal calls for one.
-- **CTA:** Try the live demo · Iris · Sage
+```text
+Read what Echo found overnight.
+Open the Desk in the Fernway demo and follow one signal from Echo to Atlas to you.
+[Try the live demo]  [Next: Sage]
+New workspaces start on Cautious.
+```
 
 ---
 
@@ -1022,70 +1158,98 @@ Every visible heading and line is written out on each page below, so each page's
 
 ## Hero
 
-- **Kicker:** Sage · Strategy
-- **Headline:** Sage turns a brief into a campaign.
-- **Body:** It asks for one number goal, then returns phases, posts and which agent does what. It tracks live campaigns day by day and raises calendar moments three weeks ahead. In the Fernway demo, Trail Week aims for 300 challenge sign-ups.
-- **Quote:** "Give me the goal. I'll give you the plan, and who does what."
-- **CTA:** Try the live demo
-- **Captures:** strategy-campaign (hero); Handles stands alone
+```text
+A campaign used to start with a deck.
+Sage starts it with one number.
+It asks for a goal, then returns phases, posts and who does what, and tracks the campaign day by day.
+In the Fernway demo, Trail Week aims for 300 challenge sign-ups and stands at 154 on day 2.
+```
+
+Alt (hero): "The Trail Week campaign in the Fernway demo: 154 of 300 challenge sign-ups on day 2 of 14, planned against actual, and Sage's adjustments to apply or decline."
 
 ## Handles
 
-- **Heading:** What Sage handles
-- **Bullets:**
-  - Campaign plans from a one-line brief: goal, messages, phases, posts per phase and who does what.
-  - Live campaigns, tracked against their trajectory, with a fix when one drifts.
-  - The pillars and weekly cadence that Atlas plans to and Iris reports on.
-  - Calendar moments, three weeks ahead: Black Friday without a discount, first snow, last order date, the first hike of the year.
-  - A monthly review on the 1st, and a recap at the end of each campaign with Iris's numbers.
+```text
+What Sage handles
+Campaign plans from a one-line brief: goal, messages, phases, posts per phase and who does what.
+Live campaigns, tracked against their trajectory, with a fix when one drifts.
+The pillars and weekly cadence that Atlas plans to and Iris reports on.
+Calendar moments, three weeks ahead: first snow, last order date, the first hike of the year.
+A monthly review on the 1st, and a recap at the end of each campaign.
+```
+
+## Feature
+
+```text
+A campaign you read at a glance.
+Sage draws the planned curve and the actual one, and proposes a fix when they part.
+1 Goal and trajectory. 154 of 300 sign-ups on day 2 of 14, in the Fernway demo.
+2 A fix, with its reason. Instagram is at 41% of its target and TikTok at 118%: move 2 posts to TikTok.
+3 Apply or decline. A fix waits for you unless the action is on Act.
+```
+
+Alt: "The Trail Week progress chart in the Fernway demo: 154 of 300 challenge sign-ups on day 2 of 14, the actual curve above the planned one, 128% of trajectory."
 
 ## Day
 
-- **Heading:** A day with Sage
-- **Line:** From the Fernway demo workspace.
-- **Moments:**
-  - **07:30** · Trail Week, day 2: "Instagram is at 41% of its target. TikTok is at 118%. Move 2 posts to TikTok?"
-  - **09:00** · Flags the Community pillar under target and proposes more of it in next week's mix.
-  - **11:30** · "First snow is due in 3 weeks. Here are the ideas for Atlas."
-  - **14:00** · Sends the Gift guide that lasts plan for review, with its goal, phases and who does what.
-  - **16:45** · Asks for a goal on a new brief: "Pre-orders, sign-ups or revenue?"
+```text
+A day with Sage
+From the Fernway demo workspace.
+07:30 Trail Week, day 2: "Instagram is at 41% of its target. TikTok is at 118%. Move 2 posts to TikTok?"
+09:00 Flags the Community pillar under target and proposes more of it in next week's mix.
+11:30 "First snow is due in 3 weeks. Here are the ideas for Atlas."
+14:00 Sends the Gift guide that lasts plan for review, with its goal, phases and who does what.
+16:45 Asks for a goal on a new brief: "Pre-orders, sign-ups or revenue?"
+```
 
 ## Autonomy
 
-- **Heading:** Autonomy
-- **Line:** Starting settings. Change any step except the locked one. On Act, Sage launches a plan itself, with a 30-minute Undo that pulls its posts and its Inbox rule.
-
-| Action | Risk | Starts on |
-|---|---|---|
+```text
+Autonomy, action by action.
+Starting settings. On Act, Sage launches a plan itself, with a 30-minute Undo that pulls its posts and its Inbox rule.
 | Reallocate tasks between agents during a campaign | Low | Act |
 | Plan for calendar moments | Low | Suggest |
 | Turn a brief into a campaign plan | Medium | Draft |
 | Adjust cadence when a network underperforms | Medium | Draft |
+Always yours
+Change the editorial pillars. Pillars define the brand: Sage shows you the data, and you reweigh them.
+Limits
+One number goal per campaign.
+Two live campaigns at a time by default. Approve is disabled past it, with the reason.
+A fix is proposed when a live campaign leaves 85 to 120% of its trajectory.
+```
 
-- **Heading:** Always yours
+## Works
 
-| Action | Why |
-|---|---|
-| Change the editorial pillars | Pillars define the brand. Sage shows you the data, and you reweigh them. |
+```text
+How Sage hands off
+"Give me the goal. I'll give you the plan, and who does what."
+Atlas receives every campaign post on its calendar.
+Nova labels the campaign's conversations.
+Iris writes the recap with the final numbers.
+Echo sends it a brief when a signal calls for a campaign.
+```
 
-## Guardrails
+## Faq
 
-- **Heading:** Guardrails
-- **Bullets:**
-  - One number goal per campaign.
-  - Two live campaigns at a time by default, a limit you can raise. Approve is disabled past it, with the reason.
-  - Pillar shares must add up to 100%, and Sage checks it when you reweigh them.
-  - A fix is proposed when a live campaign leaves 85 to 120% of its trajectory.
+```text
+Questions about Sage
+How many campaigns can run at once?
+Two by default, a limit you can raise. Approve is disabled past it, with the reason.
+When does Sage propose a fix?
+When a live campaign leaves 85 to 120% of its trajectory.
+Can Sage change the pillars?
+No. It shows the data, and you reweigh them. Shares must add up to 100%.
+```
 
-## Works with
+## Close
 
-- **Heading:** Works with
-- **Bullets:**
-  - **Atlas** receives every campaign post on its calendar.
-  - **Nova** labels the campaign's conversations.
-  - **Iris** writes the recap with the final numbers.
-  - **Echo** sends it a brief when a signal calls for a campaign.
-- **CTA:** Try the live demo · Echo · Juno
+```text
+Brief Sage with one number.
+Open Trail Week in the Fernway demo and apply or decline one of Sage's adjustments.
+[Try the live demo]  [Next: Juno]
+New workspaces start on Cautious.
+```
 
 ---
 
@@ -1098,41 +1262,55 @@ Every visible heading and line is written out on each page below, so each page's
 
 ## Hero
 
-- **Kicker:** Juno · Video
-- **Headline:** Juno cuts your videos into clips.
-- **Body:** She captions each clip, frames one version per network, dubs it in your languages and says why she picked it. She checks your YouTube channel every 15 minutes.
-- **Quote:** "Your 52-minute live, cut into clips. Each one comes with its reason."
-- **CTA:** Try the live demo
-- **Captures:** video-editor (hero), video-clips (beside Handles)
+```text
+A 52-minute live used to sit in the archive.
+Juno cuts it into clips.
+She captions each clip, frames one version per network, dubs it in your languages and says why she picked it.
+In the Fernway demo, Juno cut 3 clips from the Storm Jacket upload on the GR20.
+```
 
-## Handles
-
-- **Heading:** What Juno handles
-- **Bullets:**
-  - Clips of 15 to 60 seconds from your uploads, lives and webinars, each with a virality score and her reason.
-  - Captions, with product names fixed: "Ridge 28" becomes "Ridge 28L".
-  - One framing per network, with your brand kit applied.
-  - Dubbing in French, German, Spanish and Italian, in the same voice.
-  - Hook trials: two openings on Reels for 24 hours, and the winner goes out. Recuts for clips that did worse than usual.
+Alt (hero): "Juno's clip editor in the Fernway demo: the transcript with a filler and a pause to cut, a caption fix from 28 to 28L, the 9:16 preview and caption styles."
 
 ## Day
 
-- **Heading:** A day with Juno
-- **Line:** From the Fernway demo workspace.
-- **Moments:**
-  - **06:15** · Spots a new upload on the channel: the Storm Jacket on the GR20.
-  - **06:40** · Cuts 3 clips and fixes two product names in the captions.
-  - **07:00** · Frames each clip for TikTok, Reels, Shorts and LinkedIn, then dubs it in four languages.
-  - **08:30** · Holds one clip: "Hugo is on screen without a signed release." The other two wait for your review.
-  - **16:00** · "Fabric goes last" got 8.4k views, 14% of your TikTok average. Juno offers a recut with the product in the first 2 seconds.
+```text
+A day with Juno
+From the Fernway demo workspace.
+06:15 Spots a new upload on the channel: the Storm Jacket on the GR20.
+06:40 Cuts 3 clips and fixes two product names in the captions.
+07:00 Frames each clip for TikTok, Reels, Shorts and LinkedIn, then dubs it in four languages.
+08:30 Holds one clip: "Hugo is on screen without a signed release." The other two wait for your review.
+16:00 "Fabric goes last" got 8.4k views, 14% of your TikTok average. She offers a recut with the product in the first 2 seconds.
+```
+
+## Feature
+
+```text
+Clips come with their reason.
+Juno scores each cut, says why she picked it and sends the best to Atlas.
+1 A pick, with its footage. Her first clip to send, virality 88 in the Fernway demo.
+2 One framing per network. TikTok, Reels, Shorts and LinkedIn, with your brand kit applied.
+3 Send 6 to Atlas. Clips scored 80 or more reach the calendar; on Act she sends them herself, with a 10-minute Undo.
+```
+
+Alt: "Juno's pick to send first in the Fernway demo: a clip cut from a long video with its virality score, and Send 6 to Atlas."
+
+## Handles
+
+```text
+What Juno handles
+Clips of 15 to 60 seconds from your uploads, lives and webinars, each with a score and her reason.
+Captions, with product names fixed: "Ridge 28" becomes "Ridge 28L".
+Dubbing in French, German, Spanish and Italian, in the same voice.
+Hook trials: two openings on Reels for 24 hours, and the winner goes out.
+Recuts for clips that did worse than usual.
+```
 
 ## Autonomy
 
-- **Heading:** Autonomy
-- **Line:** Starting settings. Change any step except the locked one. Her best clips are the ones scored 80 or more; on Act she sends them herself, with a 10-minute Undo.
-
-| Action | Risk | Starts on |
-|---|---|---|
+```text
+Autonomy, action by action.
+Starting settings. Her best clips are the ones scored 80 or more.
 | Fix captions | Low | Act |
 | Reframe and apply the brand kit | Low | Act |
 | Draft clips from new videos | Medium | Draft |
@@ -1140,30 +1318,44 @@ Every visible heading and line is written out on each page below, so each page's
 | Send her best clips to Atlas's calendar | Medium | Draft |
 | Trial hooks before sending | Medium | Draft |
 | Recut clips that did worse than usual | Medium | Draft |
+Always yours
+Change words in someone's voice. Juno points out the word she would change, and you decide.
+Limits
+15 to 60 seconds, 90 on LinkedIn, with captions and the brand kit on every clip.
+5 clips per video per week at most.
+Guests and customers on screen only with a signed release.
+```
 
-- **Heading:** Always yours
+## Works
 
-| Action | Why |
-|---|---|
-| Change words in someone's voice | Juno points out the word she would change, and you decide and confirm it. |
+```text
+How Juno hands off
+"Your 52-minute live, cut into clips. Each one comes with its reason."
+Atlas puts her clips on the calendar.
+Iris reports each clip against the network average, and raises Good news past 1.5×.
+Echo's lesson shapes her recuts: show the product in the first 2 seconds.
+```
 
-## Guardrails
+## Faq
 
-- **Heading:** Guardrails
-- **Bullets:**
-  - 15 to 60 seconds, 90 on LinkedIn, with captions and the brand kit on every clip.
-  - 5 clips per video per week at most.
-  - Guests and customers on screen only with a signed release.
-  - A network whose length limit the clip misses gets no post.
+```text
+Questions about Juno
+What does she do without a signed release?
+She holds the clip. Guests and customers appear on screen only with one.
+Which networks does she cut for?
+TikTok, Reels, Shorts and LinkedIn. A network whose length limit the clip misses gets no post.
+How does she fix product names?
+In the captions, and your correction becomes a Playbook rule that she applies next time.
+```
 
-## Works with
+## Close
 
-- **Heading:** Works with
-- **Bullets:**
-  - **Atlas** puts her clips on the calendar.
-  - **Iris** reports how each clip did against the network average, and raises Good news past 1.5×.
-  - **Echo**'s lesson shapes her recuts: show the product in the first 2 seconds.
-- **CTA:** Try the live demo · Sage · Nova
+```text
+Cut one video.
+Open Juno's clip editor in the Fernway demo and fix one caption.
+[Try the live demo]  [Next: Nova]
+New workspaces start on Cautious.
+```
 
 ---
 
