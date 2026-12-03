@@ -1,0 +1,64 @@
+/* week · approve the plan (brand/HOME-BLOCKS.md §2.6). Canvas ground, a bento of four white linked tiles:
+   Atlas wide (text left, plan capture bleeding right and down), Sage + Echo halves (scheme edge to edge),
+   Juno wide (same text column, the clip capture cut at the right). */
+.b-week .b-week-head { max-width: 690px; }
+.b-week .b-week-head .lead { margin-top: var(--ap-s4); }
+
+.b-week .b-week-grid {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--ap-s6);
+  margin-top: var(--ap-s12); padding: 0; list-style: none;
+}
+.b-week .b-week-grid > li { display: flex; min-width: 0; }
+.b-week .b-week-atlas, .b-week .b-week-juno { grid-column: 1 / -1; }
+.b-week .b-week-half { grid-column: span 6; }
+
+.b-week .b-week-tile { flex: 1; min-width: 0; overflow: hidden; }
+.b-week .b-week-text { display: grid; gap: var(--ap-s3); padding: var(--ap-s8) var(--ap-s8) 0; }
+.b-week .b-week-text p { font-size: var(--ap-body); line-height: var(--ap-leading-body); color: var(--ap-grey-100); max-width: 34em; }
+.b-week .b-week-who {
+  display: flex; align-items: center; gap: var(--ap-s2);
+  font-size: var(--ap-small); font-weight: var(--ap-weight-semibold); line-height: 1.4; color: var(--ap-grey-100);
+}
+.b-week .b-week-who .tile { width: 24px; height: 24px; border-radius: 6px; }
+
+/* Captures: own card border, so no frame. Cut at the tile's right and bottom edges, never shrunk under 0.75. */
+.b-week .b-week-cap img { max-width: none; }
+
+/* Atlas and Juno bookend the grid: 12-column tile, text on 1-3, the capture on 4-12 at 0.75 so Atlas's Approve
+   button stays whole; Atlas's plan runs off the tile's bottom, Juno's empty card end off its right below 1440. */
+.b-week .b-week-wide .b-week-tile {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--ap-s6); padding-left: var(--ap-s8);
+}
+.b-week .b-week-wide .b-week-text { grid-column: 1 / 4; align-content: start; padding-left: 0; padding-right: 0; }
+.b-week .b-week-wide .b-week-cap { grid-column: 4 / -1; padding-top: var(--ap-s8); }
+.b-week .b-week-wide .b-week-cap img { width: 852px; } /* 0.75 of 1136 */
+.b-week .b-week-atlas .b-week-tile { height: 352px; }
+.b-week .b-week-juno .b-week-cap { padding-bottom: var(--ap-s8); }
+
+/* Sage, Echo: text on top, the scheme under it edge to edge, no stage */
+.b-week .b-week-half .b-week-tile { gap: var(--ap-s2); }
+.b-week .b-week-scene { display: block; margin-top: auto; }
+.b-week .b-week-scene svg { display: block; width: 100%; height: auto; }
+
+/* The tile links: an arrow after the name, blue with the border on hover */
+.b-week .b-week-who .ic { width: 16px; height: 16px; color: var(--ap-grey-80); transition: color var(--ap-fast) ease; }
+@media (hover: hover) and (pointer: fine) { .b-week .b-week-tile:hover .b-week-who .ic { color: var(--ap-blue); } }
+
+@media (max-width: 1199px) {
+  .b-week .b-week-half { grid-column: 1 / -1; }
+  .b-week .b-week-scene { width: 100%; max-width: 640px; margin-inline: auto; }
+  .b-week .b-week-wide .b-week-tile { display: flex; flex-direction: column; padding-left: 0; }
+  .b-week .b-week-atlas .b-week-tile { height: auto; max-height: 520px; }
+  .b-week .b-week-wide .b-week-text { padding: var(--ap-s8) var(--ap-s8) 0; }
+  .b-week .b-week-wide .b-week-cap { padding: var(--ap-s6) 0 0 var(--ap-s8); }
+  .b-week .b-week-juno .b-week-cap { padding-bottom: var(--ap-s8); }
+}
+@media (max-width: 767px) {
+  .b-week .b-week-grid { gap: var(--ap-s4); margin-top: var(--ap-s8); }
+  .b-week .b-week-text { padding: var(--ap-s5) var(--ap-s5) 0; }
+  .b-week .b-week-wide .b-week-text { padding: var(--ap-s5) var(--ap-s5) 0; }
+  .b-week .b-week-atlas .b-week-tile { max-height: 440px; }
+  .b-week .b-week-wide .b-week-cap { padding: var(--ap-s5) 0 0 var(--ap-s5); }
+  .b-week .b-week-juno .b-week-cap { padding-bottom: var(--ap-s5); }
+  .b-week .b-week-wide .b-week-cap img { width: 682px; } /* 0.6 of 1136, runs off the right edge */
+}

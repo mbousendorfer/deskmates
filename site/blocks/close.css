@@ -1,0 +1,31 @@
+/* Home block · close (brand/HOME-BLOCKS.md §2.9). The page's one navy band. The networks scheme on columns 1-7; the
+   marks row, display H2, lead, actions and setup line stacked on 8-12, centred on the stage (the two auto rows share
+   the stage's height: head sits on the bottom of row 1, text on the top of row 2). Text comes first in the DOM
+   (phones read it first); grid placement puts the scheme left at 1200 and up. */
+.b-close-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--ap-s6); }
+.b-close-head { grid-column: 8 / span 5; grid-row: 1; align-self: end; }
+.b-close-team { width: 408px; height: 48px; max-width: 100%; }
+.b-close-head .h1 { margin-top: var(--ap-s6); }
+.b-close-stage { grid-column: 1 / span 7; grid-row: 1 / span 2; }
+.b-close-text { grid-column: 8 / span 5; grid-row: 2; align-self: start; margin-top: var(--ap-s6); }
+.b-close-text .lead { text-wrap: balance; }
+.b-close-text .actions { margin-top: var(--ap-s8); }
+.b-close-text .note { margin-top: var(--ap-s6); }
+
+/* The stroked button on navy: transparent, night-3 border, grey-10 ink (styles.css draws it white with light ink) */
+.b-close .btn--secondary { background: transparent; border-color: var(--ap-night-3); color: var(--ap-grey-10); }
+@media (hover: hover) and (pointer: fine) {
+  .b-close .btn--secondary:hover { border-color: var(--ap-blue); color: var(--ap-grey-10); }
+}
+
+@media (max-width: 1199px) {
+  .b-close-head, .b-close-text, .b-close-stage { grid-column: 1 / -1; grid-row: auto; }
+  .b-close-stage { margin-top: var(--ap-s12); }
+  .b-close-text { max-width: var(--ap-max-text); margin-top: var(--ap-s4); }
+  .b-close-stage { width: 100%; max-width: 784px; }
+}
+@media (max-width: 767px) {
+  .b-close-grid { column-gap: var(--ap-s4); }
+  .b-close-team { width: 306px; height: 36px; }
+  .b-close-stage { margin-top: var(--ap-s8); }
+}

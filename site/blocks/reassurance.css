@@ -1,0 +1,49 @@
+/* reassurance · the record and the limits (brand/HOME-BLOCKS.md §2.7). Part A (Attio #9 big-number band): the head on
+   columns 1-6 beside four named Fernway demo numbers in a 2 × 2 on columns 8-12, then the Activity ledger on a canvas
+   stage across 12 columns, cut straight at its bottom after seven rows. The capture needs the 12 columns: beside a
+   number column it drew at 0.82 with 9px text. Part B (Notion #12): three limits as hairline cells with an icon. */
+.b-reassurance .b-reassurance-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--ap-s6); }
+.b-reassurance .b-reassurance-head { grid-column: 1 / span 6; }
+.b-reassurance .b-reassurance-head .lead { margin-top: var(--ap-s4); }
+
+/* Numbers: a 2 × 2, hairline on top of each, figure over its name */
+.b-reassurance .b-reassurance-nums { grid-column: 8 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ap-s8) var(--ap-s6); align-content: start; }
+.b-reassurance .b-reassurance-nums li { display: flex; flex-direction: column; gap: var(--ap-s2); border-top: 1px solid var(--ap-grey-20); padding-top: var(--ap-s4); }
+.b-reassurance .b-reassurance-n { font-size: var(--ap-display-lg); font-weight: var(--ap-weight-extrabold); line-height: 1; letter-spacing: -0.025em; color: var(--ap-grey-100); white-space: nowrap; }
+.b-reassurance .b-reassurance-of { font-size: var(--ap-display-sm); font-weight: var(--ap-weight-bold); letter-spacing: -0.01em; }
+.b-reassurance .b-reassurance-name { color: var(--ap-grey-80); max-width: 22ch; }
+
+/* The ledger: canvas stage across 12 columns; the capture keeps its frame and is cut straight into the eighth row */
+.b-reassurance .b-reassurance-stage {
+  --pad: clamp(16px, 0.5rem + 2vw, 40px);
+  grid-column: 1 / -1; min-width: 0; margin-top: var(--ap-s12); overflow: hidden;
+  padding: var(--pad) var(--pad) 0; background: var(--ap-canvas); border-radius: var(--ap-r-stage);
+}
+.b-reassurance .b-reassurance-cut { width: min(100%, 1136px); aspect-ratio: 1136 / 334; overflow: hidden; }
+.b-reassurance .b-reassurance-cut img { width: 100%; max-width: none; border: 1px solid var(--ap-grey-20); border-radius: 12px; background: var(--ap-white); }
+
+/* Part B: the limits */
+.b-reassurance .b-reassurance-limits { margin-top: var(--ap-s24); }
+.b-reassurance .b-reassurance-h3 { grid-column: 1 / span 7; }
+.b-reassurance .b-reassurance-cells { grid-column: 1 / -1; margin-top: var(--ap-s6); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--ap-s6); }
+.b-reassurance .b-reassurance-cells li { border-top: 1px solid var(--ap-grey-20); padding-top: var(--ap-s4); color: var(--ap-grey-100); }
+.b-reassurance .b-reassurance-cells .ic { width: 24px; height: 24px; margin-bottom: var(--ap-s3); color: var(--ap-grey-100); }
+.b-reassurance .b-reassurance-cells b { display: block; font-weight: var(--ap-weight-bold); }
+.b-reassurance .b-reassurance-say { display: block; max-width: 34ch; }
+.b-reassurance .b-reassurance-note { grid-column: 1 / -1; margin-top: var(--ap-s8); }
+
+/* Under 1024 the numbers drop under the head; the capture keeps 0.75 and runs off the stage's right edge */
+@media (max-width: 1023px) {
+  .b-reassurance .b-reassurance-head { grid-column: 1 / span 9; }
+  .b-reassurance .b-reassurance-nums { grid-column: 1 / -1; margin-top: var(--ap-s8); grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .b-reassurance .b-reassurance-cut { width: max(100%, 852px); }
+}
+@media (max-width: 767px) {
+  .b-reassurance .b-reassurance-grid { column-gap: var(--ap-s4); }
+  .b-reassurance .b-reassurance-head, .b-reassurance .b-reassurance-h3 { grid-column: 1 / -1; }
+  .b-reassurance .b-reassurance-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ap-s6) var(--ap-s4); }
+  .b-reassurance .b-reassurance-stage { margin-top: var(--ap-s8); }
+  .b-reassurance .b-reassurance-cut { width: 682px; }
+  .b-reassurance .b-reassurance-limits { margin-top: var(--ap-s16); }
+  .b-reassurance .b-reassurance-cells { grid-template-columns: 1fr; row-gap: var(--ap-s6); }
+}

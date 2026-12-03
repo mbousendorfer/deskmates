@@ -76,30 +76,47 @@
     })
   }
 
-  /* ---------- Tour: ARIA tabs ----------
-     .tour__tabs[role=tablist] > button[role=tab][aria-controls] and their [role=tabpanel]s. Click, or arrows/Home/End
-     on a focused tab, switches; the new panel crossfades in (180ms, CSS .is-in). Nothing autoplays, nothing reacts to
-     scroll. Static HTML: the first tab is selected, the other panels carry hidden. */
-  $$('.tour__tabs[role="tablist"]').forEach(list => {
-    const tabs = $$('[role="tab"]', list)
-    const select = (tab, focus) => {
-      tabs.forEach(t => {
-        const on = t === tab
-        t.setAttribute('aria-selected', String(on))
-        t.tabIndex = on ? 0 : -1
-        const panel = document.getElementById(t.getAttribute('aria-controls'))
-        if (!panel) return
-        panel.hidden = !on
-        panel.classList.toggle('is-in', on && !reduce.matches)
-      })
-      if (focus) tab.focus()
-    }
-    list.addEventListener('click', e => { const t = e.target.closest('[role="tab"]'); if (t) select(t) })
+  /* ---------- Tabs (home: the Desk) ----------
+     [data-tabs] > [role=tablist] > button[role=tab][aria-controls] + [role=tabpanel] (hidden unless selected).
+     A click, Enter or Space selects; arrows, Home and End move focus along the row (manual activation, so nothing
+     switches until the reader asks). Roving tabindex: only the selected tab is in the Tab order. */
+  $$('[data-tabs]').forEach(box => {
+    const tabs = $$('[role="tab"]', box)
+    const select = tab => tabs.forEach(t => {
+      const on = t === tab
+      t.setAttribute('aria-selected', String(on))
+      t.tabIndex = on ? 0 : -1
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on
+    })
+    const list = $('[role="tablist"]', box)
+    box.addEventListener('click', e => { const t = e.target.closest('[role="tab"]'); if (t) select(t) })
     list.addEventListener('keydown', e => {
-      const i = tabs.indexOf(document.activeElement), n = tabs.length
-      const to = i < 0 ? undefined : { ArrowRight: (i + 1) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key]
-      if (to === undefined) return
-      e.preventDefault(); select(tabs[to], true)
+      const i = tabs.indexOf(document.activeElement)
+      const to = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: tabs.length - 1 }[e.key]
+      if (i < 0 || to === undefined) return
+      e.preventDefault()
+      const next = tabs[(to + tabs.length) % tabs.length]
+      tabs.forEach(t => { t.tabIndex = t === next ? 0 : -1 }) // Tab from the focused tab then reaches the panel
+      next.focus()
+    })
+    // Leaving the row puts the selected tab back in the Tab order
+    list.addEventListener('focusout', e => { if (!list.contains(e.relatedTarget)) tabs.forEach(t => { t.tabIndex = t.getAttribute('aria-selected') === 'true' ? 0 : -1 }) })
+  })
+
+  /* ---------- Accordion (home: autonomy) ----------
+     [data-acc] > .acc__item > h3 > button[aria-expanded][aria-controls] + .acc__panel. One row open at a time;
+     the open row's button closes it. The height eases through grid-template-rows (site/home.css). */
+  $$('[data-acc]').forEach(acc => {
+    const items = $$('.acc__item', acc)
+    acc.addEventListener('click', e => {
+      const btn = e.target.closest('.acc__btn')
+      if (!btn) return
+      const item = btn.closest('.acc__item'), open = btn.getAttribute('aria-expanded') !== 'true'
+      items.forEach(it => {
+        const on = it === item && open
+        it.classList.toggle('is-open', on)
+        $('.acc__btn', it).setAttribute('aria-expanded', String(on))
+      })
     })
   })
 

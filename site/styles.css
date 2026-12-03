@@ -1,13 +1,14 @@
-/* Agorapulse v2 marketing site · Web v4 (brand/SITE-DIRECTION.md, brand/BRAND.md §10.1.1). One stylesheet for every
+/* Agorapulse v2 marketing site · Web v5 (brand/SITE-DIRECTION.md, brand/BRAND.md §10.1.1). One stylesheet for every
    page: pages add no CSS of their own. Loads after shared/tokens.css and shared/components.css. Every value is a token.
    Nav + footer markup: site/SHELL.md, stamped by scripts/shell.mjs (never hand-edit). Behaviour: site/main.js.
-   Reference build of every pattern below: index.html.
+   Figures (schemes, fragments, their entry motion and the hero loop): site/viz.css + site/viz.js. Reference build of
+   the v5 patterns: home.html. The agent pages still use the v4 frame classes (.hero__media, .shot, .plate).
 
    HOUSE RULES (enforced here; never override): ink grey-80..grey-100 only · every line grey-20 · electric blue only on
    links and controls · orange = the one main action per view · no uppercase · no side accent bars · buttons auto width ·
    card hover = blue border, no lift · one shadow (--ap-shadow-frame), only on a frame that sits on a plate or a band ·
-   no perspective, tilt, glow, grain, gradient grounds, scroll reveals, count-ups or loops. One navy band a page at
-   most, low down, never the hero.
+   no perspective, tilt, glow, grain or gradient grounds. Figures play once when they enter (site/viz.css); the home
+   hero carries the site's one loop, with a pause button. One navy band a page at most, low down, never the hero.
 
    CLASS API
    Layout    .wrap (1200px + gutters, one per section) · .section (vertical rhythm, white) · .section--canvas · .section--tight
@@ -23,12 +24,13 @@
              .statement (wrap modifier: centred 64px/800 claim, lead, then its proof at full width, left-aligned)
              .shot--center (a full-width shot under a centred head) · ul.points > li > <b>Label.</b> sentence (3 in a row)
              ul.cards-3 > li > a.card (3-up grid) · a.card.agent-card.is-<agent> (.agent-card__who + h3.h4 + ul + .agent-card__more)
-             .stats.stats--band (numbers band: open cells, 48px numbers, .stat__src "Fernway demo" under each label)
              Never more than two sections in a row with the same layout; alternate split sides. Sequence: index.html.
    Type      .h1 (hero, 64px/800) · .h2 (section, 48px/700) · .h2 > .soft (a second sentence, 400 grey-80; twice a page max)
              .h3 (32px/700: tour or card title) · .h4 (19px/700: tile title) · .lead · .note (14px grey-80) · .num (tabular)
              .label (16px/600 grey-100 line above a product-page H1, e.g. "The Desk"; never uppercase)
-   Hero      section.hero > .wrap.hero__text (.label? .h1 .lead .actions .hero__fact)
+   Hero v5   section.hero.hero--left > .wrap.hero__text + .hero__stage > .wrap > .hero__fig[data-loop] (figure + .fig-pause)
+             Left on column 1; the canvas band starts 40% down the figure. Close: .wrap.close (display H2, lead, actions).
+   Hero v4   section.hero > .wrap.hero__text (.label? .h1 .lead .actions .hero__fact)  (agent pages, centred)
                          + .hero__media > .wrap > figure.shot.shot--hero (+ .works on the home page)
              The canvas band starts at the frame's middle. .hero__media: style="--full:1440; --crop:<crop CSS width>; --ratio:<crop h/w>";
              the figure holds <picture><source media="(max-width: 1199px)" srcset="…-crop.webp"><img src="….webp" …></picture>.
@@ -49,13 +51,12 @@
              + .tour__panel[role=tabpanel] (.plate 8 cols + .tour__text 4 cols). main.js: arrows/Home/End + 180ms crossfade.
    Compare   table.versus (two columns; give each td data-col="<column head>" for phones)
    Grids     ul.tiles > li.tile-cell (svg.ic + h3.h4 + p): 3 × 2 hairline grid · ol.steps > li (<b>Step.</b> <p>…</p>)
-             .stats > div > .stat__n + .stat__l (4 cells, hairline grid) — every number named, "Fernway demo" said nearby
    Cards     .card · a.card (hover = blue border) · ul.price-rows > li > a.card.price-row (pricing teaser)
    FAQ       .faq-split > .head + .faq > details > summary (text + svg.ic i-plus) + p
    Band      section.section.section--canvas > .wrap.band > img.band__team (shared/marks/team.svg) + .h2 + .lead + .actions
    Buttons   .btn.btn--primary (orange) · .btn--secondary (stroked) · .btn--sm · .actions · .link (+ svg.ic i-arrow)
    Agent     .is-nova … .is-juno, .is-claire (--c, --wash, --ink) · .mark, .tile, .team-row (shared/components.css)
-   Misc      .sr · .nets (network glyph row) · .works (hero "works with" line) · .claire-line
+   Misc      .sr
    Pricing   .billing, .plans, .plan, .enterprise, .table-wrap + .compare (pricing.html)
 */
 
@@ -110,14 +111,16 @@ p, li { text-wrap: pretty; }
    blue, orange and the agent colours). Here the site's greys flip to the dark-ground inks: grey-10 text (14.7:1),
    grey-40 secondary (8.5:1), night-3 hairlines. */
 .section--navy { --ap-grey-100: var(--ap-grey-10); --ap-grey-80: var(--ap-grey-40); --ap-grey-20: var(--ap-night-3); background: var(--ap-night); color: var(--ap-grey-100); }
-.section--navy .tiles, .section--navy .stats { background: transparent; }
+.section--navy .tiles { background: transparent; }
 .section--wash .shot, .section--navy .shot { box-shadow: var(--ap-shadow-frame); }
 /* Rhythm: chapters get --ap-section; a statement or the close gets more air; a strip (numbers, steps) gets less */
 .section--loose { padding-block: calc(var(--ap-section) * 1.25); }
 .section--flush-end { padding-bottom: 0; } /* the visual runs into the next band: pair with .shot--cut */
 .shot--cut { align-self: end; max-height: var(--cap, 640px); border-bottom: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
 .shot--center { margin-inline: auto; }
-.chapter > .shot { justify-self: end; } /* a frame narrower than its column sits on the outer content line */
+.chapter > .shot, .chapter > .fig { justify-self: end; }
+.chapter > .fig { width: 100%; }
+.chapter--flip > .fig { justify-self: start; } /* a frame narrower than its column sits on the outer content line */
 .chapter--flip > .shot { justify-self: start; }
 /* Statement: one big centred claim (64px/800), its lead, then what proves it at full width */
 .statement { text-align: center; }
@@ -237,17 +240,39 @@ p, li { text-wrap: pretty; }
 @media (max-width: 479px) { .nav__cta { display: none; } .nav__toggle { margin-left: auto; } }
 
 /* ========== Footer ========== */
-.footer { padding-block: var(--ap-s16) var(--ap-s10); background: var(--ap-white); border-top: 1px solid var(--ap-grey-20); font-size: var(--ap-small); }
-.footer__grid { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: var(--ap-s10) var(--ap-s8); }
-.footer__h { font-size: var(--ap-small); font-weight: var(--ap-weight-bold); margin-bottom: var(--ap-s2); }
-.footer__col a { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; color: var(--ap-grey-100); text-decoration: none; }
-.footer__col a .ic { width: 14px; height: 14px; }
+/* One 12-column grid: brand over 1-5, Product 7-8, Agents 9-10, More 11-12, the legal base across. The column heads
+   sit on the wordmark's line; links run at a 32px pitch (44px on phones). No base hairline: the air separates it. */
+.footer { padding-block: var(--ap-s20) var(--ap-s10); background: var(--ap-white); border-top: 1px solid var(--ap-grey-20); font-size: var(--ap-small); }
+.footer__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--ap-s6); row-gap: var(--ap-s12); align-items: start; }
+.footer__brand { grid-column: 1 / 6; display: grid; justify-items: start; gap: var(--ap-s4); }
+.footer__team { width: 306px; height: 36px; margin-top: var(--ap-s4); }
+.footer__brand p { font-size: var(--ap-body); color: var(--ap-grey-80); }
+.footer__col--product { grid-column: 7 / 9; }
+.footer__col--agents { grid-column: 9 / 11; }
+.footer__col--more { grid-column: 11 / 13; }
+.footer__h { font-size: var(--ap-small); font-weight: var(--ap-weight-bold); line-height: 24px; margin-bottom: var(--ap-s3); }
+.footer__col a { display: inline-flex; align-items: center; gap: var(--ap-s2); min-height: 32px; border-radius: 4px; color: var(--ap-grey-100); text-decoration: none; transition: color var(--ap-fast) var(--ap-ease); }
+.footer__col a .ic { width: 14px; height: 14px; margin-left: -4px; }
+.footer__tile { width: 16px; height: 16px; }
+.footer__tile > img { width: 12px; height: 12px; }
 @media (hover: hover) and (pointer: fine) { .footer__col a:hover { color: var(--ap-blue-ink); } }
-.footer__base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--ap-s3); margin-top: var(--ap-s12); padding-top: var(--ap-s6); border-top: 1px solid var(--ap-grey-20); color: var(--ap-grey-80); }
-@media (max-width: 760px) {
-  .footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.footer__base { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--ap-s2) var(--ap-s6); margin-top: var(--ap-s12); color: var(--ap-grey-80); }
+@media (max-width: 1023px) {
   .footer__brand { grid-column: 1 / -1; }
+  .footer__col--product { grid-column: 1 / 5; }
+  .footer__col--agents { grid-column: 5 / 9; }
+  .footer__col--more { grid-column: 9 / 13; }
+  .footer__base { margin-top: var(--ap-s4); }
+}
+@media (max-width: 767px) {
+  .footer { padding-top: var(--ap-s16); }
+  .footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto 1fr auto; column-gap: var(--ap-s4); row-gap: var(--ap-s8); }
+  .footer__col--product { grid-column: 1; grid-row: 2; }
+  .footer__col--agents { grid-column: 2; grid-row: 2 / 4; }
+  .footer__col--more { grid-column: 1; grid-row: 3; }
+  .footer__h { margin-bottom: var(--ap-s1); }
   .footer__col a { min-height: 44px; }
+  .footer__base { flex-direction: column; margin-top: 0; }
 }
 
 /* ========== Hero ========== */
@@ -280,11 +305,20 @@ p, li { text-wrap: pretty; }
 @keyframes enter { from { opacity: 0; transform: translateY(8px); } }
 @keyframes fade { from { opacity: 0; } }
 
-/* Works with: one line and the network glyphs, under the hero frame */
-.works { display: grid; justify-items: center; gap: var(--ap-s5); margin-top: clamp(48px, 2rem + 2vw, 72px); text-align: center; }
-.works p { font-weight: var(--ap-weight-semibold); }
-.nets { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--ap-s4) var(--ap-s8); padding: 0; list-style: none; }
-.nets img { width: 24px; height: 24px; object-fit: contain; }
+/* Hero v5 (home): left on column 1, one figure across the grid, the canvas band behind its lower 60% */
+.hero--left .hero__text { text-align: left; }
+.hero--left .hero__text .h1 { max-width: 900px; margin-inline: 0; }
+.hero--left .hero__text .lead { max-width: 690px; margin: var(--ap-s6) 0 0; }
+.hero--left .hero__text .actions { justify-content: flex-start; }
+.hero__stage { --pb: clamp(56px, 2rem + 4vw, 112px); position: relative; margin-top: clamp(40px, 1.5rem + 2vw, 56px); padding-bottom: var(--pb); }
+.hero__fig { position: relative; }
+.hero__fig::before { content: ""; position: absolute; z-index: -1; top: 40%; bottom: calc(-1 * var(--pb)); left: 50%; width: 100vw; transform: translateX(-50%); background: var(--ap-canvas); }
+.hero__fig .fig-narrow { padding: 24px 8px 64px; } /* 8px sides keep the 14px labels at 12.5px or more at 375 */
+@media (prefers-reduced-motion: no-preference) { .hero__fig .fig { animation: fade var(--ap-reveal) var(--ap-ease) 120ms both; } }
+/* Close (home): left-aligned, the H2 at the display size */
+.close .h2 { max-width: 900px; font-size: var(--ap-display-lg); font-weight: var(--ap-weight-extrabold); line-height: 1.05; letter-spacing: -0.025em; }
+.close .lead { margin-top: var(--ap-s6); }
+.close .actions { margin-top: var(--ap-s8); }
 
 /* ========== Section heads ========== */
 .head { max-width: 760px; margin-bottom: clamp(32px, 1.5rem + 1.5vw, 48px); }
@@ -298,6 +332,7 @@ p, li { text-wrap: pretty; }
 .head--wide > .h2, .chapter--wide > .chapter__text > .h2 { grid-column: 1 / span 6; }
 .head--wide > :not(.h2), .chapter--wide > .chapter__text > .chapter__body { grid-column: 7 / span 6; }
 .head--wide > .lead { margin-top: 0; }
+.head--wide .more { margin-top: var(--ap-s3); }
 @media (max-width: 1023px) {
   .head--wide, .chapter--wide > .chapter__text { grid-template-columns: minmax(0, 1fr); gap: var(--ap-s4); }
   .head--wide > *, .chapter--wide > .chapter__text > * { grid-column: 1 / -1 !important; }
@@ -311,6 +346,8 @@ p, li { text-wrap: pretty; }
 .chapter__text .bullets { margin-top: var(--ap-s6); }
 .chapter__text .more { margin-top: var(--ap-s3); }
 .chapter__text .more > .btn { margin-top: var(--ap-s3); }
+.chapter__text > .lead + .more { margin-top: var(--ap-s6); } /* no points: the link sits a lead's gap under it */
+.chapter__text > .lead + .more > .btn { margin-top: 0; }
 .chapter__body > .bullets { margin-top: var(--ap-s6); }
 .chapter__body > .more { margin-top: var(--ap-s3); }
 .chapter--wide { display: block; }
@@ -352,76 +389,6 @@ p, li { text-wrap: pretty; }
 .marker-key { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--ap-s4) var(--ap-grid-gap); margin-top: var(--ap-s6); padding: 0; list-style: none; counter-reset: mk; }
 .marker-key li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: var(--ap-s3); counter-increment: mk; font-size: var(--ap-small); }
 .marker-key li::before { content: counter(mk); display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--ap-grey-100); color: var(--ap-white); font-size: var(--ap-caption); font-weight: var(--ap-weight-bold); }
-
-/* ========== Today vs with your agents ========== */
-.versus { width: 100%; border-collapse: collapse; text-align: left; }
-.versus th, .versus td { width: 50%; padding: var(--ap-s5) var(--ap-s8) var(--ap-s5) 0; vertical-align: top; border-bottom: 1px solid var(--ap-grey-20); }
-.versus td + td, .versus th + th { padding-left: var(--ap-s8); border-left: 1px solid var(--ap-grey-20); }
-.versus thead th { padding-top: 0; padding-bottom: var(--ap-s3); font-size: var(--ap-body); font-weight: var(--ap-weight-semibold); }
-.versus tbody td { font-size: var(--ap-subtitle); line-height: 1.45; }
-@media (max-width: 767px) {
-  .versus, .versus tbody, .versus tr, .versus td { display: block; width: auto; }
-  .versus thead { display: none; }
-  .versus tr { padding-block: var(--ap-s4); border-bottom: 1px solid var(--ap-grey-20); }
-  .versus tr:first-child { border-top: 1px solid var(--ap-grey-20); }
-  .versus td { padding: 0; border: 0; font-size: var(--ap-body); }
-  .versus td + td { margin-top: var(--ap-s3); padding-left: 0; border-left: 0; }
-  .versus td::before { content: attr(data-col); display: block; font-size: var(--ap-small); font-weight: var(--ap-weight-semibold); color: var(--ap-grey-80); }
-}
-
-/* ========== Team tour ========== */
-.tour__tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-bottom: 1px solid var(--ap-grey-20); }
-.tour__tab {
-  display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: center; gap: 0 var(--ap-s3); min-height: 64px; padding: var(--ap-s3) var(--ap-s2) var(--ap-s4);
-  border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; background: none; text-align: left; cursor: pointer; color: var(--ap-grey-100);
-  transition: border-color var(--ap-base) ease, color var(--ap-fast) ease;
-}
-.tour__tab .mark { grid-row: span 2; }
-.tour__tab b { font-weight: var(--ap-weight-semibold); line-height: 1.25; }
-.tour__tab small { font-size: var(--ap-small); line-height: 1.25; color: var(--ap-grey-80); }
-.tour__tab[aria-selected="true"] { border-bottom-color: var(--ap-grey-100); }
-@media (hover: hover) and (pointer: fine) { .tour__tab:not([aria-selected="true"]):hover b { color: var(--ap-blue-ink); } }
-.tour__tab:focus-visible { outline-offset: -2px; border-radius: 8px 8px 0 0; }
-.tour__panel { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--ap-s8) clamp(32px, 1rem + 3vw, 64px); align-items: center; padding-top: clamp(32px, 1.5rem + 1.5vw, 48px); }
-.tour__panel:focus-visible { outline-offset: 8px; }
-.tour__job { font-size: var(--ap-display-sm); font-weight: var(--ap-weight-bold); line-height: 1.2; letter-spacing: -0.01em; text-wrap: balance; }
-.tour__text > .bullets { margin-top: var(--ap-s5); }
-.tour__text > .link { margin-top: var(--ap-s3); }
-@media (prefers-reduced-motion: no-preference) { .tour__panel.is-in { animation: fade var(--ap-base) ease both; } }
-@media (max-width: 1023px) {
-  .tour__tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .tour__tab { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .tour__tab .mark { grid-row: auto; margin-bottom: var(--ap-s2); }
-  .tour__panel { grid-template-columns: minmax(0, 1fr); }
-  .tour__panel > .plate { max-height: 420px; }
-}
-.claire-line { display: flex; align-items: center; justify-content: center; gap: var(--ap-s3); margin-top: clamp(40px, 1.5rem + 2vw, 64px); }
-.claire-line b { font-weight: var(--ap-weight-semibold); }
-
-/* ========== Stats (Fernway demo strip) ========== */
-.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--ap-grey-20); border-radius: var(--ap-r-card); background: var(--ap-white); }
-.stats > div { padding: var(--ap-s8) var(--ap-s6); }
-.stats > div + div { border-left: 1px solid var(--ap-grey-20); }
-.stat__n { display: block; font-size: var(--ap-display-sm); font-weight: var(--ap-weight-extrabold); line-height: 1.1; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
-.stat__l { display: block; margin-top: var(--ap-s2); font-size: var(--ap-small); }
-.stats + .actions { justify-content: center; margin-top: var(--ap-s6); }
-.stat__src { display: block; margin-top: var(--ap-s1); font-size: var(--ap-small); color: var(--ap-grey-80); }
-/* Numbers band: open cells, each under its own hairline, bigger numbers. Every cell: number, metric, "Fernway demo". */
-.stats.stats--band { gap: var(--ap-s10) var(--ap-grid-gap); border: 0; border-radius: 0; background: none; }
-.stats.stats--band > div { padding: var(--ap-s6) 0 0; border: 0; border-top: 1px solid var(--ap-grey-20); }
-.stats--band .stat__n { font-size: var(--ap-display-md); letter-spacing: -0.02em; }
-.stats--band .stat__l { margin-top: var(--ap-s3); font-size: var(--ap-body); }
-.stats--band + .actions { justify-content: flex-start; margin-top: var(--ap-s8); }
-@media (max-width: 479px) { .stats.stats--band { gap: var(--ap-s6); } }
-@media (max-width: 1023px) {
-  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .stats > div:nth-child(3) { border-left: 0; }
-  .stats > div:nth-child(n+3) { border-top: 1px solid var(--ap-grey-20); }
-}
-@media (max-width: 479px) {
-  .stats { grid-template-columns: minmax(0, 1fr); }
-  .stats > div + div { border-left: 0; border-top: 1px solid var(--ap-grey-20); }
-}
 
 /* ========== Tiles (hairline grid) and steps ========== */
 .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0; list-style: none; border: 1px solid var(--ap-grey-20); border-radius: var(--ap-r-card); background: var(--ap-white); overflow: hidden; }

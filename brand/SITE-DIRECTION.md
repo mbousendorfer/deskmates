@@ -1,345 +1,254 @@
-# Site direction · Web v4
+# Site direction · Web v5
 
-Owner: design (Matt). Status: the brief for the v4 rebuild of the sales site. Build agents read this file and
-`brand/BRAND.md` (the brandbook) and nothing else for direction. Copy here replaces `copy/site.md` wherever they
-differ; update the deck to match as you build.
+Owner: design (Matt). Status: the brief for the v5 rebuild of the sales site, written 1 Dec 2026. Build agents read
+this file and `brand/BRAND.md` and nothing else for direction. Where this file and `copy/site.md` differ, this file
+wins. The agent pages (§2.5, §2.6) are unchanged from v4 and are not rebuilt.
 
-## 0. Why v4
+## 0. Why v5
 
-Matt's review of v3 and of the depth attempt, in his words: the depth effects are "too much", add nothing and
-distract; "on a régressé en qualité"; the site looks less premium than the competitors. What we saw when we
-rendered v3 at 1440:
+Three directions in a row were turned down:
 
-- **Every visual is a wireframe.** Grey skeleton bars stand in for words in every scheme. It reads as an
-  unfinished mock-up next to Buffer, Attio or Linear, which show their real product. Sprinklr does the same as v3
-  (redrawn micro-UI) and is the least premium site in the benchmark.
-- **The product never appears.** 19 real captures of the prototype sit in `site/img/product/`, and the site
-  uses none of them.
-- **Big empty panels.** Several stages render blank or half empty (the Nova hero panel, the brief scheme),
-  and the grey plates are larger than what they hold.
-- **The hero is a concept, not a promise.** "Now it's your team." doesn't say social media, agents or control.
-- **The site contradicts itself.** "14-day trial · no card" in the hero and "Agorapulse v2 is not for sale" on
-  pricing.
+| Version | What it did | Matt's verdict |
+|---|---|---|
+| v2 (`b82f5c8`) | Abstract animated schemes: skeleton bars, dot grids, curved connectors in six colours | Flat and web-generic |
+| v3 | 3D depth staging, glows, floating cards in perspective | Too much, distracting |
+| v4 | Full-screen product captures everywhere, about 1,200 words on the home | Less and less good: no screenshots like that, too wordy, too much detail |
 
-v4 fixes this by subtraction: real product UI as proof, one quiet treatment repeated everywhere, light grounds,
-almost no motion, and copy that says what it is in the first line.
+What he kept from all three: the light heroes, the varied full-bleed grounds (white, canvas, soft agent washes, one
+navy band at most, never a navy hero) and the agent pages, which stay the one place for real product captures.
+
+v5 is **abstraction with rigour**. Outside the agent pages every visual is either an abstract scheme on a strict
+grid or a precise fragment of the product, redrawn at a readable size. Each visual holds one idea, plays a short
+animation once when it enters the screen and then rests. The hero alone carries one slow loop. The home drops to
+about 650 words: what it is and why it is better, with the detail moved to the product and agent pages.
+
+**Web v6 home (1 Dec 2026).** The v5 home was rejected; the home now follows the approved blueprint in §2.1. It
+brings real captures back to the home (cropped, on a stage, 0.75 to 1.05 of natural size, never full screen), a
+named numbers block, a pricing teaser, the network row, three steps and numbered pins on one capture. Where §1.4,
+§1.6, §3.4 or §3.9 say otherwise, §2.1 wins on the home; the other pages keep v5.
+
+What we saw when we rendered v2 and v4 at 1440:
+
+- **v2's schemes said nothing.** Grey bars stood in for words, the dot grid and six-colour curves were decoration,
+  and every scheme looked like every SaaS illustration. v5 keeps the idea of drawing the system and removes the
+  filler: real words or nothing, grey for structure, one agent's colour per story.
+- **v4's captures were too big to read and too dense to mean anything.** A 1200px Desk shows forty things at 10px.
+  A fragment shows one card at 14px and says one thing.
+- **v4's copy explained every mechanic on the home.** Four bullets a section, a comparison table, a limits grid, an
+  FAQ. v5 states the idea and links to the page that explains it.
 
 ## 1. Messaging
 
 ### 1.1 Positioning
 
 **One line (internal):** Agorapulse v2 is social media management run by six AI agents, one per department. They
-do the routine work within limits you set per action, and they bring you the decisions, each with its reason and
-an Undo.
+do the routine within limits you set per action and bring you the decisions, each with its reason and an Undo.
 
-**The difference, in one sentence we can defend:** other tools ask you to approve everything or trust a black box;
-here you set Suggest, Draft or Act per action, agents earn more with evidence, and everything reversible has an
-Undo. Emplifi says "you approve everything", Hootsuite and Sprout name agents and stay vague about control. We
-lead with control you can see.
-
-The campaign line "Agorapulse used to be your tool. Now it's your team." stays, and moves to the home page's
-closing band. "They report to you." stays on the agents overview.
+**Why it is better, in one sentence we can defend:** other tools make you approve everything or trust a black box;
+here you set Suggest, Draft or Act for each action, agents earn more with a record you can read, and anything
+reversible has an Undo. Emplifi says "you approve everything"; Hootsuite and Sprout name agents and stay vague about
+control. We lead with control you can see.
 
 ### 1.2 Home hero
 
-| Option | Headline | Verdict |
-|---|---|---|
-| A | **Six AI agents run your social media. You make the calls.** | Chosen |
-| B | Agorapulse used to be your tool. Now it's your team. | Closing band |
-| C | Social media management that brings you the decisions. | Rejected |
-
-**Why A.** Ten words name the category (social media), the twist (six AI agents) and the control (you make the
-calls). It answers the first fear in the headline itself, the way Hootsuite's "Social can be chaotic. Hootsuite
-keeps you calm." states problem and relief. B needs the reader to know Agorapulse already and never says social
-media. C is safe and hides the agents, our one visible difference.
-
 - **H1:** Six AI agents run your social media. You make the calls.
-- **Subhead:** They answer the inbox, plan the week, write the reports and cut the clips, within limits you set
-  per action. Each morning the Desk brings you what needs a person, with the reason and an Undo.
+- **Lead:** They answer the inbox, plan the week, write the reports and cut the clips, within limits you set. The
+  Desk brings you what needs a person.
 - **Primary CTA (orange):** Try the live demo → `https://mbousendorfer.github.io/protopulse/`, new tab.
-- **Secondary CTA (stroked):** Meet the agents → `agents/index.html`. Pricing is illustrative for a concept; the
-  second question a visitor has is "who are they", not "what does it cost". Pricing has its teaser lower down.
-- **Fact line under the buttons:** The demo runs on Fernway, a fictional outdoor brand. No sign-up.
+- **Secondary CTA (stroked):** Meet the agents → `agents/index.html`. The agent pages are where the real product
+  is, so the hero points there.
+- **Fact line:** The demo runs on Fernway, a fictional outdoor brand. No sign-up.
 
-Delete "14-day trial · full team · no card" everywhere. The product is not for sale.
+The H1 names the category, the twist and who decides in ten words. Kept from v4 because nobody objected to it.
 
-### 1.3 Proof pillars
+### 1.3 Pillars
 
-Four pillars, each with one screen that proves it. Every home chapter maps to one.
+Four ideas. Each gets one home section and one product page section.
 
-1. **The Desk.** One screen sorts the day into Needs you, Worth a look and Good news. Proof: `desk`, `desk-batch`.
-2. **Autonomy you set per action.** Suggest, Draft or Act; agents ask for more with evidence; some calls always
-   stay with a person. Proof: `autonomy`, `promotion-request`.
-3. **Every action explains itself.** Agent, reason, Playbook rule, confidence, sources, Undo with the time left.
-   Proof: `ideas-panel`, `activity`, the Desk detail panel.
-4. **Approve a plan, not forty posts.** Atlas drafts the week, Sage runs the campaign. Proof: `plan-review`,
-   `strategy-campaign`.
+1. **The Desk.** One screen sorts the day into Needs you, Worth a look and Good news.
+2. **Autonomy per action.** Suggest, Draft or Act on each action, raised with evidence, some calls always yours.
+3. **Every action shows its work.** Agent, reason, Playbook rule and an Undo with the time left.
+4. **Approve a plan, not forty posts.** Atlas drafts the week; you approve it once.
 
-### 1.4 How we talk about agents and AI
+The Playbook (brand memory) and the limits that stay with a person support pillars 3 and 2; they get one home
+section each, without a pillar of their own.
 
-Learned from Fin, Sierra, Linear and Attio: name the agent, show its work, make control a headline.
+### 1.4 Voice rules
 
-- **The agent is the subject, the person decides.** "Nova drafted the reply." "Atlas won't guess." Never "our AI".
-- **Claims are full sentences with a name in them** (Fin's pattern): "The Desk sorts your day into three piles."
-  "Every action shows its work." No slogans of two fragments.
-- **Show the output, not the adjective.** Quote real lines from the prototype: "You approved 46 of my last 50
-  complaint replies without changes." "I can't mention the Ridge 40L: it isn't announced."
-- **Say what it won't do.** Limits sell: "Nova never answers press. She routes it to you with a holding reply."
-- **Control gets its own sections,** never a footnote (Fin's "you're in control", Sierra's "clear visibility").
-- **One contrast with the old way, said once:** "Approve the plan, not forty posts." Don't stack contrasts.
-- **Agents are colleagues with jobs, never people.** No "hire", "employees", "digital workers", "never sleeps",
-  "while you sleep". They have schedules, track records and a Pause button.
+- **Medium length.** A home section is a headline, a lead of 25 words at most (two lines at 1440 in its column)
+  and at most three points. A point is a bold label and one sentence of 12 words at most. Many sections need no
+  points; the visual carries them.
+- **No detail dumps on the home.** One number per section at most, and only when it proves the headline. Limits,
+  edge cases, keyboard shortcuts and percentages live on the product pages.
+- **The agent is the subject, the person decides.** "Atlas drafts next week." "Nova routes it to you." Never "our
+  AI", never "the system".
+- **Claims are full sentences with a name in them.** No two-fragment slogans, no "Smarter. Faster.".
+- **One contrast with the old way, said once:** "Approve the plan, not forty posts." No stacked "not X, but Y".
+- **Agents are colleagues with jobs, never people.** No "hire", "employees", "never sleeps", "while you sleep".
+- **Every number has its name** and comes from the Fernway demo, labelled as such in the line or the lead.
+- Sentence case, no em dashes, no exclamation marks, no adverbs doing the selling.
 
 ### 1.5 Honest proof we can use
 
-- **The live demo.** It is the strongest proof we have. Every page ends on it.
-- **Real product UI** from the prototype, cropped and framed (section 3.5). Never redrawn.
-- **Fernway demo numbers, labelled.** Each number sits next to "Fernway demo" or "in the Fernway demo", and has
-  its name in text ("46 of 50 complaint replies approved unchanged"). A number quoted beside a capture matches the
-  number in that capture.
-- **"How you work today" vs "With your agents"**: a plain two-column comparison on the home page.
-- **Quoted agent lines and refusals,** verbatim from the prototype.
-- **How it starts:** four setup steps with their defaults (Cautious is the default).
-- **A limits grid:** what always stays with a person, flat tiles, plain sentences.
-- **An FAQ that answers the scary question first:** "Will an agent publish on its own?"
+The live demo (every page ends on it); the agent pages with their real captures; fragments that quote the Fernway
+demo verbatim; Fernway numbers with their names; the agents' own refusals ("I can't mention the Ridge 40L: it isn't
+announced."). Never: customer logos, testimonials, ratings, badges, user counts, ROI studies, trial or signup claims.
 
-Never: customer logos, testimonials, ratings, awards, G2 badges, ROI studies, user counts, market stats.
+### 1.6 What to cut
 
-### 1.6 Stop saying
-
-| Stop | Why | Say instead |
-|---|---|---|
-| 14-day trial · no card · How does the trial work? | It's a 2028 concept, not for sale | The demo runs on Fernway. No sign-up. |
-| Now it's your team. (as H1) | Concept first, no category | The A headline; keep the line for the close |
-| 10 minutes · Sam's morning | Not measured, even in the demo | The Desk sorts your day into three piles |
-| Hire your social media team (pricing H1) | Employee framing, job-loss fear | One price per workspace. No AI credits. |
-| While you sleep, never sleeps, works the night | Pushes the "unsupervised" fear | Iris writes the brief at 07:00 |
-| Six departments, worked end to end | Says nothing | Each agent owns one Agorapulse module |
-| AI-powered, autopilot, seamless, unlock, effortless, magic | MESSAGING.md bans them | Name the action |
-| Numbers without a name or a source | Brand rule | "275 of 303 messages a week, in the Fernway demo" |
-
-## 2. Page structure
-
-Every page uses the same section types: **hero**, **statement**, **chapter** (split, wide or full-width shot),
-**tour** (tabs), **grid** (tiles or 3-up cards), **numbers band** and **band** (closing CTA), on varied grounds and at
-three heights (sections 3.2 and 3.4). Copy below is final unless marked otherwise; reuse
-`copy/site.md` for anything this file says to keep.
-
-Capture names refer to `site/img/product/<name>.webp` (the `-crop` variant unless it says full). "NEW capture"
-means add a shot to `scripts/capture-product.mjs` first (section 3.5.6).
-
-### 2.1 Home (`index.html`) · 950 to 1,100 words
-
-| # | Section | Job | Ground | Layout · rhythm |
-|---|---|---|---|---|
-| 1 | Hero | Say what it is, who decides, show it | White, canvas band behind the lower half of the frame | Centred text, full-width frame |
-| 2 | Works with | Remove the "does it connect" doubt | Canvas (inside the hero's band) | One centred line |
-| 3 | Today vs with your agents | The problem and the relief, side by side | White | **Statement**, loose (×1.25) |
-| 4 | Chapter: the Desk | Pillar 1 | **Nova wash band** | Split, visual right |
-| 5 | Chapter: autonomy | Pillar 2 | White | **Full-width product shot**, centred head, runs into the next band |
-| 6 | Chapter: explains itself | Pillar 3 | **Atlas wash band** | Split, visual left |
-| 7 | Chapter: plans | Pillar 4 | Canvas | Wide (Linear), white plate |
-| 8 | The six agents | Who they are, one card each | White | **3-up grid** of linked cards |
-| 9 | Fernway demo numbers | Labelled numbers | Canvas | **Numbers band**, tight (×0.5) |
-| 10 | What stays with a person | Control as a grid | **Navy** (the page's one dark band) | 3 × 2 tiles |
-| 11 | How it starts | Four steps, the defaults | White | Steps strip, tight (×0.5) |
-| 12 | Pricing teaser | Complete the sales structure | Canvas | Split |
-| 13 | FAQ | Answer the fears | White | FAQ split |
-| 14 | Closing band | Repeat the promise, one action | Canvas | Centred band, loose (×1.25) |
-
-Matt's review of the first v4 home: "tout est très uniforme, le rythme vertical est pas fou, tout est sur fond blanc
-également". Every section repeated title left, bullets, plate right at one height on white. The sequence above fixes
-it: full-bleed grounds that change at almost every section (white, canvas, two agent washes, one navy band), five
-layouts, three section heights, and no two neighbours alike.
-
-**1 · Hero.** Centred text: H1, subhead, CTAs and fact line from 1.2. Visual: `desk` **full** screen (2880 × 1800)
-at the full 1200px content width in the product frame, no plate, no annotation, no overlay. The canvas band
-starts at the frame's vertical middle and runs to the section's end, so the frame sits half on white, half on
-canvas (Attio, Linear). Phones (< 768): `desk-crop` instead (section 3.5.4).
-
-**2 · Works with.** One line, centred under the frame: "Works with the networks you already run." then 8 official
-glyphs at 24px (Instagram, TikTok, LinkedIn, Facebook, YouTube, X, Google Reviews, Trustpilot), names in
-`aria-label`. No body copy.
-
-**3 · Today vs with your agents (statement).** The claim set at 64px/800, centred, with the lead under it; the
-table below at full width, left-aligned. Headline: **From eight tabs to one Desk.** Lead: Today you visit every module
-to find out whether anything needs you. With v2, the agents do the rounds and the Desk shows what's left.
-A two-column table, hairlines grid-20, no icons, column heads 600 weight in sentence case:
-
-| How you work today | With your agents |
+| Cut from the home | Where it goes |
 |---|---|
-| You read every comment to find the four that need you. | Nova answers what the Playbook covers. The rest waits in Needs you. |
-| Monday morning goes on your boss's report. | Iris writes it on Monday at 07:00. You read it and press Share. |
-| You build next week post by post. | Atlas drafts the week on Thursday. You approve the plan once. |
-| Your 52-minute live waits for someone to cut it. | Juno cuts captioned clips and explains each pick. |
+| The "how you work today" table | Gone. The hero figure says it |
+| ~~Works-with network row~~ | Back on the home in v6: eight glyphs in the close (§2.1 S10) |
+| ~~Fernway numbers band (four stats)~~ | Back in v6 as three named numbers beside the Activity ledger, labelled Fernway demo (§2.1 S7) |
+| Six-tile limits grid | One section, one figure, three points |
+| ~~How it starts (four steps)~~ | Back in v6 as three steps in the close (§2.1 S10) |
+| ~~Pricing teaser rows~~ | Back in v6 as three plan cards (§2.1 S9) |
+| FAQ | Product pages and pricing |
+| Full-screen captures | Nowhere. v6 puts cropped captures on stages on the home, and numbered pins on one capture (§2.1 S5) |
+| "14-day trial", "no card", "hire your team", "AI-powered", "autopilot", "seamless", "unlock", "magic" | Nowhere |
 
-No visual.
+## 2. Pages
 
-**4 · Chapter, the Desk (split, visual right, on the Nova wash band).**
-- H2: **Your morning fits on one screen.**
-- Lead: The Desk sorts the day into Needs you, Worth a look and Good news. Similar items arrive as one batch, so
-  six replies take one decision.
-- Bullets: **Needs you** · decisions sorted by urgency, one open at a time. / **Send 4 ready** · sends only the
-  drafts Nova is sure of, with one Undo. / **Focus** · press F and clear the queue from the keyboard.
-- Link: More on the Desk → `product/desk.html`
-- Visual: `desk-batch` straight on the Nova wash band, with the frame shadow. No plate, no overlay.
+Section types: **hero**, **wide** (H2 over columns 1–6, lead and link over 7–12, the figure under it across the
+grid), **split** (text over 5 columns, figure over 7, sides alternate), **statement** (H2 at the display size, lead,
+no figure or a figure under it), **grid** (tiles or cards), **table**, **FAQ**, **band** (closing call). Visual names
+in `code` are specified in the section that uses them first; the scheme and fragment rules are §3.5 and §3.6.
 
-**5 · Chapter, autonomy (full-width product shot, white).** Centred head (H2, lead, link), the three bullets as a
-row of three points, then the capture across the content width, cut by the top of the Atlas band (`.section--flush-end`
-+ `.shot--cut`).
-- H2: **You decide how far each agent goes.**
-- Lead: Every action has its own setting: Suggest, Draft or Act. Raise it when an agent earns it, lower it when
-  it slips.
-- Bullets: **Cautious by default** · new workspaces draft everything risky. / **Earned with evidence** · "You
-  approved 46 of my last 50 complaint replies without changes." / **Always you** · press, legal, safety and
-  anything that names a competitor never reach Act.
-- Link: More on autonomy → `product/autonomy.html`
-- Visual: `autonomy`, no plate, running into the next band. No overlay on the home page.
+### 2.1 Home (`home.html`) · 700 to 850 words · Web v6 blueprint (approved by Matt, 1 Dec 2026)
 
-**6 · Chapter, explains itself (split, visual left, on the Atlas wash band).**
-- H2: **Every action shows its work.**
-- Lead: Each card names the agent, its reason, the Playbook rule, its confidence and its sources. Activity lists
-  everything the team did, with the time left to undo it.
-- Bullets: **Sources you can open** · "6.4% engagement rate · Insights". / **Undo · 9 min left** · on everything
-  reversible; what can't be undone says so first. / **Handoffs in the open** · Spotted by Echo → drafted by
-  Atlas → needs you.
-- Link: More on trust → `product/trust.html`
-- Visual: `ideas-panel` ("Why Atlas suggests this"), the whole card straight on the Atlas wash band. No overlay.
+> **Superseded by Web v7 (3 Dec 2026): the home's contract is now [`brand/HOME-BLOCKS.md`](HOME-BLOCKS.md).**
+> Hero + narrative ("Agorapulse used to be your tool. Now it's your team."), built from nine blocks in
+> `site/blocks/<id>.html|css` by `node scripts/build-home.mjs` (never hand-edit `home.html`; `site/home.css` is no
+> longer loaded). Where this section and HOME-BLOCKS.md disagree, HOME-BLOCKS.md wins. The v6 text below is kept
+> as history.
 
-**7 · Chapter, plans (wide, canvas band).**
-- H2: **Approve the plan, not forty posts.**
-- Lead: Every Thursday Atlas drafts next week. Approve it in one go, take posts out, or ask for another version.
-- Bullets: **14 posts on 5 networks** · next week in the Fernway demo, approved as 12 of 14. / **Campaigns with
-  one goal** · Sage plans Trail Week around 300 sign-ups. / **A fix when it drifts** · outside 85 to 120% of
-  plan, Sage proposes one.
-- Link: Meet Atlas → `agents/atlas.html` · Meet Sage → `agents/sage.html`
-- Visual: `plan-review` on a white plate (the canvas band's plate).
+Ten sections, ten block types. Real captures where the product proves the claim, schemes where an idea needs
+explaining, small redrawn fragments where a capture would be too dense. White and canvas carry the page, one Nova
+wash, one navy band low down; the six agent colours appear only as marks, tile washes and data accents. Built:
+`home.html` + `site/home.css` (home-only blocks) + the tabs and accordion in `site/main.js`. Count the built page
+(main text, hidden tab panels included): 700 words on 1 Dec.
 
-**8 · The six agents (3-up grid).** Replaces the v4 team tour on the home page: the page already shows five
-captures, and a grid of six cards gives the rhythm its one grid of equals. The tour pattern stays in the stylesheet.
-- H2: **Six agents, one department each.**
-- Lead: Each one owns an Agorapulse module, works on a schedule and has a setting for every action. Claire,
-  Fernway's Head of Brand, approves what they escalate.
-- 3 × 2 linked cards (`a.card.agent-card`): the 40px wash tile with the mark, name and department, the job line
-  (h3), the two facts, "Meet Nova →". Whole card links; hover = blue border. The capture column below is for the
-  agent pages.
+Kept from v1: the close line, the `hero-desk` scheme on a light ground, SaaS density (one line per agent, named
+Fernway numbers, limits, a pricing teaser), a different layout in every section, one dark band low down.
 
-| Agent | Capture | Job line | Facts | Link |
+| # | Section | Block (reference) | Ground | Visual |
 |---|---|---|---|---|
-| Nova · Community | `inbox-stack` | Nova answers comments, DMs and reviews. | Messages answered within 1 hour · Rules from your labels | Meet Nova |
-| Atlas · Publishing | `calendar-week` | Atlas plans the week and publishes it. | 3 posts per profile a day at most · Your media library, no stock photos | Meet Atlas |
-| Iris · Insights | `insights-report` | Iris turns your numbers into a brief. | Brief at 07:00, report on Mondays · Drops explained with their likely cause | Meet Iris |
-| Echo · Listening | `listening-benchmark` | Echo watches competitors, mentions and trends. | Competitor price cuts, overnight · Trends handed to Atlas | Meet Echo |
-| Sage · Strategy | `strategy-campaign` | Sage turns a brief into a campaign. | One number goal per campaign · The pillars Atlas plans from | Meet Sage |
-| Juno · Video | `video-clips` | Juno cuts your videos into clips. | Captioned, framed per network · Held without a signed release | Meet Juno |
+| 1 | Hero | Text cols 1–5, scheme cols 6–12, the real Desk strip under both (Linear chapter opener) | White; canvas band from under the figure | `hero-desk` (the site's one loop, with pause) + `desk-brief-crop` |
+| 2 | The Desk | Wide head, four tabs (mark + two words), one canvas stage, one caption line (Notion AI tabs) | White, stage canvas | `desk-detail-crop`, `desk-batch-crop`, `focus-mode-crop`, `command-crop` |
+| 3 | The team | Six hairline columns, no cards; Claire's line under (Notion commitments grid) | Canvas | `shared/marks/*-tile.svg` |
+| 4 | Autonomy | Accordion Suggest / Draft / Act (Act open) beside the real Autonomy card; 46-of-50 grid under (Stripe accordion) | **Nova wash** | `autonomy-crop` (one frame shadow, runs into the band's end) + 50-cell grid |
+| 5 | Shows its work | Numbered list beside one real card with four pins (Attio side-list) | White, stage canvas | `desk-detail-creator-crop` + 4 pins |
+| 6 | A week of work | Bento of five white tiles, plan wide (Framer bento) | Canvas | `plan-review-crop`, `campaign`, `signal`, `video-clips-crop`, `brief` |
+| 7 | Proof | Three named numbers beside the real ledger (Attio scale band, changelog; Fin) | White, stage canvas | `activity-crop` |
+| 8 | Limits | Wide head, `locked` scheme beside a two-column comparison, close line (Notion "Designed for teams") | **Navy** (the page's one dark band) | `locked` on a night-2 stage |
+| 9 | Pricing | Three plan cards linking to pricing, rule line (Fin pricing) | White | agent marks per plan |
+| 10 | Close | Team row, display H2, buttons; three steps and eight network glyphs (Linear CTA, Fin steps, Attio wall) | Canvas, loose | `shared/marks/team.svg` + `site/img/icons/*` |
 
-Under the tour, one line with Claire's grey glyph: Claire, a person, approves what the team escalates.
+**Captures on the home (lifted v5 ban).** Always a `-crop.webp` on a stage (canvas on white, white on canvas,
+straight on a wash with the one frame shadow), at 0.75 to 1.05 of natural size at 1440; a stage may cut a capture
+at its bottom (S2, S4) or a bento tile at its right edge, never shrink it. Phones keep 0.6 and let it run off the
+right edge; the words beside it carry the meaning. `loading="lazy"` except the hero strip; width and height set.
 
-**9 · Fernway demo numbers (numbers band, canvas, tight).**
-- H2: **One month in the Fernway demo.**
-- Lead: Fernway is a fictional outdoor brand. These numbers come from its demo workspace on day 30, not from
-  customers.
-- Four open cells, each under its own hairline, numbers at 48px; under each label, "Fernway demo" (14px grey-80): **275 of 303** messages a week Nova handled alone · **46 of 50**
-  complaint replies approved unchanged · **14 posts** on 5 networks, approved as one plan · **About 120**
-  Activity lines over 3 days, each with its reason.
-- Link: Run the same morning in the demo (opens the demo).
+**1 · Hero.** H1 Six AI agents run your social media. You make the calls. (58px, three lines in five columns) ·
+lead and buttons per §1.2 · fact line. The scheme sits in a white cell with a 1px grey-20 border; the canvas band
+starts under the figure (at its middle once stacked, under 1024) so the copy stays on one ground. Strip caption:
+"The real Desk at 07:00 in the Fernway demo: 18 need you, 231 handled alone."
 
-**10 · What stays with a person (the navy band).** The page's one dark band: control is the chapter that should
-feel different. Dark-ground inks (grey-10 text, grey-40 secondary, night-3 hairlines).
-- H2: **What always stays with a person.**
-- Lead: Agents work inside limits you can read, and these hold on every plan.
-- Six flat tiles, 3 × 2 hairline grid, a 20px ADS line icon in grey-100, bold label, one sentence:
-  **Locked actions** · Press, legal, safety and injuries go to a person, with a holding reply drafted. /
-  **Daily caps** · Nova sends 200 public replies and €300 of refunds a day at most. / **Undo** · Everything
-  reversible shows its window; a batch has one Undo. / **Activity** · Every agent action, with its reason and its
-  rule. / **Pause** · One button stops an agent until you resume it. / **Your accounts** · Agents never see your
-  network passwords, and you can export posts, mentions and reports.
+**2 · The Desk.** H2 Your morning fits on one screen. Lead: The Desk sorts the day into Needs you, Worth a look and
+Good news. Each card says who did what, and why. Link More on the Desk. Tabs (mark): Needs you (Nova) · Batches
+(Nova) · Focus mode (Claire) · Ask (Iris), each with its caption: "A journalist asks about PFAS. Nova drafts a
+holding reply and waits for you." / "Nova drafted six replies. Send the four she is sure of in one go." / "One card
+at a time, from the keyboard: 1 of 18." / "Ask from ⌘K. Iris answers with the chart and its sources." A real tab
+pattern: click, Enter or Space selects; arrows, Home, End move focus; never autoplay. 600px stage, capture cut at
+its foot.
 
-**11 · How it starts.** Headline: **Set up today. Your first Desk tomorrow at 07:00.** Four numbered steps in a
-row (keep `copy/site.md` §10 text). No visual.
+**3 · The team.** H2 Six agents, one department each. Lead: Each owns an Agorapulse module, works on a schedule and
+has a setting for every action. Columns (link to the agent page, hover = blue inset border): Nova · Community ·
+Answers comments, DMs and reviews. · Atlas · Publishing · Plans the week and publishes it. · Iris · Insights · Turns
+your numbers into a morning brief. · Echo · Listening · Watches competitors, mentions and trends. · Sage · Strategy
+· Turns a brief into a campaign. · Juno · Video · Cuts your long videos into clips. Each ends on "Meet <name>".
+Under the row: Claire, a person, approves what the team escalates.
 
-**12 · Pricing teaser.** Keep `copy/site.md` §14 (three rows, the illustrative note, See pricing).
+**4 · Autonomy.** H2 You decide how far each agent goes. Lead: Every action has its own setting. New workspaces start
+cautious, and agents ask for more with a record you can read. Accordion (button + aria-expanded, one row open):
+Suggest: Nova proposes a reply. You write it. / Draft: Nova drafts it. Nothing goes out until you confirm. / Act
+(open): Nova sends it, with an Undo. In the Fernway demo, 478 of 526 messages a week run this way. Evidence under it:
+50 cells, 46 in Nova's colour, "Nova asked to answer complaints alone: 46 of 50 approved unchanged, Fernway demo."
+The Autonomy card (0.75) sits on columns 5–12 and runs into the band's end.
 
-**13 · FAQ.** Six questions, all closed. First: **Will an agent publish on its own?** Only actions you set to
-Act, within their daily caps. Everything risky starts on Draft, and nothing goes out until you confirm. Then keep
-from `copy/site.md` §15: Will it sound like us? · What if an agent gets it wrong? · Does this replace my job? ·
-Which networks? · I use Agorapulse today. What changes? Drop the trial and data-retention questions.
+**5 · Every action shows its work.** H2 and lead: Each card names the agent, its reason, the Playbook rule it
+followed and how sure it is. List, pins 1–4 on the card (24px grey-100 discs, white ring; 20px on phones): Who
+spotted it: Echo, Listening, at 05:10. · The rule: creators above 50k followers always go to you. · How sure: 80%
+confident, with the sources one click away. · Your options, numbered: thank-you DM, creator list, or ignore. Under:
+Anything reversible carries an Undo with the time left. If the pins ever feel busy, drop them and keep the list.
 
-**14 · Closing band.** The six marks in a row (`shared/marks/team.svg`, 24px), then H2 **Agorapulse used to be
-your tool. Now it's your team.**, the line "Run a Tuesday morning as Sam, Fernway's social media lead. No
-sign-up.", and Try the live demo. Canvas ground, centred, loose padding, no visual.
+**6 · A week of work.** H2 Approve the plan, not forty posts. Lead: Every Thursday Atlas drafts next week. The other
+agents bring what they found, ready to approve. Tiles (links to agent pages): Atlas (wide, 9 of 12 columns so the
+0.75 plan shows whole, Approve included): Week of 1 December: 14 posts on 5 networks, one Approve. · Sage (3
+columns): Trail Week runs at 118% of target on TikTok, so Sage moves two posts there. · Echo: Negative mentions at
+3× the usual volume, with three ready moves. · Juno: Juno picks the clip to send first and captions it for each
+network. · Iris: The morning brief lands at 07:00, every count named.
 
-### 2.2 The Desk (`product/desk.html`) · 600 to 800 words
+**7 · Proof.** H2 One morning in the Fernway demo. Lead: Everything the agents do lands in the Activity log, with
+its time and an Undo. Demo data, not customer results. Numbers (64px/800, label under): 88 actions done alone today ·
+34 decisions that came to you · 1 action you undid. Numbers on columns 1–3, the ledger on 4–12 (0.745).
 
-1. **Hero.** Small label "The Desk" (600, 16px, grey-100), H1 **Your morning in ten minutes.**, lead from
-   `copy/site.md` (Desk §1), Try the live demo + See pricing, fact line "In the Fernway demo, the Desk opens on 18
-   items that need you and 228 handled alone." (the numbers in the capture). Visual: `desk` **full**, product
-   frame, with three numbered markers: 1 the three piles, 2 the open item and its sources, 3 the agent row.
-   The markers' meanings sit in a three-column row under the frame, one line each.
-2. **Statement, the morning brief (white, loose).** Keep copy (Desk §2): the H2 at 64px centred, the lead, then
-   `desk-brief` (greeting card + agent row, captured at pad 16, frame border) at full width and the three bullets
-   as a row of points.
-3. **Wide, three piles (canvas band, white plate).** Keep copy (Desk §3). Visual: `desk-signals` (the tab row with
-   **Worth a look** open: Iris's TikTok anomaly and Echo's competitor move), so this section shows a signal, not
-   the journalist's question again.
-4. **Chapter, one decision at a time (split, white).** Keep the H2 (Desk §4); lead and bullets follow the item shown.
-   Visual: `desk-detail-creator` (Echo's item: a creator with 84k followers keeps posting the Ridge, the escalation
-   rule, 80% confident, three numbered options), canvas plate, two markers (why it reached you, the numbered options).
-5. **Full-width shot, focus and the keyboard (white, runs into the Nova wash band).** Keep copy (Desk §6) under a
-   centred head; the bullets as three points (Hand over takes the ⌘K line). Visual: `focus-queue` (Focus after one
-   press of J: the numbered queue and item 2, the broken strap), `.shot--cut` into the batch band. The shortcuts
-   are real `<kbd>` elements, not part of the image. (Moved up from 6 so two splits never sit side by side: one
-   item, then the keyboard, then many at once.)
-6. **Chapter, batches (split, flipped, Nova wash band).** Keep copy (Desk §5). Visual: `desk-batch` straight on
-   the band with the frame shadow, no plate.
-7. **Grid, the small things (canvas, tight).** Six tiles (Desk §7), no visuals.
-8. **FAQ** (Desk §8), white. 9. **Band (the page's one navy band, loose):** Next: Autonomy, Try the live demo
-   (label in `--ap-orange-label` on the navy orange).
+**8 · Limits.** H2 What always stays with a person. Lead: Agents work inside limits you can read, and these hold on
+every plan. Agents can, once you set Act: answer shipping and order questions · hide spam · refund up to €15 · move
+a post to a better slot. Always comes to you: press and legal · safety and injuries · competitor mentions · words in
+someone's voice. Close line: Pause any agent with one button. Two undos in 24 hours and it goes back to drafting.
 
-The journalist's PFAS question is open once on the page, in the hero: sections 3, 4 and 5 open other items from
-the same morning (Iris's anomaly, Echo's creator, the broken strap).
+**9 · Pricing (lifted v5 ban).** H2 One price per workspace. No AI credits. Lead: Seats for your team are included.
+People who only approve, like Claire, are free. Core team: Nova, Atlas and Iris for one brand. $149 a month. · Full
+team: all six agents, as in the Fernway demo. $399 a month. · Multi-brand: up to 5 brands and 8 seats. $899 a month.
+Rule line: Billed annually. Illustrative pricing for a 2028 product concept. See pricing.
 
-### 2.3 Autonomy (`product/autonomy.html`) · 600 to 800 words
+**10 · Close.** H2 Agorapulse used to be your tool. Now it's your team. Lead: Run a Tuesday morning as Sam,
+Fernway's social media lead. Buttons: Try the live demo · See pricing. Steps: 1 Connect your profiles. Agents read
+your history and publish nothing without you. · 2 The Playbook learns your voice from your last 200 posts. · 3
+Tomorrow at 07:00, your first Desk. Network row (lifted v5 ban): Instagram, TikTok, LinkedIn, Facebook, YouTube, X,
+Google Reviews, Trustpilot, glyphs with their names as alt text. Footer legal line as on every page.
 
-1. **Hero.** Label "Autonomy", H1 **You decide how far each agent goes.**, lead (Autonomy §1), CTAs, fact line
-   "In the Fernway demo, 275 of 303 messages a week run on their own." Visual: `autonomy` in the product frame on
-   a canvas band, like the home hero.
-2. **Chapter, Suggest · Draft · Act (split).** Keep copy (Autonomy §2). Visual: **live HTML**, the site's one
-   interactive moment: an ADS segmented control (`.ap-tabs` look) bound to one complaint card built from ADS
-   classes with real Fernway text. Clicking a step swaps the card state with a 180ms crossfade. Nothing autoplays.
-   White, canvas plate.
-3. **3-up cards, presets (canvas, tight).** H2 **Start Cautious. Adjust one action at a time.** Three plain cards
-   (not links): Cautious, Balanced, Autonomous, each one sentence on what moves. No visual.
-4. **Chapter, promotion requests (split, flipped, Nova wash band).** Keep copy (Autonomy §5). Visual:
-   `promotion-request` straight on the band with the frame shadow.
-5. **Statement, stepping back (white, loose).** Keep copy (Autonomy §6): the H2 at 64px, the lead, the agent's
-   line as a quote (24px/600 grey-100, Nova's mark) on the centre line, the three bullets as points. No visual.
-6. **Chapter, always you (split, canvas band).** Keep copy (Autonomy §4); each bullet starts with the agent's 20px
-   mark and name. No visual: the list is the content. (Moved after the statement so two splits never sit side by
-   side; it leads straight into the guardrails.)
-7. **Tiles, guardrails (the page's one navy band).** Keep copy (Autonomy §7) as four tiles.
-8. **Points, the small things (canvas, tight)** (Autonomy §8), six points, no icons. 9. **FAQ** (Autonomy §9),
-   white. 10. **Band (canvas, loose):** Next: Trust.
+The three riskiest choices, to watch in review: real captures back on the home; a numbers block and a pricing
+teaser (every figure named and labelled Fernway demo); pins on a real capture and a tabbed switcher.
 
-### 2.4 Trust (`product/trust.html`) · 600 to 800 words
+### 2.2 The Desk (`product/desk.html`) · 400 to 500 words
 
-1. **Hero.** Label "Trust", H1 **Every action shows its work.**, lead (Trust §1), CTAs, fact line (Trust §1
-   note). Visual: NEW capture `desk-detail` (the detail panel alone: sources, "96% confident", numbered options),
-   product frame on a canvas band.
-2. **Chapter, the reason on every card (split, Atlas wash band).** Keep copy (Trust §2). Visual: `ideas-panel`
-   straight on the band with the frame shadow.
-3. **Chapter, Activity and Undo (wide, white).** Merge Trust §3 and §4 under H2 **What your team did, and the time left
-   to undo it.** Lead and four bullets picked from both. Visual: `activity`, canvas plate, one marker on
-   "Undo · 7 min left".
-4. **Chapter, handoffs (split, flipped, canvas band, white plate).** Keep copy (Trust §5). Visual: the page's one **scheme**: a flat chain
-   Echo → Atlas → You, three nodes (mark + name + one real line each: "Spotted 'packing my bag' up 4× this week",
-   "Drafted a Ridge version for Iris's best slot", "Needs you"), 1.5px grey-100 connectors, 720 × 240.
-5. **Full-width shot, the Playbook (white, runs into the navy band).** Keep copy (Trust §6) under a centred head,
-   the bullets as three points. Visual: `playbook-rules` (the rule list, captured at pad 6, frame border),
-   `.shot--cut`.
-6. **Refusals (the page's one navy band).** Keep copy (Trust §7); the four lines set as quotes in a 2 × 2 grid.
-7. **Grid, the small things (canvas, tight)** (Trust §8). 8. **FAQ** (Trust §9), white. 9. **Band (canvas,
-   loose):** Next: Meet the team.
+Same grammar as the home, more detail: this page may name shortcuts, counts and edge cases. Build later.
+
+| # | Section | Ground · layout | Figure |
+|---|---|---|---|
+| 1 | Hero: label "The Desk", H1 **Your morning fits on one screen.**, lead "Iris writes the brief at 07:00. The Desk sorts the rest into Needs you, Worth a look and Good news.", Try the live demo + See pricing | White, canvas band · hero | `fig-piles`: the tab row and the Needs you list, five real item titles from the Fernway Desk (the PFAS question, @anna.verte's response target, Nova's autonomy request, the Storm Jacket carousel boost, the creator posting the Ridge). Counts run, rows arrive |
+| 2 | **The brief is ready at 07:00.** What Iris counts overnight | White · wide | `fig-brief`: scheme, six lanes into Iris's brief card ("Good morning, Sam." · 18 need you · 231 handled alone since 18:40 yesterday). Iris's line in her colour, the others grey |
+| 3 | **One decision at a time.** Why it reached you, the options | Canvas · split | `fig-desk-card`, variant: Echo's creator item (84k followers, the escalation rule, its confidence and three options) |
+| 4 | **Six replies, one decision.** Batches | Nova wash · split, flipped | `fig-batch`: six replies, four ticked, two flagged "Passage to check", Send 4 selected (orange); entry ticks the four, presses, ends on "Sent 4 · Undo" |
+| 5 | **Clear the queue from the keyboard.** Focus | White · wide | `fig-focus`: four keycaps (J, K, A, E) and the queue counter; one press of J moves the open item, the counter steps 1 of 13 → 2 of 13 |
+| 6 | FAQ, five questions (keep `copy/site.md` Desk §8, cut to one sentence each) | Canvas · FAQ | none |
+| 7 | Band: Next: Autonomy, Try the live demo | Navy · band, loose | none |
+
+### 2.3 Autonomy (`product/autonomy.html`) · 400 to 500 words
+
+| # | Section | Ground · layout | Figure |
+|---|---|---|---|
+| 1 | Hero: label "Autonomy", H1 **You decide how far each agent goes.**, lead "Every action has its own setting. Raise it when an agent earns it, lower it when it slips.", CTAs | White, canvas band · hero | `fig-scale`: scheme, a ruler with three stops (Suggest · Draft · Act, grey-20 ticks every 8px between), six agent tracks; each agent's knob slides to its typical setting, two padlocks close at Draft |
+| 2 | **Suggest, Draft or Act.** The three steps on one complaint | Canvas · split | `fig-steps`: the page's one interactive fragment. A real segmented control above one complaint card; clicking a step swaps the card (suggestion · draft with Send · sent with Undo · 9 min left), 180ms crossfade. Starts on Draft; nothing autoplays |
+| 3 | **Start Cautious.** Cautious, Balanced, Autonomous, one sentence each; setup in four steps as one line under them | White · grid, tight | none |
+| 4 | **Agents ask with evidence.** The promotion request | Nova wash · split, flipped | `fig-record`: 50 cells (10 × 5) fill, 46 in Nova's colour, 3 grey-40 (edited), 1 outlined (rejected), "46 of 50" runs; then the request card (Allow · Try for a week · Not yet), 92% confident |
+| 5 | **Two undos and it steps back.** | White · statement | `fig-stepback`: a 24-hour line, two Undo marks land on it, the action's control slides from Act to Draft |
+| 6 | **Always you.** Press, legal, safety, competitors | Navy · split | `fig-locked`, the four locked rows variant (padlock, action, "Always you") |
+| 7 | FAQ · Band: Next: Trust | White · Canvas | none |
+
+### 2.4 Trust (`product/trust.html`) · 400 to 500 words
+
+| # | Section | Ground · layout | Figure |
+|---|---|---|---|
+| 1 | Hero: label "Trust", H1 **Every action shows its work.**, lead "Each card names its agent, its reason, the Playbook rule and its sources. Anything reversible keeps an Undo.", CTAs | White, canvas band · hero | `fig-why`: Atlas's "Why Atlas suggests this" card: "Your rain-test carousel is doing 3 times your usual engagement, and most of its saves come from people who never bought from Fernway." Source "6.4% engagement rate on the Storm Jacket carousel, 3.1× average · Insights" |
+| 2 | **What the team did, and the time left to undo it.** | White · wide | `fig-activity`, four lines (adds 07:58 Nova "Hid 12 spam comments on Instagram" · 1 h 48 min left) |
+| 3 | **Handoffs happen in the open.** | Canvas · split | `fig-handoff`: scheme, Echo → Atlas → You, three nodes (mark, name, one real line each, checked against the prototype before building), 1.5px connectors, each in the colour of the agent handing over; the You pill ends it |
+| 4 | **Your edits become the Playbook.** (`id="playbook"`) | White · split, flipped | `fig-edit`: a Nova draft with "lifetime warranty" struck, the corrected line, "Keep as a rule?" and the rule it becomes (Learned from your edit on Nov 17) |
+| 5 | **What they won't do.** Four refusals as quotes, 2 × 2, the agent's 20px mark before each (keep `copy/site.md` Trust §7) | Navy · grid | none: type only |
+| 6 | FAQ · Band: Next: Meet the team | White · Canvas | none |
 
 ### 2.5 Agents overview (`agents/index.html`) · 300 to 400 words
 
@@ -392,191 +301,199 @@ band (canvas, loose). No two neighbours on the same ground or layout.
 Delete from the template: the signature scene, the feature scene, the "While you sleep" block, the motion mark in
 the hero.
 
-### 2.7 Pricing (`pricing.html`) · 700 to 900 words
+### 2.7 Pricing (`pricing.html`) · 450 to 550 words
 
-1. **Header (white, centred).** H1 **One price per workspace. No AI credits.**, subline (`copy/pricing.md` §1),
-   the toggle, the concept note, always visible.
-2. **Plan cards.** Three cards as today (they are the best part of v3); recommended plan carries the grey badge
-   and the page's only orange button. Enterprise line under them.
-3. **Grid, on every plan.** Suggest, Draft and Act on every agent · locked actions stay locked · approvers are
-   free. Three tiles.
-4. **Add one agent (text).** Keep the copy; replace the illustrated stage with three plain rows (mark, name,
-   $99 a month, what it adds).
-5. **Comparison table.** 6. **At capacity.** 7. **FAQ.** 8. **Band:** Try the live demo.
+Copy from `copy/pricing.md`, cut to the voice rules (§1.4). The H1 changes: "Hire your social media team." breaks the
+"never hire" rule.
 
-| # | Section | Ground | Layout · rhythm |
+| # | Section | Ground · layout | Figure |
 |---|---|---|---|
-| 1–2 | Header + plan cards | White, canvas band behind the lower half of the cards | Centred text, 3 plan cards, Enterprise line |
-| 3 | Every plan has the same controls | White | Centred head + 3 tiles, tight (×0.5) |
-| 4 | Add one agent | Canvas | Split: text left, three rows right. Each row sits in its agent's wash, no border: plain rows, not links, so never the card look or its hover |
-| 5 | Compare the plans | White | Wide head + full-width table |
-| 6 | At capacity | **Navy** (the page's one dark band: the limits chapter) | **Statement**, loose (×1.25), three points under it |
-| 7 | FAQ | White | FAQ split |
-| 8 | Closing band | Canvas | Centred band, loose (×1.25) |
+| 1 | Header: H1 **One price per workspace. No AI credits.**, subline, Monthly · Annual toggle, the concept note always visible ("Illustrative pricing for a 2028 product concept. Agorapulse v2 is not for sale.") | White, canvas band behind the lower half of the cards · hero, text left | none |
+| 2 | Plan cards: Core team, Full team, Multi-brand. Same height; included agents as 20px marks; the recommended plan has the grey badge and the page's only orange button; Enterprise line under them | (same band) · 3 cards | none |
+| 3 | **Every plan has the same controls.** Suggest, Draft and Act on every agent · locked actions stay locked · approvers are free | White · grid, tight | none |
+| 4 | **Add one agent.** Echo, Sage or Juno on Core team, $99 a month each | Canvas · split | three plain rows (wash tile, name, price, what it adds), not links, no card look |
+| 5 | **Compare the plans.** Full-width table, hairlines grey-20 | White · table | none |
+| 6 | **At capacity, an agent drafts instead of acting.** No overage, nothing charged without a click | Navy · split, figure left | `fig-capacity`: scheme, Nova's meter (a 1px night-3 rail, her line in her on-dark base) fills to 80% with "4,000 of 5,000 conversations this month", then to 100%; her pill slides from Act to Draft; her line: "I'll draft the rest until the 1st." No red, no warning icon |
+| 7 | FAQ, six questions · Band: Try the live demo | White · Canvas, loose | none |
 
-## 3. Visual system
+## 3. Visual language
 
-### 3.1 Grid and widths
+### 3.1 Grid
 
-- 12 columns, content max **1200px** (`--ap-max`), gap `--ap-grid-gap`, side gutter `--ap-gutter` (16px at 375,
-  48px at 1440). Breakpoints 375 · 768 · 1024 · 1440.
-- Hero text: centred, H1 max **880px**, subhead max **640px**. The hero frame spans the full 1200px.
-- Split chapter: text 5 columns, visual 7, text vertically centred on the plate. Flip sides on alternate splits.
-  Under 1024px: text first, then the visual.
-- Wide chapter (Linear): H2 over columns 1–6, lead + bullets + link over 7–12, then the plate across all 12.
-- Reading width 680px (`--ap-max-text`) for FAQ, comparison table and text-only sections.
-- One alignment axis per section: centred (hero, band, demo strip) or left (everything else). Never mixed.
+- 12 columns, content 1200px (`--ap-max`), 24px gap (16px under 768), gutter 16px at 375 to 48px at 1440. At 1440 a
+  column is 78px: 5 columns = 486px, 7 = 690px, 8 = 792px, 12 = 1200px. Breakpoints 375 · 768 · 1024 · 1440.
+- **One alignment axis: left, on column 1,** for every section and every page built in v5. Nothing is centred
+  except a fragment inside its cell, on whole columns (for example columns 3–10). The agent pages keep their v4
+  centred hero.
+- Split: text 5 columns, figure 7, text vertically centred on the figure; sides alternate. Under 1024: text first,
+  figure under it at full width.
+- Wide: H2 over 1–6, lead and link over 7–12, aligned to the H2's first line; the figure 48px under them.
+- Reading width 680px for FAQ and tables.
 
-### 3.2 Rhythm and spacing
+### 3.2 Grounds and rhythm (kept from v4)
 
-- Section padding `--ap-section` (72 → 160px) between chapters. Every section is one idea and one visual at most.
-- **Three section heights, on purpose:** loose (`.section--loose`, ×1.25) for the statement and the close; normal for
-  chapters; tight (`.section--tight`, ×0.5) for strips (numbers, steps). A frame may run into the next band
-  (`.section--flush-end` + `.shot--cut`), once or twice a page, never twice in a row.
-- **Layouts alternate:** statement, split (sides alternate), full-width shot, wide, 3-up grid, numbers band, tiles,
-  FAQ, band. Never more than two sections in a row with the same layout.
-- Heading block to visual: 48px (32px under 768). H2 to lead: 16px. Lead to bullets: 24px. Bullets 12px apart.
-- Spacing only from the 4px scale in `tokens.css` (`--ap-s*`). No one-off margins.
-- Target length at 1440: home 10,500 to 12,500px (the rhythm pass measures about 12,200px). v3 is 14,900px.
+- Heroes are light: white, with the canvas band behind the lower half of the hero figure. Never navy.
+- Full-bleed bands, never a tinted box inside white: white, canvas, an agent wash (only for that agent's chapter)
+  and one navy band at most, low on the page. The ground changes at almost every section; never three neighbours
+  on the same ground.
+- Three heights: loose (×1.25 `--ap-section`) for the close and a statement; normal for chapters; tight (×0.5) for
+  an index row (the home team) or a strip.
+- Inside a section: H2 to lead 16px; lead to points 24px; points 12px apart; head to figure 48px (32 under 768).
+- On a wash, an onward link is a small stroked button (`.btn--secondary.btn--sm`). On navy: grey-10 text, grey-40
+  secondary, night-3 hairlines, blue-60 links, orange-80 CTA.
+- Target length at 1440: home 6,500 to 7,500px. v4 measured 12,239px.
 
-### 3.3 Type (Averta, `tokens.css`)
+### 3.3 Type (Averta on the site, Geist inside fragments)
 
-| Role | Token | Size 375 → 1440 | Weight | Line-height | Tracking |
+| Role | Token | 375 → 1440 | Weight | Line-height | Tracking |
 |---|---|---|---|---|---|
-| Hero H1 (every page) | `--ap-display-lg` | 36 → 64 | 800 | 1.05 | -0.025em |
+| Hero H1, close H2 | `--ap-display-lg` | 36 → 64 | 800 | 1.05 | -0.025em |
 | Section H2 | `--ap-display-md` | 30 → 48 | 700 | 1.1 | -0.02em |
-| Chapter H2 inside a tour, card title | `--ap-display-sm` | 24 → 32 | 700 | 1.2 | -0.01em |
+| Product page label ("The Desk") | `--ap-body` | 16 | 600 | 1.4 | 0 |
 | Lead | `--ap-lead` | 18 → 21 | 400 | 1.5 | 0 |
-| Bullet label + body | `--ap-body` | 16 | 600 + 400 | 1.6 | 0 |
-| Stat number | `--ap-display-sm` | 24 → 32 | 800 | 1.1 | -0.01em |
-| Small, notes, fact line | `--ap-small` | 14 | 400 | 1.5 | 0 |
+| Point: label, then sentence | `--ap-body` | 16 | 600, then 400 | 1.6 | 0 |
+| Scheme label | | 14 (floor 13) | 600 names, 400 the rest | 1.3 | 0 |
+| Scheme number | | 20 | 700, tabular | 1 | -0.01em |
+| Fact line, notes | `--ap-small` | 14 | 400 | 1.5 | 0 |
 
-- `--ap-display-xl` (88px) is retired on the site: at 88/800 Averta shouts. Premium comes from size steps and
-  air, not mass (Brandwatch, Linear).
-- H1 two lines at most at 1440, `text-wrap: balance`. Leads `text-wrap: pretty`.
-- Ink: grey-100 for headings and body, grey-80 for leads under 18px, notes and secondary lines. Nothing lighter.
-- Two-tone headings are allowed on section H2s only, twice a page at most: the claim at 700 grey-100, a second
-  sentence at the same size, 400 grey-80. Never a colour change inside a heading (except an agent's name in its
-  ink, BRAND §4).
-- Sentence case. No uppercase, no eyebrows, no small caps.
+- Ink grey-100, grey-80 for secondary lines. Nothing lighter, ever: hierarchy is size and weight.
+- H1 two lines at most at 1440, H2 two lines at most in its column, `text-wrap: balance`; leads `text-wrap: pretty`.
+- Sentence case. No uppercase labels, no eyebrows, no colour inside a headline (an agent's name in its ink is the
+  one exception, on that agent's page).
 
-### 3.4 Grounds and section sequence
+### 3.4 Figures
 
-- Heroes are **light**: white, with the canvas band behind the lower half of the hero frame. Never navy.
-- Grounds are **full-bleed bands**, never a tinted box inside white: **white**, **canvas** (`--ap-canvas`), an
-  **agent wash** (`.section--wash.is-<agent>`) and at most **one navy band** (`.section--navy.ap-navy`). The ground
-  changes at almost every section; never three neighbours on the same ground.
-- **Agent washes** (`--agent-*-wash`) colour a whole band only for that agent's chapter, with that agent's screen
-  on it (Nova behind the Desk, Atlas behind "Why Atlas suggests this"), and the "A day with" section of its agent
-  page. A plate in the agent's wash stays allowed on white. On a wash band the frame sits straight on the band, no
-  plate, with the one shadow. Its onward link is a small stroked button (`.btn--secondary.btn--sm`): `--ap-blue-ink` text
-  measures 4.0 to 4.3:1 on a wash, under the 4.5:1 floor.
-- **One navy band at most, low on the page** (the limits or trust chapter, or the closing band), never the hero.
-  Inks there: grey-10 text (14.7:1), grey-40 secondary (8.5:1), night-3 hairlines, blue-60 links, orange-80 CTA.
-- Never: gradients, glows, grain, dot grids, texture, tilted bands, rounded section transitions.
+A figure is the one visual of a section: a scheme, a fragment, or a scheme that ends in one fragment.
 
-### 3.5 Product UI
+- **One idea per figure.** If its story needs "and", split it or cut half.
+- **The cell.** On white, a figure sits in a canvas cell: radius 16, 1px grey-20, padding 40 (24 under 768). On
+  canvas or a wash, a fragment sits straight on the ground; a scheme sits in a white cell with the same border. On
+  navy, a night-2 cell without a border. The cell spans whole columns and is never wider than its content needs.
+- **Markup is the end state.** The HTML and SVG show the finished frame; script only rewinds and plays it. With
+  no script, with reduced motion, or in a screenshot taken before the trigger, the figure is complete.
+- `<figure role="img" aria-label="what it shows">`, its inner markup `aria-hidden="true"`, nothing focusable
+  inside (product buttons are `<span>`), except the interactive `fig-steps` on the autonomy page.
+- No caption under a figure. The section copy says what it shows. (Home v6 exceptions: the hero strip's line and
+  the one caption line under each Desk tab, §2.1.)
 
-#### 3.5.1 The frame
+### 3.5 Scheme grammar
 
-- A capture sits in a `figure.shot`: `border-radius: 12px`, `border: 1px solid var(--ap-grey-20)`, white
-  background, `overflow: hidden`. No OS chrome, no traffic lights, no browser bar (BRAND §8.5).
-- **Crops have one edge, not two.** Today's `-crop` files carry 8px of app canvas around the card, so a frame
-  border draws a second edge. Re-shoot every crop with `PAD = 0` (the script already supports `pad: 0`); a crop's
-  frame then drops its own border (`border: 0`) and the card's border is the edge. Full screens keep the frame border.
-- **One shadow level, only where the frame sits on a plate or a band:** `--ap-shadow-frame:
-  0 1px 2px rgba(33,46,68,.06), 0 16px 40px -20px rgba(33,46,68,.18)`. Add it to `tokens.css`. Frames on plain
-  white or canvas have the border and no shadow. Nothing inside the frame or around it adds another shadow.
-- No tilt, no perspective, no scale-on-scroll, no parallax, no reflection.
+Abstract drawings of how the work moves. Rigour comes from the grid, the line weights and real words.
 
-#### 3.5.2 The plate
+- **Canvas.** Inline SVG, viewBox in CSS pixels at its 1440 size (`fig-lanes` 1200 × 400, a 7-column figure
+  690 × 400 at most), positions on an 8px module, the grid columns of the page where the scheme spans them.
+  Every scheme also ships a **narrow drawing** for under 768 (358 wide, the same parts stacked vertically, text at
+  the same 14px): never scale a wide scheme down past 0.75. The 1200-wide hero scheme and any scheme in a split
+  column switch to the narrow drawing under 1200, where their 14px labels would fall under 13px.
+- **Lines.** Structure (lanes, rails, dividers, grids): 1px grey-20, `vector-effect: non-scaling-stroke`. The story
+  line: 1.5px in the acting agent's base colour, or grey-100 when it leads to you. Orthogonal only: horizontal and
+  vertical runs, 8px radius at every turn. No curves, no diagonals, no dashes except a plan line (BRAND §3.6).
+- **Ends.** A story line starts 8px clear of its mark and ends on a 6px dot in its colour, a 20px green-100 tick
+  ring, a padlock (16px, 2u line icon) or the "You" pill (32px tall, 1.5px grey-100 border, "You" 14/600).
+- **Nodes.** Marks at 24px in lanes, 32px when one agent leads, the 40px wash tile in a row of six. A count is a
+  20/700 tabular number followed by its name in 14/400 ("231 handled alone"). Boxes: 1px grey-20, radius 12, rows
+  split by hairlines.
+- **Words.** Real words only, 14px, from the product's vocabulary and the Fernway demo. No skeleton bars, no
+  placeholder lines, no lorem, no fake text of any shape.
+- **Colour.** Grey for structure. The agent who acts carries its colour on its mark, its line and its end dot,
+  never on a fill larger than a 40px tile. One agent leads; three appear in colour at most (the team row and the
+  hero lanes excepted). One decision accent at most: an orange product button or a blue depicted control. Green
+  only for a tick.
+- **Never.** Dot grids, gradients, glows, shadows, blur, 3D, perspective, curved six-colour connectors (v2's
+  signature), icons for decoration, network names written out (glyphs, names in `aria-label`).
 
-- A plate is a flat tinted panel holding one frame: `--ap-r-panel` (20px), padding 48px (24px under 768), the
-  agent's wash or canvas (canvas on a white section, white with a grey-20 border on a canvas section).
-- The frame may bleed off the plate's bottom or right edge (Notion, Linear). It never floats in the middle with
-  empty plate around it: the plate is at most 64px larger than the frame on any side that doesn't bleed.
+### 3.6 Fragment grammar
 
-#### 3.5.3 Overlays and annotations
+Isolated pieces of the real product, redrawn in HTML at true size, with real Fernway text.
 
-- **Overlay:** a second capture on top of the first, same plane, same frame and shadow, no tilt. At most one per
-  frame, overlapping the frame by 20% of its own area at most, two overlays per page at most. The overlay obeys
-  the scale rule too, so it is never small: `promotion-request` (736px CSS) needs about half the plate width. Use it only when
-  the second screen makes the point (the promotion request over the autonomy card).
-- **Markers:** numbered circles, 24px, grey-100 fill, white 13px/700 number, placed on the UI. Three per frame at
-  most, on product pages only, never on the home page. Each number is explained in text next to or under the frame.
-- Never: arrows, leader lines, sticky notes, highlight boxes, blur on parts of the UI, cursor pointers.
+- **Catalogue.** Desk card with its reason line and options (`fig-desk-card`) · pile tabs with counts
+  (`fig-piles`) · autonomy rows with the Suggest · Draft · Act control (`fig-autonomy`, `fig-steps`) · promotion
+  request (`fig-record`) · Activity lines with Undo and its ring (`fig-activity`) · week plan without thumbnails
+  (`fig-week`) · Playbook rules (`fig-playbook`, `fig-edit`) · batch of replies (`fig-batch`) · keycaps and the queue
+  counter (`fig-focus`) · "Why Atlas suggests this" (`fig-why`). A new fragment needs a real screen behind it in the
+  prototype (`~/code/protopulse`, `src/data/*.ts`); never invent a state.
+- **Type.** Geist from Google Fonts (`family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500`), fallback
+  `-apple-system, 'Segoe UI', sans-serif`. Title 16/600, body 14/400, meta 13/400 grey-80, pills 12/600 (the
+  floor). Geist Mono for times and keycaps. Ink grey-100 and grey-80 as everywhere.
+- **Shape.** The product's radii (BRAND §4.4): panel 12, card 8, control 6, chip 4, pills full. 1px grey-20
+  borders and inner hairlines. White fill.
+- **Elevation.** One soft shadow at most, `--ap-shadow-frame`, only on a fragment that sits straight on a wash or
+  navy band. None in a cell, none inside a fragment, nothing stacked or overlapping.
+- **Scale.** 1:1. A fragment is 360 to 720px wide (8 columns at most) and never transformed with `scale()`. Under
+  768 it reflows at 1:1 (rows wrap, options stack), never under 12px.
+- **Colour inside.** As in the product: a depicted active control in electric blue, a depicted primary button in
+  orange when the product's own is orange (Allow, Approve plan), ADS status pills, agent tiles at 16–20px. The page
+  section around it keeps its one orange CTA rule: a fragment's orange counts only when the section has no orange
+  button of its own.
+- **Never.** The app shell (rail, top bar, search, Sam's avatar), browser or OS chrome, a cursor, thumbnails or
+  photos, faces (agents are their marks), markers, arrows, highlight boxes, a full screen.
 
-#### 3.5.4 Scale and phones
+### 3.7 Motion grammar
 
-- Show a capture at **0.75 of its CSS size or more** (UI text at 10.5px or more). A crop wider than its column
-  bleeds off the plate instead of shrinking.
-- Under 768px: every frame shows a crop (never a full screen) at 0.5 scale or more, anchored top-left, bleeding
-  right. Full screens switch to their `-crop` with `<picture>` and a media query.
-- `.webp` only, `width` and `height` set, `loading="lazy"` except the hero, `alt` that says what the screen shows
-  ("The Desk in the Fernway demo: 18 items need you, a journalist's question is open").
+Each figure plays once when 35% of it is in view, then rests. The hero alone loops.
 
-#### 3.5.5 Captures and the brand
+| Move | Duration | Easing | Detail |
+|---|---|---|---|
+| A line draws | 600–900ms | `--ap-ease` | `pathLength="1"`, dashoffset 1 → 0 |
+| A card or row arrives | 400ms | `--ap-ease` | opacity 0 → 1, translateY 8px → 0 |
+| A count runs | 800ms | ease-out | integer steps to the value in the markup, tabular figures, fixed width |
+| A bar fills | 600ms | `--ap-ease` | `scaleX` from the left |
+| A control switches | 180ms | `--ap-ease-move` | the active segment slides |
+| A button presses | 120ms | `--ap-ease` | scale .96 and back, then a 180ms crossfade to its result |
+| A pill or tick pops | 200ms | `--ap-spring` | scale .6 → 1 |
+| A mark signs in | 0.8–1.2s | per mark | `<id>-motion.svg` with `is-playing` |
+| Stagger | 60ms | | rows, slots, lanes |
 
-- **Agents appear as their geometric marks, never as faces.** The prototype draws agent avatars with faces. Before
-  any capture is used, `capture-product.mjs` swaps every agent avatar for its mark (`shared/marks/<id>.svg` on the
-  agent's wash tile) the same way it swaps "Protopulse" for "Agorapulse", then re-captures all shots.
-- Human avatars inside the UI (Sam, a journalist, a creator) stay: they are product content at UI size.
-- Nothing else is edited in a capture. No retouched numbers, no invented states.
+- A figure's whole play is 1.2 to 2.4s and starts 150ms after it triggers. Three moves at most run at once.
+- **Trigger:** one `IntersectionObserver` in `site/main.js`, `threshold: 0.35`, adds `.is-in` to `[data-fig]` and
+  unobserves. Initial states exist only under `.js` and `@media (prefers-reduced-motion: no-preference)`; delays
+  come from a `--d` custom property on each part.
+- **The hero loop** (`fig-lanes` only): 6px dots at 120px a second, one every 1.6s, 9.6s a cycle, linear, no
+  trails. It stops when the hero is off screen or the tab is hidden. A 32px pause button (circle, 1px grey-20,
+  grey-100 icon) sits 16px from the cell's bottom-right corner, `aria-label` "Pause the animation" / "Play the
+  animation", `aria-pressed`.
+- **Hover and focus** as v4: card and team column hover = 1px electric-blue border, 120ms, no lift; buttons step
+  colour; focus ring blue.
+- **Reduced motion:** no entry moves, no loop, no pause button; every figure shows its end state.
+- Transform, opacity and stroke-dashoffset only. Nothing reacts to scroll position: no parallax, no pinning, no
+  scroll-linked progress.
 
-#### 3.5.6 New captures
-
-Add to `SHOTS` in `scripts/capture-product.mjs`, same conventions (Day 30 seed, 1440 × 900 @2x, crops at pad 0):
-`desk-brief` (greeting card + agent row), `desk-tabs` (tab row + Your call list), `desk-detail` (the detail
-panel alone), `playbook-rules` (if the
-prototype has a Playbook screen). Check the route in the live demo first; don't invent one.
-
-### 3.6 Schemes
-
-- Schemes explain what no screen shows: the org chart (agents overview), the handoff chain (trust). **One per page
-  at most, none on the home page.**
-- Flat line drawings: 1.5px grey-100 strokes, agent colours only on marks and wash tiles, real words at 14px or
-  more, 960px wide at most. **No skeleton bars, no placeholder lines, no fake text.**
-- Static. Retire the v3 scene SVGs from the site (`shared/scenes/*` stays for social and the brandbook).
-
-### 3.7 Motion
-
-- **On load:** the hero text fades in and rises 8px once (`--ap-reveal`, 600ms), the hero frame fades in 120ms
-  later. Nothing else moves on load.
-- **On interaction:** tab switch crossfade 180ms; segmented control 180ms; card hover border to electric blue
-  120ms; FAQ plus turns 45°. A mark may play its signature once on hover of its tab or card.
-- **On scroll:** nothing. No reveal, no fade-in, no count-up, no sticky scenes. (Brandwatch's scroll reveals left
-  blank screens in our own capture.)
-- One moving thing per viewport at most. Nothing loops.
-- `prefers-reduced-motion: reduce`: no transitions; every element renders in its end state.
-
-### 3.8 Components and rules that carry over
+### 3.8 Components that carry over
 
 Nav and footer (`site/SHELL.md`), buttons (orange primary, stroked secondary, auto width, one orange per view),
-links, cards (grey-20 border, 16px radius, hover = blue border, no lift), plan cards, FAQ, forms, the legal line
-"Agorapulse v2 is a 2028 product concept. Fernway is a fictional demo brand." in every footer.
+links, cards (grey-20 border, 16px radius, hover blue border, no lift), plan cards, FAQ, forms, the legal line
+"Agorapulse v2 is a 2028 product concept. Fernway is a fictional demo brand." in every footer. Tabs show the active
+state with an underline, never a side bar. Every number has its name in text.
 
-Electric blue only on links and controls. Tabs show the active state with an underline under the label, never a
-side bar. Every number has its name in text.
+### 3.9 Banned in v5
 
-### 3.9 Banned in v4
-
-- 3D tilt, perspective, `rotateX/Y`, floating card stacks, cards that drift or parallax.
-- Glow blobs, radial lights, aurora bands, grain, noise, gradients on grounds or buttons.
-- Skeleton bars and placeholder lines standing in for text, in schemes or anywhere.
-- Navy or dark heroes; more than one dark band a page; a dark band above the fold.
-- More than one overlay per frame; arrows, leader lines, highlight boxes on captures.
-- Scroll-triggered reveals, count-ups, autoplaying tabs or carousels, loops.
-- Decorative section dividers, wave or curved transitions, dot grids.
-- The `--ap-depth-*`, `--ap-glow-*`, `--ap-grain*` tokens on any site page (they are Social v3 only).
-- A capture shown with an agent face, a redrawn copy of the product, a stock photo, a person photo.
+- Full-screen captures anywhere; browser chrome; a fragment scaled down to fit; UI text under 12px. Outside the
+  agent pages, captures and numbered pins appear only on the home as §2.1 sets them (cropped, on a stage, 0.75 or
+  more of natural size at 1440).
+- Skeleton bars, placeholder lines, dot grids, curved multi-colour connectors.
+- 3D tilt, perspective, `rotateX/Y`, floating card stacks, overlapping pieces, drift, parallax.
+- Glow blobs, radial lights, grain, noise, gradients on grounds, cells or buttons; `--ap-depth-*`, `--ap-glow-*`,
+  `--ap-grain*`.
+- A second loop; a loop without a pause button; a figure that replays on every scroll; scroll-linked motion;
+  autoplaying tabs or carousels.
+- Navy or dark heroes; more than one dark band a page.
+- Centred section heads (one axis: left); uppercase labels; side accent bars; full-width buttons; text lighter than
+  grey-80; borders other than grey-20; blue on anything you can't click (outside a depicted control).
+- Four bullets or FAQs on the home. (v6 allows the home's one numbers block, S7, and its one two-column limits
+  comparison, S8.)
 - Customer logos, quotes, ratings, badges, user counts; trial, signup or availability claims.
 
 ## 4. Checks before calling a page done
 
-1. Render at 1440 and 390 (`scripts/check-site.mjs`, then read the screenshots).
-2. First screen at 1440: H1, subhead, both buttons, fact line and the top of the hero frame are visible.
-3. Every capture: no agent face, scale rule met, frame border grey-20, one shadow at most.
-4. Grep the page for `perspective`, `rotate`, `blur(`, `radial-gradient`, `--ap-depth`, `--ap-glow`, `--ap-grain`,
-   `text-transform: uppercase`: zero hits.
-5. Every number in copy sits next to its name and "Fernway demo", and matches the capture beside it.
-6. Word count in range; `scripts/check-links.mjs` passes; reduced motion shows the end state.
+1. Render at 1440, 1024, 768 and 390 (`scripts/check-site.mjs`), after the figures have played, and read every
+   screenshot. Then once more with `prefers-reduced-motion: reduce`: every figure complete.
+2. First screen at 1440 × 900: H1, lead, both buttons, fact line and two thirds of the hero figure.
+3. Word count: home 700–850 on the built page (v6). Other pages: no section with more than three points or a lead
+   over 25 words.
+4. Grep the page for `perspective`, `rotate`, `blur(`, `radial-gradient`, `linear-gradient`, `--ap-depth`,
+   `--ap-glow`, `--ap-grain`, `text-transform: uppercase`, `scale(0.`: zero hits. `<img src="../site/img/product`:
+   zero hits outside the agent pages (the home's `site/img/product/*-crop.webp` on stages is allowed, §2.1).
+5. Every fragment's text and number traces to the prototype seed or a capture; every number in copy sits next to
+   its name and the Fernway demo.
+6. One loop on the site, with its pause button; it stops off screen.
+7. `scripts/check-links.mjs` passes.

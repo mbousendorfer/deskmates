@@ -478,40 +478,41 @@ don'ts all still hold.
   no lift, no shadow, no scale. Nothing nests a shadow.
 - Buttons: auto width, never full width, even on phones. One orange per view.
 
-#### 10.1.1 Web v4: real product, calm pages
+#### 10.1.1 Web v5: abstraction with rigour
 
-The v4 site replaces the skeleton-bar schemes and the depth staging with the real product, shown flat. The full
-brief, page by page, is `brand/SITE-DIRECTION.md`; spec plates are in `brandbook/web.html#v4`. Where this
-section and §10.1 differ, v4 wins on the website.
+The v5 site replaces v4's full-screen captures and long copy with abstract schemes and precise product fragments,
+each playing once when it enters the screen. The full brief, page by page, is `brand/SITE-DIRECTION.md` (Web v5);
+spec plates are in `brandbook/web.html#v5`. Where this section and §10.1 or §8 differ, v5 wins on the website.
+History: v2 schemes (flat, generic), v3 depth staging (too much), v4 captures everywhere (too wordy, unreadable
+screens). The agent pages keep their v4 captures: they are the one place for real product UI.
 
-- **Hero:** centred H1 on a light ground (never navy) at `--ap-display-lg` (64px at 1440; `--ap-display-xl` is
-  retired on the site), subhead, two buttons, a fact line, then one real capture straight-on across the 1200px
-  content width, half on white, half on a canvas band. Home H1: "Six AI agents run your social media. You make
-  the calls."
-- **Product UI:** captures from `site/img/product/`, in a frame with a 12px radius and a grey-20 border (a crop,
-  shot at pad 0, keeps only its card's own edge), on a flat
-  plate (the agent's wash or canvas, 20px radius) or straight on a wash or navy band. One shadow level, `--ap-shadow-frame`, only on a frame that
-  sits on a plate or band. One overlay per frame at most, flat; numbered grey-100 markers (three at most) on
-  product pages only. Shown at 0.75 of CSS size or more; wider crops bleed off the plate instead of shrinking.
-  Agents appear as their marks: the capture script swaps the prototype's face avatars before shooting.
-- **Section types:** hero, statement, chapter (split 5/7, wide or full-width shot), tour (tabs), grid (tiles or
-  3-up cards), numbers band, closing band. Never more than two sections in a row with the same layout; split
-  chapters alternate sides.
-- **Grounds:** full-bleed bands, never a tinted box inside white. White, canvas, an agent wash (a whole band only
-  for that agent's chapter, its own screen on it, and its "A day with" section) and at most one navy band, low on
-  the page (limits, trust or the close), never the hero. The ground changes at almost every section; never three
-  neighbours alike. On a wash or navy band the frame sits on the band without a plate and takes the one shadow. On
-  a wash, an onward link is a small stroked button (blue-ink text falls under 4.5:1 there). On navy: grey-10 text,
-  grey-40 secondary, night-3 hairlines, blue-60 links.
-- **Rhythm:** three section heights on purpose: loose (×1.25 `--ap-section`) for the statement and the close,
-  normal for chapters, tight (×0.5) for strips such as numbers and steps. Inside a section: 16px H2 to lead, 24px
-  lead to content, 32 to 48px head to visual. A frame may run into the next band, never twice in a row. Classes:
-  `site/styles.css` header (Grounds, Rhythm).
-- **Schemes:** one per page at most, none on the home page, flat line drawings with real words. No skeleton bars.
-- **Motion:** the hero enters once; tabs, controls and hovers answer the pointer; nothing moves on scroll,
-  nothing loops.
-- **Banned on the site:** tilt, perspective, floating stacks, glows, grain, gradients, the `--ap-depth-*`,
-  `--ap-glow-*` and `--ap-grain*` tokens, navy heroes, scroll reveals, count-ups, trial or availability claims.
+- **Hero:** light ground (never navy), left-aligned on column 1: H1 at `--ap-display-lg` (64px at 1440), a lead
+  of 25 words at most, two buttons, a fact line, then one scheme across the 1200px content width, half on white,
+  half on a canvas band. Home H1: "Six AI agents run your social media. You make the calls."
+- **Figures:** one per section, one idea each. A **scheme** is an inline SVG on an 8px module: structure in 1px
+  grey-20, the story line 1.5px in the acting agent's base colour, orthogonal runs with 8px corners, marks at
+  24/32px or on the 40px wash tile, real words at 14px, no skeleton bars, no dot grids, no curves. A **fragment**
+  is one real product piece redrawn in HTML at 1:1 (360 to 720px wide) with Fernway demo text, in Geist with the
+  product radii of §4.4, a grey-20 border and at most one `--ap-shadow-frame` when it sits on a wash or navy band.
+  No app shell, no browser chrome, no thumbnails, nothing under 12px.
+- **Cells:** on white a figure sits in a canvas cell (radius 16, 1px grey-20, padding 40); on canvas or a wash a
+  fragment sits on the ground and a scheme in a white cell; on navy a night-2 cell. Markup is the end state.
+- **Grounds and rhythm (kept from v4):** full-bleed bands, never a tinted box inside white. White, canvas, an agent
+  wash only for that agent's chapter, one navy band at most, low on the page. The ground changes at almost every
+  section; never three neighbours alike. Three heights: loose for the close, normal for chapters, tight for an
+  index row or a strip. On a wash, onward links are small stroked buttons. On navy: grey-10 text, grey-40
+  secondary, night-3 hairlines, blue-60 links.
+- **Layout:** one alignment axis, left on column 1. Section types: hero, wide (H2 over 1–6, lead over 7–12, figure
+  under), split 5/7 alternating, statement, grid, table, FAQ, band. Never three of a kind in a row.
+- **Copy:** home 600 to 700 words. Per section a headline, a lead of 25 words at most, three points at most. The
+  detail lives on the product and agent pages.
+- **Motion:** each figure plays once at 35% in view (lines draw, a card arrives, a count runs, a control switches,
+  a button presses), 1.2 to 2.4s, then rests. The hero alone carries one slow loop (dots travel the agents' lanes
+  into the Desk, 9.6s cycle) with a pause button, stopped off screen. Reduced motion shows every end state. Hovers
+  as §10.1: blue border, no lift.
+- **Banned on the site:** captures outside the agent pages, tilt, perspective, floating or overlapping stacks,
+  glows, grain, gradients, the `--ap-depth-*`, `--ap-glow-*` and `--ap-grain*` tokens, navy heroes, a second loop,
+  scroll-linked motion, centred section heads, trial or availability claims.
 
 ### 10.2 Social safe zones
 

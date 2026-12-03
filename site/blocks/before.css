@@ -1,0 +1,28 @@
+/* before · eight tabs (brand/HOME-BLOCKS.md §2.2): statement H2 in two inks, the before-after scheme across 12
+   columns, three pains as a hairline table of facts, then the turn line. */
+.b-before .b-before-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--ap-s6); }
+.b-before .b-before-h { grid-column: 1 / span 9; text-wrap: pretty; }
+.b-before .b-before-h .soft { font-weight: var(--ap-weight-regular); color: var(--ap-grey-80); }
+.b-before .b-before-fig { grid-column: 1 / -1; margin-top: var(--ap-s12); display: grid; place-items: center; }
+.b-before .b-before-fig svg { max-width: 960px; }
+/* The scheme draws ~50px of empty canvas above and below its content: tuck it into the stage padding (as the hero does) */
+@media (min-width: 768px) { .b-before .b-before-fig svg { margin-block: -4%; } }
+.b-before .b-before-pains { grid-column: 1 / -1; margin-top: var(--ap-s8); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--ap-s6); }
+.b-before .b-before-pain { border-top: 1px solid var(--ap-grey-20); padding-top: var(--ap-s4); }
+.b-before .b-before-pain dt { font-weight: var(--ap-weight-bold); color: var(--ap-grey-100); }
+.b-before .b-before-pain dd { margin: var(--ap-s1) 0 0; color: var(--ap-grey-100); text-wrap: pretty; }
+.b-before .b-before-turn { grid-column: 1 / span 8; margin-top: var(--ap-s12); text-wrap: balance; }
+
+/* From 768 up the second sentence takes its own lines, so the statement reads as two inks in three lines */
+@media (min-width: 768px) { .b-before .b-before-h .soft { display: block; text-wrap: balance; } }
+/* 10 columns at 1440, 11 below 1200 (contract says 9): at 870px the soft sentence breaks into three lines and a widow */
+@media (min-width: 1200px) { .b-before .b-before-h { grid-column: 1 / span 10; } }
+@media (min-width: 768px) and (max-width: 1199px) { .b-before .b-before-h { grid-column: 1 / span 11; } }
+
+@media (max-width: 767px) {
+  .b-before .b-before-grid { column-gap: var(--ap-s4); }
+  .b-before .b-before-h, .b-before .b-before-turn { grid-column: 1 / -1; }
+  .b-before .b-before-fig { margin-top: var(--ap-s8); }
+  .b-before .b-before-pains { grid-template-columns: 1fr; row-gap: var(--ap-s6); }
+  .b-before .b-before-turn { margin-top: var(--ap-s8); }
+}

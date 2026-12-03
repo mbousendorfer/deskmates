@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Website · Brandbook · Agorapulse v2</title>
-<meta name="description" content="The Agorapulse v2 website patterns, Web v4: real product captures in a flat frame, light heroes, chapters, the team tour, the Fernway demo strip, pricing, FAQ, forms and page templates.">
+<meta name="description" content="The Agorapulse v2 website patterns, Web v5: abstract schemes on a strict grid, precise product fragments, motion that plays once, light heroes, varied grounds, pricing, FAQ, forms and page templates.">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" type="image/svg+xml" href="../site/img/favicon.svg">
 <link rel="stylesheet" href="../shared/tokens.css">
@@ -12,6 +12,9 @@
 <link rel="stylesheet" href="../shared/components.css">
 <link rel="stylesheet" href="brandbook.css">
 <script src="brandbook.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
 <style>
   .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--ap-grid-gap); height: 160px; }
   .cols i { border-radius: 6px; background: var(--ap-orange-wash); }
@@ -22,59 +25,104 @@
   .spec-nav .nav__bar { padding-inline: var(--ap-s5); }
   .spec-nav .nav__menu { display: flex !important; position: static !important; }
   @media (max-width: 959px) { .spec-nav .nav__menu { display: none !important; } .spec-nav .nav__toggle { display: inline-flex; margin-left: auto; } }
-  .spec-hero { padding: clamp(20px, 3vw, 48px); }
-  .spec-hero .hero__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
-  .spec-hero .h1 { font-size: clamp(32px, 1rem + 2.6vw, 56px); }
-  @media (max-width: 900px) { .spec-hero .hero__grid { grid-template-columns: minmax(0, 1fr); } }
-  .spec-hero [data-svg] > svg, .spec-feature [data-svg] > svg { display: block; width: 100%; height: auto; }
-  .spec-feature { padding: clamp(20px, 3vw, 48px); }
-  .spec-feature .h2--md { font-size: clamp(26px, 1rem + 1.4vw, 40px); }
   .tmpl { display: grid; gap: var(--ap-s2); }
   .tmpl ol { margin: 0; padding-left: 1.3em; font-size: var(--ap-small); }
   .tmpl ol li + li { margin-top: 4px; }
   .tmpl h3 { font-size: var(--ap-title); font-weight: var(--ap-weight-bold); }
   .tmpl .meta { font-size: var(--ap-caption); color: var(--ap-grey-80); }
-  /* Web v4 specimens */
-  .v4-shot { margin: 0; border: 1px solid var(--ap-grey-20); border-radius: 12px; overflow: hidden; background: var(--ap-white); }
-  .v4-shot img { display: block; width: 100%; height: auto; }
-  .v4-shot--lift { box-shadow: 0 1px 2px rgba(33,46,68,.06), 0 16px 40px -20px rgba(33,46,68,.18); }
-  .v4-plate { position: relative; border-radius: var(--ap-r-panel); padding: clamp(20px, 1rem + 2vw, 48px); background: var(--ap-canvas); overflow: hidden; }
-  .v4-plate--nova { background: var(--agent-nova-wash); } .v4-plate--atlas { background: var(--agent-atlas-wash); }
-  .v4-plate--bleed { padding-bottom: 0; padding-right: 0; }
-  .v4-plate--bleed .v4-shot { border-bottom-right-radius: 0; border-right: 0; border-bottom: 0; }
-  .v4-over { position: absolute; left: clamp(20px, 1rem + 2vw, 48px); bottom: clamp(20px, 1rem + 2vw, 48px); width: 52%; }
-  .v4-hero { text-align: center; padding: clamp(24px, 3vw, 56px) clamp(16px, 3vw, 48px) 0; background: linear-gradient(to bottom, var(--ap-white) 58%, var(--ap-canvas) 58%); }
-  .v4-hero .v4-h1 { max-width: 880px; margin: 0 auto; font-size: clamp(30px, 1rem + 2.4vw, 56px); font-weight: var(--ap-weight-extrabold); line-height: 1.05; letter-spacing: -0.025em; text-wrap: balance; }
-  .v4-hero .lead { max-width: 640px; margin: var(--ap-s4) auto 0; }
-  .v4-hero .actions { justify-content: center; margin-top: var(--ap-s6); }
-  .v4-hero .v4-fact { margin-top: var(--ap-s3); font-size: var(--ap-small); color: var(--ap-grey-80); }
-  .v4-hero .v4-shot { margin: clamp(24px, 3vw, 48px) auto 0; max-width: 1200px; border-bottom-left-radius: 0; border-bottom-right-radius: 0; border-bottom: 0; }
-  .v4-split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
-  .v4-split h3 { font-size: clamp(24px, 1rem + 1.2vw, 36px); font-weight: var(--ap-weight-bold); line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; }
-  .v4-split .lead { margin-top: var(--ap-s3); font-size: var(--ap-body); }
-  .v4-bul { display: grid; gap: var(--ap-s3); margin: var(--ap-s5) 0; padding: 0; list-style: none; font-size: var(--ap-small); }
-  .v4-bul b { font-weight: var(--ap-weight-semibold); }
-  @media (max-width: 900px) { .v4-split { grid-template-columns: minmax(0, 1fr); } }
-  .v4-tabs { display: flex; flex-wrap: wrap; gap: var(--ap-s1) var(--ap-s5); border-bottom: 1px solid var(--ap-grey-20); margin-bottom: var(--ap-s5); }
-  .v4-tab { display: flex; align-items: center; gap: var(--ap-s2); padding: var(--ap-s3) 0; font-size: var(--ap-small); font-weight: var(--ap-weight-semibold); color: var(--ap-grey-100); border-bottom: 2px solid transparent; margin-bottom: -1px; }
-  .v4-tab[aria-selected="true"] { border-bottom-color: var(--ap-grey-100); }
-  .v4-tab small { font-weight: var(--ap-weight-regular); color: var(--ap-grey-80); }
-  .v4-tab .mark { width: 20px; height: 20px; }
-  .v4-tour { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: clamp(20px, 3vw, 48px); align-items: center; }
-  @media (max-width: 900px) { .v4-tour { grid-template-columns: minmax(0, 1fr); } }
-  .v4-marker { position: absolute; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--ap-grey-100); color: var(--ap-white); font-size: 13px; font-weight: var(--ap-weight-bold); }
-  .v4-grounds { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border: 1px solid var(--ap-grey-20); border-radius: var(--ap-r-card); overflow: hidden; }
-  .v4-grounds > div { display: grid; align-content: end; min-height: 120px; padding: var(--ap-s3); font-size: var(--ap-caption); font-weight: var(--ap-weight-semibold); border-right: 1px solid var(--ap-grey-20); }
-  .v4-grounds > div:last-child { border-right: 0; }
-  @media (max-width: 760px) { .v4-grounds { grid-template-columns: repeat(2, minmax(0, 1fr)); } .v4-grounds > div { border-bottom: 1px solid var(--ap-grey-20); } }
-  .v4-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--ap-grey-20); border-radius: var(--ap-r-card); background: var(--ap-white); }
-  .v4-stats > div { padding: var(--ap-s5); border-right: 1px solid var(--ap-grey-20); }
-  .v4-stats > div:last-child { border-right: 0; }
-  .v4-stats b { display: block; font-size: clamp(24px, 1rem + 0.8vw, 32px); font-weight: var(--ap-weight-extrabold); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
-  .v4-stats span { display: block; margin-top: var(--ap-s1); font-size: var(--ap-small); }
-  @media (max-width: 760px) { .v4-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .v4-stats > div { border-bottom: 1px solid var(--ap-grey-20); } }
-  .v4-list { margin: 0; padding-left: 1.2em; display: grid; gap: var(--ap-s2); }
+  .v5-list { margin: 0; padding-left: 1.2em; display: grid; gap: var(--ap-s2); }
+  .v5-grounds { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); border: 1px solid var(--ap-grey-20); border-radius: var(--ap-r-card); overflow: hidden; }
+  .v5-grounds > div { display: grid; align-content: end; min-height: 120px; padding: var(--ap-s3); font-size: var(--ap-caption); font-weight: var(--ap-weight-semibold); border-right: 1px solid var(--ap-grey-20); }
+  .v5-grounds > div:last-child { border-right: 0; }
+  @media (max-width: 760px) { .v5-grounds { grid-template-columns: repeat(3, minmax(0, 1fr)); } .v5-grounds > div { border-bottom: 1px solid var(--ap-grey-20); } }
+
+  /* v5 hero specimen: left axis, scheme cell half on white, half on canvas */
+  .v5-hero { padding: clamp(24px, 3vw, 56px) clamp(16px, 3vw, 48px) clamp(24px, 3vw, 48px); background: linear-gradient(to bottom, var(--ap-white) 62%, var(--ap-canvas) 62%); }
+  .v5-hero .v5-h1 { max-width: 760px; font-size: clamp(30px, 1rem + 2.4vw, 56px); font-weight: var(--ap-weight-extrabold); line-height: 1.05; letter-spacing: -0.025em; text-wrap: balance; }
+  .v5-hero .lead { max-width: 620px; margin-top: var(--ap-s4); text-wrap: pretty; }
+  .v5-hero .actions { margin-top: var(--ap-s6); }
+  .v5-hero .v5-fact { margin-top: var(--ap-s3); font-size: var(--ap-small); color: var(--ap-grey-80); }
+
+  /* Figure cell */
+  .v5-cell { position: relative; margin: clamp(24px, 3vw, 48px) 0 0; border: 1px solid var(--ap-grey-20); border-radius: 16px; background: var(--ap-white); overflow: hidden; }
+  .v5-cell--canvas { background: var(--ap-canvas); padding: clamp(24px, 3vw, 40px); }
+  .v5-cell svg { display: block; width: 100%; height: auto; }
+  .v5-pause { position: absolute; right: 16px; bottom: 16px; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 1px solid var(--ap-grey-20); border-radius: 50%; background: var(--ap-white); color: var(--ap-grey-100); cursor: pointer; }
+  .v5-pause:hover { border-color: var(--ap-blue); }
+  .v5-pause svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  .v5-pause .i-play { display: none; } .v5-pause[aria-pressed="true"] .i-play { display: block; } .v5-pause[aria-pressed="true"] .i-pause { display: none; }
+
+  /* Scheme parts */
+  .sc text { font-family: var(--ap-font); fill: var(--ap-grey-100); }
+  .sc .t-name { font-size: 14px; font-weight: 600; }
+  .sc .t-label { font-size: 14px; font-weight: 400; }
+  .sc .t-num { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .sc .t-note { font-size: 13px; fill: var(--ap-grey-80); }
+  .sc .ln { fill: none; stroke: var(--ap-grey-20); stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .sc .story { fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .sc .box { fill: var(--ap-white); stroke: var(--ap-grey-20); stroke-width: 1; }
+  .sc .tick { fill: none; stroke: var(--ap-green-100); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Fragments: the product inside the site (BRAND §4.4) */
+  .frag { font-family: 'Geist', -apple-system, 'Segoe UI', sans-serif; font-size: 14px; line-height: 1.45; color: var(--ap-grey-100); }
+  .frag .mono { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; }
+  .frag-panel { background: var(--ap-white); border: 1px solid var(--ap-grey-20); border-radius: 12px; padding: 20px; }
+  .frag-panel--lift { box-shadow: var(--ap-shadow-frame); }
+  .frag-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; color: var(--ap-grey-80); }
+  .frag-meta b { color: var(--ap-grey-100); font-weight: 600; }
+  .frag-meta .end { margin-left: auto; }
+  .frag-tile { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 5px; background: var(--wash); flex: none; }
+  .frag-tile img { width: 13px; height: 13px; }
+  .frag-title { margin-top: 8px; font-size: 16px; font-weight: 600; line-height: 1.35; }
+  .frag-sub { margin-top: 4px; color: var(--ap-grey-80); }
+  .frag-pill { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .frag-pill--urgent { background: var(--ap-red-wash); color: var(--ap-red-ink); }
+  .frag-pill--ok { background: var(--ap-green-wash); color: var(--ap-green); }
+  .frag-pill--grey { background: var(--ap-grey-10); color: var(--ap-grey-100); }
+  .frag-why { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--ap-grey-20); font-size: 13px; color: var(--ap-grey-80); }
+  .frag-why b { color: var(--ap-grey-100); font-weight: 500; }
+  .frag-conf { display: inline-flex; align-items: center; gap: 8px; }
+  .frag-bar { position: relative; width: 64px; height: 4px; border-radius: 2px; background: var(--ap-grey-10); overflow: hidden; }
+  .frag-bar i { position: absolute; inset: 0; background: var(--ap-grey-100); border-radius: 2px; transform-origin: left; transform: scaleX(var(--v, 1)); }
+  .frag-opts { display: grid; gap: 8px; margin-top: 16px; }
+  .frag-opt { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border: 1px solid var(--ap-grey-20); border-radius: 8px; }
+  .frag-opt .n { display: grid; place-items: center; width: 18px; height: 18px; border: 1px solid var(--ap-grey-20); border-radius: 4px; font-size: 12px; }
+  .frag-opt .end { margin-left: auto; font-size: 13px; color: var(--ap-blue-ink); font-weight: 500; }
+  .frag-opt { position: relative; }
+  .frag-opt.is-rec::after { content: ""; position: absolute; inset: -1px; border: 1px solid var(--ap-blue); border-radius: 8px; pointer-events: none; }
+  .frag-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .frag-tab { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border: 1px solid var(--ap-grey-20); border-radius: 999px; background: var(--ap-white); font-size: 13px; }
+  .frag-tab.is-on { border-color: var(--ap-blue); color: var(--ap-blue-ink); }
+  .frag-row { display: flex; align-items: center; gap: 12px; min-height: 52px; border-top: 1px solid var(--ap-grey-20); }
+  .frag-row:first-of-type { border-top: 0; }
+  .frag-row .act { flex: 1; }
+  .frag-seg { position: relative; display: inline-grid; grid-template-columns: repeat(3, 64px); border: 1px solid var(--ap-grey-20); border-radius: 6px; background: var(--ap-grey-05); font-size: 13px; flex: none; }
+  .frag-seg span { position: relative; z-index: 1; padding: 4px 0; text-align: center; }
+  .frag-seg i { position: absolute; top: -1px; bottom: -1px; left: -1px; width: 66px; border: 1px solid var(--ap-blue); border-radius: 6px; background: var(--ap-white); transform: translateX(calc(var(--at, 2) * 64px)); }
+  .frag-lock { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; }
+  .frag-lock svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  .frag-wash { padding: clamp(20px, 3vw, 40px); border-radius: var(--ap-r-panel); background: var(--agent-nova-wash); }
+  .frag-stack { display: grid; gap: 16px; max-width: 560px; }
+  .v5-two { display: grid; gap: var(--ap-s5); }
+  .v5-two > .v5-cell { max-width: 720px; }
+
+  /* Entry motion: markup is the end state; .js + no-preference rewinds, .is-in plays once */
+  @media (prefers-reduced-motion: no-preference) {
+    .js [data-fig]:not(.is-in) .m-draw { stroke-dashoffset: 1; }
+    .js [data-fig] .m-draw { stroke-dasharray: 1; transition: stroke-dashoffset 700ms var(--ap-ease) var(--d, 0ms); }
+    .js [data-fig]:not(.is-in) .m-in { opacity: 0; transform: translateY(8px); }
+    .js [data-fig] .m-in { transition: opacity 400ms var(--ap-ease) var(--d, 0ms), transform 400ms var(--ap-ease) var(--d, 0ms); }
+    .js [data-fig]:not(.is-in) .m-fill { transform: scaleX(0); }
+    .js [data-fig] .m-fill { transition: transform 600ms var(--ap-ease) var(--d, 0ms); }
+    .js [data-fig]:not(.is-in) .m-rec::after { opacity: 0; }
+    .js [data-fig] .m-rec::after { transition: opacity 180ms var(--ap-ease) var(--d, 0ms); }
+    .js [data-fig]:not(.is-in) .m-switch i { transform: translateX(calc(var(--from, 1) * 64px)); }
+    .js [data-fig] .m-switch i { transition: transform 180ms var(--ap-ease-move) var(--d, 0ms); }
+  }
+  @media (prefers-reduced-motion: reduce) { .loop, .v5-pause { display: none; } }
+  .v5-motion td:first-child { white-space: nowrap; }
 </style>
+
 </head>
 <body class="bb">
 <!-- bb:top -->
@@ -94,7 +142,7 @@
     <li><a href="agents.html">Agent marks</a></li>
     <li><a href="schemes.html">Schemes and motion</a></li>
     <li><a href="web.html" aria-current="page">Website</a>
-      <ul><li><a href="#v4">Web v4 at a glance</a></li><li><a href="#grid">Grid</a></li><li><a href="#type">Type on the site</a></li><li><a href="#grounds">Grounds</a></li><li><a href="#buttons">Buttons and links</a></li><li><a href="#nav">Navigation</a></li><li><a href="#hero">Hero</a></li><li><a href="#frame">Product frame and plate</a></li><li><a href="#chapter">Chapter</a></li><li><a href="#tour">Team tour</a></li><li><a href="#cards">Cards</a></li><li><a href="#proof">Fernway demo strip</a></li><li><a href="#pricing">Pricing card</a></li><li><a href="#faq">FAQ</a></li><li><a href="#forms">Forms</a></li><li><a href="#templates">Page templates</a></li><li><a href="#examples">Examples</a></li></ul></li>
+      <ul><li><a href="#v5">Web v5 at a glance</a></li><li><a href="#grid">Grid</a></li><li><a href="#type">Type on the site</a></li><li><a href="#grounds">Grounds</a></li><li><a href="#buttons">Buttons and links</a></li><li><a href="#nav">Navigation</a></li><li><a href="#hero">Hero</a></li><li><a href="#schemes">Schemes</a></li><li><a href="#fragments">Fragments</a></li><li><a href="#motion">Motion</a></li><li><a href="#cards">Cards</a></li><li><a href="#pricing">Pricing card</a></li><li><a href="#faq">FAQ</a></li><li><a href="#forms">Forms</a></li><li><a href="#templates">Page templates</a></li><li><a href="#examples">Examples</a></li></ul></li>
     <li><a href="product.html">Product</a></li>
     <li><a href="marketing.html">Display, OOH, email, film</a></li>
     <li><a href="social.html">Social</a></li>
@@ -105,57 +153,57 @@
 
 <header class="bb-hero">
   <h1 class="bb-h1">Website</h1>
-  <p class="lead">The patterns every page of the sales site is built from. Web v4 shows the real product, flat and framed, on light grounds, with almost no motion. The page-by-page brief is <code>brand/SITE-DIRECTION.md</code>; the rules are in <code>brand/BRAND.md</code> §10.1.1. The shell and its classes live in <code>site/SHELL.md</code> and <code>site/styles.css</code>; brand pieces in <code>shared/components.css</code>.</p>
+  <p class="lead">The patterns every page of the sales site is built from. Web v5 draws the system as abstract schemes on a strict grid, shows the product as precise fragments at true size, and plays each one once when it enters the screen. The page-by-page brief is <code>brand/SITE-DIRECTION.md</code>; the rules are in <code>brand/BRAND.md</code> §10.1.1. The shell and its classes live in <code>site/SHELL.md</code> and <code>site/styles.css</code>.</p>
 </header>
 
-<section class="bb-sec" id="v4">
-  <h2 class="bb-h2">Web v4 at a glance</h2>
-  <p class="bb-intro">v3 drew the product as grey skeleton bars, and the depth attempt staged it in perspective with glows. Both read as less finished than the competitors, who show their real product. v4 keeps the system and changes how it shows things.</p>
+<section class="bb-sec" id="v5">
+  <h2 class="bb-h2">Web v5 at a glance</h2>
+  <p class="bb-intro">v2 drew schemes with skeleton bars and dot grids: flat and generic. v3 staged them in depth with glows: too much. v4 showed full-screen captures and long copy: unreadable screens, too many words. v5 keeps the abstraction, adds rigour and real words, and moves real screens to the agent pages.</p>
   <div class="bb-grid">
-    <div class="bb-plate"><p class="bb-label"><b>Do</b></p><ul class="v4-list">
-      <li>Real captures from <code>site/img/product/</code>, straight-on, in a grey-20 frame on a flat plate.</li>
-      <li>A light hero: centred headline, two buttons, a fact line, one capture across 1200px.</li>
-      <li>One recipe per section type, repeated: hero, chapter, tour, grid, closing band.</li>
-      <li>Grounds that alternate white and canvas; agent washes only behind that agent's screen.</li>
-      <li>Numbers with their name and "Fernway demo" beside them, matching the capture.</li>
-      <li>Motion on load once, then only when the visitor acts.</li>
+    <div class="bb-plate"><p class="bb-label"><b>Do</b></p><ul class="v5-list">
+      <li>One figure per section, one idea per figure: a scheme or a fragment.</li>
+      <li>Schemes on an 8px module: grey-20 structure, one agent's colour on the story line, real words at 14px.</li>
+      <li>Fragments at 1:1 in Geist, with Fernway demo text, 360 to 720px wide.</li>
+      <li>Each figure plays once at 35% in view, then rests. One slow loop, in the hero, with a pause button.</li>
+      <li>A headline, a lead of 25 words at most, three points at most. Home 600 to 700 words.</li>
+      <li>Light heroes, full-bleed grounds that change at every section, one navy band low on the page.</li>
     </ul></div>
-    <div class="bb-plate"><p class="bb-label"><b>Never</b></p><ul class="v4-list">
-      <li>Tilt, perspective, floating stacks, glows, grain or gradient grounds.</li>
-      <li>Skeleton bars or placeholder lines standing in for words.</li>
-      <li>Navy heroes or any dark section.</li>
-      <li>A capture showing an agent with a face: the capture script swaps in the marks.</li>
-      <li>Scroll reveals, count-ups, autoplaying tabs, loops.</li>
-      <li>Logos, quotes, ratings, badges, or trial and availability claims.</li>
+    <div class="bb-plate"><p class="bb-label"><b>Never</b></p><ul class="v5-list">
+      <li>Full-screen captures, plates and markers outside the agent pages; browser chrome; UI under 12px.</li>
+      <li>Skeleton bars, dot grids, curved six-colour connectors.</li>
+      <li>Tilt, perspective, floating or overlapping stacks, glows, grain, gradients.</li>
+      <li>A second loop, scroll-linked motion, replays on every scroll.</li>
+      <li>Centred section heads, uppercase labels, side accent bars, full-width buttons.</li>
+      <li>Logos, quotes, ratings, badges, trial or availability claims.</li>
     </ul></div>
   </div>
 </section>
 
 <section class="bb-sec" id="grid">
   <h2 class="bb-h2">Grid</h2>
-  <p class="bb-intro">12 columns, 1200px content, 24px column gap (16px under 768px), 16px side gutter at phone width up to 48px. Breakpoints 375, 768, 1024, 1440. Heroes centre their text (880px headline, 640px subhead). A split chapter puts text over 5 columns and the plate over 7; a wide chapter puts the headline over 6, the lead and bullets over 6, then the plate across 12.</p>
+  <p class="bb-intro">12 columns, 1200px content, 24px column gap (16px under 768px), 16px side gutter at phone width up to 48px. At 1440 a column is 78px. One alignment axis: left, on column 1, hero included. A split puts text over 5 columns and the figure over 7; a wide section puts the headline over 6 and the lead over 6, then the figure under them. A fragment inside a cell sits on whole columns.</p>
   <div class="bb-plate">
     <div class="cols" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="cols cols--split" aria-hidden="true"><div style="grid-column:3 / 11">Hero text · centred · 880px</div></div>
-    <div class="cols cols--split" aria-hidden="true"><div style="grid-column:1 / 13">Hero capture · 1200px</div></div>
-    <div class="cols cols--split" aria-hidden="true"><div style="grid-column:1 / 6">Chapter text · 5</div><div style="grid-column:6 / 13">Plate · 7</div></div>
-    <div class="cols cols--split" aria-hidden="true"><div style="grid-column:1 / 7">Wide chapter headline · 6</div><div style="grid-column:7 / 13">Lead and bullets · 6</div></div>
-    <div class="cols cols--split" aria-hidden="true"><div style="grid-column:1 / 13">Plate · 12</div></div>
+    <div class="cols cols--split" aria-hidden="true"><div style="grid-column:1 / 10">Hero H1 · 1–9, left</div></div>
+    <div class="cols cols--split" aria-hidden="true"><div style="grid-column:1 / 13">Hero figure · 12</div></div>
+    <div class="cols cols--split" aria-hidden="true"><div style="grid-column:1 / 6">Split text · 5</div><div style="grid-column:6 / 13">Figure · 7</div></div>
+    <div class="cols cols--split" aria-hidden="true"><div style="grid-column:1 / 7">Wide H2 · 6</div><div style="grid-column:7 / 13">Lead and link · 6</div></div>
+    <div class="cols cols--split" aria-hidden="true"><div style="grid-column:3 / 11">Fragment in its cell · 3–10</div></div>
   </div>
 </section>
 
 <section class="bb-sec" id="type">
   <h2 class="bb-h2">Type on the site</h2>
-  <p class="bb-intro">Averta from ADS. Premium comes from size steps and air, not mass: the 88px display size is retired on the site, and every hero uses 64px. Ink is grey-100, grey-80 for secondary lines, nothing lighter. Two-tone headings, twice a page at most, split by weight (700 then 400 grey-80), never by colour.</p>
+  <p class="bb-intro">Averta on the site, Geist inside fragments only (§4.4). Ink is grey-100, grey-80 for secondary lines, nothing lighter: hierarchy is size and weight. H1 two lines at most at 1440, leads 25 words at most.</p>
   <div class="bb-table-wrap"><table class="bb-table">
     <thead><tr><th>Role</th><th>Token</th><th>375 → 1440</th><th>Weight</th><th>Line-height</th></tr></thead>
     <tbody>
-      <tr><td>Hero H1, every page</td><td><code>--ap-display-lg</code></td><td>36 → 64</td><td>800</td><td>1.05</td></tr>
+      <tr><td>Hero H1, close H2</td><td><code>--ap-display-lg</code></td><td>36 → 64</td><td>800</td><td>1.05</td></tr>
       <tr><td>Section H2</td><td><code>--ap-display-md</code></td><td>30 → 48</td><td>700</td><td>1.1</td></tr>
-      <tr><td>Tour panel and card title</td><td><code>--ap-display-sm</code></td><td>24 → 32</td><td>700</td><td>1.2</td></tr>
-      <tr><td>Stat number</td><td><code>--ap-display-sm</code></td><td>24 → 32</td><td>800, tabular</td><td>1.1</td></tr>
       <tr><td>Lead</td><td><code>--ap-lead</code></td><td>18 → 21</td><td>400</td><td>1.5</td></tr>
-      <tr><td>Bullet: label, then text</td><td><code>--ap-body</code></td><td>16</td><td>600, then 400</td><td>1.6</td></tr>
+      <tr><td>Point: label, then sentence</td><td><code>--ap-body</code></td><td>16</td><td>600, then 400</td><td>1.6</td></tr>
+      <tr><td>Scheme label · number</td><td>Averta</td><td>14 · 20</td><td>600 or 400 · 700 tabular</td><td>1.3</td></tr>
+      <tr><td>Fragment title · body · meta · pill</td><td>Geist</td><td>16 · 14 · 13 · 12</td><td>600 · 400 · 400 · 600</td><td>1.45</td></tr>
       <tr><td>Fact line, notes</td><td><code>--ap-small</code></td><td>14</td><td>400</td><td>1.5</td></tr>
     </tbody>
   </table></div>
@@ -163,15 +211,17 @@
 
 <section class="bb-sec" id="grounds">
   <h2 class="bb-h2">Grounds</h2>
-  <p class="bb-intro">The home page, top to bottom. Heroes are light. Sections alternate white and canvas; a run of chapters can stay on white because their plates carry the colour. Agent washes appear only on a plate behind that agent's screen and in the "A day with" section of its page. No dark section anywhere in v4.</p>
-  <div class="v4-grounds" aria-hidden="true">
+  <p class="bb-intro">The v5 home, top to bottom. Full-bleed bands that change at every section: white, canvas, an agent wash only for that agent's chapter, one navy band low on the page. The hero is light, with the canvas band behind the lower half of its figure.</p>
+  <div class="v5-grounds" aria-hidden="true">
     <div style="background:linear-gradient(to bottom,var(--ap-white) 50%,var(--ap-canvas) 50%)">Hero</div>
-    <div style="background:var(--ap-canvas)">Today vs agents</div>
-    <div style="background:var(--ap-white)">Chapters · washed plates</div>
-    <div style="background:var(--ap-canvas)">Team tour</div>
-    <div style="background:var(--ap-white)">Fernway demo</div>
-    <div style="background:var(--ap-canvas)">Limits · pricing</div>
-    <div style="background:var(--ap-canvas)">Closing band</div>
+    <div style="background:var(--ap-white)">Team</div>
+    <div style="background:var(--ap-canvas)">Desk</div>
+    <div style="background:var(--agent-nova-wash)">Autonomy</div>
+    <div style="background:var(--ap-white)">Its work</div>
+    <div style="background:var(--agent-atlas-wash)">The plan</div>
+    <div style="background:var(--ap-canvas)">Playbook</div>
+    <div style="background:var(--ap-night);color:var(--ap-ink)">Limits</div>
+    <div style="background:var(--ap-canvas)">Close</div>
   </div>
 </section>
 
@@ -214,94 +264,134 @@
 
 <section class="bb-sec" id="hero">
   <h2 class="bb-h2">Hero</h2>
-  <p class="bb-intro">Centred headline that names the category and who decides, a two-sentence subhead, Try the live demo in orange and one stroked button, a fact line, then one real capture straight-on across the content width. The capture sits half on white, half on a canvas band. Text enters once on load; the capture fades in after it. Under 768px the full screen swaps to its crop.</p>
+  <p class="bb-intro">Left-aligned on column 1: the H1 that names the category and who decides, a lead of two lines, Try the live demo in orange and one stroked button, a fact line. Then <code>fig-lanes</code> across the content width in a white cell, half on white, half on the canvas band: six agents work their lanes, the sort rail sends most work to "handled alone" and the rest to the Desk. It enters once; then the site's one loop starts: a dot travels one lane every 1.6s. The pause button stops it.</p>
   <div class="bb-plate bb-plate--flush">
-    <div class="v4-hero">
-      <h3 class="v4-h1">Six AI agents run your social media. You make the calls.</h3>
-      <p class="lead">They answer the inbox, plan the week, write the reports and cut the clips, within limits you set per action. Each morning the Desk brings you what needs a person, with the reason and an Undo.</p>
+    <div class="v5-hero">
+      <h3 class="v5-h1">Six AI agents run your social media. You make the calls.</h3>
+      <p class="lead">They answer the inbox, plan the week, write the reports and cut the clips, within limits you set. The Desk brings you what needs a person.</p>
       <div class="actions"><span class="btn btn--primary">Try the live demo</span><span class="btn btn--secondary">Meet the agents</span></div>
-      <p class="v4-fact">The demo runs on Fernway, a fictional outdoor brand. No sign-up.</p>
-      <figure class="v4-shot v4-shot--lift"><img src="../site/img/product/desk.webp" width="2880" height="1800" alt="The Desk in the Fernway demo: 18 items need you, a journalist's question is open with its sources and three numbered options" loading="lazy" decoding="async"></figure>
+      <p class="v5-fact">The demo runs on Fernway, a fictional outdoor brand. No sign-up.</p>
+      <figure class="v5-cell" data-fig role="img" aria-label="Six agents work their lanes; 231 items were handled alone since 18:40 yesterday and the Desk holds 18 that need you, 2 worth a look and 4 good news">
+<svg class="sc" viewBox="0 0 1200 400" aria-hidden="true">
+<path class="ln m-draw" pathLength="1" style="--d:200ms" d="M160 88H720"/>
+<g class="m-in" style="--d:200ms"><image href="../shared/marks/nova.svg" x="40" y="76" width="24" height="24"/><text class="t-name" x="76" y="93">Nova</text></g>
+<path class="ln m-draw" pathLength="1" style="--d:260ms" d="M160 136H720"/>
+<g class="m-in" style="--d:260ms"><image href="../shared/marks/atlas.svg" x="40" y="124" width="24" height="24"/><text class="t-name" x="76" y="141">Atlas</text></g>
+<path class="ln m-draw" pathLength="1" style="--d:320ms" d="M160 184H720"/>
+<g class="m-in" style="--d:320ms"><image href="../shared/marks/iris.svg" x="40" y="172" width="24" height="24"/><text class="t-name" x="76" y="189">Iris</text></g>
+<path class="ln m-draw" pathLength="1" style="--d:380ms" d="M160 232H720"/>
+<g class="m-in" style="--d:380ms"><image href="../shared/marks/echo.svg" x="40" y="220" width="24" height="24"/><text class="t-name" x="76" y="237">Echo</text></g>
+<path class="ln m-draw" pathLength="1" style="--d:440ms" d="M160 280H720"/>
+<g class="m-in" style="--d:440ms"><image href="../shared/marks/sage.svg" x="40" y="268" width="24" height="24"/><text class="t-name" x="76" y="285">Sage</text></g>
+<path class="ln m-draw" pathLength="1" style="--d:500ms" d="M160 328H720"/>
+<g class="m-in" style="--d:500ms"><image href="../shared/marks/juno.svg" x="40" y="316" width="24" height="24"/><text class="t-name" x="76" y="333">Juno</text></g>
+<path class="ln m-draw" pathLength="1" style="--d:560ms" d="M720 88V328"/>
+<path class="story m-draw" pathLength="1" style="--d:760ms" stroke="var(--ap-grey-100)" d="M720 128H791"/><circle cx="794" cy="128" r="3" fill="var(--ap-grey-100)"/>
+<path class="ln m-draw" pathLength="1" style="--d:760ms" d="M720 312H799"/>
+<g class="m-in" style="--d:900ms"><rect class="box" x="800.5" y="48.5" width="360" height="200" rx="12"/><text class="t-name" x="824" y="82">Desk</text><path class="ln" d="M800 104H1160M800 152H1160M800 200H1160"/><text class="t-label" x="824" y="133">Needs you</text><text class="t-num" x="1136" y="135" text-anchor="end" data-count>18</text><text class="t-label" x="824" y="181">Worth a look</text><text class="t-num" x="1136" y="183" text-anchor="end" data-count>2</text><text class="t-label" x="824" y="229">Good news</text><text class="t-num" x="1136" y="231" text-anchor="end" data-count>4</text></g>
+<g class="m-in" style="--d:900ms"><circle class="tick" cx="810" cy="312" r="10"/><path class="tick" d="M805.5 312.5l3 3 6-6.5"/><text x="832" y="319"><tspan class="t-num" data-count>231</tspan><tspan class="t-label" dx="6">handled alone since 18:40 yesterday</tspan></text></g>
+<g class="loop">
+<circle r="3" fill="var(--agent-nova)" opacity="0"><animateMotion path="M160 88H720V128H794" dur="9.6s" begin="2.4s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.5851;1"/><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5642;0.5851;1" dur="9.6s" begin="2.4s" repeatCount="indefinite"/></circle>
+<circle r="3" fill="var(--agent-atlas)" opacity="0"><animateMotion path="M160 136H720V312H798" dur="9.6s" begin="4.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.7066;1"/><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.6858;0.7066;1" dur="9.6s" begin="4.0s" repeatCount="indefinite"/></circle>
+<circle r="3" fill="var(--agent-iris)" opacity="0"><animateMotion path="M160 184H720V312H798" dur="9.6s" begin="5.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.6649;1"/><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.6441;0.6649;1" dur="9.6s" begin="5.6s" repeatCount="indefinite"/></circle>
+<circle r="3" fill="var(--agent-echo)" opacity="0"><animateMotion path="M160 232H720V128H794" dur="9.6s" begin="7.2s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.6406;1"/><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.6198;0.6406;1" dur="9.6s" begin="7.2s" repeatCount="indefinite"/></circle>
+<circle r="3" fill="var(--agent-sage)" opacity="0"><animateMotion path="M160 280H720V312H798" dur="9.6s" begin="8.8s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.5816;1"/><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5608;0.5816;1" dur="9.6s" begin="8.8s" repeatCount="indefinite"/></circle>
+<circle r="3" fill="var(--agent-juno)" opacity="0"><animateMotion path="M160 328H720V312H798" dur="9.6s" begin="10.4s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.5677;1"/><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5469;0.5677;1" dur="9.6s" begin="10.4s" repeatCount="indefinite"/></circle>
+</g></svg>
+        <button class="v5-pause" type="button" aria-pressed="false" aria-label="Pause the animation"><svg class="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z" stroke-linejoin="round"/></svg></button>
+      </figure>
     </div>
   </div>
-  <p class="bb-cap">Home hero copy is final (<code>brand/SITE-DIRECTION.md</code> §1.2). The capture still shows the prototype's face avatars; it is re-shot with the agent marks before the site uses it.</p>
+  <p class="bb-cap">Numbers from the Fernway demo Desk. Under 768px the scheme switches to its narrow drawing: the six marks in a row on top, their lanes dropping to the Desk below.</p>
 </section>
 
-<section class="bb-sec" id="frame">
-  <h2 class="bb-h2">Product frame and plate</h2>
-  <p class="bb-intro">A capture sits in a frame: 12px radius, grey-20 border, white, no window chrome. It sits on a plate: a flat panel in the agent's wash (or canvas), 20px radius, 48px padding, the capture bleeding off the bottom or right edge rather than floating. One shadow level, <code>--ap-shadow-frame</code>, only where a frame sits on a plate or a band. One overlay per frame at most, in the same plane, overlapping 20% at most, and held to the same scale rule as the frame under it. Captures show at 0.75 of their CSS size or more: a wider crop bleeds, it never shrinks. Crops are re-shot at pad 0 and drop the frame border, so the card's own edge is the only edge; the crops below are the current 8px-padded files.</p>
-  <div class="v4-plate v4-plate--nova v4-plate--bleed">
-    <figure class="v4-shot v4-shot--lift"><img src="../site/img/product/autonomy-crop.webp" width="2304" height="1238" alt="Nova's autonomy card: each action set to Suggest, Draft or Act, grouped by risk" loading="lazy" decoding="async"></figure>
-    <figure class="v4-shot v4-shot--lift v4-over"><img src="../site/img/product/promotion-request-crop.webp" width="1472" height="1024" alt="Nova asks to answer complaints on her own: 46 of her last 50 replies approved without changes" loading="lazy" decoding="async"></figure>
-  </div>
+<section class="bb-sec" id="schemes">
+  <h2 class="bb-h2">Schemes</h2>
+  <p class="bb-intro">Abstract drawings of how the work moves, built from a short list of parts on an 8px module. Structure is 1px grey-20. The story line is 1.5px in the acting agent's base colour, or grey-100 when it leads to you, in horizontal and vertical runs with 8px corners. Real words at 14px, numbers at 20px with their name. One agent leads; one decision accent at most.</p>
+  <figure class="v5-cell v5-cell--canvas" data-fig role="img" aria-label="The scheme parts: structure line, story line with a corner and an end dot, a tick, a lock with You, a named count">
+    <svg class="sc" viewBox="0 0 1040 168" aria-hidden="true">
+      <path class="ln m-draw" pathLength="1" d="M0 56H160"/>
+      <text class="t-note" x="0" y="140">Structure · 1px grey-20</text>
+      <path class="story m-draw" pathLength="1" style="--d:120ms" stroke="var(--agent-atlas)" d="M208 32H264a8 8 0 0 1 8 8V72a8 8 0 0 0 8 8H357"/><circle cx="360" cy="80" r="3" fill="var(--agent-atlas)"/>
+      <text class="t-note" x="208" y="140">Story · 1.5px, 8px corners, 6px dot</text>
+      <path class="story m-draw" pathLength="1" style="--d:240ms" stroke="var(--agent-nova)" d="M432 56H500"/><g class="m-in" style="--d:600ms"><circle class="tick" cx="516" cy="56" r="10"/><path class="tick" d="M511.5 56.5l3 3 6-6.5"/></g>
+      <text class="t-note" x="432" y="140">Done · green-100 tick</text>
+      <path class="story m-draw" pathLength="1" style="--d:360ms" stroke="var(--agent-nova)" d="M608 40H668"/><rect x="687" y="20" width="2" height="40" fill="var(--ap-grey-100)"/>
+      <path class="story" stroke="var(--ap-grey-100)" d="M668 40a8 8 0 0 1 8 8V76"/><rect x="640" y="76" width="72" height="32" rx="16" fill="var(--ap-white)" stroke="var(--ap-grey-100)" stroke-width="1.5"/><text class="t-name" x="676" y="97" text-anchor="middle">You</text>
+      <text class="t-note" x="608" y="140">Stops at a limit · goes to You</text>
+      <text x="808" y="62"><tspan class="t-num" data-count>46</tspan><tspan class="t-label" dx="6">of 50 approved unchanged</tspan></text>
+      <text class="t-note" x="808" y="140">Count · 20/700, then its name</text>
+    </svg>
+  </figure>
   <div class="bb-grid" style="margin-top:var(--ap-s5)">
-    <div class="bb-plate">
-      <p class="bb-label"><b>Markers</b><span>product pages only, three per frame at most</span></p>
-      <div class="v4-plate" style="padding:24px">
-        <figure class="v4-shot" style="position:relative"><img src="../site/img/product/activity-crop.webp" width="2304" height="840" alt="The Activity ledger with Undo and the time left on each line" loading="lazy" decoding="async"><span class="v4-marker" style="right:16%;top:5%">1</span></figure>
-      </div>
-      <p class="bb-cap" style="margin-top:var(--ap-s3)">24px grey-100 circle, white 13/700 number, placed on the UI and explained in the text beside it. No arrows, leader lines or highlight boxes.</p>
-    </div>
-    <div class="bb-plate">
-      <p class="bb-label"><b>Frame tokens</b></p>
-      <div class="bb-table-wrap"><table class="bb-table">
-        <tbody>
-          <tr><td>Frame</td><td>12px radius · 1px grey-20 · white</td></tr>
-          <tr><td>Shadow</td><td><code>0 1px 2px rgba(33,46,68,.06), 0 16px 40px -20px rgba(33,46,68,.18)</code>, on a plate or band only</td></tr>
-          <tr><td>Plate</td><td><code>--ap-r-panel</code> · 48px padding (24 under 768) · agent wash or canvas</td></tr>
-          <tr><td>Scale</td><td>0.75 of CSS size or more; 0.5 or more on phones, crop only</td></tr>
-          <tr><td>Files</td><td><code>.webp</code>, width and height set, lazy except the hero</td></tr>
-        </tbody>
-      </table></div>
-    </div>
+    <div class="bb-plate"><p class="bb-label"><b>Parts</b></p><ul class="v5-list">
+      <li>Marks: 24px in lanes, 32px when one agent leads, the 40px wash tile in a row of six.</li>
+      <li>Boxes: 1px grey-20, radius 12, rows split by hairlines.</li>
+      <li>Ends: a 6px dot, a tick ring, a padlock, the "You" pill.</li>
+      <li>A narrow drawing for every scheme under 768px: never scaled below 0.75.</li>
+    </ul></div>
+    <div class="bb-plate"><p class="bb-label"><b>Never</b></p><ul class="v5-list">
+      <li>Skeleton bars or any shape standing in for words.</li>
+      <li>Dot grids, curves, diagonals, gradients, shadows, glows.</li>
+      <li>More than three agents in colour (the team row and hero excepted).</li>
+      <li>Network names written out: glyphs, names in <code>aria-label</code>.</li>
+    </ul></div>
   </div>
 </section>
 
-<section class="bb-sec" id="chapter">
-  <h2 class="bb-h2">Chapter</h2>
-  <p class="bb-intro">The feature block of v4, the same recipe in every section: a headline that is a full sentence, a one or two sentence lead, three bullets (bold label, one line), a link, and one capture on its plate. Split chapters alternate sides; wide chapters put the plate under the text. Text first on phones.</p>
-  <div class="bb-plate">
-    <div class="v4-split">
-      <div>
-        <h3>Your morning fits on one screen.</h3>
-        <p class="lead">The Desk sorts the day into Needs you, Worth a look and Good news. Similar items arrive as one batch, so six replies take one decision.</p>
-        <ul class="v4-bul">
-          <li><b>Needs you</b> · decisions sorted by urgency, one open at a time.</li>
-          <li><b>Send 4 ready</b> · sends only the drafts Nova is sure of, with one Undo.</li>
-          <li><b>Focus</b> · press F and clear the queue from the keyboard.</li>
-        </ul>
-        <span class="link">More on the Desk<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+<section class="bb-sec" id="fragments">
+  <h2 class="bb-h2">Fragments</h2>
+  <p class="bb-intro">One real piece of the product, redrawn in HTML at true size with Fernway demo text: a Desk card with its reason, an autonomy row, an Activity line with its Undo. Geist and the product radii (12 panel, 8 card, 6 control, 4 chip), grey-20 borders, white. One soft shadow only when it sits straight on a wash or navy band. 360 to 720px wide, never scaled down, never the app shell.</p>
+  <div class="v5-two">
+    <figure class="v5-cell v5-cell--canvas frag" data-fig role="img" aria-label="A Desk card: a journalist asks about PFAS in the Storm Jacket; press goes to a person; 96% confident; forward to Claire with a holding reply is recommended" style="margin-top:0">
+      <div aria-hidden="true">
+        <div class="frag-tabs m-in"><span class="frag-tab is-on">Needs you <b>18</b></span><span class="frag-tab">Worth a look 2</span><span class="frag-tab">Good news 4</span></div>
+        <div class="frag-panel m-in" style="--d:120ms">
+          <div class="frag-meta is-nova"><span class="frag-tile"><img src="../shared/marks/nova.svg" alt=""></span><span><b>Nova</b> needs you · Press · <span class="mono">07:12</span></span><span class="end frag-pill frag-pill--urgent">Urgent</span></div>
+          <p class="frag-title">Journalist asking about PFAS in the Storm Jacket</p>
+          <p class="frag-sub">LinkedIn DM from Marc Delorme, Outdoor Weekly. His deadline is today at 17:00.</p>
+          <div class="frag-why"><span><b>Press always goes to a person</b> · Escalation rules</span><span class="frag-conf">96% confident <span class="frag-bar"><i class="m-fill" style="--v:.96;--d:520ms"></i></span></span></div>
+          <div class="frag-opts">
+            <div class="frag-opt is-rec m-rec" style="--d:1100ms"><span class="n">1</span>Forward to Claire with a holding reply<span class="end">Recommended</span></div>
+            <div class="frag-opt"><span class="n">2</span>Send the holding reply only</div>
+            <div class="frag-opt"><span class="n">3</span>I'll handle it myself</div>
+          </div>
+        </div>
       </div>
-      <div class="v4-plate v4-plate--nova">
-        <figure class="v4-shot v4-shot--lift"><img src="../site/img/product/desk-batch-crop.webp" width="1472" height="1112" alt="A batch of 6 replies Nova drafted, 4 selected, with Send 4 selected" loading="lazy" decoding="async"></figure>
+    </figure>
+    <div class="frag-wash frag" data-fig>
+      <div class="frag-stack" role="img" aria-label="Nova's autonomy: shipping questions on Act, complaints switching from Draft to Act, press always you">
+        <div class="frag-panel frag-panel--lift m-in" aria-hidden="true">
+          <div class="frag-meta is-nova"><span class="frag-tile"><img src="../shared/marks/nova.svg" alt=""></span><b>Nova</b> · Autonomy</div>
+          <div style="margin-top:8px">
+            <div class="frag-row"><span class="act">Answer product and shipping questions</span><span class="frag-seg"><i></i><span>Suggest</span><span>Draft</span><span>Act</span></span></div>
+            <div class="frag-row"><span class="act">Answer complaints</span><span class="frag-seg m-switch" style="--d:700ms"><i></i><span>Suggest</span><span>Draft</span><span>Act</span></span></div>
+            <div class="frag-row"><span class="act">Reply to press, legal, safety or injuries</span><span class="frag-lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Always you</span></div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
+  <p class="bb-cap">Text and numbers come from the prototype seed (<code>src/data/*.ts</code>) or its captures, never invented. On the site a fragment is <code>role="img"</code> with nothing focusable inside; the autonomy page's <code>fig-steps</code> is the one interactive fragment.</p>
 </section>
 
-<section class="bb-sec" id="tour">
-  <h2 class="bb-h2">Team tour</h2>
-  <p class="bb-intro">Six tabs, one per agent: the mark, the name, the department. The panel shows that agent's real screen on its wash plate, with its job line, two facts and a link. Tabs change on click or arrow keys only, never on a timer; the active tab is underlined, never marked with a side bar. Under 768px the six panels stack.</p>
-  <div class="bb-plate">
-    <div class="v4-tabs" role="tablist" aria-label="Agents">
-      <span class="v4-tab" role="tab" aria-selected="true"><img class="mark" src="../shared/marks/nova.svg" alt="">Nova <small>Community</small></span>
-      <span class="v4-tab" role="tab" aria-selected="false"><img class="mark" src="../shared/marks/atlas.svg" alt="">Atlas <small>Publishing</small></span>
-      <span class="v4-tab" role="tab" aria-selected="false"><img class="mark" src="../shared/marks/iris.svg" alt="">Iris <small>Insights</small></span>
-      <span class="v4-tab" role="tab" aria-selected="false"><img class="mark" src="../shared/marks/echo.svg" alt="">Echo <small>Listening</small></span>
-      <span class="v4-tab" role="tab" aria-selected="false"><img class="mark" src="../shared/marks/sage.svg" alt="">Sage <small>Strategy</small></span>
-      <span class="v4-tab" role="tab" aria-selected="false"><img class="mark" src="../shared/marks/juno.svg" alt="">Juno <small>Video</small></span>
-    </div>
-    <div class="v4-tour" role="tabpanel">
-      <div class="v4-plate v4-plate--nova v4-plate--bleed">
-        <figure class="v4-shot v4-shot--lift"><img src="../site/img/product/inbox-stack-crop.webp" width="1824" height="798" alt="Inbox Needs you pile: a creator request with Your call, Take over or Ask Claire" loading="lazy" decoding="async"></figure>
-      </div>
-      <div>
-        <h3 style="font-size:clamp(22px,1rem + .8vw,28px);font-weight:700;line-height:1.2">Nova answers comments, DMs and reviews.</h3>
-        <ul class="v4-bul"><li>Messages answered within 1 hour.</li><li>Rules from your labels.</li></ul>
-        <span class="link">Meet Nova<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
-      </div>
-    </div>
-  </div>
+<section class="bb-sec" id="motion">
+  <h2 class="bb-h2">Motion</h2>
+  <p class="bb-intro">Each figure plays once when 35% of it is in view, then rests; the markup is the end state, so no script, reduced motion or an early screenshot still shows a complete figure. One <code>IntersectionObserver</code> adds <code>.is-in</code>; each part waits for its <code>--d</code>. The hero loop is the only repeat on the site.</p>
+  <div class="bb-table-wrap"><table class="bb-table v5-motion">
+    <thead><tr><th>Move</th><th>Duration</th><th>Easing</th><th>How</th></tr></thead>
+    <tbody>
+      <tr><td>A line draws</td><td>600–900ms</td><td><code>--ap-ease</code></td><td><code>pathLength="1"</code>, dashoffset 1 → 0</td></tr>
+      <tr><td>A card or row arrives</td><td>400ms</td><td><code>--ap-ease</code></td><td>opacity 0 → 1, translateY 8px → 0, 60ms stagger</td></tr>
+      <tr><td>A count runs</td><td>800ms</td><td>ease-out</td><td>integer steps to the number in the markup, tabular figures</td></tr>
+      <tr><td>A bar fills</td><td>600ms</td><td><code>--ap-ease</code></td><td><code>scaleX</code> from the left</td></tr>
+      <tr><td>A control switches</td><td>180ms</td><td><code>--ap-ease-move</code></td><td>the active segment slides</td></tr>
+      <tr><td>A button presses</td><td>120ms</td><td><code>--ap-ease</code></td><td>scale .96, then a 180ms crossfade to its result</td></tr>
+      <tr><td>A pill or tick pops</td><td>200ms</td><td><code>--ap-spring</code></td><td>scale .6 → 1</td></tr>
+      <tr><td>The hero loop</td><td>9.6s a cycle</td><td>linear</td><td>6px dots at 120px a second, one every 1.6s; stops off screen; pause button</td></tr>
+    </tbody>
+  </table></div>
+  <p class="bb-cap">A figure's whole play is 1.2 to 2.4s, three moves at once at most. Under <code>prefers-reduced-motion: reduce</code> nothing moves, the loop and its button are gone. Nothing follows the scroll position.</p>
 </section>
 
 <section class="bb-sec" id="cards">
@@ -311,17 +401,6 @@
     <a class="card team-card is-nova" href="agents.html"><span class="tile tile--lg"><img class="mark" src="../shared/marks/nova.svg" alt=""></span><span class="team-card__name">Nova</span><span class="team-card__dept">Community</span><span class="team-card__role">Answers comments, DMs and reviews, and brings you the ones that need a person.</span></a>
     <a class="card team-card is-atlas" href="agents.html"><span class="tile tile--lg"><img class="mark" src="../shared/marks/atlas.svg" alt=""></span><span class="team-card__name">Atlas</span><span class="team-card__dept">Publishing</span><span class="team-card__role">Plans the week, writes the posts and picks the slots. You approve the plan once.</span></a>
     <div class="card" style="padding:var(--ap-s6);gap:var(--ap-s3)"><span class="pill pill--ok" style="align-self:flex-start">Reversible</span><b style="font-size:var(--ap-title);line-height:1.2">Undo · 9 min left</b><p>A plain card states a fact and has no hover. It never holds a second card with a shadow.</p></div>
-  </div>
-</section>
-
-<section class="bb-sec" id="proof">
-  <h2 class="bb-h2">Fernway demo strip</h2>
-  <p class="bb-intro">Honest proof without customers: numbers from the Fernway demo workspace, each with its name in text, in a hairline grid. The headline or lead says they are demo data. No count-up.</p>
-  <div class="v4-stats">
-    <div><b>275 of 303</b><span>messages a week Nova handled alone</span></div>
-    <div><b>46 of 50</b><span>complaint replies approved unchanged</span></div>
-    <div><b>14 posts</b><span>on 5 networks, approved as one plan</span></div>
-    <div><b>About 120</b><span>Activity lines over 3 days, each with its reason</span></div>
   </div>
 </section>
 
@@ -364,22 +443,45 @@
 
 <section class="bb-sec" id="templates">
   <h2 class="bb-h2">Page templates</h2>
-  <p class="bb-intro">Each page is a sequence of five section types: hero, chapter, tour, grid, closing band. One idea and one visual per section at most; one scheme per page at most, none on the home page. Section lists, copy and the capture for every visual are in <code>brand/SITE-DIRECTION.md</code> §2.</p>
+  <p class="bb-intro">Each page is a sequence of section types (hero, wide, split, statement, grid, table, FAQ, band) on grounds that change at every section. One figure per section, one idea per figure. Section lists, final copy and every figure are in <code>brand/SITE-DIRECTION.md</code>.</p>
   <div class="bb-grid">
-    <div class="bb-plate tmpl"><h3>Home</h3><p class="meta">950–1,100 words · hero capture: the Desk, full screen</p><ol><li>Hero, then the networks you already run</li><li>How you work today vs with your agents</li><li>Four chapters: the Desk, autonomy, explains itself, plans</li><li>Team tour: six tabs, six real screens</li><li>Fernway demo strip</li><li>What always stays with a person</li><li>How it starts · pricing teaser · FAQ</li><li>Closing band on canvas</li></ol></div>
-    <div class="bb-plate tmpl"><h3>Product page</h3><p class="meta">600–800 words · The Desk, Autonomy, Trust</p><ol><li>Hero: label, H1, capture with up to three markers</li><li>Four or five chapters, alternating split and wide</li><li>Autonomy only: the live Suggest · Draft · Act control</li><li>Trust only: the handoff scheme</li><li>The small things · FAQ · closing band with Next</li></ol></div>
-    <div class="bb-plate tmpl"><h3>Agents overview</h3><p class="meta">300–400 words</p><ol><li>Hero with the org chart scheme: You, Claire, the six</li><li>Six cards, each with its screen on its wash</li><li>Handoffs in three steps</li><li>Claire · closing band</li></ol></div>
-    <div class="bb-plate tmpl"><h3>Agent page</h3><p class="meta">400–500 words · built by <code>scripts/build-agent-pages.mjs</code></p><ol><li>Hero on white: tile, name, H1, quote, its screen on its wash</li><li>What it handles, with a second screen</li><li>A day with it, on its wash</li><li>Autonomy tables · guardrails · works with</li><li>Closing band with previous and next</li></ol></div>
-    <div class="bb-plate tmpl"><h3>Pricing</h3><p class="meta">700–900 words · labelled illustrative</p><ol><li>Centred header with the toggle and the concept note</li><li>Three plan cards, Enterprise line</li><li>On every plan · add one agent</li><li>Comparison table · FAQ · closing band</li></ol></div>
+    <div class="bb-plate tmpl"><h3>Home</h3><p class="meta">600–700 words · 9 sections · hero figure: <code>fig-lanes</code>, the one loop</p><ol><li>Hero, then the team row: six columns, each a door to its agent page</li><li>The Desk · autonomy (Nova wash) · its work · the plan (Atlas wash) · the Playbook</li><li>Limits on the navy band</li><li>Close: the campaign line, Try the live demo, See pricing</li></ol></div>
+    <div class="bb-plate tmpl"><h3>Product page</h3><p class="meta">400–500 words · The Desk, Autonomy, Trust</p><ol><li>Hero: label, H1, lead, one figure</li><li>Four or five sections, alternating split and wide</li><li>Autonomy only: the one interactive fragment, <code>fig-steps</code></li><li>FAQ · closing band with Next</li></ol></div>
+    <div class="bb-plate tmpl"><h3>Agents overview</h3><p class="meta">300–400 words · unchanged from v4</p><ol><li>Hero with the org chart scheme: You, Claire, the six</li><li>Six cards, each with its screen on its wash</li><li>Handoffs in three steps</li><li>Claire · closing band</li></ol></div>
+    <div class="bb-plate tmpl"><h3>Agent page</h3><p class="meta">400–500 words · unchanged from v4 · <code>scripts/build-agent-pages.mjs</code></p><ol><li>The one place for real product captures</li><li>Hero on white: tile, name, H1, quote, its screen</li><li>What it handles · a day with it on its wash</li><li>Autonomy tables · guardrails · closing band</li></ol></div>
+    <div class="bb-plate tmpl"><h3>Pricing</h3><p class="meta">450–550 words · labelled illustrative</p><ol><li>Header with the toggle and the concept note</li><li>Three plan cards, Enterprise line</li><li>Same controls on every plan · add one agent · comparison</li><li>At capacity on navy with <code>fig-capacity</code> · FAQ · band</li></ol></div>
     <div class="bb-plate tmpl"><h3>Every page</h3><p class="meta">Shell</p><ol><li>Nav and footer stamped by <code>scripts/shell.mjs</code></li><li>Relative paths only (<code>{root}</code>)</li><li>Footer legal line</li><li>One h1, headings one level at a time</li></ol></div>
   </div>
 </section>
 
 <section class="bb-sec" id="examples">
   <h2 class="bb-h2">Examples</h2>
-  <div class="examples-slot" data-examples="web" data-filled><p class="bb-intro">The v3 site pages at 1440 and 375, kept for reference until the v4 rebuild is shot again: v4 replaces their schemes with real captures. Every output below passed the checklist in <a href="PROCESS.md">PROCESS.md</a>; the full set, with sizes and files, is in the <a href="../campaign/index.html">campaign gallery</a>.</p><div class="ex-row"><p class="bb-label"><b>1440</b><span>first screen</span></p><div class="ex-grid" style="--cols:2"><figure class="ex"><a class="ex__img" href="../home.html"><img src="examples/site/home-1440.png" width="1440" height="900" alt="Home, first screen at 1440px" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Home</b> · 1440px</figcaption></figure><figure class="ex"><a class="ex__img" href="../agents/index.html"><img src="examples/site/agents-1440.png" width="1440" height="900" alt="Agents, first screen at 1440px" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Agents</b> · 1440px</figcaption></figure><figure class="ex"><a class="ex__img" href="../agents/nova.html"><img src="examples/site/agent-nova-1440.png" width="1440" height="900" alt="Nova, first screen at 1440px" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Nova</b> · 1440px</figcaption></figure><figure class="ex"><a class="ex__img" href="../pricing.html"><img src="examples/site/pricing-1440.png" width="1440" height="900" alt="Pricing, first screen at 1440px" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Pricing</b> · 1440px</figcaption></figure></div></div><div class="ex-row"><p class="bb-label"><b>375</b><span>first screen, 16px gutter, buttons at their own width</span></p><div class="ex-grid" style="--cols:4"><figure class="ex"><a class="ex__img" href="../home.html"><img src="examples/site/home-375.png" width="375" height="812" alt="Home, first screen at 375px" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Home</b> · 375px</figcaption></figure><figure class="ex"><a class="ex__img" href="../agents/index.html"><img src="examples/site/agents-375.png" width="375" height="812" alt="Agents, first screen at 375px" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Agents</b> · 375px</figcaption></figure><figure class="ex"><a class="ex__img" href="../product/desk.html"><img src="examples/site/product-desk-375.png" width="375" height="812" alt="The Desk, first screen at 375px" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>The Desk</b> · 375px</figcaption></figure><figure class="ex"><a class="ex__img" href="../pricing.html"><img src="examples/site/pricing-375.png" width="375" height="812" alt="Pricing, first screen at 375px" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Pricing</b> · 375px</figcaption></figure></div></div></div>
+  <div class="examples-slot" data-examples="web" data-filled><p class="bb-intro">Earlier site pages at 1440 and 375, kept for reference until the v5 rebuild is shot again. Every output below passed the checklist in <a href="PROCESS.md">PROCESS.md</a>; the full set, with sizes and files, is in the <a href="../campaign/index.html">campaign gallery</a>.</p><div class="ex-row"><p class="bb-label"><b>1440</b><span>first screen</span></p><div class="ex-grid" style="--cols:2"><figure class="ex"><a class="ex__img" href="../home.html"><img src="examples/site/home-1440.png" width="1440" height="900" alt="Home, first screen at 1440px" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Home</b> · 1440px</figcaption></figure><figure class="ex"><a class="ex__img" href="../agents/index.html"><img src="examples/site/agents-1440.png" width="1440" height="900" alt="Agents, first screen at 1440px" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Agents</b> · 1440px</figcaption></figure><figure class="ex"><a class="ex__img" href="../agents/nova.html"><img src="examples/site/agent-nova-1440.png" width="1440" height="900" alt="Nova, first screen at 1440px" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Nova</b> · 1440px</figcaption></figure><figure class="ex"><a class="ex__img" href="../pricing.html"><img src="examples/site/pricing-1440.png" width="1440" height="900" alt="Pricing, first screen at 1440px" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Pricing</b> · 1440px</figcaption></figure></div></div><div class="ex-row"><p class="bb-label"><b>375</b><span>first screen, 16px gutter, buttons at their own width</span></p><div class="ex-grid" style="--cols:4"><figure class="ex"><a class="ex__img" href="../home.html"><img src="examples/site/home-375.png" width="375" height="812" alt="Home, first screen at 375px" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Home</b> · 375px</figcaption></figure><figure class="ex"><a class="ex__img" href="../agents/index.html"><img src="examples/site/agents-375.png" width="375" height="812" alt="Agents, first screen at 375px" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Agents</b> · 375px</figcaption></figure><figure class="ex"><a class="ex__img" href="../product/desk.html"><img src="examples/site/product-desk-375.png" width="375" height="812" alt="The Desk, first screen at 375px" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>The Desk</b> · 375px</figcaption></figure><figure class="ex"><a class="ex__img" href="../pricing.html"><img src="examples/site/pricing-375.png" width="375" height="812" alt="Pricing, first screen at 375px" loading="lazy" decoding="async"></a><figcaption class="bb-cap"><b>Pricing</b> · 375px</figcaption></figure></div></div></div>
 </section>
 
+<script>
+(() => {
+  document.documentElement.classList.add('js');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const run = el => {
+    if (still) return;
+    el.querySelectorAll('[data-count]').forEach(n => {
+      const end = +n.textContent, t0 = performance.now() + 150;
+      const step = now => { const p = Math.min(1, Math.max(0, (now - t0) / 800)); n.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
+      n.textContent = 0; requestAnimationFrame(step);
+    });
+  };
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); run(e.target); requestAnimationFrame(() => e.target.classList.add('is-in')); } }), { threshold: 0.35 });
+  document.querySelectorAll('[data-fig]').forEach(f => io.observe(f));
+  // Hero loop: pause button, and stop while off screen
+  document.querySelectorAll('.v5-pause').forEach(b => {
+    const svg = b.parentElement.querySelector('svg.sc');
+    let user = false;
+    b.addEventListener('click', () => { user = !user; b.setAttribute('aria-pressed', user); b.setAttribute('aria-label', user ? 'Play the animation' : 'Pause the animation'); user ? svg.pauseAnimations() : svg.unpauseAnimations(); });
+    new IntersectionObserver(([e]) => { if (!user) e.isIntersecting ? svg.unpauseAnimations() : svg.pauseAnimations(); }).observe(svg);
+  });
+})();
+</script>
 </main>
 </div>
 <!-- bb:foot -->

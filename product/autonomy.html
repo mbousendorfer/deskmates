@@ -4,75 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Autonomy · Agorapulse v2</title>
-<meta name="description" content="Suggest, Draft or Act, set per action. Presets to start, locked actions, promotion requests with evidence, and agents that step back on their own.">
+<meta name="description" content="Suggest, Draft or Act, set per action. Presets to start, locked actions, promotion requests with evidence, and limits that hold.">
 <link rel="canonical" href="https://mbousendorfer.github.io/deskmates/product/autonomy.html">
 <meta name="theme-color" content="#FFFFFF">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Agorapulse v2">
 <meta property="og:title" content="Autonomy · Agorapulse v2">
-<meta property="og:description" content="Suggest, Draft or Act, set per action. Presets to start, locked actions, promotion requests with evidence, and agents that step back on their own.">
+<meta property="og:description" content="Suggest, Draft or Act, set per action. Presets to start, locked actions, promotion requests with evidence, and limits that hold.">
 <meta property="og:url" content="https://mbousendorfer.github.io/deskmates/product/autonomy.html">
 <meta property="og:image" content="https://mbousendorfer.github.io/deskmates/site/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="../site/img/favicon.svg">
 <link rel="apple-touch-icon" href="../site/img/apple-touch-icon.png">
+<script>document.documentElement.classList.add('js')</script>
 <link rel="preload" as="image" href="../site/img/product/autonomy-crop.webp">
 <link rel="stylesheet" href="../shared/tokens.css">
 <link rel="stylesheet" href="../shared/components.css">
 <link rel="stylesheet" href="../site/styles.css">
-<style>
-/* Page-specific (product/autonomy.html). site/styles.css has no live demo card, no agent-mark bullets, no quote block,
-   no four-column tile grid and no card-sized hero; these are the page's only additions, all on --ap-* tokens. */
-
-/* A card-sized hero capture (not a full 1440 × 900 screen): centred, and the canvas band starts at its middle.
-   --fw follows the frame's own scale rule: 0.75 × its CSS width or more (0.5 under 768px), never wider than --full. */
-.hero__media.hero__media--card { --fw: clamp(var(--crop) * 0.75px, 100vw - 2 * var(--ap-gutter), var(--full) * 1px); --band: calc(var(--fw) * var(--ratio) / 2); }
-@media (max-width: 767px) { .hero__media.hero__media--card { --fw: clamp(var(--crop) * 0.5px, 100vw - 2 * var(--ap-gutter), var(--full) * 1px); } }
-.hero__media--card .shot { margin-inline: auto; }
-
-/* The live card: one Fernway complaint under a Suggest / Draft / Act control (the prototype's segmented look) */
-.live { width: 100%; max-width: 560px; background: var(--ap-white); border: 1px solid var(--ap-grey-20); border-radius: 12px; box-shadow: var(--ap-shadow-frame); }
-.live__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ap-s3) var(--ap-s4); padding: var(--ap-s5) var(--ap-s6); border-bottom: 1px solid var(--ap-grey-20); }
-.live__head b { display: block; font-weight: var(--ap-weight-semibold); }
-.live__head .note { display: block; }
-.seg { display: inline-flex; padding: 3px; border: 1px solid var(--ap-grey-20); border-radius: var(--ap-r-ctl); background: var(--ap-grey-05); }
-.seg legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-.seg input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.seg label {
-  display: inline-flex; align-items: center; height: 40px; padding: 0 var(--ap-s4); border: 1px solid transparent; border-radius: 8px;
-  font-size: var(--ap-small); font-weight: var(--ap-weight-semibold); color: var(--ap-grey-100); cursor: pointer;
-  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
-}
-.seg input:checked + label { background: var(--ap-white); border-color: var(--ap-blue); color: var(--ap-blue-ink); }
-.seg input:focus-visible + label { outline: 2px solid var(--ap-blue); outline-offset: 2px; }
-@media (hover: hover) and (pointer: fine) { .seg input:not(:checked) + label:hover { color: var(--ap-blue-ink); } }
-.live__body { display: grid; gap: var(--ap-s4); padding: var(--ap-s6); transition: opacity 90ms ease; }
-.live__body.is-out { opacity: 0; }
-.live__meta { display: flex; align-items: center; gap: var(--ap-s3); font-size: var(--ap-small); }
-.live__msg { font-size: var(--ap-subtitle); line-height: 1.45; }
-.live__msg small { display: block; margin-bottom: var(--ap-s1); font-size: var(--ap-small); color: var(--ap-grey-80); }
-.live__state { display: grid; gap: var(--ap-s4); }
-.live__box { padding: var(--ap-s4); border: 1px solid var(--ap-grey-20); border-radius: 10px; background: var(--ap-canvas); }
-.live__box b { display: block; margin-bottom: var(--ap-s1); font-size: var(--ap-small); color: var(--ink); }
-.live__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ap-s2) var(--ap-s3); }
-.live__foot .pill .ic { width: 14px; height: 14px; }
-.live__says { padding-top: var(--ap-s4); border-top: 1px solid var(--ap-grey-20); font-weight: var(--ap-weight-semibold); }
-
-/* Bullets that start with an agent's 20px mark */
-.bullets--agents li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: var(--ap-s3); align-items: start; }
-.bullets--agents .mark { margin-top: 3px; }
-
-/* The step-back line, set as a quote */
-.say { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: var(--ap-s4); align-items: start; max-width: 560px; }
-.say blockquote { margin: 0; font-size: var(--ap-title); font-weight: var(--ap-weight-semibold); line-height: 1.35; text-wrap: pretty; }
-.say figcaption { margin-top: var(--ap-s2); font-size: var(--ap-small); color: var(--ap-grey-80); }
-.statement .say { margin-inline: auto; } /* the quote sits on the statement's centre line */
-.statement .points:last-child { margin-bottom: 0; } /* a statement's points close the section: the section padding is the gap */
-
-/* Four guardrails in one row */
-@media (min-width: 1024px) { .tiles--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-</style>
+<link rel="stylesheet" href="../site/viz.css">
+<link rel="stylesheet" href="../site/blocks/close.css">
+<link rel="stylesheet" href="../site/pages.css">
 <script src="../site/main.js" defer></script>
+<script src="../site/viz.js" defer></script>
 </head>
 <body>
 <!-- shell:nav -->
@@ -127,270 +82,459 @@
 </header>
 <!-- /shell:nav -->
 <svg class="sprite" aria-hidden="true" focusable="false">
-  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
-  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M12 14 15.5 10.5"/><path d="M3.5 18a9 9 0 1 1 17 0"/></symbol>
-  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
-  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16 4a4 4 0 0 1 0 8"/><path d="M22 21a7 7 0 0 0-4-6.3"/></symbol>
-  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11"/><path d="M9 12h11"/><path d="M9 18h11"/><path d="M4 6h.01"/><path d="M4 12h.01"/><path d="M4 18h.01"/></symbol>
+  <symbol id="p-autonomy-i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+  <symbol id="p-autonomy-i-cap" viewBox="0 0 24 24"><path d="M12 14 15.5 10.5"/><path d="M3.5 18a9 9 0 1 1 17 0"/></symbol>
+  <symbol id="p-autonomy-i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+  <symbol id="p-autonomy-i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
 </svg>
 <main id="main">
 
-  <!-- 1 · Hero -->
-  <section class="hero" aria-labelledby="hero-h">
-    <div class="wrap hero__text">
-      <p class="label">Autonomy</p>
-      <h1 class="h1" id="hero-h">You decide how far each agent goes.</h1>
-      <p class="lead">Every action has its own setting: Suggest, Draft or Act. Raise it when an agent earns it, lower it when it slips.</p>
-      <div class="actions">
-        <a class="btn btn--primary" href="https://mbousendorfer.github.io/protopulse/" target="_blank" rel="noopener">Try the live demo<svg class="ic ic--out" aria-hidden="true"><use href="#i-out"/></svg><span class="sr">(opens in a new tab)</span></a>
-        <a class="btn btn--secondary" href="../pricing.html">See pricing</a>
+  <!-- 1 · hero: two-size H1, the Autonomy card cut after its Low risk rows -->
+  <section class="p-hero p-autonomy-hero" id="p-autonomy-hero" aria-labelledby="p-autonomy-hero-h">
+    <div class="wrap p-hero-head">
+      <h1 class="p-hero-h" id="p-autonomy-hero-h"><span class="p-hero-was">Agents used to be on or off.</span> Now every action has a setting.</h1>
+      <div class="p-hero-aside">
+        <p class="lead">Suggest, Draft or Act, per action. Raise it when an agent earns it, lower it when it slips.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="https://mbousendorfer.github.io/protopulse/" target="_blank" rel="noopener">Try the live demo<svg class="ic ic--out" aria-hidden="true"><use href="#i-out"/></svg><span class="sr">(opens in a new tab)</span></a>
+          <a class="btn btn--secondary" href="../pricing.html">See pricing</a>
+        </div>
+        <p class="note p-hero-fact">In the Fernway demo, 478 of Nova’s 526 messages a week run on their own.</p>
       </div>
-      <p class="hero__fact">In the Fernway demo, 478 of Nova's 526 messages a week run on their own.</p>
     </div>
-    <div class="hero__media hero__media--card" style="--full:1136; --crop:1136; --ratio:0.5986">
+    <div class="p-hero-stage">
       <div class="wrap">
-        <figure class="shot shot--hero shot--crop">
-          <img src="../site/img/product/autonomy-crop.webp" width="2272" height="1360" fetchpriority="high" alt="Nova's Autonomy card in the Fernway demo. Custom: you set each action yourself, 478 of 526 messages a week run on their own. Each action, from answering shipping questions to answering complaints, set to Suggest, Draft or Act, grouped by risk.">
+        <figure class="p-hero-fig">
+          <div class="p-autonomy-hero-cut"><img src="../site/img/product/autonomy-crop.webp" width="1136" height="680" loading="eager" fetchpriority="high" decoding="async" alt="Nova's Autonomy card in the Fernway demo: each action set to Suggest, Draft or Act, grouped by risk."></div>
         </figure>
       </div>
     </div>
   </section>
 
-  <!-- 2 · Suggest, Draft, Act: the page's one live control -->
-  <section class="section" aria-labelledby="steps-h">
-    <div class="wrap chapter">
-      <div class="chapter__text">
-        <h2 class="h2" id="steps-h">Suggest, Draft, Act.</h2>
-        <p class="lead">Each step changes what reaches you. Move the control on Léa's complaint and the card shows the difference.</p>
-        <ul class="bullets">
-          <li><b>Suggest.</b> The agent proposes, and you do it.</li>
-          <li><b>Draft.</b> The agent prepares it, and nothing goes out until you confirm.</li>
-          <li><b>Act.</b> The agent does it within its limits, logs it, and you can undo.</li>
-          <li><b>Act clears the Desk.</b> Switch an action to Act and its waiting items leave the Desk: "Handled on its own after you switched to Act."</li>
+  <!-- 2 · steps: the page's one control, Suggest / Draft / Act over Léa's complaint -->
+  <section class="section p-autonomy-steps" id="p-autonomy-steps" aria-labelledby="p-autonomy-steps-h">
+    <div class="wrap p-autonomy-steps-grid" data-tabs>
+      <div class="p-autonomy-steps-head">
+        <h2 class="h2" id="p-autonomy-steps-h">Suggest, Draft, Act.</h2>
+        <p class="lead">Move the control on Léa’s complaint and the card shows what reaches you.</p>
+      </div>
+      <div class="p-autonomy-steps-tabs" role="tablist" aria-label="Autonomy for Answer complaints">
+        <button class="p-autonomy-steps-tab" type="button" role="tab" id="p-autonomy-steps-t-suggest" aria-selected="false" aria-controls="p-autonomy-steps-p-suggest" tabindex="-1">Suggest</button>
+        <button class="p-autonomy-steps-tab" type="button" role="tab" id="p-autonomy-steps-t-draft" aria-selected="true" aria-controls="p-autonomy-steps-p-draft" tabindex="0">Draft</button>
+        <button class="p-autonomy-steps-tab" type="button" role="tab" id="p-autonomy-steps-t-act" aria-selected="false" aria-controls="p-autonomy-steps-p-act" tabindex="-1">Act</button>
+      </div>
+
+      <div class="p-autonomy-steps-panel" role="tabpanel" tabindex="0" id="p-autonomy-steps-p-suggest" aria-labelledby="p-autonomy-steps-t-suggest" hidden>
+        <div class="p-autonomy-steps-card is-nova">
+          <div class="p-autonomy-steps-top"><b>Answer complaints</b><span class="note">Nova · medium risk · 12 a week</span></div>
+          <div class="p-autonomy-steps-body">
+            <p class="p-autonomy-steps-meta"><span class="tile tile--sm" aria-hidden="true"><img class="mark" src="../shared/marks/nova.svg" alt="" width="20" height="20"></span><span><b>Nova</b> · Complaint · 07:41</span></p>
+            <p class="p-autonomy-steps-msg"><small>@lea.hikes on Instagram</small>“Strap snapped on day 2 of the GR20. For a €140 bag that’s not ok.”</p>
+            <div class="p-autonomy-steps-box"><b>Nova’s note</b>Instagram comment on yesterday’s reel. 41 likes, 6 replies agreeing.</div>
+            <p class="p-autonomy-steps-foot"><span class="pill">Needs you</span></p>
+          </div>
+        </div>
+        <div class="p-autonomy-steps-say"><p class="h3 p-autonomy-steps-name"><svg class="p-autonomy-steps-glyph" viewBox="0 0 40 16" aria-hidden="true"><path d="M4 8h32"/><circle cx="20" cy="8" r="2.5"/><circle cx="36" cy="8" r="2.5"/><circle class="p-autonomy-steps-knob" cx="4" cy="8" r="5"/></svg>Suggest</p><p>Nova flags the complaint. You handle it from scratch.</p></div>
+      </div>
+
+      <div class="p-autonomy-steps-panel" role="tabpanel" tabindex="0" id="p-autonomy-steps-p-draft" aria-labelledby="p-autonomy-steps-t-draft">
+        <div class="p-autonomy-steps-card is-nova">
+          <div class="p-autonomy-steps-top"><b>Answer complaints</b><span class="note">Nova · medium risk · 12 a week</span></div>
+          <div class="p-autonomy-steps-body">
+            <p class="p-autonomy-steps-meta"><span class="tile tile--sm" aria-hidden="true"><img class="mark" src="../shared/marks/nova.svg" alt="" width="20" height="20"></span><span><b>Nova</b> · Complaint · 07:41</span></p>
+            <p class="p-autonomy-steps-msg"><small>@lea.hikes on Instagram</small>“Strap snapped on day 2 of the GR20. For a €140 bag that’s not ok.”</p>
+            <div class="p-autonomy-steps-box"><b>Nova’s reply</b>Léa, that should not happen on the GR20 or anywhere else. Sorry. A new Ridge ships today, no need to send the old one back. Details in your DMs.</div>
+            <p class="p-autonomy-steps-foot"><span class="pill">Waiting for your OK</span><span class="note">82% confident</span></p>
+          </div>
+        </div>
+        <div class="p-autonomy-steps-say"><p class="h3 p-autonomy-steps-name"><svg class="p-autonomy-steps-glyph" viewBox="0 0 40 16" aria-hidden="true"><path d="M4 8h32"/><circle cx="4" cy="8" r="2.5"/><circle cx="36" cy="8" r="2.5"/><circle class="p-autonomy-steps-knob" cx="20" cy="8" r="5"/></svg>Draft</p><p>Nova drafts an apology and a fix, 82% confident, and waits for your OK.</p></div>
+      </div>
+
+      <div class="p-autonomy-steps-panel" role="tabpanel" tabindex="0" id="p-autonomy-steps-p-act" aria-labelledby="p-autonomy-steps-t-act" hidden>
+        <div class="p-autonomy-steps-card is-nova">
+          <div class="p-autonomy-steps-top"><b>Answer complaints</b><span class="note">Nova · medium risk · 12 a week</span></div>
+          <div class="p-autonomy-steps-body">
+            <p class="p-autonomy-steps-meta"><span class="tile tile--sm" aria-hidden="true"><img class="mark" src="../shared/marks/nova.svg" alt="" width="20" height="20"></span><span><b>Nova</b> · Complaint · 07:41</span></p>
+            <p class="p-autonomy-steps-msg"><small>@lea.hikes on Instagram</small>“Strap snapped on day 2 of the GR20. For a €140 bag that’s not ok.”</p>
+            <div class="p-autonomy-steps-box"><b>Nova’s reply, sent</b>Léa, that should not happen on the GR20 or anywhere else. Sorry. A new Ridge ships today, no need to send the old one back. Details in your DMs.</div>
+            <p class="p-autonomy-steps-foot"><span class="pill pill--ok">Sent</span><span class="pill"><svg class="ic" aria-hidden="true"><use href="#p-autonomy-i-undo"/></svg>Undo · 9 min left</span></p>
+          </div>
+        </div>
+        <div class="p-autonomy-steps-say"><p class="h3 p-autonomy-steps-name"><svg class="p-autonomy-steps-glyph" viewBox="0 0 40 16" aria-hidden="true"><path d="M4 8h32"/><circle cx="4" cy="8" r="2.5"/><circle cx="20" cy="8" r="2.5"/><circle class="p-autonomy-steps-knob" cx="36" cy="8" r="5"/></svg>Act</p><p>Nova sends it within her limits, with “Undo · 9 min left”.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · presets: step-3 left, a definition table right -->
+  <section class="section section--canvas p-autonomy-presets" id="p-autonomy-presets" aria-labelledby="p-autonomy-presets-h">
+    <div class="wrap p-autonomy-presets-grid">
+      <div class="scene p-autonomy-presets-stage"><span aria-hidden="true"><!-- scene:step-3 --><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" class="ap-scene ap-scheme sc-step-3" role="img" aria-label="Step 3: choose Cautious, Balanced or Autonomous; Cautious is the default"><title>Step 3: choose Cautious, Balanced or Autonomous; Cautious is the default</title><style>.ap-scheme{--c:var(--ap-surface-2,#FFFFFF);--ln:var(--ap-line,#D6DAE0);--l2:var(--ap-surface-3,#EAECEF);--well:var(--ap-grey-05,#F5F5F7);--ink:var(--ap-ink,#344563);--ink2:var(--ap-ink-2,#5D6A82);--dk:var(--ap-grey-150,#212E44);--e:cubic-bezier(.23,1,.32,1);--em:cubic-bezier(.77,0,.175,1);--sp:cubic-bezier(.34,1.56,.64,1);font-family:var(--ap-font,'Averta',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif);overflow:visible}
+.ap-navy .ap-scheme{--c:#1B2538;--ln:rgba(214,218,224,.14);--l2:#232F45;--well:#232F45;--ink:#EAECEF;--ink2:#AEB5C1;--dk:#EAECEF}
+.ap-scheme .c{fill:var(--c);stroke:var(--ln);stroke-width:1}.ap-scheme .cw{fill:var(--well)}.ap-scheme .l1{fill:var(--ln)}.ap-scheme .l2{fill:var(--l2)}.ap-scheme .wb{fill:var(--c)}
+.ap-scheme .hl{fill:none;stroke:var(--ln);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ap-scheme .dash{stroke-dasharray:2 7}.ap-scheme .plan{fill:none;stroke:var(--ap-grey-40,#AEB5C1);stroke-width:2;stroke-dasharray:6 6;stroke-linecap:round}
+.ap-scheme .wr{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ap-scheme .tk{fill:none;stroke:#FFFFFF;stroke-linecap:round;stroke-linejoin:round}
+.ap-scheme .tx{fill:var(--ink);font-weight:600}.ap-scheme .tm{fill:var(--ink2);font-family:var(--ap-font-mono,ui-monospace,'SF Mono',Menlo,monospace);font-weight:500}
+.ap-scheme .f-ink{fill:var(--ink)}.ap-scheme .s-ink{stroke:var(--ink)}.ap-scheme .dk{fill:var(--dk)}.ap-scheme .ok{fill:var(--ap-green-100,#45B854)}.ap-scheme .s-ok{stroke:var(--ap-green-100,#45B854)}.ap-scheme .red{fill:var(--ap-red,#E81313)}
+.ap-scheme .cta{fill:var(--ap-orange,#FF6726)}.ap-scheme .cta-t{fill:var(--ap-orange-label,#FFFFFF);font-weight:600}.ap-scheme .ctl-s{stroke:var(--ap-blue,#178DFE)}.ap-scheme .ctl-t{fill:var(--ap-blue-ink,#0E72D6);font-weight:600}
+.ap-scheme .p-ok{fill:var(--ap-green-wash,#ECF7ED)}.ap-scheme .p-ok-t{fill:var(--ap-green,#0F821D);font-weight:600}.ap-scheme .s-warn{stroke:var(--ap-amber,#A66200)}
+.ap-navy .ap-scheme .p-ok{fill:#232F45}.ap-navy .ap-scheme .p-ok-t{fill:#EAECEF}
+.ap-scheme .f-nova{fill:var(--agent-nova,#CC2878)}.ap-scheme .w-nova{fill:var(--agent-nova-wash,#F9E7F0)}.ap-scheme .t-nova{fill:var(--agent-nova-tint,#E389B5)}.ap-scheme .i-nova{fill:var(--agent-nova-ink,#B8246C)}.ap-scheme .s-nova{stroke:var(--agent-nova,#CC2878)}.ap-scheme .f-atlas{fill:var(--agent-atlas,#DC6A30)}.ap-scheme .w-atlas{fill:var(--agent-atlas-wash,#FBEFE8)}.ap-scheme .t-atlas{fill:var(--agent-atlas-tint,#ECAD8D)}.ap-scheme .i-atlas{fill:var(--agent-atlas-ink,#A75124)}.ap-scheme .s-atlas{stroke:var(--agent-atlas,#DC6A30)}.ap-scheme .f-iris{fill:var(--agent-iris,#8A62CC)}.ap-scheme .w-iris{fill:var(--agent-iris-wash,#F2EEF9)}.ap-scheme .t-iris{fill:var(--agent-iris-tint,#BFA9E3)}.ap-scheme .i-iris{fill:var(--agent-iris-ink,#7956B4)}.ap-scheme .s-iris{stroke:var(--agent-iris,#8A62CC)}.ap-scheme .f-echo{fill:var(--agent-echo,#12AABA)}.ap-scheme .w-echo{fill:var(--agent-echo-wash,#E5F6F7)}.ap-scheme .t-echo{fill:var(--agent-echo-tint,#7DD0D9)}.ap-scheme .i-echo{fill:var(--agent-echo-ink,#0C747E)}.ap-scheme .s-echo{stroke:var(--agent-echo,#12AABA)}.ap-scheme .f-sage{fill:var(--agent-sage,#42B85A)}.ap-scheme .w-sage{fill:var(--agent-sage-wash,#EAF7ED)}.ap-scheme .t-sage{fill:var(--agent-sage-tint,#97D8A4)}.ap-scheme .i-sage{fill:var(--agent-sage-ink,#2C793B)}.ap-scheme .s-sage{stroke:var(--agent-sage,#42B85A)}.ap-scheme .f-juno{fill:var(--agent-juno,#12A87A)}.ap-scheme .w-juno{fill:var(--agent-juno-wash,#E5F5F0)}.ap-scheme .t-juno{fill:var(--agent-juno-tint,#7DCFB6)}.ap-scheme .i-juno{fill:var(--agent-juno-ink,#0D7655)}.ap-scheme .s-juno{stroke:var(--agent-juno,#12A87A)}.ap-scheme .f-claire{fill:var(--agent-claire,#5D6A82)}.ap-scheme .w-claire{fill:var(--agent-claire-wash,#EAECEF)}.ap-scheme .t-claire{fill:var(--agent-claire-tint,#AEB5C1)}.ap-scheme .i-claire{fill:var(--agent-claire-ink,#344563)}.ap-scheme .s-claire{stroke:var(--agent-claire,#5D6A82)}
+.ap-scheme [class*="i-"]{font-weight:600}.ap-scheme .gone{opacity:0}.ap-scheme .dim{opacity:.4}
+.ap-scheme :is(.a-in,.a-pop,.a-write,.a-grow,.a-down,.a-press,.a-bump,.a-ping,.a-thru,.a-fly,.a-away,.a-shrink,.a-move,.sg){transform-box:fill-box;transform-origin:50% 50%}
+.ap-scheme .a-write{transform-origin:0 50%}.ap-scheme .a-grow{transform-origin:50% 100%}.ap-scheme .a-down{transform-origin:50% 0}
+.ap-scheme .sg-nova-b{transform-origin:17% 94%}.ap-scheme .sg-sage-f{transform-origin:0 100%}
+@media (prefers-reduced-motion:no-preference){
+.ap-scheme.is-playing .a-in{animation:sc-in var(--t,520ms) var(--e) var(--d,0ms) both}
+.ap-scheme.is-playing .a-fade{animation:sc-fade var(--t,500ms) var(--e) var(--d,0ms) both}
+.ap-scheme.is-playing .a-pop{animation:sc-pop var(--t,480ms) var(--sp) var(--d,0ms) both}
+.ap-scheme.is-playing .a-draw{animation:sc-draw var(--t,600ms) var(--e) var(--d,0ms) both}
+.ap-scheme.is-playing .a-write{animation:sc-write var(--t,420ms) var(--e) var(--d,0ms) both}
+.ap-scheme.is-playing .a-grow{animation:sc-grow var(--t,520ms) var(--e) var(--d,0ms) both}
+.ap-scheme.is-playing .a-down{animation:sc-down var(--t,480ms) var(--e) var(--d,0ms) both}
+.ap-scheme.is-playing .a-press{animation:sc-press var(--t,260ms) var(--e) var(--d,0ms) both}
+.ap-scheme.is-playing .a-bump{animation:sc-bump var(--t,420ms) var(--e) var(--d,0ms) both}
+.ap-scheme.is-playing .a-ping{animation:sc-ping var(--t,900ms) var(--e) var(--d,0ms) both}
+.ap-scheme.is-playing .a-thru{animation:sc-thru var(--t,900ms) var(--em) var(--d,0ms) both}
+.ap-scheme.is-playing .a-fly{animation:sc-fly var(--t,760ms) var(--em) var(--d,0ms) both}
+.ap-scheme.is-playing .a-move{animation:sc-move var(--t,700ms) var(--em) var(--d,0ms) both}
+.ap-scheme.is-playing .a-away{animation:sc-away var(--t,520ms) var(--em) var(--d,0ms) both}
+.ap-scheme.is-playing .a-shrink{animation:sc-shrink var(--t,360ms) var(--e) var(--d,0ms) both}
+.ap-scheme.is-playing .a-out{animation:sc-out var(--t,300ms) var(--e) var(--d,0ms) both}
+.ap-scheme.is-playing .a-dim{animation:sc-dim var(--t,500ms) var(--e) var(--d,0ms) both}
+.ap-scheme.is-playing .a-shut{animation:sc-shut var(--t,420ms) var(--sp) var(--d,0ms) both}
+.ap-scheme.is-playing .a-win{animation:sc-show var(--t,400ms) var(--e) var(--d,0ms) both,sc-out 300ms var(--e) var(--x,0ms) forwards}
+.ap-scheme.is-playing .sg-nova-b{animation:sc-pop 480ms var(--sp) var(--d) both}
+.ap-scheme.is-playing .sg-atlas-t{animation:sc-draw 560ms var(--e) var(--d) both}.ap-scheme.is-playing .sg-atlas-p{animation:sc-sg-fly 760ms var(--e) calc(var(--d) + 220ms) both}
+.ap-scheme.is-playing .sg-iris-l{animation:sc-sg-focus 900ms var(--e) var(--d) both}
+.ap-scheme.is-playing .sg-echo-o{animation:sc-pop 360ms var(--sp) var(--d) both}.ap-scheme.is-playing .sg-echo-r1{animation:sc-sg-wave 560ms var(--e) calc(var(--d) + 160ms) both}.ap-scheme.is-playing .sg-echo-r2{animation:sc-sg-wave 600ms var(--e) calc(var(--d) + 320ms) both}
+.ap-scheme.is-playing .sg-sage-s{animation:sc-draw 420ms var(--e) var(--d) both}.ap-scheme.is-playing .sg-sage-f{animation:sc-pop 620ms var(--sp) calc(var(--d) + 200ms) both}
+.ap-scheme.is-playing .sg-juno-c{animation:sc-sg-close 520ms var(--e) var(--d) both}.ap-scheme.is-playing .sg-juno-p{animation:sc-pop 420ms var(--sp) calc(var(--d) + 380ms) both}
+.ap-scheme.is-playing .sg-claire-r{animation:sc-draw 560ms var(--e) var(--d) both}.ap-scheme.is-playing .sg-claire-t{animation:sc-draw 340ms var(--e) calc(var(--d) + 520ms) both}
+}
+@keyframes sc-in{from{opacity:0;transform:translateY(8px)}}@keyframes sc-fade{from{opacity:0}}@keyframes sc-show{from{opacity:0}to{opacity:1}}@keyframes sc-out{from{opacity:1}to{opacity:0}}@keyframes sc-dim{from{opacity:1}}
+@keyframes sc-pop{from{opacity:0;transform:scale(.4)}}@keyframes sc-draw{0%{stroke-dasharray:1;stroke-dashoffset:1;opacity:0}.1%{opacity:1}100%{stroke-dasharray:1;stroke-dashoffset:0;opacity:1}}
+@keyframes sc-write{from{transform:scaleX(0)}}@keyframes sc-grow{from{transform:scaleY(0)}}@keyframes sc-down{from{opacity:0;transform:scaleY(.2)}}
+@keyframes sc-press{0%,100%{transform:none}45%{transform:scale(.96)}}@keyframes sc-bump{0%,100%{transform:none}40%{transform:scale(1.08)}}
+@keyframes sc-ping{0%{opacity:0;transform:scale(.5)}25%{opacity:1}100%{opacity:0;transform:scale(1.7)}}
+@keyframes sc-thru{0%{opacity:0;transform:translate(var(--fx,0),var(--fy,0))}15%{opacity:1}80%{opacity:1;transform:none}100%{opacity:0;transform:scale(.4)}}
+@keyframes sc-fly{from{opacity:0;transform:translate(var(--fx,0),var(--fy,0)) scale(var(--s,1))}30%{opacity:1}to{opacity:1;transform:none}}
+@keyframes sc-move{from{transform:translate(var(--fx,0),var(--fy,0))}}@keyframes sc-away{from{opacity:1;transform:none}to{opacity:0;transform:translate(var(--fx,0),var(--fy,0))}}
+@keyframes sc-shrink{from{opacity:1;transform:none}to{opacity:0;transform:scale(.3)}}@keyframes sc-shut{from{transform:translateY(-4px)}}
+@keyframes sc-sg-fly{from{opacity:0;transform:translate(-7px,7px) scale(.6) rotate(-14deg)}60%{opacity:1;transform:translate(1px,-1px)}to{opacity:1;transform:none}}
+@keyframes sc-sg-focus{from{opacity:0;transform:scale(.72) rotate(-110deg)}45%{opacity:1}to{transform:none}}
+@keyframes sc-sg-wave{from{opacity:0;transform:scale(.45)}to{opacity:1;transform:none}}@keyframes sc-sg-close{from{opacity:0;transform:scale(1.3)}to{opacity:1;transform:none}}
+.sc-step-3 .th{transform-box:view-box}@media (prefers-reduced-motion:no-preference){.sc-step-3.is-playing .th{animation:sc-s3-th 1500ms var(--em) both}}@keyframes sc-s3-th{0%{transform:translateX(138px)}66.67%{transform:translateX(138px)}92.00%{transform:translateX(0px)}100%{transform:translateX(0px)}}</style><g class="a-in"><rect class="cw" x="28" y="40" width="422" height="48" rx="14"/><rect class="hl" x="28.5" y="40.5" width="421" height="47" rx="14" style="stroke-width:1"/><g class="th"><rect class="c ctl-s" x="33" y="45" width="136" height="38" rx="10" style="stroke-width:2"/></g><text class="tx" x="101" y="69.6" font-size="15" text-anchor="middle">Cautious</text><text class="tx" x="239" y="69.6" font-size="15" text-anchor="middle">Balanced</text><text class="tx" x="377" y="69.6" font-size="15" text-anchor="middle">Autonomous</text></g><g class="a-in" style="--d:300ms"><g class=""><rect class="w-nova" x="28" y="128" width="40" height="40" rx="10"/><g transform="translate(36 136) scale(1)"><path class="f-nova" d="M8 4H16A5 5 0 0 1 21 9V12A5 5 0 0 1 16 17H11.2L7.3 20.4C6.65 20.95 5.7 20.5 5.75 19.65L5.95 16.4A5 5 0 0 1 3 12V9A5 5 0 0 1 8 4ZM6.5 10.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM10.5 10.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM14.5 10.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0Z" fill-rule="evenodd"/></g></g><path class="hl" d="M88 148H208"/><circle class="l1" cx="88" cy="148" r="4"/><circle class="l1" cx="148" cy="148" r="4"/><circle class="l1" cx="208" cy="148" r="4"/></g><circle class="f-ink a-move" cx="148" cy="148" r="7" style="--d:1500ms;--fx:0px;--fy:0px"/><g class="a-in" style="--d:360ms"><g class=""><rect class="w-atlas" x="244" y="128" width="40" height="40" rx="10"/><g transform="translate(252 136) scale(1)"><path class="wr s-atlas" d="M3.5 20.5C4.25 17 6.5 14.75 9.75 14.25" pathLength="1"/><path class="f-atlas" d="M20 3.05C20.8 2.8 21.25 3.25 20.95 4.05L16.1 17.25C15.85 17.95 14.9 18 14.6 17.3L12.1 11.9 6.75 9.45C6.05 9.15 6.1 8.2 6.85 7.95Z" fill-rule="evenodd"/></g></g><path class="hl" d="M304 148H424"/><circle class="l1" cx="304" cy="148" r="4"/><circle class="l1" cx="364" cy="148" r="4"/><circle class="l1" cx="424" cy="148" r="4"/></g><circle class="f-ink a-move" cx="304" cy="148" r="7" style="--d:1550ms;--fx:60px;--fy:0px"/><g class="a-in" style="--d:420ms"><g class=""><rect class="w-iris" x="28" y="192" width="40" height="40" rx="10"/><g transform="translate(36 200) scale(1)"><path class="f-iris" d="M2.5 12a9.5 9.5 0 1 1 19 0a9.5 9.5 0 1 1 -19 0ZM4.91 10.49L4.91 10.49A1 1 0 0 0 6.86 10.91A5.25 5.25 0 0 1 11.63 6.76A1 1 0 0 0 11.49 4.77A7.25 7.25 0 0 0 4.91 10.49Z" fill-rule="evenodd"/></g></g><path class="hl" d="M88 212H208"/><circle class="l1" cx="88" cy="212" r="4"/><circle class="l1" cx="148" cy="212" r="4"/><circle class="l1" cx="208" cy="212" r="4"/></g><circle class="f-ink a-move" cx="88" cy="212" r="7" style="--d:1600ms;--fx:60px;--fy:0px"/><g class="a-in" style="--d:480ms"><g class=""><rect class="w-echo" x="244" y="192" width="40" height="40" rx="10"/><g transform="translate(252 200) scale(1)"><path class="f-echo" d="M9.5 12a2.5 2.5 0 1 1 5 0a2.5 2.5 0 1 1 -5 0Z" fill-rule="evenodd"/><path class="f-echo" d="M5.5 12a6.5 6.5 0 1 1 13 0a6.5 6.5 0 1 1 -13 0ZM7.5 12a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0Z" fill-rule="evenodd"/><path class="f-echo" d="M1.5 12a10.5 10.5 0 1 1 21 0a10.5 10.5 0 1 1 -21 0ZM3.5 12a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0 -17 0Z" fill-rule="evenodd"/></g></g><path class="hl" d="M304 212H424"/><circle class="l1" cx="304" cy="212" r="4"/><circle class="l1" cx="364" cy="212" r="4"/><circle class="l1" cx="424" cy="212" r="4"/></g><circle class="f-ink a-move" cx="304" cy="212" r="7" style="--d:1650ms;--fx:60px;--fy:0px"/><g class="a-in" style="--d:540ms"><g class=""><rect class="w-sage" x="28" y="256" width="40" height="40" rx="10"/><g transform="translate(36 264) scale(1)"><path class="wr s-sage" d="M3.5 20.5L8 16" pathLength="1"/><path class="f-sage" d="M7 17C7 9.5 11.5 4 20.5 3.5C20 12.5 14.5 17 7 17ZM10.71 14.71L16.21 9.21A1 1 0 0 0 14.79 7.79L9.29 13.29A1 1 0 0 0 10.71 14.71Z" fill-rule="evenodd"/></g></g><path class="hl" d="M88 276H208"/><circle class="l1" cx="88" cy="276" r="4"/><circle class="l1" cx="148" cy="276" r="4"/><circle class="l1" cx="208" cy="276" r="4"/></g><circle class="f-ink a-move" cx="88" cy="276" r="7" style="--d:1700ms;--fx:60px;--fy:0px"/><g class="a-in" style="--d:600ms"><g class=""><rect class="w-juno" x="244" y="256" width="40" height="40" rx="10"/><g transform="translate(252 264) scale(1)"><path class="wr s-juno" d="M3 8V5.5A2.5 2.5 0 0 1 5.5 3H8M16 3H18.5A2.5 2.5 0 0 1 21 5.5V8M21 16V18.5A2.5 2.5 0 0 1 18.5 21H16M8 21H5.5A2.5 2.5 0 0 1 3 18.5V16" pathLength="1"/><path class="f-juno" d="M9.5 8.6C9.5 7.85 10.3 7.4 10.95 7.8L16.6 11.2C17.2 11.57 17.2 12.43 16.6 12.8L10.95 16.2C10.3 16.6 9.5 16.15 9.5 15.4Z" fill-rule="evenodd"/></g></g><path class="hl" d="M304 276H424"/><circle class="l1" cx="304" cy="276" r="4"/><circle class="l1" cx="364" cy="276" r="4"/><circle class="l1" cx="424" cy="276" r="4"/></g><circle class="f-ink a-move" cx="304" cy="276" r="7" style="--d:1750ms;--fx:60px;--fy:0px"/></svg><!-- /scene --></span></div>
+      <div class="p-autonomy-presets-text">
+        <h2 class="h2" id="p-autonomy-presets-h">Start Cautious. Adjust one action at a time.</h2>
+        <p class="lead">A preset moves every unlocked action by its risk. Set one by hand and it reads Custom.</p>
+        <dl class="p-autonomy-presets-table">
+          <div><dt>Cautious</dt><dd>Low-risk actions wait for your OK. Everything else is only suggested.</dd></div>
+          <div><dt>Balanced</dt><dd>Low-risk actions run on their own. Everything else waits for your OK.</dd></div>
+          <div><dt>Autonomous</dt><dd>Every unlocked action runs on its own, within its daily caps.</dd></div>
+        </dl>
+        <p class="note p-autonomy-presets-note">New workspaces start on Cautious.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · locked: a wide stage, four agent cells under it -->
+  <section class="section p-autonomy-locked" id="p-autonomy-locked" aria-labelledby="p-autonomy-locked-h">
+    <div class="wrap p-autonomy-locked-grid">
+      <div class="p-autonomy-locked-head">
+        <h2 class="h2" id="p-autonomy-locked-h">Some calls always stay with a person.</h2>
+        <p class="lead">Locked actions sit on Suggest. No preset, plan or promotion moves them.</p>
+      </div>
+      <div class="scene p-autonomy-locked-stage"><span aria-hidden="true"><!-- scene:locked --><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" class="ap-scene ap-scheme sc-locked" role="img" aria-label="Locked actions always go to a person: Atlas reaches the line and the post is routed to you"><title>Locked actions always go to a person: Atlas reaches the line and the post is routed to you</title><style>.ap-scheme{--c:var(--ap-surface-2,#FFFFFF);--ln:var(--ap-line,#D6DAE0);--l2:var(--ap-surface-3,#EAECEF);--well:var(--ap-grey-05,#F5F5F7);--ink:var(--ap-ink,#344563);--ink2:var(--ap-ink-2,#5D6A82);--dk:var(--ap-grey-150,#212E44);--e:cubic-bezier(.23,1,.32,1);--em:cubic-bezier(.77,0,.175,1);--sp:cubic-bezier(.34,1.56,.64,1);font-family:var(--ap-font,'Averta',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif);overflow:visible}
+.ap-navy .ap-scheme{--c:#1B2538;--ln:rgba(214,218,224,.14);--l2:#232F45;--well:#232F45;--ink:#EAECEF;--ink2:#AEB5C1;--dk:#EAECEF}
+.ap-scheme .c{fill:var(--c);stroke:var(--ln);stroke-width:1}.ap-scheme .cw{fill:var(--well)}.ap-scheme .l1{fill:var(--ln)}.ap-scheme .l2{fill:var(--l2)}.ap-scheme .wb{fill:var(--c)}
+.ap-scheme .hl{fill:none;stroke:var(--ln);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ap-scheme .dash{stroke-dasharray:2 7}.ap-scheme .plan{fill:none;stroke:var(--ap-grey-40,#AEB5C1);stroke-width:2;stroke-dasharray:6 6;stroke-linecap:round}
+.ap-scheme .wr{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ap-scheme .tk{fill:none;stroke:#FFFFFF;stroke-linecap:round;stroke-linejoin:round}
+.ap-scheme .tx{fill:var(--ink);font-weight:600}.ap-scheme .tm{fill:var(--ink2);font-family:var(--ap-font-mono,ui-monospace,'SF Mono',Menlo,monospace);font-weight:500}
+.ap-scheme .f-ink{fill:var(--ink)}.ap-scheme .s-ink{stroke:var(--ink)}.ap-scheme .dk{fill:var(--dk)}.ap-scheme .ok{fill:var(--ap-green-100,#45B854)}.ap-scheme .s-ok{stroke:var(--ap-green-100,#45B854)}.ap-scheme .red{fill:var(--ap-red,#E81313)}
+.ap-scheme .cta{fill:var(--ap-orange,#FF6726)}.ap-scheme .cta-t{fill:var(--ap-orange-label,#FFFFFF);font-weight:600}.ap-scheme .ctl-s{stroke:var(--ap-blue,#178DFE)}.ap-scheme .ctl-t{fill:var(--ap-blue-ink,#0E72D6);font-weight:600}
+.ap-scheme .p-ok{fill:var(--ap-green-wash,#ECF7ED)}.ap-scheme .p-ok-t{fill:var(--ap-green,#0F821D);font-weight:600}.ap-scheme .s-warn{stroke:var(--ap-amber,#A66200)}
+.ap-navy .ap-scheme .p-ok{fill:#232F45}.ap-navy .ap-scheme .p-ok-t{fill:#EAECEF}
+.ap-scheme .f-nova{fill:var(--agent-nova,#CC2878)}.ap-scheme .w-nova{fill:var(--agent-nova-wash,#F9E7F0)}.ap-scheme .t-nova{fill:var(--agent-nova-tint,#E389B5)}.ap-scheme .i-nova{fill:var(--agent-nova-ink,#B8246C)}.ap-scheme .s-nova{stroke:var(--agent-nova,#CC2878)}.ap-scheme .f-atlas{fill:var(--agent-atlas,#DC6A30)}.ap-scheme .w-atlas{fill:var(--agent-atlas-wash,#FBEFE8)}.ap-scheme .t-atlas{fill:var(--agent-atlas-tint,#ECAD8D)}.ap-scheme .i-atlas{fill:var(--agent-atlas-ink,#A75124)}.ap-scheme .s-atlas{stroke:var(--agent-atlas,#DC6A30)}.ap-scheme .f-iris{fill:var(--agent-iris,#8A62CC)}.ap-scheme .w-iris{fill:var(--agent-iris-wash,#F2EEF9)}.ap-scheme .t-iris{fill:var(--agent-iris-tint,#BFA9E3)}.ap-scheme .i-iris{fill:var(--agent-iris-ink,#7956B4)}.ap-scheme .s-iris{stroke:var(--agent-iris,#8A62CC)}.ap-scheme .f-echo{fill:var(--agent-echo,#12AABA)}.ap-scheme .w-echo{fill:var(--agent-echo-wash,#E5F6F7)}.ap-scheme .t-echo{fill:var(--agent-echo-tint,#7DD0D9)}.ap-scheme .i-echo{fill:var(--agent-echo-ink,#0C747E)}.ap-scheme .s-echo{stroke:var(--agent-echo,#12AABA)}.ap-scheme .f-sage{fill:var(--agent-sage,#42B85A)}.ap-scheme .w-sage{fill:var(--agent-sage-wash,#EAF7ED)}.ap-scheme .t-sage{fill:var(--agent-sage-tint,#97D8A4)}.ap-scheme .i-sage{fill:var(--agent-sage-ink,#2C793B)}.ap-scheme .s-sage{stroke:var(--agent-sage,#42B85A)}.ap-scheme .f-juno{fill:var(--agent-juno,#12A87A)}.ap-scheme .w-juno{fill:var(--agent-juno-wash,#E5F5F0)}.ap-scheme .t-juno{fill:var(--agent-juno-tint,#7DCFB6)}.ap-scheme .i-juno{fill:var(--agent-juno-ink,#0D7655)}.ap-scheme .s-juno{stroke:var(--agent-juno,#12A87A)}.ap-scheme .f-claire{fill:var(--agent-claire,#5D6A82)}.ap-scheme .w-claire{fill:var(--agent-claire-wash,#EAECEF)}.ap-scheme .t-claire{fill:var(--agent-claire-tint,#AEB5C1)}.ap-scheme .i-claire{fill:var(--agent-claire-ink,#344563)}.ap-scheme .s-claire{stroke:var(--agent-claire,#5D6A82)}
+.ap-scheme [class*="i-"]{font-weight:600}.ap-scheme .gone{opacity:0}.ap-scheme .dim{opacity:.4}
+.ap-scheme :is(.a-in,.a-pop,.a-write,.a-grow,.a-down,.a-press,.a-bump,.a-ping,.a-thru,.a-fly,.a-away,.a-shrink,.a-move,.sg){transform-box:fill-box;transform-origin:50% 50%}
+.ap-scheme .a-write{transform-origin:0 50%}.ap-scheme .a-grow{transform-origin:50% 100%}.ap-scheme .a-down{transform-origin:50% 0}
+.ap-scheme .sg-nova-b{transform-origin:17% 94%}.ap-scheme .sg-sage-f{transform-origin:0 100%}
+@media (prefers-reduced-motion:no-preference){
+.ap-scheme.is-playing .a-in{animation:sc-in var(--t,520ms) var(--e) var(--d,0ms) both}
+.ap-scheme.is-playing .a-fade{animation:sc-fade var(--t,500ms) var(--e) var(--d,0ms) both}
+.ap-scheme.is-playing .a-pop{animation:sc-pop var(--t,480ms) var(--sp) var(--d,0ms) both}
+.ap-scheme.is-playing .a-draw{animation:sc-draw var(--t,600ms) var(--e) var(--d,0ms) both}
+.ap-scheme.is-playing .a-write{animation:sc-write var(--t,420ms) var(--e) var(--d,0ms) both}
+.ap-scheme.is-playing .a-grow{animation:sc-grow var(--t,520ms) var(--e) var(--d,0ms) both}
+.ap-scheme.is-playing .a-down{animation:sc-down var(--t,480ms) var(--e) var(--d,0ms) both}
+.ap-scheme.is-playing .a-press{animation:sc-press var(--t,260ms) var(--e) var(--d,0ms) both}
+.ap-scheme.is-playing .a-bump{animation:sc-bump var(--t,420ms) var(--e) var(--d,0ms) both}
+.ap-scheme.is-playing .a-ping{animation:sc-ping var(--t,900ms) var(--e) var(--d,0ms) both}
+.ap-scheme.is-playing .a-thru{animation:sc-thru var(--t,900ms) var(--em) var(--d,0ms) both}
+.ap-scheme.is-playing .a-fly{animation:sc-fly var(--t,760ms) var(--em) var(--d,0ms) both}
+.ap-scheme.is-playing .a-move{animation:sc-move var(--t,700ms) var(--em) var(--d,0ms) both}
+.ap-scheme.is-playing .a-away{animation:sc-away var(--t,520ms) var(--em) var(--d,0ms) both}
+.ap-scheme.is-playing .a-shrink{animation:sc-shrink var(--t,360ms) var(--e) var(--d,0ms) both}
+.ap-scheme.is-playing .a-out{animation:sc-out var(--t,300ms) var(--e) var(--d,0ms) both}
+.ap-scheme.is-playing .a-dim{animation:sc-dim var(--t,500ms) var(--e) var(--d,0ms) both}
+.ap-scheme.is-playing .a-shut{animation:sc-shut var(--t,420ms) var(--sp) var(--d,0ms) both}
+.ap-scheme.is-playing .a-win{animation:sc-show var(--t,400ms) var(--e) var(--d,0ms) both,sc-out 300ms var(--e) var(--x,0ms) forwards}
+.ap-scheme.is-playing .sg-nova-b{animation:sc-pop 480ms var(--sp) var(--d) both}
+.ap-scheme.is-playing .sg-atlas-t{animation:sc-draw 560ms var(--e) var(--d) both}.ap-scheme.is-playing .sg-atlas-p{animation:sc-sg-fly 760ms var(--e) calc(var(--d) + 220ms) both}
+.ap-scheme.is-playing .sg-iris-l{animation:sc-sg-focus 900ms var(--e) var(--d) both}
+.ap-scheme.is-playing .sg-echo-o{animation:sc-pop 360ms var(--sp) var(--d) both}.ap-scheme.is-playing .sg-echo-r1{animation:sc-sg-wave 560ms var(--e) calc(var(--d) + 160ms) both}.ap-scheme.is-playing .sg-echo-r2{animation:sc-sg-wave 600ms var(--e) calc(var(--d) + 320ms) both}
+.ap-scheme.is-playing .sg-sage-s{animation:sc-draw 420ms var(--e) var(--d) both}.ap-scheme.is-playing .sg-sage-f{animation:sc-pop 620ms var(--sp) calc(var(--d) + 200ms) both}
+.ap-scheme.is-playing .sg-juno-c{animation:sc-sg-close 520ms var(--e) var(--d) both}.ap-scheme.is-playing .sg-juno-p{animation:sc-pop 420ms var(--sp) calc(var(--d) + 380ms) both}
+.ap-scheme.is-playing .sg-claire-r{animation:sc-draw 560ms var(--e) var(--d) both}.ap-scheme.is-playing .sg-claire-t{animation:sc-draw 340ms var(--e) calc(var(--d) + 520ms) both}
+}
+@keyframes sc-in{from{opacity:0;transform:translateY(8px)}}@keyframes sc-fade{from{opacity:0}}@keyframes sc-show{from{opacity:0}to{opacity:1}}@keyframes sc-out{from{opacity:1}to{opacity:0}}@keyframes sc-dim{from{opacity:1}}
+@keyframes sc-pop{from{opacity:0;transform:scale(.4)}}@keyframes sc-draw{0%{stroke-dasharray:1;stroke-dashoffset:1;opacity:0}.1%{opacity:1}100%{stroke-dasharray:1;stroke-dashoffset:0;opacity:1}}
+@keyframes sc-write{from{transform:scaleX(0)}}@keyframes sc-grow{from{transform:scaleY(0)}}@keyframes sc-down{from{opacity:0;transform:scaleY(.2)}}
+@keyframes sc-press{0%,100%{transform:none}45%{transform:scale(.96)}}@keyframes sc-bump{0%,100%{transform:none}40%{transform:scale(1.08)}}
+@keyframes sc-ping{0%{opacity:0;transform:scale(.5)}25%{opacity:1}100%{opacity:0;transform:scale(1.7)}}
+@keyframes sc-thru{0%{opacity:0;transform:translate(var(--fx,0),var(--fy,0))}15%{opacity:1}80%{opacity:1;transform:none}100%{opacity:0;transform:scale(.4)}}
+@keyframes sc-fly{from{opacity:0;transform:translate(var(--fx,0),var(--fy,0)) scale(var(--s,1))}30%{opacity:1}to{opacity:1;transform:none}}
+@keyframes sc-move{from{transform:translate(var(--fx,0),var(--fy,0))}}@keyframes sc-away{from{opacity:1;transform:none}to{opacity:0;transform:translate(var(--fx,0),var(--fy,0))}}
+@keyframes sc-shrink{from{opacity:1;transform:none}to{opacity:0;transform:scale(.3)}}@keyframes sc-shut{from{transform:translateY(-4px)}}
+@keyframes sc-sg-fly{from{opacity:0;transform:translate(-7px,7px) scale(.6) rotate(-14deg)}60%{opacity:1;transform:translate(1px,-1px)}to{opacity:1;transform:none}}
+@keyframes sc-sg-focus{from{opacity:0;transform:scale(.72) rotate(-110deg)}45%{opacity:1}to{transform:none}}
+@keyframes sc-sg-wave{from{opacity:0;transform:scale(.45)}to{opacity:1;transform:none}}@keyframes sc-sg-close{from{opacity:0;transform:scale(1.3)}to{opacity:1;transform:none}}
+</style><path class="hl a-draw" pathLength="1" d="M312 120V480" style="--d:300ms;--t:700ms"/><g class="a-in" style="--t:600ms"><rect class="c" x="360.5" y="120.5" width="319" height="359" rx="16"/><g transform="translate(392 156) scale(1.4)"><path class="wr s-ink" d="M-4.5 -1V-4.5a4.5 4.5 0 0 1 9 0V-1"/><rect class="f-ink" x="-7" y="-1.5" width="14" height="11" rx="3"/></g><text class="tx" x="416" y="164" font-size="19">Always you</text><path class="hl" d="M360 196.5H680" style="stroke-width:1"/></g><g class="a-in" style="--d:200ms"><rect class="c" x="376.5" y="212.5" width="287" height="51" rx="12"/><circle class="f-nova" cx="398" cy="238" r="6"/><rect class="l1" x="416" y="226" width="150" height="8" rx="4"/><rect class="l2" x="416" y="242" width="96" height="8" rx="4"/><g transform="translate(640 236) scale(1)"><path class="wr s-ink a-shut" d="M-4.5 -1V-4.5a4.5 4.5 0 0 1 9 0V-1" style="--d:900ms"/><rect class="f-ink" x="-7" y="-1.5" width="14" height="11" rx="3"/></g></g><g class="a-in" style="--d:270ms"><rect class="c" x="376.5" y="276.5" width="287" height="51" rx="12"/><circle class="f-atlas" cx="398" cy="302" r="6"/><rect class="l1" x="416" y="290" width="120" height="8" rx="4"/><rect class="l2" x="416" y="306" width="80" height="8" rx="4"/><g transform="translate(640 300) scale(1)"><path class="wr s-ink a-shut" d="M-4.5 -1V-4.5a4.5 4.5 0 0 1 9 0V-1" style="--d:1050ms"/><rect class="f-ink" x="-7" y="-1.5" width="14" height="11" rx="3"/></g></g><g class="a-in" style="--d:340ms"><rect class="c" x="376.5" y="340.5" width="287" height="51" rx="12"/><circle class="f-sage" cx="398" cy="366" r="6"/><rect class="l1" x="416" y="354" width="170" height="8" rx="4"/><rect class="l2" x="416" y="370" width="110" height="8" rx="4"/><g transform="translate(640 364) scale(1)"><path class="wr s-ink a-shut" d="M-4.5 -1V-4.5a4.5 4.5 0 0 1 9 0V-1" style="--d:1200ms"/><rect class="f-ink" x="-7" y="-1.5" width="14" height="11" rx="3"/></g></g><g class="a-in" style="--d:410ms"><rect class="c" x="376.5" y="404.5" width="287" height="51" rx="12"/><circle class="f-juno" cx="398" cy="430" r="6"/><rect class="l1" x="416" y="418" width="132" height="8" rx="4"/><rect class="l2" x="416" y="434" width="72" height="8" rx="4"/><g transform="translate(640 428) scale(1)"><path class="wr s-ink a-shut" d="M-4.5 -1V-4.5a4.5 4.5 0 0 1 9 0V-1" style="--d:1350ms"/><rect class="f-ink" x="-7" y="-1.5" width="14" height="11" rx="3"/></g></g><g class="a-pop" style="--d:1280ms"><rect class="w-atlas" x="56" y="248" width="64" height="64" rx="16"/><g transform="translate(68.8 260.8) scale(1.6)"><path class="wr s-atlas sg sg-atlas-t" d="M3.5 20.5C4.25 17 6.5 14.75 9.75 14.25" pathLength="1" style="--d:1400ms"/><path class="f-atlas sg sg-atlas-p" d="M20 3.05C20.8 2.8 21.25 3.25 20.95 4.05L16.1 17.25C15.85 17.95 14.9 18 14.6 17.3L12.1 11.9 6.75 9.45C6.05 9.15 6.1 8.2 6.85 7.95Z" fill-rule="evenodd" style="--d:1400ms"/></g></g><path class="wr s-atlas a-draw" pathLength="1" d="M120 280H300" style="--d:1900ms;--t:700ms"/><circle class="f-atlas a-pop" cx="302" cy="280" r="3" style="--d:2520ms;--t:320ms"/><path class="hl dash a-fade" d="M302 268C302 160 236 168 236 92" style="--d:2700ms;--t:500ms"/><g class="a-pop" style="--d:200ms"><rect class="c" x="200.5" y="48.5" width="71" height="39" rx="19.5"/><text class="tx" x="236" y="73.5" font-size="16" text-anchor="middle">You</text></g><g class="a-bump" style="--d:3100ms"><circle class="f-atlas" cx="236" cy="92" r="4"/></g></svg><!-- /scene --></span></div>
+      <ul class="p-autonomy-locked-cells" role="list">
+        <li class="is-nova"><span class="p-autonomy-locked-id"><span class="tile" aria-hidden="true"><img class="mark" src="../shared/marks/nova.svg" alt="" width="24" height="24"></span><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></span><b>Nova</b> <span>Press, legal, safety and injuries, routed to you with a holding reply.</span></li>
+        <li class="is-atlas"><span class="p-autonomy-locked-id"><span class="tile" aria-hidden="true"><img class="mark" src="../shared/marks/atlas.svg" alt="" width="24" height="24"></span><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></span><b>Atlas</b> <span>Any post that names a competitor. It drafts, you publish.</span></li>
+        <li class="is-sage"><span class="p-autonomy-locked-id"><span class="tile" aria-hidden="true"><img class="mark" src="../shared/marks/sage.svg" alt="" width="24" height="24"></span><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></span><b>Sage</b> <span>The editorial pillars. It shows the data, you reweigh them.</span></li>
+        <li class="is-juno"><span class="p-autonomy-locked-id"><span class="tile" aria-hidden="true"><img class="mark" src="../shared/marks/juno.svg" alt="" width="24" height="24"></span><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></span><b>Juno</b> <span>Words in someone’s voice. She points out the word, you decide.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5 · promotion: Nova wash, her request left, three numbered steps right -->
+  <section class="section section--wash is-nova p-autonomy-promotion" id="p-autonomy-promotion" aria-labelledby="p-autonomy-promotion-h">
+    <div class="wrap p-autonomy-promotion-grid">
+      <figure class="p-autonomy-promotion-shot"><img src="../site/img/product/promotion-request-crop.webp" width="720" height="480" loading="lazy" decoding="async" alt="Nova's promotion request in the Fernway demo: 46 approved unchanged, 3 edited, 1 rejected; Allow, Try for a week, Not yet."></figure>
+      <div class="p-autonomy-promotion-text">
+        <h2 class="h2" id="p-autonomy-promotion-h">Agents ask for more, with evidence.</h2>
+        <p class="lead">When you keep approving the same drafts, the agent asks to act alone and shows why.</p>
+        <ol class="p-autonomy-promotion-steps" role="list">
+          <li><span class="num p-autonomy-promotion-n" aria-hidden="true">1</span><p><b>The request.</b> “You approved 46 of her last 50 complaint replies without changes”, in the Fernway demo.</p></li>
+          <li><span class="num p-autonomy-promotion-n" aria-hidden="true">2</span><p><b>The evidence.</b> 3 edited for tone, 1 rejected, none undone in 30 days. Her limits stay on.</p></li>
+          <li><span class="num p-autonomy-promotion-n" aria-hidden="true">3</span><p><b>Your answer.</b> Allow, Try for a week or Not yet. A week’s try goes back to Draft with a review.</p></li>
+        </ol>
+        <div class="actions"><a class="btn btn--secondary btn--sm" href="trust.html">See the Activity log</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · limits: Nova's quote at display size, then governance and the caps -->
+  <section class="section section--canvas p-autonomy-limits" id="p-autonomy-limits" aria-labelledby="p-autonomy-limits-h">
+    <div class="wrap p-autonomy-limits-grid">
+      <figure class="p-autonomy-limits-quote is-nova">
+        <span class="tile" aria-hidden="true"><img class="mark" src="../shared/marks/nova.svg" alt="" width="24" height="24"></span>
+        <div>
+          <blockquote>“You undid 2 of my shipping refunds today. I’ll go back to drafting them until you say otherwise.”</blockquote>
+          <figcaption class="note">Nova, in the Fernway demo</figcaption>
+        </div>
+      </figure>
+      <div class="scene p-autonomy-limits-stage"><span aria-hidden="true"><!-- scene:governance --><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" class="ap-scene ap-scheme sc-governance" role="img" aria-label="The six agents work inside their limits; when Nova reaches a locked action it stops at the line and goes to you and Claire"><title>The six agents work inside their limits; when Nova reaches a locked action it stops at the line and goes to you and Claire</title><style>.ap-scheme{--c:var(--ap-surface-2,#FFFFFF);--ln:var(--ap-line,#D6DAE0);--l2:var(--ap-surface-3,#EAECEF);--well:var(--ap-grey-05,#F5F5F7);--ink:var(--ap-ink,#344563);--ink2:var(--ap-ink-2,#5D6A82);--dk:var(--ap-grey-150,#212E44);--e:cubic-bezier(.23,1,.32,1);--em:cubic-bezier(.77,0,.175,1);--sp:cubic-bezier(.34,1.56,.64,1);font-family:var(--ap-font,'Averta',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif);overflow:visible}
+.ap-navy .ap-scheme{--c:#1B2538;--ln:rgba(214,218,224,.14);--l2:#232F45;--well:#232F45;--ink:#EAECEF;--ink2:#AEB5C1;--dk:#EAECEF}
+.ap-scheme .c{fill:var(--c);stroke:var(--ln);stroke-width:1}.ap-scheme .cw{fill:var(--well)}.ap-scheme .l1{fill:var(--ln)}.ap-scheme .l2{fill:var(--l2)}.ap-scheme .wb{fill:var(--c)}
+.ap-scheme .hl{fill:none;stroke:var(--ln);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ap-scheme .dash{stroke-dasharray:2 7}.ap-scheme .plan{fill:none;stroke:var(--ap-grey-40,#AEB5C1);stroke-width:2;stroke-dasharray:6 6;stroke-linecap:round}
+.ap-scheme .wr{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ap-scheme .tk{fill:none;stroke:#FFFFFF;stroke-linecap:round;stroke-linejoin:round}
+.ap-scheme .tx{fill:var(--ink);font-weight:600}.ap-scheme .tm{fill:var(--ink2);font-family:var(--ap-font-mono,ui-monospace,'SF Mono',Menlo,monospace);font-weight:500}
+.ap-scheme .f-ink{fill:var(--ink)}.ap-scheme .s-ink{stroke:var(--ink)}.ap-scheme .dk{fill:var(--dk)}.ap-scheme .ok{fill:var(--ap-green-100,#45B854)}.ap-scheme .s-ok{stroke:var(--ap-green-100,#45B854)}.ap-scheme .red{fill:var(--ap-red,#E81313)}
+.ap-scheme .cta{fill:var(--ap-orange,#FF6726)}.ap-scheme .cta-t{fill:var(--ap-orange-label,#FFFFFF);font-weight:600}.ap-scheme .ctl-s{stroke:var(--ap-blue,#178DFE)}.ap-scheme .ctl-t{fill:var(--ap-blue-ink,#0E72D6);font-weight:600}
+.ap-scheme .p-ok{fill:var(--ap-green-wash,#ECF7ED)}.ap-scheme .p-ok-t{fill:var(--ap-green,#0F821D);font-weight:600}.ap-scheme .s-warn{stroke:var(--ap-amber,#A66200)}
+.ap-navy .ap-scheme .p-ok{fill:#232F45}.ap-navy .ap-scheme .p-ok-t{fill:#EAECEF}
+.ap-scheme .f-nova{fill:var(--agent-nova,#CC2878)}.ap-scheme .w-nova{fill:var(--agent-nova-wash,#F9E7F0)}.ap-scheme .t-nova{fill:var(--agent-nova-tint,#E389B5)}.ap-scheme .i-nova{fill:var(--agent-nova-ink,#B8246C)}.ap-scheme .s-nova{stroke:var(--agent-nova,#CC2878)}.ap-scheme .f-atlas{fill:var(--agent-atlas,#DC6A30)}.ap-scheme .w-atlas{fill:var(--agent-atlas-wash,#FBEFE8)}.ap-scheme .t-atlas{fill:var(--agent-atlas-tint,#ECAD8D)}.ap-scheme .i-atlas{fill:var(--agent-atlas-ink,#A75124)}.ap-scheme .s-atlas{stroke:var(--agent-atlas,#DC6A30)}.ap-scheme .f-iris{fill:var(--agent-iris,#8A62CC)}.ap-scheme .w-iris{fill:var(--agent-iris-wash,#F2EEF9)}.ap-scheme .t-iris{fill:var(--agent-iris-tint,#BFA9E3)}.ap-scheme .i-iris{fill:var(--agent-iris-ink,#7956B4)}.ap-scheme .s-iris{stroke:var(--agent-iris,#8A62CC)}.ap-scheme .f-echo{fill:var(--agent-echo,#12AABA)}.ap-scheme .w-echo{fill:var(--agent-echo-wash,#E5F6F7)}.ap-scheme .t-echo{fill:var(--agent-echo-tint,#7DD0D9)}.ap-scheme .i-echo{fill:var(--agent-echo-ink,#0C747E)}.ap-scheme .s-echo{stroke:var(--agent-echo,#12AABA)}.ap-scheme .f-sage{fill:var(--agent-sage,#42B85A)}.ap-scheme .w-sage{fill:var(--agent-sage-wash,#EAF7ED)}.ap-scheme .t-sage{fill:var(--agent-sage-tint,#97D8A4)}.ap-scheme .i-sage{fill:var(--agent-sage-ink,#2C793B)}.ap-scheme .s-sage{stroke:var(--agent-sage,#42B85A)}.ap-scheme .f-juno{fill:var(--agent-juno,#12A87A)}.ap-scheme .w-juno{fill:var(--agent-juno-wash,#E5F5F0)}.ap-scheme .t-juno{fill:var(--agent-juno-tint,#7DCFB6)}.ap-scheme .i-juno{fill:var(--agent-juno-ink,#0D7655)}.ap-scheme .s-juno{stroke:var(--agent-juno,#12A87A)}.ap-scheme .f-claire{fill:var(--agent-claire,#5D6A82)}.ap-scheme .w-claire{fill:var(--agent-claire-wash,#EAECEF)}.ap-scheme .t-claire{fill:var(--agent-claire-tint,#AEB5C1)}.ap-scheme .i-claire{fill:var(--agent-claire-ink,#344563)}.ap-scheme .s-claire{stroke:var(--agent-claire,#5D6A82)}
+.ap-scheme [class*="i-"]{font-weight:600}.ap-scheme .gone{opacity:0}.ap-scheme .dim{opacity:.4}
+.ap-scheme :is(.a-in,.a-pop,.a-write,.a-grow,.a-down,.a-press,.a-bump,.a-ping,.a-thru,.a-fly,.a-away,.a-shrink,.a-move,.sg){transform-box:fill-box;transform-origin:50% 50%}
+.ap-scheme .a-write{transform-origin:0 50%}.ap-scheme .a-grow{transform-origin:50% 100%}.ap-scheme .a-down{transform-origin:50% 0}
+.ap-scheme .sg-nova-b{transform-origin:17% 94%}.ap-scheme .sg-sage-f{transform-origin:0 100%}
+@media (prefers-reduced-motion:no-preference){
+.ap-scheme.is-playing .a-in{animation:sc-in var(--t,520ms) var(--e) var(--d,0ms) both}
+.ap-scheme.is-playing .a-fade{animation:sc-fade var(--t,500ms) var(--e) var(--d,0ms) both}
+.ap-scheme.is-playing .a-pop{animation:sc-pop var(--t,480ms) var(--sp) var(--d,0ms) both}
+.ap-scheme.is-playing .a-draw{animation:sc-draw var(--t,600ms) var(--e) var(--d,0ms) both}
+.ap-scheme.is-playing .a-write{animation:sc-write var(--t,420ms) var(--e) var(--d,0ms) both}
+.ap-scheme.is-playing .a-grow{animation:sc-grow var(--t,520ms) var(--e) var(--d,0ms) both}
+.ap-scheme.is-playing .a-down{animation:sc-down var(--t,480ms) var(--e) var(--d,0ms) both}
+.ap-scheme.is-playing .a-press{animation:sc-press var(--t,260ms) var(--e) var(--d,0ms) both}
+.ap-scheme.is-playing .a-bump{animation:sc-bump var(--t,420ms) var(--e) var(--d,0ms) both}
+.ap-scheme.is-playing .a-ping{animation:sc-ping var(--t,900ms) var(--e) var(--d,0ms) both}
+.ap-scheme.is-playing .a-thru{animation:sc-thru var(--t,900ms) var(--em) var(--d,0ms) both}
+.ap-scheme.is-playing .a-fly{animation:sc-fly var(--t,760ms) var(--em) var(--d,0ms) both}
+.ap-scheme.is-playing .a-move{animation:sc-move var(--t,700ms) var(--em) var(--d,0ms) both}
+.ap-scheme.is-playing .a-away{animation:sc-away var(--t,520ms) var(--em) var(--d,0ms) both}
+.ap-scheme.is-playing .a-shrink{animation:sc-shrink var(--t,360ms) var(--e) var(--d,0ms) both}
+.ap-scheme.is-playing .a-out{animation:sc-out var(--t,300ms) var(--e) var(--d,0ms) both}
+.ap-scheme.is-playing .a-dim{animation:sc-dim var(--t,500ms) var(--e) var(--d,0ms) both}
+.ap-scheme.is-playing .a-shut{animation:sc-shut var(--t,420ms) var(--sp) var(--d,0ms) both}
+.ap-scheme.is-playing .a-win{animation:sc-show var(--t,400ms) var(--e) var(--d,0ms) both,sc-out 300ms var(--e) var(--x,0ms) forwards}
+.ap-scheme.is-playing .sg-nova-b{animation:sc-pop 480ms var(--sp) var(--d) both}
+.ap-scheme.is-playing .sg-atlas-t{animation:sc-draw 560ms var(--e) var(--d) both}.ap-scheme.is-playing .sg-atlas-p{animation:sc-sg-fly 760ms var(--e) calc(var(--d) + 220ms) both}
+.ap-scheme.is-playing .sg-iris-l{animation:sc-sg-focus 900ms var(--e) var(--d) both}
+.ap-scheme.is-playing .sg-echo-o{animation:sc-pop 360ms var(--sp) var(--d) both}.ap-scheme.is-playing .sg-echo-r1{animation:sc-sg-wave 560ms var(--e) calc(var(--d) + 160ms) both}.ap-scheme.is-playing .sg-echo-r2{animation:sc-sg-wave 600ms var(--e) calc(var(--d) + 320ms) both}
+.ap-scheme.is-playing .sg-sage-s{animation:sc-draw 420ms var(--e) var(--d) both}.ap-scheme.is-playing .sg-sage-f{animation:sc-pop 620ms var(--sp) calc(var(--d) + 200ms) both}
+.ap-scheme.is-playing .sg-juno-c{animation:sc-sg-close 520ms var(--e) var(--d) both}.ap-scheme.is-playing .sg-juno-p{animation:sc-pop 420ms var(--sp) calc(var(--d) + 380ms) both}
+.ap-scheme.is-playing .sg-claire-r{animation:sc-draw 560ms var(--e) var(--d) both}.ap-scheme.is-playing .sg-claire-t{animation:sc-draw 340ms var(--e) calc(var(--d) + 520ms) both}
+}
+@keyframes sc-in{from{opacity:0;transform:translateY(8px)}}@keyframes sc-fade{from{opacity:0}}@keyframes sc-show{from{opacity:0}to{opacity:1}}@keyframes sc-out{from{opacity:1}to{opacity:0}}@keyframes sc-dim{from{opacity:1}}
+@keyframes sc-pop{from{opacity:0;transform:scale(.4)}}@keyframes sc-draw{0%{stroke-dasharray:1;stroke-dashoffset:1;opacity:0}.1%{opacity:1}100%{stroke-dasharray:1;stroke-dashoffset:0;opacity:1}}
+@keyframes sc-write{from{transform:scaleX(0)}}@keyframes sc-grow{from{transform:scaleY(0)}}@keyframes sc-down{from{opacity:0;transform:scaleY(.2)}}
+@keyframes sc-press{0%,100%{transform:none}45%{transform:scale(.96)}}@keyframes sc-bump{0%,100%{transform:none}40%{transform:scale(1.08)}}
+@keyframes sc-ping{0%{opacity:0;transform:scale(.5)}25%{opacity:1}100%{opacity:0;transform:scale(1.7)}}
+@keyframes sc-thru{0%{opacity:0;transform:translate(var(--fx,0),var(--fy,0))}15%{opacity:1}80%{opacity:1;transform:none}100%{opacity:0;transform:scale(.4)}}
+@keyframes sc-fly{from{opacity:0;transform:translate(var(--fx,0),var(--fy,0)) scale(var(--s,1))}30%{opacity:1}to{opacity:1;transform:none}}
+@keyframes sc-move{from{transform:translate(var(--fx,0),var(--fy,0))}}@keyframes sc-away{from{opacity:1;transform:none}to{opacity:0;transform:translate(var(--fx,0),var(--fy,0))}}
+@keyframes sc-shrink{from{opacity:1;transform:none}to{opacity:0;transform:scale(.3)}}@keyframes sc-shut{from{transform:translateY(-4px)}}
+@keyframes sc-sg-fly{from{opacity:0;transform:translate(-7px,7px) scale(.6) rotate(-14deg)}60%{opacity:1;transform:translate(1px,-1px)}to{opacity:1;transform:none}}
+@keyframes sc-sg-focus{from{opacity:0;transform:scale(.72) rotate(-110deg)}45%{opacity:1}to{transform:none}}
+@keyframes sc-sg-wave{from{opacity:0;transform:scale(.45)}to{opacity:1;transform:none}}@keyframes sc-sg-close{from{opacity:0;transform:scale(1.3)}to{opacity:1;transform:none}}
+.sc-governance .tv{opacity:0;transform-box:fill-box}@media (prefers-reduced-motion:no-preference){.sc-governance.is-playing .tv{animation:sc-gv-tv 2600ms var(--em) 900ms both}}@keyframes sc-gv-tv{0%{opacity:0;transform:translate(-380px,-86px)}10%{opacity:1;transform:translate(-380px,-86px)}42%{transform:translate(-100px,0)}62%{transform:translate(-100px,0)}92%{opacity:1;transform:none}100%{opacity:0;transform:none}}</style><rect class="hl dash a-fade" x="41" y="97" width="398" height="346" rx="28" style="--t:700ms"/><g class="a-in" style="--d:500ms"><rect class="c" x="72.5" y="80.5" width="135" height="31" rx="15.5"/><g transform="translate(84 88) scale(0.6667)"><path class="f-nova" d="M8 4H16A5 5 0 0 1 21 9V12A5 5 0 0 1 16 17H11.2L7.3 20.4C6.65 20.95 5.7 20.5 5.75 19.65L5.95 16.4A5 5 0 0 1 3 12V9A5 5 0 0 1 8 4ZM6.5 10.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM10.5 10.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM14.5 10.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0Z" fill-rule="evenodd"/></g><rect class="l2" x="110" y="92" width="80" height="8" rx="4"/></g><rect class="f-nova a-write" x="110" y="92" width="56" height="8" rx="4" style="--d:800ms"/><g class="a-in" style="--d:600ms"><rect class="c" x="232.5" y="80.5" width="135" height="31" rx="15.5"/><g transform="translate(244 88) scale(0.6667)"><path class="f-nova" d="M8 4H16A5 5 0 0 1 21 9V12A5 5 0 0 1 16 17H11.2L7.3 20.4C6.65 20.95 5.7 20.5 5.75 19.65L5.95 16.4A5 5 0 0 1 3 12V9A5 5 0 0 1 8 4ZM6.5 10.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM10.5 10.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM14.5 10.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0Z" fill-rule="evenodd"/></g><rect class="l2" x="270" y="92" width="80" height="8" rx="4"/></g><rect class="f-nova a-write" x="270" y="92" width="40" height="8" rx="4" style="--d:900ms"/><g class="a-pop" style="--d:150ms"><rect class="w-nova" x="92" y="156" width="56" height="56" rx="14"/><g transform="translate(103.2 167.2) scale(1.4)"><path class="f-nova sg sg-nova-b" d="M8 4H16A5 5 0 0 1 21 9V12A5 5 0 0 1 16 17H11.2L7.3 20.4C6.65 20.95 5.7 20.5 5.75 19.65L5.95 16.4A5 5 0 0 1 3 12V9A5 5 0 0 1 8 4ZM6.5 10.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM10.5 10.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM14.5 10.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0Z" fill-rule="evenodd" style="--d:700ms"/></g></g><g class="a-pop" style="--d:210ms"><rect class="w-atlas" x="204" y="156" width="56" height="56" rx="14"/><g transform="translate(215.2 167.2) scale(1.4)"><path class="wr s-atlas" d="M3.5 20.5C4.25 17 6.5 14.75 9.75 14.25" pathLength="1"/><path class="f-atlas" d="M20 3.05C20.8 2.8 21.25 3.25 20.95 4.05L16.1 17.25C15.85 17.95 14.9 18 14.6 17.3L12.1 11.9 6.75 9.45C6.05 9.15 6.1 8.2 6.85 7.95Z" fill-rule="evenodd"/></g></g><g class="a-pop" style="--d:270ms"><rect class="w-iris" x="316" y="156" width="56" height="56" rx="14"/><g transform="translate(327.2 167.2) scale(1.4)"><path class="f-iris" d="M2.5 12a9.5 9.5 0 1 1 19 0a9.5 9.5 0 1 1 -19 0ZM4.91 10.49L4.91 10.49A1 1 0 0 0 6.86 10.91A5.25 5.25 0 0 1 11.63 6.76A1 1 0 0 0 11.49 4.77A7.25 7.25 0 0 0 4.91 10.49Z" fill-rule="evenodd"/></g></g><g class="a-pop" style="--d:330ms"><rect class="w-echo" x="92" y="296" width="56" height="56" rx="14"/><g transform="translate(103.2 307.2) scale(1.4)"><path class="f-echo" d="M9.5 12a2.5 2.5 0 1 1 5 0a2.5 2.5 0 1 1 -5 0Z" fill-rule="evenodd"/><path class="f-echo" d="M5.5 12a6.5 6.5 0 1 1 13 0a6.5 6.5 0 1 1 -13 0ZM7.5 12a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0Z" fill-rule="evenodd"/><path class="f-echo" d="M1.5 12a10.5 10.5 0 1 1 21 0a10.5 10.5 0 1 1 -21 0ZM3.5 12a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0 -17 0Z" fill-rule="evenodd"/></g></g><g class="a-pop" style="--d:390ms"><rect class="w-sage" x="204" y="296" width="56" height="56" rx="14"/><g transform="translate(215.2 307.2) scale(1.4)"><path class="wr s-sage" d="M3.5 20.5L8 16" pathLength="1"/><path class="f-sage" d="M7 17C7 9.5 11.5 4 20.5 3.5C20 12.5 14.5 17 7 17ZM10.71 14.71L16.21 9.21A1 1 0 0 0 14.79 7.79L9.29 13.29A1 1 0 0 0 10.71 14.71Z" fill-rule="evenodd"/></g></g><g class="a-pop" style="--d:450ms"><rect class="w-juno" x="316" y="296" width="56" height="56" rx="14"/><g transform="translate(327.2 307.2) scale(1.4)"><path class="wr s-juno" d="M3 8V5.5A2.5 2.5 0 0 1 5.5 3H8M16 3H18.5A2.5 2.5 0 0 1 21 5.5V8M21 16V18.5A2.5 2.5 0 0 1 18.5 21H16M8 21H5.5A2.5 2.5 0 0 1 3 18.5V16" pathLength="1"/><path class="f-juno" d="M9.5 8.6C9.5 7.85 10.3 7.4 10.95 7.8L16.6 11.2C17.2 11.57 17.2 12.43 16.6 12.8L10.95 16.2C10.3 16.6 9.5 16.15 9.5 15.4Z" fill-rule="evenodd"/></g></g><path class="hl dash a-fade" d="M458 270H487" style="--d:2300ms"/><g class="a-pop" style="--d:1900ms"><circle class="c" cx="440" cy="270" r="18"/></g><g transform="translate(440 267) scale(1.1)"><path class="wr s-ink a-shut" d="M-4.5 -1V-4.5a4.5 4.5 0 0 1 9 0V-1" style="--d:2000ms"/><rect class="f-ink" x="-7" y="-1.5" width="14" height="11" rx="3"/></g><g class="a-pop" style="--d:300ms"><rect class="c" x="488.5" y="178.5" width="71" height="39" rx="19.5"/><text class="tx" x="524" y="203.5" font-size="16" text-anchor="middle">You</text></g><g class="a-pop" style="--d:380ms"><rect class="w-claire" x="576" y="174" width="48" height="48" rx="12"/><g transform="translate(585.6 183.6) scale(1.2)"><path class="wr s-claire" d="M12 3a9 9 0 1 1 0 18a9 9 0 1 1 0-18Z" pathLength="1"/><path class="wr s-claire" d="M8 12.25L10.75 15L16 9.5" pathLength="1"/></g></g><g class="a-fade" style="--d:3300ms"><rect class="c" x="488.5" y="246.5" width="191" height="47" rx="10"/><circle class="f-nova" cx="508" cy="270" r="5"/><rect class="l1" x="524" y="266" width="120" height="8" rx="4"/></g><g class="a-pop" style="--d:3500ms"><rect class="l2" x="488" y="312" width="134" height="32" rx="16"/><g transform="translate(509 325) scale(0.85)"><path class="wr s-ink" d="M-4.5 -1V-4.5a4.5 4.5 0 0 1 9 0V-1"/><rect class="f-ink" x="-7" y="-1.5" width="14" height="11" rx="3"/></g><text class="tx" x="524" y="333.6" font-size="16">Always you</text></g><g class="tv"><rect class="c" x="476.5" y="250.5" width="47" height="39" rx="10"/><rect class="l1" x="486" y="266" width="28" height="8" rx="4"/></g></svg><!-- /scene --></span></div>
+      <div class="p-autonomy-limits-text">
+        <h2 class="h3" id="p-autonomy-limits-h">Limits that hold at every step.</h2>
+        <ul class="p-autonomy-limits-rows" role="list">
+          <li><svg class="ic" aria-hidden="true"><use href="#p-autonomy-i-cap"/></svg><p><b>Daily caps.</b> Nova refunds €300 a day at most. Atlas posts 3 times per profile a day at most.</p></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#p-autonomy-i-alert"/></svg><p><b>Escalation first.</b> An injury reaches you even with complaints on Act.</p></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#p-autonomy-i-pause"/></svg><p><b>Pause.</b> One button stops an agent, and its work waits for you.</p></li>
         </ul>
       </div>
-      <div class="plate plate--center">
-        <div class="live is-nova" data-live>
-          <div class="live__head">
-            <div><b>Answer complaints</b><span class="note">Nova · medium risk · 12 a week</span></div>
-            <fieldset class="seg">
-              <legend>Autonomy for Answer complaints</legend>
-              <input type="radio" name="step" id="step-suggest" value="suggest"><label for="step-suggest">Suggest</label>
-              <input type="radio" name="step" id="step-draft" value="draft" checked><label for="step-draft">Draft</label>
-              <input type="radio" name="step" id="step-act" value="act"><label for="step-act">Act</label>
-            </fieldset>
-          </div>
-          <div class="live__body" data-live-body>
-            <p class="sr" aria-live="polite" data-live-status></p>
-            <p class="live__meta"><span class="tile tile--sm"><img class="mark" src="../shared/marks/nova.svg" alt="" width="20" height="20"></span><span><b>Nova</b> · Complaint · 07:41</span></p>
-            <p class="live__msg"><small>@lea.hikes on Instagram</small>"Strap snapped on day 2 of the GR20. For a €140 bag that's not ok."</p>
-            <div class="live__state" data-state="suggest" hidden>
-              <div class="live__box"><b>Nova's note</b>Instagram comment on yesterday's reel. 41 likes, 6 replies agreeing.</div>
-              <p class="live__foot"><span class="pill">Needs you</span></p>
-              <p class="live__says">Nova flags the complaint. You handle it from scratch.</p>
-            </div>
-            <div class="live__state" data-state="draft">
-              <div class="live__box"><b>Nova's reply</b>Léa, that should not happen on the GR20 or anywhere else. Sorry. A new Ridge ships today, no need to send the old one back. Details in your DMs.</div>
-              <p class="live__foot"><span class="pill">Waiting for your OK</span><span class="note">82% confident</span></p>
-              <p class="live__says">Nova drafts an apology and a fix, and waits for your approval.</p>
-            </div>
-            <div class="live__state" data-state="act" hidden>
-              <div class="live__box"><b>Nova's reply, sent</b>Léa, that should not happen on the GR20 or anywhere else. Sorry. A new Ridge ships today, no need to send the old one back. Details in your DMs.</div>
-              <p class="live__foot"><span class="pill pill--ok">Sent</span><span class="pill"><svg class="ic" aria-hidden="true"><use href="#i-undo"/></svg>Undo · 9 min left</span></p>
-              <p class="live__says">Nova answers complaints on her own and applies the fix within her limits.</p>
-            </div>
-          </div>
+    </div>
+  </section>
+
+  <!-- 7 · faq -->
+  <section class="section p-faq p-autonomy-faq" id="p-autonomy-faq" aria-labelledby="p-autonomy-faq-h">
+    <div class="wrap p-faq-grid">
+      <h2 class="h2 p-faq-h" id="p-autonomy-faq-h">Questions about autonomy</h2>
+      <div class="p-faq-acc" data-acc>
+        <div class="acc__item is-open">
+          <h3><button class="acc__btn" type="button" aria-expanded="true" aria-controls="p-autonomy-faq-1"><span class="p-faq-q">Do higher plans give agents more freedom?</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+          <div class="acc__panel" id="p-autonomy-faq-1"><div><p>No. Suggest, Draft and Act work the same on every plan, and locked actions stay locked.</p></div></div>
+        </div>
+        <div class="acc__item">
+          <h3><button class="acc__btn" type="button" aria-expanded="false" aria-controls="p-autonomy-faq-2"><span class="p-faq-q">Can an agent promote itself?</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+          <div class="acc__panel" id="p-autonomy-faq-2"><div><p>No. It asks on the Desk with its evidence, and only your answer changes the setting.</p></div></div>
+        </div>
+        <div class="acc__item">
+          <h3><button class="acc__btn" type="button" aria-expanded="false" aria-controls="p-autonomy-faq-3"><span class="p-faq-q">Where should we start?</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+          <div class="acc__panel" id="p-autonomy-faq-3"><div><p>On Cautious. Raise single low-risk actions first, like hiding spam, as each track record grows.</p></div></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 3 · Presets (3-up cards, canvas band, tight) -->
-  <section class="section section--canvas section--tight" aria-labelledby="presets-h">
-    <div class="wrap">
-      <div class="head head--wide">
-        <h2 class="h2" id="presets-h">Start Cautious. Adjust one action at a time.</h2>
-        <p class="lead">A preset moves every unlocked action by its risk. New workspaces start on Cautious, and once you set one action by hand the preset reads Custom.</p>
+  <!-- 8 · close: the home's navy band, promotion scheme -->
+  <section class="section section--navy ap-navy section--loose b-close" id="b-close" aria-labelledby="b-close-h">
+    <div class="wrap b-close-grid">
+      <div class="b-close-head">
+        <img class="b-close-team" src="../shared/marks/team-on-dark.svg" width="408" height="48" alt="">
+        <h2 class="h1" id="b-close-h">Move one action.</h2>
       </div>
-      <ul class="cards-3" role="list">
-        <li><div class="card agent-card"><h3 class="h4">Cautious</h3><p>Low-risk actions wait for your OK. Everything else is only suggested.</p></div></li>
-        <li><div class="card agent-card"><h3 class="h4">Balanced</h3><p>Low-risk actions run on their own. Everything else waits for your OK.</p></div></li>
-        <li><div class="card agent-card"><h3 class="h4">Autonomous</h3><p>Every action that isn't locked runs on its own, within its daily caps.</p></div></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- 4 · Promotion requests (split, flipped, on the Nova wash band: her request straight on her band) -->
-  <section class="section section--wash is-nova" aria-labelledby="promo-h">
-    <div class="wrap chapter chapter--flip">
-      <div class="chapter__text">
-        <h2 class="h2" id="promo-h">Agents ask for more, with evidence.</h2>
-        <p class="lead">When you keep approving the same drafts, the agent asks to act alone and shows you why.</p>
-        <ul class="bullets">
-          <li><b>The request.</b> In the Fernway demo: "You approved 46 of her last 50 complaint replies without changes."</li>
-          <li><b>The evidence.</b> 46 approved unchanged, 3 edited for tone, 1 rejected for a wrong order number.</li>
-          <li><b>Your answer.</b> Allow, Try for a week or Not yet. Try for a week goes back to Draft after 7 days, with a review.</li>
-          <li><b>Limits stay on.</b> Exchanges up to €150, refunds up to €15, injuries always escalate.</li>
-        </ul>
+      <div class="b-close-text">
+        <p class="lead">Open Nova’s autonomy card in the Fernway demo and set a complaint reply to Act.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="https://mbousendorfer.github.io/protopulse/" target="_blank" rel="noopener">Try the live demo<svg class="ic ic--out" aria-hidden="true"><use href="#i-out"/></svg><span class="sr">(opens in a new tab)</span></a>
+          <a class="btn btn--secondary" href="trust.html">Next: Trust</a>
+        </div>
+        <p class="note">New workspaces start on Cautious. You raise what each agent has earned.</p>
       </div>
-      <figure class="shot shot--crop" style="--w:720"><img src="../site/img/product/promotion-request-crop.webp" width="1440" height="960" loading="lazy" alt="Nova asks for more autonomy: Nova wants to answer complaints on her own. You approved 46 of her last 50 complaint replies without changes. The evidence, 92% confident, and three answers: Allow, Try for a week, Not yet."></figure>
-    </div>
-  </section>
-
-  <!-- 5 · Stepping back (statement, loose: the agent's line is the proof) -->
-  <section class="section section--loose" aria-labelledby="back-h">
-    <div class="wrap statement">
-      <h2 class="h2" id="back-h">Agents step back on their own.</h2>
-      <p class="lead">Undo the same action twice in 24 hours, and the agent offers to go back to drafting it.</p>
-      <div>
-        <figure class="say">
-          <span class="tile is-nova"><img class="mark" src="../shared/marks/nova.svg" alt="" width="24" height="24"></span>
-          <div>
-            <blockquote>"You undid 2 of my shipping refunds today. I'll go back to drafting them until you say otherwise."</blockquote>
-            <figcaption>Nova, in the Fernway demo</figcaption>
-          </div>
-        </figure>
-        <ul class="points" role="list">
-          <li><b>Your answer.</b> OK, or Keep me on Act.</li>
-          <li><b>A history you can read.</b> Every request, every answer and every step back stays on the agent's page.</li>
-          <li><b>No self-promotion.</b> Agents ask on the Desk, and only your answer changes the setting.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6 · Always you (split, canvas band: the list is the content, just before the limits) -->
-  <section class="section section--canvas" aria-labelledby="always-h">
-    <div class="wrap chapter">
-      <div class="chapter__text">
-        <h2 class="h2" id="always-h">Some calls always stay with a person.</h2>
-        <p class="lead">Locked actions sit on Suggest, and no preset, plan or promotion moves them.</p>
-      </div>
-      <ul class="bullets bullets--agents">
-        <li><img class="mark mark--sm" src="../shared/marks/nova.svg" alt="" width="20" height="20"><span><b>Nova.</b> Replies to press, legal, safety or injuries. She routes them to you with a holding reply.</span></li>
-        <li><img class="mark mark--sm" src="../shared/marks/atlas.svg" alt="" width="20" height="20"><span><b>Atlas.</b> Anything that names a competitor. It drafts, you publish.</span></li>
-        <li><img class="mark mark--sm" src="../shared/marks/sage.svg" alt="" width="20" height="20"><span><b>Sage.</b> The editorial pillars. It shows the data, you reweigh them.</span></li>
-        <li><img class="mark mark--sm" src="../shared/marks/juno.svg" alt="" width="20" height="20"><span><b>Juno.</b> Changing words in someone's voice. She points out the word, you decide.</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- 7 · Guardrails (the page's one navy band, low down: the limits) -->
-  <section class="section section--navy ap-navy" aria-labelledby="guard-h">
-    <div class="wrap">
-      <div class="head head--wide">
-        <h2 class="h2" id="guard-h">Limits that hold at every step.</h2>
-        <p class="lead">Guardrails cap what an agent does in a day, and escalation rules decide who sees what first.</p>
-      </div>
-      <ul class="tiles tiles--4" role="list">
-        <li class="tile-cell"><svg class="ic" aria-hidden="true"><use href="#i-gauge"/></svg><h3 class="h4">Daily caps</h3><p>Nova refunds €300 a day at most. Atlas posts 3 times per profile a day at most.</p></li>
-        <li class="tile-cell"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg><h3 class="h4">Escalation first</h3><p>An injury reaches you even with complaints on Act, with a holding reply drafted.</p></li>
-        <li class="tile-cell"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg><h3 class="h4">Who sees it</h3><p>Send each escalation rule to you or to Claire.</p></li>
-        <li class="tile-cell"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg><h3 class="h4">One place</h3><p>Edit every rule in Agents&nbsp;›&nbsp;Escalation.</p></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- 8 · The small things (points, canvas band, tight) -->
-  <section class="section section--canvas section--tight" aria-labelledby="small-h">
-    <div class="wrap">
-      <div class="head"><h2 class="h2" id="small-h">The small things</h2></div>
-      <ul class="points" role="list">
-        <li><b>Pause.</b> One button stops an agent's work until you resume it.</li>
-        <li><b>Track record.</b> 30 days per agent: handled alone, escalated, approved unchanged, undone.</li>
-        <li><b>Per-action example.</b> Open any action to see what each step does for Fernway, and how often you approved it unchanged.</li>
-        <li><b>Schedules.</b> Each agent keeps its own hours: Nova and Echo cover every day, Atlas works Monday to Friday.</li>
-        <li><b>Response targets.</b> Messages within 1 hour, comments within 4 hours, reviews within 24 hours.</li>
-        <li><b>Alert rules.</b> Iris and Echo's alerts, editable, sent to the Desk or to Claire.</li>
-      </ul>
-    </div>
-  </section>
-
-<!-- 9 · FAQ -->
-  <section class="section" aria-labelledby="faq-h">
-    <div class="wrap faq-split">
-      <div class="head"><h2 class="h2" id="faq-h">Questions about autonomy</h2></div>
-      <div class="faq">
-        <details><summary>Do higher plans give agents more freedom?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>No. Suggest, Draft and Act work the same on every plan, and locked actions stay locked on Enterprise too.</p></details>
-        <details><summary>Can an agent promote itself?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>No. It asks on the Desk with its evidence, and only your answer changes the setting.</p></details>
-        <details><summary>Where should we start?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>On Cautious. Raise single actions as each agent's track record grows, starting with low-risk ones like hiding spam.</p></details>
-      </div>
-    </div>
-  </section>
-
-  <!-- 10 · Band (loose) -->
-  <section class="section section--canvas section--loose" aria-labelledby="close-h">
-    <div class="wrap band">
-      <img class="band__team" src="../shared/marks/team.svg" alt="" width="204" height="24">
-      <h2 class="h2" id="close-h">Set Nova's limits yourself.</h2>
-      <p class="lead">In the Fernway demo, open Agents&nbsp;›&nbsp;Nova and move any action between Suggest, Draft and Act. No sign-up.</p>
-      <div class="actions">
-        <a class="btn btn--primary" href="https://mbousendorfer.github.io/protopulse/" target="_blank" rel="noopener">Try the live demo<svg class="ic ic--out" aria-hidden="true"><use href="#i-out"/></svg><span class="sr">(opens in a new tab)</span></a>
-        <a class="link" href="trust.html">Next: Trust<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      </div>
+      <div class="scene b-close-stage"><!-- scene:promotion --><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" class="ap-scene ap-scheme sc-promotion" role="img" aria-label="Nova asks for more autonomy after 46 of 50 complaint replies were approved unchanged; you move her to Act"><title>Nova asks for more autonomy after 46 of 50 complaint replies were approved unchanged; you move her to Act</title><style>.ap-scheme{--c:var(--ap-surface-2,#FFFFFF);--ln:var(--ap-line,#D6DAE0);--l2:var(--ap-surface-3,#EAECEF);--well:var(--ap-grey-05,#F5F5F7);--ink:var(--ap-ink,#344563);--ink2:var(--ap-ink-2,#5D6A82);--dk:var(--ap-grey-150,#212E44);--e:cubic-bezier(.23,1,.32,1);--em:cubic-bezier(.77,0,.175,1);--sp:cubic-bezier(.34,1.56,.64,1);font-family:var(--ap-font,'Averta',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif);overflow:visible}
+.ap-navy .ap-scheme{--c:#1B2538;--ln:rgba(214,218,224,.14);--l2:#232F45;--well:#232F45;--ink:#EAECEF;--ink2:#AEB5C1;--dk:#EAECEF}
+.ap-scheme .c{fill:var(--c);stroke:var(--ln);stroke-width:1}.ap-scheme .cw{fill:var(--well)}.ap-scheme .l1{fill:var(--ln)}.ap-scheme .l2{fill:var(--l2)}.ap-scheme .wb{fill:var(--c)}
+.ap-scheme .hl{fill:none;stroke:var(--ln);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ap-scheme .dash{stroke-dasharray:2 7}.ap-scheme .plan{fill:none;stroke:var(--ap-grey-40,#AEB5C1);stroke-width:2;stroke-dasharray:6 6;stroke-linecap:round}
+.ap-scheme .wr{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ap-scheme .tk{fill:none;stroke:#FFFFFF;stroke-linecap:round;stroke-linejoin:round}
+.ap-scheme .tx{fill:var(--ink);font-weight:600}.ap-scheme .tm{fill:var(--ink2);font-family:var(--ap-font-mono,ui-monospace,'SF Mono',Menlo,monospace);font-weight:500}
+.ap-scheme .f-ink{fill:var(--ink)}.ap-scheme .s-ink{stroke:var(--ink)}.ap-scheme .dk{fill:var(--dk)}.ap-scheme .ok{fill:var(--ap-green-100,#45B854)}.ap-scheme .s-ok{stroke:var(--ap-green-100,#45B854)}.ap-scheme .red{fill:var(--ap-red,#E81313)}
+.ap-scheme .cta{fill:var(--ap-orange,#FF6726)}.ap-scheme .cta-t{fill:var(--ap-orange-label,#FFFFFF);font-weight:600}.ap-scheme .ctl-s{stroke:var(--ap-blue,#178DFE)}.ap-scheme .ctl-t{fill:var(--ap-blue-ink,#0E72D6);font-weight:600}
+.ap-scheme .p-ok{fill:var(--ap-green-wash,#ECF7ED)}.ap-scheme .p-ok-t{fill:var(--ap-green,#0F821D);font-weight:600}.ap-scheme .s-warn{stroke:var(--ap-amber,#A66200)}
+.ap-navy .ap-scheme .p-ok{fill:#232F45}.ap-navy .ap-scheme .p-ok-t{fill:#EAECEF}
+.ap-scheme .f-nova{fill:var(--agent-nova,#CC2878)}.ap-scheme .w-nova{fill:var(--agent-nova-wash,#F9E7F0)}.ap-scheme .t-nova{fill:var(--agent-nova-tint,#E389B5)}.ap-scheme .i-nova{fill:var(--agent-nova-ink,#B8246C)}.ap-scheme .s-nova{stroke:var(--agent-nova,#CC2878)}.ap-scheme .f-atlas{fill:var(--agent-atlas,#DC6A30)}.ap-scheme .w-atlas{fill:var(--agent-atlas-wash,#FBEFE8)}.ap-scheme .t-atlas{fill:var(--agent-atlas-tint,#ECAD8D)}.ap-scheme .i-atlas{fill:var(--agent-atlas-ink,#A75124)}.ap-scheme .s-atlas{stroke:var(--agent-atlas,#DC6A30)}.ap-scheme .f-iris{fill:var(--agent-iris,#8A62CC)}.ap-scheme .w-iris{fill:var(--agent-iris-wash,#F2EEF9)}.ap-scheme .t-iris{fill:var(--agent-iris-tint,#BFA9E3)}.ap-scheme .i-iris{fill:var(--agent-iris-ink,#7956B4)}.ap-scheme .s-iris{stroke:var(--agent-iris,#8A62CC)}.ap-scheme .f-echo{fill:var(--agent-echo,#12AABA)}.ap-scheme .w-echo{fill:var(--agent-echo-wash,#E5F6F7)}.ap-scheme .t-echo{fill:var(--agent-echo-tint,#7DD0D9)}.ap-scheme .i-echo{fill:var(--agent-echo-ink,#0C747E)}.ap-scheme .s-echo{stroke:var(--agent-echo,#12AABA)}.ap-scheme .f-sage{fill:var(--agent-sage,#42B85A)}.ap-scheme .w-sage{fill:var(--agent-sage-wash,#EAF7ED)}.ap-scheme .t-sage{fill:var(--agent-sage-tint,#97D8A4)}.ap-scheme .i-sage{fill:var(--agent-sage-ink,#2C793B)}.ap-scheme .s-sage{stroke:var(--agent-sage,#42B85A)}.ap-scheme .f-juno{fill:var(--agent-juno,#12A87A)}.ap-scheme .w-juno{fill:var(--agent-juno-wash,#E5F5F0)}.ap-scheme .t-juno{fill:var(--agent-juno-tint,#7DCFB6)}.ap-scheme .i-juno{fill:var(--agent-juno-ink,#0D7655)}.ap-scheme .s-juno{stroke:var(--agent-juno,#12A87A)}.ap-scheme .f-claire{fill:var(--agent-claire,#5D6A82)}.ap-scheme .w-claire{fill:var(--agent-claire-wash,#EAECEF)}.ap-scheme .t-claire{fill:var(--agent-claire-tint,#AEB5C1)}.ap-scheme .i-claire{fill:var(--agent-claire-ink,#344563)}.ap-scheme .s-claire{stroke:var(--agent-claire,#5D6A82)}
+.ap-scheme [class*="i-"]{font-weight:600}.ap-scheme .gone{opacity:0}.ap-scheme .dim{opacity:.4}
+.ap-scheme :is(.a-in,.a-pop,.a-write,.a-grow,.a-down,.a-press,.a-bump,.a-ping,.a-thru,.a-fly,.a-away,.a-shrink,.a-move,.sg){transform-box:fill-box;transform-origin:50% 50%}
+.ap-scheme .a-write{transform-origin:0 50%}.ap-scheme .a-grow{transform-origin:50% 100%}.ap-scheme .a-down{transform-origin:50% 0}
+.ap-scheme .sg-nova-b{transform-origin:17% 94%}.ap-scheme .sg-sage-f{transform-origin:0 100%}
+@media (prefers-reduced-motion:no-preference){
+.ap-scheme.is-playing .a-in{animation:sc-in var(--t,520ms) var(--e) var(--d,0ms) both}
+.ap-scheme.is-playing .a-fade{animation:sc-fade var(--t,500ms) var(--e) var(--d,0ms) both}
+.ap-scheme.is-playing .a-pop{animation:sc-pop var(--t,480ms) var(--sp) var(--d,0ms) both}
+.ap-scheme.is-playing .a-draw{animation:sc-draw var(--t,600ms) var(--e) var(--d,0ms) both}
+.ap-scheme.is-playing .a-write{animation:sc-write var(--t,420ms) var(--e) var(--d,0ms) both}
+.ap-scheme.is-playing .a-grow{animation:sc-grow var(--t,520ms) var(--e) var(--d,0ms) both}
+.ap-scheme.is-playing .a-down{animation:sc-down var(--t,480ms) var(--e) var(--d,0ms) both}
+.ap-scheme.is-playing .a-press{animation:sc-press var(--t,260ms) var(--e) var(--d,0ms) both}
+.ap-scheme.is-playing .a-bump{animation:sc-bump var(--t,420ms) var(--e) var(--d,0ms) both}
+.ap-scheme.is-playing .a-ping{animation:sc-ping var(--t,900ms) var(--e) var(--d,0ms) both}
+.ap-scheme.is-playing .a-thru{animation:sc-thru var(--t,900ms) var(--em) var(--d,0ms) both}
+.ap-scheme.is-playing .a-fly{animation:sc-fly var(--t,760ms) var(--em) var(--d,0ms) both}
+.ap-scheme.is-playing .a-move{animation:sc-move var(--t,700ms) var(--em) var(--d,0ms) both}
+.ap-scheme.is-playing .a-away{animation:sc-away var(--t,520ms) var(--em) var(--d,0ms) both}
+.ap-scheme.is-playing .a-shrink{animation:sc-shrink var(--t,360ms) var(--e) var(--d,0ms) both}
+.ap-scheme.is-playing .a-out{animation:sc-out var(--t,300ms) var(--e) var(--d,0ms) both}
+.ap-scheme.is-playing .a-dim{animation:sc-dim var(--t,500ms) var(--e) var(--d,0ms) both}
+.ap-scheme.is-playing .a-shut{animation:sc-shut var(--t,420ms) var(--sp) var(--d,0ms) both}
+.ap-scheme.is-playing .a-win{animation:sc-show var(--t,400ms) var(--e) var(--d,0ms) both,sc-out 300ms var(--e) var(--x,0ms) forwards}
+.ap-scheme.is-playing .sg-nova-b{animation:sc-pop 480ms var(--sp) var(--d) both}
+.ap-scheme.is-playing .sg-atlas-t{animation:sc-draw 560ms var(--e) var(--d) both}.ap-scheme.is-playing .sg-atlas-p{animation:sc-sg-fly 760ms var(--e) calc(var(--d) + 220ms) both}
+.ap-scheme.is-playing .sg-iris-l{animation:sc-sg-focus 900ms var(--e) var(--d) both}
+.ap-scheme.is-playing .sg-echo-o{animation:sc-pop 360ms var(--sp) var(--d) both}.ap-scheme.is-playing .sg-echo-r1{animation:sc-sg-wave 560ms var(--e) calc(var(--d) + 160ms) both}.ap-scheme.is-playing .sg-echo-r2{animation:sc-sg-wave 600ms var(--e) calc(var(--d) + 320ms) both}
+.ap-scheme.is-playing .sg-sage-s{animation:sc-draw 420ms var(--e) var(--d) both}.ap-scheme.is-playing .sg-sage-f{animation:sc-pop 620ms var(--sp) calc(var(--d) + 200ms) both}
+.ap-scheme.is-playing .sg-juno-c{animation:sc-sg-close 520ms var(--e) var(--d) both}.ap-scheme.is-playing .sg-juno-p{animation:sc-pop 420ms var(--sp) calc(var(--d) + 380ms) both}
+.ap-scheme.is-playing .sg-claire-r{animation:sc-draw 560ms var(--e) var(--d) both}.ap-scheme.is-playing .sg-claire-t{animation:sc-draw 340ms var(--e) calc(var(--d) + 520ms) both}
+}
+@keyframes sc-in{from{opacity:0;transform:translateY(8px)}}@keyframes sc-fade{from{opacity:0}}@keyframes sc-show{from{opacity:0}to{opacity:1}}@keyframes sc-out{from{opacity:1}to{opacity:0}}@keyframes sc-dim{from{opacity:1}}
+@keyframes sc-pop{from{opacity:0;transform:scale(.4)}}@keyframes sc-draw{0%{stroke-dasharray:1;stroke-dashoffset:1;opacity:0}.1%{opacity:1}100%{stroke-dasharray:1;stroke-dashoffset:0;opacity:1}}
+@keyframes sc-write{from{transform:scaleX(0)}}@keyframes sc-grow{from{transform:scaleY(0)}}@keyframes sc-down{from{opacity:0;transform:scaleY(.2)}}
+@keyframes sc-press{0%,100%{transform:none}45%{transform:scale(.96)}}@keyframes sc-bump{0%,100%{transform:none}40%{transform:scale(1.08)}}
+@keyframes sc-ping{0%{opacity:0;transform:scale(.5)}25%{opacity:1}100%{opacity:0;transform:scale(1.7)}}
+@keyframes sc-thru{0%{opacity:0;transform:translate(var(--fx,0),var(--fy,0))}15%{opacity:1}80%{opacity:1;transform:none}100%{opacity:0;transform:scale(.4)}}
+@keyframes sc-fly{from{opacity:0;transform:translate(var(--fx,0),var(--fy,0)) scale(var(--s,1))}30%{opacity:1}to{opacity:1;transform:none}}
+@keyframes sc-move{from{transform:translate(var(--fx,0),var(--fy,0))}}@keyframes sc-away{from{opacity:1;transform:none}to{opacity:0;transform:translate(var(--fx,0),var(--fy,0))}}
+@keyframes sc-shrink{from{opacity:1;transform:none}to{opacity:0;transform:scale(.3)}}@keyframes sc-shut{from{transform:translateY(-4px)}}
+@keyframes sc-sg-fly{from{opacity:0;transform:translate(-7px,7px) scale(.6) rotate(-14deg)}60%{opacity:1;transform:translate(1px,-1px)}to{opacity:1;transform:none}}
+@keyframes sc-sg-focus{from{opacity:0;transform:scale(.72) rotate(-110deg)}45%{opacity:1}to{transform:none}}
+@keyframes sc-sg-wave{from{opacity:0;transform:scale(.45)}to{opacity:1;transform:none}}@keyframes sc-sg-close{from{opacity:0;transform:scale(1.3)}to{opacity:1;transform:none}}
+.sc-promotion .th{transform-box:view-box}@media (prefers-reduced-motion:no-preference){.sc-promotion.is-playing .th{animation:sc-pr-th 3700ms var(--em) both}}@keyframes sc-pr-th{0%{transform:translateX(-116px)}86.49%{transform:translateX(-116px)}96.76%{transform:translateX(0px)}100%{transform:translateX(0px)}}</style><g class="a-pop" style="--d:2080ms"><rect class="w-nova" x="40" y="40" width="56" height="56" rx="14"/><g transform="translate(51.2 51.2) scale(1.4)"><path class="f-nova sg sg-nova-b" d="M8 4H16A5 5 0 0 1 21 9V12A5 5 0 0 1 16 17H11.2L7.3 20.4C6.65 20.95 5.7 20.5 5.75 19.65L5.95 16.4A5 5 0 0 1 3 12V9A5 5 0 0 1 8 4ZM6.5 10.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM10.5 10.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM14.5 10.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0Z" fill-rule="evenodd" style="--d:2200ms"/></g></g><g class="a-fade" style="--d:200ms"><text class="tx" x="112" y="76" font-size="20">46 of 50 approved unchanged</text></g><g class="a-fade" style="--d:300ms"><rect class="l2" x="166" y="140" width="28" height="28" rx="7"/><rect class="f-nova a-pop" x="166" y="140" width="28" height="28" rx="7" style="--d:500ms;--t:360ms"/><rect class="l2" x="206" y="140" width="28" height="28" rx="7"/><rect class="f-nova a-pop" x="206" y="140" width="28" height="28" rx="7" style="--d:530ms;--t:360ms"/><rect class="l2" x="246" y="140" width="28" height="28" rx="7"/><rect class="f-nova a-pop" x="246" y="140" width="28" height="28" rx="7" style="--d:560ms;--t:360ms"/><rect class="l2" x="286" y="140" width="28" height="28" rx="7"/><rect class="f-nova a-pop" x="286" y="140" width="28" height="28" rx="7" style="--d:590ms;--t:360ms"/><rect class="l2" x="326" y="140" width="28" height="28" rx="7"/><rect class="f-nova a-pop" x="326" y="140" width="28" height="28" rx="7" style="--d:620ms;--t:360ms"/><rect class="l2" x="366" y="140" width="28" height="28" rx="7"/><rect class="f-nova a-pop" x="366" y="140" width="28" height="28" rx="7" style="--d:650ms;--t:360ms"/><rect class="l2" x="406" y="140" width="28" height="28" rx="7"/><rect class="f-nova a-pop" x="406" y="140" width="28" height="28" rx="7" style="--d:680ms;--t:360ms"/><rect class="c" x="446.5" y="140.5" width="27" height="27" rx="7"/><rect class="l2" x="486" y="140" width="28" height="28" rx="7"/><rect class="f-nova a-pop" x="486" y="140" width="28" height="28" rx="7" style="--d:710ms;--t:360ms"/><rect class="l2" x="526" y="140" width="28" height="28" rx="7"/><rect class="f-nova a-pop" x="526" y="140" width="28" height="28" rx="7" style="--d:740ms;--t:360ms"/><rect class="l2" x="166" y="180" width="28" height="28" rx="7"/><rect class="f-nova a-pop" x="166" y="180" width="28" height="28" rx="7" style="--d:770ms;--t:360ms"/><rect class="l2" x="206" y="180" width="28" height="28" rx="7"/><rect class="f-nova a-pop" x="206" y="180" width="28" height="28" rx="7" style="--d:800ms;--t:360ms"/><rect class="l2" x="246" y="180" width="28" height="28" rx="7"/><rect class="f-nova a-pop" x="246" y="180" width="28" height="28" rx="7" style="--d:830ms;--t:360ms"/><rect class="l2" x="286" y="180" width="28" height="28" rx="7"/><rect class="f-nova a-pop" x="286" y="180" width="28" height="28" rx="7" style="--d:860ms;--t:360ms"/><rect class="l2" x="326" y="180" width="28" height="28" rx="7"/><rect class="f-nova a-pop" x="326" y="180" width="28" height="28" rx="7" style="--d:890ms;--t:360ms"/><rect class="l2" x="366" y="180" width="28" height="28" rx="7"/><rect class="f-nova a-pop" x="366" y="180" width="28" height="28" rx="7" style="--d:920ms;--t:360ms"/><rect class="l2" x="406" y="180" width="28" height="28" rx="7"/><rect class="f-nova a-pop" x="406" y="180" width="28" height="28" rx="7" style="--d:950ms;--t:360ms"/><rect class="l2" x="446" y="180" width="28" height="28" rx="7"/><rect class="f-nova a-pop" x="446" y="180" width="28" height="28" rx="7" style="--d:980ms;--t:360ms"/><rect class="c" x="486.5" y="180.5" width="27" height="27" rx="7"/><rect class="l2" x="526" y="180" width="28" height="28" rx="7"/><rect class="f-nova a-pop" x="526" y="180" width="28" height="28" rx="7" style="--d:1010ms;--t:360ms"/><rect class="l2" x="166" y="220" width="28" height="28" rx="7"/><rect class="f-nova a-pop" x="166" y="220" width="28" height="28" rx="7" style="--d:1040ms;--t:360ms"/><rect class="l2" x="206" y="220" width="28" height="28" rx="7"/><rect class="f-nova a-pop" x="206" y="220" width="28" height="28" rx="7" style="--d:1070ms;--t:360ms"/><rect class="l2" x="246" y="220" width="28" height="28" rx="7"/><rect class="f-nova a-pop" x="246" y="220" width="28" height="28" rx="7" style="--d:1100ms;--t:360ms"/><rect class="l2" x="286" y="220" width="28" height="28" rx="7"/><rect class="f-nova a-pop" x="286" y="220" width="28" height="28" rx="7" style="--d:1130ms;--t:360ms"/><rect class="l2" x="326" y="220" width="28" height="28" rx="7"/><rect class="f-nova a-pop" x="326" y="220" width="28" height="28" rx="7" style="--d:1160ms;--t:360ms"/><rect class="l2" x="366" y="220" width="28" height="28" rx="7"/><rect class="f-nova a-pop" x="366" y="220" width="28" height="28" rx="7" style="--d:1190ms;--t:360ms"/><rect class="l2" x="406" y="220" width="28" height="28" rx="7"/><rect class="f-nova a-pop" x="406" y="220" width="28" height="28" rx="7" style="--d:1220ms;--t:360ms"/><rect class="l2" x="446" y="220" width="28" height="28" rx="7"/><rect class="f-nova a-pop" x="446" y="220" width="28" height="28" rx="7" style="--d:1250ms;--t:360ms"/><rect class="l2" x="486" y="220" width="28" height="28" rx="7"/><rect class="f-nova a-pop" x="486" y="220" width="28" height="28" rx="7" style="--d:1280ms;--t:360ms"/><rect class="l2" x="526" y="220" width="28" height="28" rx="7"/><rect class="f-nova a-pop" x="526" y="220" width="28" height="28" rx="7" style="--d:1310ms;--t:360ms"/><rect class="l2" x="166" y="260" width="28" height="28" rx="7"/><rect class="f-nova a-pop" x="166" y="260" width="28" height="28" rx="7" style="--d:1340ms;--t:360ms"/><rect class="l2" x="206" y="260" width="28" height="28" rx="7"/><rect class="f-nova a-pop" x="206" y="260" width="28" height="28" rx="7" style="--d:1370ms;--t:360ms"/><rect class="l2" x="246" y="260" width="28" height="28" rx="7"/><rect class="f-nova a-pop" x="246" y="260" width="28" height="28" rx="7" style="--d:1400ms;--t:360ms"/><rect class="c" x="286.5" y="260.5" width="27" height="27" rx="7"/><rect class="l2" x="326" y="260" width="28" height="28" rx="7"/><rect class="f-nova a-pop" x="326" y="260" width="28" height="28" rx="7" style="--d:1430ms;--t:360ms"/><rect class="l2" x="366" y="260" width="28" height="28" rx="7"/><rect class="f-nova a-pop" x="366" y="260" width="28" height="28" rx="7" style="--d:1460ms;--t:360ms"/><rect class="l2" x="406" y="260" width="28" height="28" rx="7"/><rect class="f-nova a-pop" x="406" y="260" width="28" height="28" rx="7" style="--d:1490ms;--t:360ms"/><rect class="l2" x="446" y="260" width="28" height="28" rx="7"/><rect class="f-nova a-pop" x="446" y="260" width="28" height="28" rx="7" style="--d:1520ms;--t:360ms"/><rect class="l2" x="486" y="260" width="28" height="28" rx="7"/><rect class="f-nova a-pop" x="486" y="260" width="28" height="28" rx="7" style="--d:1550ms;--t:360ms"/><rect class="l2" x="526" y="260" width="28" height="28" rx="7"/><rect class="f-nova a-pop" x="526" y="260" width="28" height="28" rx="7" style="--d:1580ms;--t:360ms"/><rect class="l2" x="166" y="300" width="28" height="28" rx="7"/><rect class="f-nova a-pop" x="166" y="300" width="28" height="28" rx="7" style="--d:1610ms;--t:360ms"/><rect class="l2" x="206" y="300" width="28" height="28" rx="7"/><rect class="f-nova a-pop" x="206" y="300" width="28" height="28" rx="7" style="--d:1640ms;--t:360ms"/><rect class="l2" x="246" y="300" width="28" height="28" rx="7"/><rect class="f-nova a-pop" x="246" y="300" width="28" height="28" rx="7" style="--d:1670ms;--t:360ms"/><rect class="l2" x="286" y="300" width="28" height="28" rx="7"/><rect class="f-nova a-pop" x="286" y="300" width="28" height="28" rx="7" style="--d:1700ms;--t:360ms"/><rect class="c" x="326.5" y="300.5" width="27" height="27" rx="7"/><rect class="l2" x="366" y="300" width="28" height="28" rx="7"/><rect class="f-nova a-pop" x="366" y="300" width="28" height="28" rx="7" style="--d:1730ms;--t:360ms"/><rect class="l2" x="406" y="300" width="28" height="28" rx="7"/><rect class="f-nova a-pop" x="406" y="300" width="28" height="28" rx="7" style="--d:1760ms;--t:360ms"/><rect class="l2" x="446" y="300" width="28" height="28" rx="7"/><rect class="f-nova a-pop" x="446" y="300" width="28" height="28" rx="7" style="--d:1790ms;--t:360ms"/><rect class="l2" x="486" y="300" width="28" height="28" rx="7"/><rect class="f-nova a-pop" x="486" y="300" width="28" height="28" rx="7" style="--d:1820ms;--t:360ms"/><rect class="l2" x="526" y="300" width="28" height="28" rx="7"/><rect class="f-nova a-pop" x="526" y="300" width="28" height="28" rx="7" style="--d:1850ms;--t:360ms"/></g><g class="a-in" style="--d:2400ms"><rect class="cw" x="240" y="404" width="240" height="52" rx="14"/><rect class="hl" x="240.5" y="404.5" width="239" height="51" rx="14" style="stroke-width:1"/><g class="th"><rect class="c ctl-s" x="361" y="409" width="114" height="42" rx="10" style="stroke-width:2"/></g><text class="tx" x="302" y="435.6" font-size="16" text-anchor="middle">Draft</text><text class="tx" x="418" y="435.6" font-size="16" text-anchor="middle">Act</text></g><g class="a-pop" style="--d:3700ms;--t:460ms"><circle class="ok" cx="512" cy="430" r="16"/><path class="tk a-draw" pathLength="1" d="M505.6 430.3L510.4 435.1L518.7 425.2" style="--d:3880ms;--t:360ms;stroke-width:2.6"/></g></svg><!-- /scene --></div>
     </div>
   </section>
 
 </main>
-<script>
-/* The Suggest / Draft / Act card: one radio group swaps the card's state with a 180ms crossfade (90 out, 90 in).
-   Nothing autoplays; under reduced motion the state swaps at once. */
-(() => {
-  const live = document.querySelector('[data-live]')
-  if (!live) return
-  const body = live.querySelector('[data-live-body]')
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)')
-  const status = live.querySelector('[data-live-status]')
-  const show = v => {
-    live.querySelectorAll('[data-state]').forEach(el => { el.hidden = el.dataset.state !== v })
-    status.textContent = live.querySelector(`[data-state="${v}"] .live__says`).textContent
-  }
-  let t
-  live.addEventListener('change', e => {
-    const v = e.target.value
-    clearTimeout(t)
-    if (reduce.matches) return show(v)
-    body.classList.add('is-out')
-    t = setTimeout(() => { show(v); body.classList.remove('is-out') }, 90)
-  })
-})()
-</script>
 <!-- shell:footer -->
 <footer class="footer">
-  <div class="wrap">
-    <div class="footer__grid">
-      <div class="footer__brand">
-        <a class="wordmark" href="../home.html" aria-label="Agorapulse v2, home"><span class="wordmark__agora">agora</span><span class="wordmark__pulse">pulse</span><span class="v2">v2</span></a>
-      </div>
-      <nav class="footer__col" aria-labelledby="f-product">
-        <h2 class="footer__h" id="f-product">Product</h2>
-        <ul role="list">
-          <li><a href="../product/desk.html">The Desk</a></li>
-          <li><a href="../product/autonomy.html">Autonomy</a></li>
-          <li><a href="../product/trust.html">Trust</a></li>
-          <li><a href="../pricing.html">Pricing</a></li>
-        </ul>
-      </nav>
-      <nav class="footer__col" aria-labelledby="f-agents">
-        <h2 class="footer__h" id="f-agents">Agents</h2>
-        <ul role="list">
-          <li><a href="../agents/">Meet the team</a></li>
-          <li><a href="../agents/nova.html">Nova</a></li>
-          <li><a href="../agents/atlas.html">Atlas</a></li>
-          <li><a href="../agents/iris.html">Iris</a></li>
-          <li><a href="../agents/echo.html">Echo</a></li>
-          <li><a href="../agents/sage.html">Sage</a></li>
-          <li><a href="../agents/juno.html">Juno</a></li>
-        </ul>
-      </nav>
-      <nav class="footer__col" aria-labelledby="f-more">
-        <h2 class="footer__h" id="f-more">More</h2>
-        <ul role="list">
-          <li><a href="https://mbousendorfer.github.io/protopulse/" target="_blank" rel="noopener">Try the demo<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg><span class="sr">(opens in a new tab)</span></a></li>
-          <li><a href="https://www.agorapulse.com">agorapulse.com</a></li>
-        </ul>
-      </nav>
+  <div class="wrap footer__grid">
+    <div class="footer__brand">
+      <a class="wordmark" href="../home.html" aria-label="Agorapulse v2, home"><span class="wordmark__agora">agora</span><span class="wordmark__pulse">pulse</span><span class="v2">v2</span></a>
+      <img class="footer__team" src="../shared/marks/team.svg" alt="" width="306" height="36">
+      <p>Six AI agents and one Desk.<br> A 2028 product concept with a live demo.</p>
     </div>
+    <nav class="footer__col footer__col--product" aria-labelledby="f-product">
+      <h2 class="footer__h" id="f-product">Product</h2>
+      <ul role="list">
+        <li><a href="../product/desk.html">The Desk</a></li>
+        <li><a href="../product/autonomy.html">Autonomy</a></li>
+        <li><a href="../product/trust.html">Trust</a></li>
+        <li><a href="../pricing.html">Pricing</a></li>
+      </ul>
+    </nav>
+    <nav class="footer__col footer__col--agents" aria-labelledby="f-agents">
+      <h2 class="footer__h" id="f-agents">Agents</h2>
+      <ul role="list">
+        <li><a href="../agents/">Meet the team</a></li>
+          <li><a href="../agents/nova.html"><span class="tile footer__tile is-nova" aria-hidden="true"><img src="../shared/marks/nova.svg" alt="" width="12" height="12"></span>Nova</a></li>
+          <li><a href="../agents/atlas.html"><span class="tile footer__tile is-atlas" aria-hidden="true"><img src="../shared/marks/atlas.svg" alt="" width="12" height="12"></span>Atlas</a></li>
+          <li><a href="../agents/iris.html"><span class="tile footer__tile is-iris" aria-hidden="true"><img src="../shared/marks/iris.svg" alt="" width="12" height="12"></span>Iris</a></li>
+          <li><a href="../agents/echo.html"><span class="tile footer__tile is-echo" aria-hidden="true"><img src="../shared/marks/echo.svg" alt="" width="12" height="12"></span>Echo</a></li>
+          <li><a href="../agents/sage.html"><span class="tile footer__tile is-sage" aria-hidden="true"><img src="../shared/marks/sage.svg" alt="" width="12" height="12"></span>Sage</a></li>
+          <li><a href="../agents/juno.html"><span class="tile footer__tile is-juno" aria-hidden="true"><img src="../shared/marks/juno.svg" alt="" width="12" height="12"></span>Juno</a></li>
+      </ul>
+    </nav>
+    <nav class="footer__col footer__col--more" aria-labelledby="f-more">
+      <h2 class="footer__h" id="f-more">More</h2>
+      <ul role="list">
+        <li><a href="https://mbousendorfer.github.io/protopulse/" target="_blank" rel="noopener">Try the demo<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg><span class="sr">(opens in a new tab)</span></a></li>
+        <li><a href="https://www.agorapulse.com">agorapulse.com</a></li>
+      </ul>
+    </nav>
     <div class="footer__base">
       <p>Agorapulse v2 is a 2028 product concept. Fernway is a fictional demo brand.</p>
       <p>© Agorapulse</p>

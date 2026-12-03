@@ -127,40 +127,40 @@ full-screen sheet; the dropdowns become accordions in it; `main` and `footer` ar
 
 ```html shell:footer
 <footer class="footer">
-  <div class="wrap">
-    <div class="footer__grid">
-      <div class="footer__brand">
-        <a class="wordmark" href="{root}home.html" aria-label="Agorapulse v2, home"><span class="wordmark__agora">agora</span><span class="wordmark__pulse">pulse</span><span class="v2">v2</span></a>
-      </div>
-      <nav class="footer__col" aria-labelledby="f-product">
-        <h2 class="footer__h" id="f-product">Product</h2>
-        <ul role="list">
-          <li><a href="{root}product/desk.html">The Desk</a></li>
-          <li><a href="{root}product/autonomy.html">Autonomy</a></li>
-          <li><a href="{root}product/trust.html">Trust</a></li>
-          <li><a href="{root}pricing.html">Pricing</a></li>
-        </ul>
-      </nav>
-      <nav class="footer__col" aria-labelledby="f-agents">
-        <h2 class="footer__h" id="f-agents">Agents</h2>
-        <ul role="list">
-          <li><a href="{root}agents/">Meet the team</a></li>
-          <li><a href="{root}agents/nova.html">Nova</a></li>
-          <li><a href="{root}agents/atlas.html">Atlas</a></li>
-          <li><a href="{root}agents/iris.html">Iris</a></li>
-          <li><a href="{root}agents/echo.html">Echo</a></li>
-          <li><a href="{root}agents/sage.html">Sage</a></li>
-          <li><a href="{root}agents/juno.html">Juno</a></li>
-        </ul>
-      </nav>
-      <nav class="footer__col" aria-labelledby="f-more">
-        <h2 class="footer__h" id="f-more">More</h2>
-        <ul role="list">
-          <li><a href="https://mbousendorfer.github.io/protopulse/" target="_blank" rel="noopener">Try the demo<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg><span class="sr">(opens in a new tab)</span></a></li>
-          <li><a href="https://www.agorapulse.com">agorapulse.com</a></li>
-        </ul>
-      </nav>
+  <div class="wrap footer__grid">
+    <div class="footer__brand">
+      <a class="wordmark" href="{root}home.html" aria-label="Agorapulse v2, home"><span class="wordmark__agora">agora</span><span class="wordmark__pulse">pulse</span><span class="v2">v2</span></a>
+      <img class="footer__team" src="{root}shared/marks/team.svg" alt="" width="306" height="36">
+      <p>Six AI agents and one Desk.<br> A 2028 product concept with a live demo.</p>
     </div>
+    <nav class="footer__col footer__col--product" aria-labelledby="f-product">
+      <h2 class="footer__h" id="f-product">Product</h2>
+      <ul role="list">
+        <li><a href="{root}product/desk.html">The Desk</a></li>
+        <li><a href="{root}product/autonomy.html">Autonomy</a></li>
+        <li><a href="{root}product/trust.html">Trust</a></li>
+        <li><a href="{root}pricing.html">Pricing</a></li>
+      </ul>
+    </nav>
+    <nav class="footer__col footer__col--agents" aria-labelledby="f-agents">
+      <h2 class="footer__h" id="f-agents">Agents</h2>
+      <ul role="list">
+        <li><a href="{root}agents/">Meet the team</a></li>
+          <li><a href="{root}agents/nova.html"><span class="tile footer__tile is-nova" aria-hidden="true"><img src="{root}shared/marks/nova.svg" alt="" width="12" height="12"></span>Nova</a></li>
+          <li><a href="{root}agents/atlas.html"><span class="tile footer__tile is-atlas" aria-hidden="true"><img src="{root}shared/marks/atlas.svg" alt="" width="12" height="12"></span>Atlas</a></li>
+          <li><a href="{root}agents/iris.html"><span class="tile footer__tile is-iris" aria-hidden="true"><img src="{root}shared/marks/iris.svg" alt="" width="12" height="12"></span>Iris</a></li>
+          <li><a href="{root}agents/echo.html"><span class="tile footer__tile is-echo" aria-hidden="true"><img src="{root}shared/marks/echo.svg" alt="" width="12" height="12"></span>Echo</a></li>
+          <li><a href="{root}agents/sage.html"><span class="tile footer__tile is-sage" aria-hidden="true"><img src="{root}shared/marks/sage.svg" alt="" width="12" height="12"></span>Sage</a></li>
+          <li><a href="{root}agents/juno.html"><span class="tile footer__tile is-juno" aria-hidden="true"><img src="{root}shared/marks/juno.svg" alt="" width="12" height="12"></span>Juno</a></li>
+      </ul>
+    </nav>
+    <nav class="footer__col footer__col--more" aria-labelledby="f-more">
+      <h2 class="footer__h" id="f-more">More</h2>
+      <ul role="list">
+        <li><a href="https://mbousendorfer.github.io/protopulse/" target="_blank" rel="noopener">Try the demo<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg><span class="sr">(opens in a new tab)</span></a></li>
+        <li><a href="https://www.agorapulse.com">agorapulse.com</a></li>
+      </ul>
+    </nav>
     <div class="footer__base">
       <p>Agorapulse v2 is a 2028 product concept. Fernway is a fictional demo brand.</p>
       <p>© Agorapulse</p>

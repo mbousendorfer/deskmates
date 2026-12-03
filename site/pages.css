@@ -1,0 +1,604 @@
+/* Agorapulse v2 site · product and pricing pages (brand/PAGES-BLOCKS.md). One delimited section per page; append, never rewrite. */
+
+/* ==========================================================================================================
+   SHARED · .p-hero and .p-faq (brand/PAGES-BLOCKS.md §1.2, §1.3). Written once, used by all four pages.
+   Page variations live under .p-<page>-hero / .p-<page>-faq in each page's section.
+   ========================================================================================================== */
+
+/* .p-hero: the home hero's family, one step quieter. Head row (H1 1-7, aside 8-12), then a white stage across 12
+   columns; a canvas band runs from the figure's middle to the section's end (the stage wrapper's bottom padding). */
+.p-hero { padding-top: clamp(48px, 2rem + 3vw, 96px); }
+.p-hero .p-hero-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--ap-s6); align-items: start; }
+.p-hero .p-hero-h {
+  grid-column: 1 / 8; font-size: var(--ap-display-lg); font-weight: var(--ap-weight-extrabold); line-height: 1.05;
+  letter-spacing: -0.02em; color: var(--ap-grey-100); text-wrap: balance;
+}
+.p-hero .p-hero-was {
+  display: block; margin-bottom: var(--ap-s2); font-size: var(--ap-display-sm); font-weight: var(--ap-weight-bold);
+  line-height: 1.2; letter-spacing: -0.01em; color: var(--ap-grey-80);
+}
+.p-hero .p-hero-aside { grid-column: 8 / 13; padding-top: calc(var(--ap-display-sm) * 1.2 + var(--ap-s2)); }
+.p-hero .p-hero-aside .actions { margin-top: var(--ap-s6); }
+.p-hero .p-hero-fact { margin-top: var(--ap-s4); }
+.p-hero .p-hero-stage { --p-hero-end: calc(var(--ap-section) / 2); position: relative; margin-top: var(--ap-s12); padding-bottom: var(--p-hero-end); }
+.p-hero .p-hero-stage::before { content: ""; position: absolute; inset: calc((100% - var(--p-hero-end)) / 2) 0 0; background: var(--ap-canvas); }
+.p-hero .p-hero-stage > .wrap { position: relative; }
+.p-hero .p-hero-fig {
+  --pad: clamp(16px, 0.5rem + 2vw, 40px);
+  position: relative; overflow: hidden; padding: var(--pad);
+  background: var(--ap-white); border: 1px solid var(--ap-grey-20); border-radius: var(--ap-r-stage);
+}
+.p-hero .p-hero-fig img { max-width: none; }
+
+@media (max-width: 1023px) {
+  .p-hero .p-hero-h, .p-hero .p-hero-aside { grid-column: 1 / -1; }
+  .p-hero .p-hero-aside { padding-top: 0; margin-top: var(--ap-s6); }
+}
+@media (max-width: 767px) {
+  .p-hero .p-hero-head { column-gap: var(--ap-s4); }
+  .p-hero .p-hero-stage { margin-top: var(--ap-s8); }
+}
+
+/* .p-faq: sticky H2 on 1-4, main.js [data-acc] accordion on 5-12. White rows, grey-20 hairlines, no cards. */
+.p-faq .p-faq-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--ap-s6); align-items: start; }
+.p-faq .p-faq-h { grid-column: 1 / 5; }
+.p-faq .p-faq-acc { grid-column: 5 / 13; border-top: 1px solid var(--ap-grey-20); }
+.p-faq .acc__item { border-bottom: 1px solid var(--ap-grey-20); }
+.p-faq .acc__item h3 { font: inherit; }
+.p-faq .acc__btn {
+  display: flex; align-items: center; gap: var(--ap-s4); width: 100%; min-height: 64px; padding: var(--ap-s4) 0;
+  border: 0; background: none; color: var(--ap-grey-100); text-align: left; cursor: pointer;
+  font-size: var(--ap-body); font-weight: var(--ap-weight-bold); line-height: 1.4; transition: color var(--ap-fast) ease;
+}
+.p-faq .acc__btn:focus-visible { outline-offset: 2px; }
+.p-faq .p-faq-q { flex: 1; }
+.p-faq .acc__btn .ic { width: 20px; height: 20px; flex: none; transition: transform var(--ap-base) var(--ap-ease); }
+.p-faq .acc__btn[aria-expanded="true"] .ic { transform: rotate(45deg); }
+@media (hover: hover) and (pointer: fine) { .p-faq .acc__btn:hover { color: var(--ap-blue-ink); } }
+.p-faq .acc__panel {
+  display: grid; grid-template-rows: 0fr; visibility: hidden;
+  transition: grid-template-rows var(--ap-base) var(--ap-ease), visibility 0s linear var(--ap-base);
+}
+.p-faq .acc__panel > div { min-height: 0; overflow: hidden; }
+.p-faq .acc__panel p { padding: 0 var(--ap-s10) var(--ap-s6) 0; max-width: 40em; font-size: var(--ap-body); line-height: 1.6; color: var(--ap-grey-100); }
+.p-faq .is-open > .acc__panel { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows var(--ap-base) var(--ap-ease), visibility 0s; }
+@media (min-width: 1200px) { .p-faq .p-faq-h { position: sticky; top: 96px; } }
+@media (max-width: 1023px) {
+  .p-faq .p-faq-h, .p-faq .p-faq-acc { grid-column: 1 / -1; }
+  .p-faq .p-faq-acc { margin-top: var(--ap-s8); }
+}
+@media (max-width: 767px) {
+  .p-faq .p-faq-grid { column-gap: var(--ap-s4); }
+  .p-faq .acc__btn { min-height: 56px; }
+  .p-faq .acc__panel p { padding-right: 0; }
+}
+/* ===== /SHARED ===== */
+
+/* ==========================================================================================================
+   PAGE · product/desk.html (brand/PAGES-BLOCKS.md §2). Every selector starts .p-desk-.
+   ========================================================================================================== */
+.p-desk-brief-grid, .p-desk-piles-grid, .p-desk-item-grid, .p-desk-batch-grid, .p-desk-keys-grid {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--ap-s6);
+}
+
+/* hero: focus-queue at 1.0 (1096px), framed, cut at the stage's bottom after about 520px */
+.p-desk-hero .p-hero-fig { height: calc(var(--pad) + 520px); padding-bottom: 0; }
+.p-desk-hero .p-desk-hero-cap { display: block; width: 1096px; margin-inline: auto; border: 1px solid var(--ap-grey-20); border-radius: 12px; }
+
+/* brief: the scheme on 1-7, the text on 8-12, centred on it */
+.p-desk-brief-stage { grid-column: 1 / 8; grid-row: 1; }
+.p-desk-brief-text { grid-column: 8 / 13; grid-row: 1; align-self: center; }
+.p-desk-brief-text .lead { margin-top: var(--ap-s4); }
+.p-desk-brief-rows { margin-top: var(--ap-s6); }
+.p-desk-brief-rows li, .p-desk-item-points li {
+  padding: var(--ap-s4) 0; border-top: 1px solid var(--ap-grey-20); font-size: var(--ap-body); line-height: 1.6; color: var(--ap-grey-100);
+}
+.p-desk-brief-rows li:last-child, .p-desk-item-points li:last-child { padding-bottom: 0; }
+.p-desk-brief-rows b, .p-desk-item-points b { display: block; font-weight: var(--ap-weight-bold); }
+
+/* piles: head 1-7, four count cells, then a white stage from column 3 that bleeds off the viewport's right edge */
+.p-desk-piles-head { grid-column: 1 / 8; }
+.p-desk-piles-head .lead { margin-top: var(--ap-s4); }
+.p-desk-piles-cells { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; margin-top: var(--ap-s12); }
+.p-desk-piles-cells li { grid-column: span 3; display: flex; flex-direction: column; gap: var(--ap-s2); padding-top: var(--ap-s4); border-top: 1px solid var(--ap-grey-20); color: var(--ap-grey-100); }
+.p-desk-piles-n { font-size: var(--ap-display-sm); font-weight: var(--ap-weight-extrabold); line-height: 1.1; letter-spacing: -0.01em; }
+.p-desk-piles-cells b { font-weight: var(--ap-weight-bold); }
+.p-desk-piles-cells span:last-child { max-width: 26ch; }
+.p-desk-piles-note { grid-column: 1 / -1; margin-top: var(--ap-s6); }
+.p-desk-piles-stage {
+  --pad: clamp(16px, 0.5rem + 2vw, 40px);
+  grid-column: 3 / -1; height: calc(var(--pad) + 400px); margin-top: var(--ap-s12);
+  margin-right: calc((min(var(--ap-max), 100vw - 2 * var(--ap-gutter)) - 100vw) / 2);
+  padding: var(--pad) 0 0 var(--pad); overflow: hidden;
+  background: var(--ap-white); border-radius: var(--ap-r-stage) 0 0 var(--ap-r-stage);
+}
+.p-desk-piles-stage img { display: block; width: 1136px; max-width: none; border: 1px solid var(--ap-grey-20); border-radius: 12px; } /* 1.0: wider than the stage from column 3, so it is cut at the right as well as the bottom */
+
+/* item: text on 1-5, the capture on a canvas stage on 6-12 at 0.85 */
+.p-desk-item-text { grid-column: 1 / 6; grid-row: 1; align-self: center; }
+.p-desk-item-text .lead { margin-top: var(--ap-s4); }
+.p-desk-item-points { margin-top: var(--ap-s6); }
+.p-desk-item-stage {
+  grid-column: 6 / 13; grid-row: 1; display: grid; place-items: center;
+  padding: clamp(16px, 0.5rem + 2vw, 40px); background: var(--ap-canvas); border-radius: var(--ap-r-stage);
+}
+.p-desk-item-stage img { width: 100%; max-width: 612px; }
+
+/* batch: head 1-7, then the scheme and the screen it draws, 6 columns each, then three facts */
+.p-desk-batch-head { grid-column: 1 / 8; }
+.p-desk-batch-head .lead { margin-top: var(--ap-s4); }
+.p-desk-batch-scene { grid-column: 1 / 7; grid-row: 2; margin-top: var(--ap-s12); padding: 0; overflow: hidden; }
+.p-desk-batch-cap { grid-column: 7 / 13; grid-row: 2; align-self: center; margin-top: var(--ap-s12); }
+.p-desk-batch-cap img { display: block; width: 100%; border-radius: 12px; box-shadow: var(--ap-shadow-frame); }
+.p-desk-batch-facts { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; margin-top: var(--ap-s8); }
+.p-desk-batch-facts li { grid-column: span 4; font-size: var(--ap-body); line-height: 1.6; color: var(--ap-grey-100); max-width: 34ch; }
+.p-desk-batch-facts b { font-weight: var(--ap-weight-semibold); }
+
+/* keys: head 1-7, then the focus-mode scheme on 1-7 and the keycap table on 8-12 */
+.p-desk-keys-head { grid-column: 1 / 8; }
+.p-desk-keys-head .lead { margin-top: var(--ap-s4); }
+.p-desk-keys-stage { grid-column: 1 / 8; grid-row: 2; margin-top: var(--ap-s12); }
+.p-desk-keys-table { grid-column: 8 / 13; grid-row: 2; align-self: center; margin-top: var(--ap-s12); border-top: 1px solid var(--ap-grey-20); }
+.p-desk-keys-table > div { display: flex; align-items: center; gap: var(--ap-s4); min-height: 56px; padding: var(--ap-s2) 0; border-bottom: 1px solid var(--ap-grey-20); }
+.p-desk-keys-table dt { flex: none; display: flex; gap: var(--ap-s1); width: 72px; }
+.p-desk-keys-table dd { font-size: var(--ap-body); line-height: 1.4; color: var(--ap-grey-100); }
+.p-desk-keys kbd {
+  display: inline-grid; place-items: center; min-width: 32px; height: 32px; padding: 0 var(--ap-s2);
+  background: var(--ap-white); border: 1px solid var(--ap-grey-20); border-radius: var(--ap-r-ctl); /* rounded squares like the scheme's and the product's keycaps; a pill read as a radio */
+  font: var(--ap-weight-bold) var(--ap-small)/1 var(--ap-font); color: var(--ap-grey-100);
+}
+
+@media (max-width: 1199px) {
+  .p-desk-brief-stage, .p-desk-brief-text, .p-desk-item-text, .p-desk-item-stage,
+  .p-desk-keys-stage, .p-desk-keys-table { grid-column: 1 / -1; grid-row: auto; }
+  .p-desk-batch-scene, .p-desk-batch-cap { grid-column: 1 / -1; grid-row: auto; width: 100%; max-width: 784px; }
+  .p-desk-batch-cap { margin-top: var(--ap-s8); max-width: 720px; }
+  .p-desk-brief-text, .p-desk-item-text { max-width: var(--ap-max-text); }
+  .p-desk-brief-text { grid-row: 1; }
+  .p-desk-brief-stage { grid-row: 2; margin-top: var(--ap-s12); }
+  .p-desk-brief-stage, .p-desk-item-stage, .p-desk-keys-stage { width: 100%; max-width: 784px; }
+  .p-desk-item-stage { margin-top: var(--ap-s12); }
+  .p-desk-keys-table { max-width: var(--ap-max-text); width: 100%; margin-top: var(--ap-s8); }
+  .p-desk-piles-cells li { grid-column: span 6; margin-bottom: var(--ap-s8); }
+  .p-desk-piles-note { margin-top: 0; }
+}
+@media (max-width: 1023px) {
+  .p-desk-piles-head, .p-desk-batch-head, .p-desk-keys-head { grid-column: 1 / span 10; }
+  .p-desk-piles-stage { grid-column: 2 / -1; }
+  .p-desk-batch-facts li { grid-column: 1 / -1; margin-top: var(--ap-s4); max-width: none; }
+}
+@media (max-width: 767px) {
+  .p-desk-brief-grid, .p-desk-piles-grid, .p-desk-item-grid, .p-desk-batch-grid, .p-desk-keys-grid { column-gap: var(--ap-s4); }
+  .p-desk-hero .p-hero-fig { height: calc(var(--pad) + 380px); }
+  .p-desk-hero .p-desk-hero-cap { width: 658px; margin-inline: 0; } /* 0.6, runs off the stage's right edge */
+  .p-desk-piles-head, .p-desk-batch-head, .p-desk-keys-head { grid-column: 1 / -1; }
+  .p-desk-piles-cells { margin-top: var(--ap-s8); row-gap: var(--ap-s6); }
+  .p-desk-piles-cells li { margin-bottom: 0; }
+  .p-desk-piles-note { margin-top: var(--ap-s6); }
+  .p-desk-piles-stage { grid-column: 1 / -1; height: calc(var(--pad) + 300px); margin-top: var(--ap-s8); }
+  .p-desk-piles-stage img { width: 682px; } /* 0.6 */
+  .p-desk-brief-stage, .p-desk-item-stage, .p-desk-batch-scene, .p-desk-batch-cap, .p-desk-keys-stage { margin-top: var(--ap-s8); }
+  .p-desk-keys-table > div { min-height: 52px; }
+  /* captures keep 0.6 of natural size and run off the right edge */
+  .p-desk-item-stage { place-items: start; overflow: hidden; padding-right: 0; }
+  .p-desk-item-stage img { width: 432px; max-width: none; }
+  /* the batch capture fits the column: cut at the right it lost "Send 4 selected", the block's point */
+}
+/* ===== /PAGE · product/desk.html ===== */
+
+
+/* ==========================================================================================================
+   PAGE · product/trust.html (brand/PAGES-BLOCKS.md §4). Every selector starts .p-trust-.
+   ========================================================================================================== */
+/* Grounds: hero white + band · why white · undo canvas · handoff white · playbook Atlas wash · refusals canvas ·
+   faq white · close navy. Every selector starts .p-trust-. */
+.p-trust-hero .p-hero-h { max-width: 12ch; }
+.p-trust-hero .p-hero-fact { text-wrap: pretty; }
+@media (min-width: 1024px) { .p-trust-hero .p-hero-aside { padding-top: var(--ap-s3); } } /* one-size H1: the lead starts level with its first line */
+.p-trust-hero .p-hero-fig { padding-bottom: 0; }
+/* playbook-rules at its natural width (0.98 in the 1440 stage), cut straight after about seven rules */
+.p-trust-hero-cut { height: 440px; overflow: hidden; }
+.p-trust-hero-cut img { display: block; width: max(100%, 861px); height: auto; } /* never under 0.75: below 1200 it runs off the stage's right edge */
+
+/* why: text on 1-7 (four points in a 2 × 2), the portrait capture on a canvas stage on 8-12, cut at its bottom */
+.p-trust-why-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--ap-s6); align-items: center; }
+.p-trust-why-text { grid-column: 1 / 8; max-width: var(--ap-max-text); }
+.p-trust-why .lead { margin-top: var(--ap-s4); }
+.p-trust-why-points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ap-s8) var(--ap-s6); margin-top: var(--ap-s10); }
+.p-trust-why-points li { padding-top: var(--ap-s4); border-top: 1px solid var(--ap-grey-20); color: var(--ap-grey-100); text-wrap: pretty; }
+.p-trust-why-points b { display: block; margin-bottom: var(--ap-s1); font-weight: var(--ap-weight-bold); }
+.p-trust-why-stage {
+  grid-column: 8 / 13; height: 540px; overflow: hidden; padding: var(--ap-s10) var(--ap-s6) 0;
+  background: var(--ap-canvas); border-radius: var(--ap-r-stage);
+}
+.p-trust-why-stage img { display: block; width: 437px; max-width: none; height: auto; margin-inline: auto; border: 1px solid var(--ap-grey-20); border-radius: 12px; background: var(--ap-white); }
+
+/* undo: the scheme centred at 720 on a white stage across 12 columns, four windows under it */
+.p-trust-undo-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--ap-s6); }
+.p-trust-undo-head { grid-column: 1 / 8; }
+.p-trust-undo-head .lead { margin-top: var(--ap-s4); }
+.p-trust-undo-stage { grid-column: 1 / -1; margin-top: var(--ap-s12); }
+.p-trust-undo-stage svg { max-width: 720px; margin-inline: auto; }
+.p-trust-undo-cells { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--ap-s6); margin-top: var(--ap-s8); }
+.p-trust-undo-cells li { display: flex; flex-direction: column; gap: var(--ap-s2); padding-top: var(--ap-s4); border-top: 1px solid var(--ap-grey-20); color: var(--ap-grey-100); text-wrap: pretty; }
+.p-trust-undo-n { font-size: var(--ap-display-sm); font-weight: var(--ap-weight-extrabold); line-height: 1.1; letter-spacing: -0.01em; white-space: nowrap; }
+
+/* handoff: a three-step chain read left to right (tile, hairline, arrow), the scheme centred on 3-10 under it */
+.p-trust-handoff-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--ap-s6); }
+.p-trust-handoff-head { grid-column: 1 / 7; }
+.p-trust-handoff-head .lead { margin-top: var(--ap-s4); }
+.p-trust-handoff-chain { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--ap-s6); margin-top: var(--ap-s12); }
+.p-trust-handoff-chain li { display: flex; flex-direction: column; color: var(--ap-grey-100); text-wrap: pretty; }
+.p-trust-handoff-node { display: flex; align-items: center; gap: var(--ap-s3); margin-bottom: var(--ap-s4); }
+.p-trust-handoff-node .tile { width: 32px; height: 32px; }
+.p-trust-handoff-line { flex: 1; height: 1px; background: var(--ap-grey-20); }
+.p-trust-handoff-node .ic { width: 20px; height: 20px; flex: none; margin-right: var(--ap-s3); color: var(--ap-grey-80); }
+.p-trust-handoff-you svg { width: 70%; height: 70%; fill: none; stroke: var(--ap-grey-80); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.p-trust-handoff-chain b { font-weight: var(--ap-weight-bold); margin-bottom: var(--ap-s1); }
+.p-trust-handoff-chain li > span:last-child { max-width: 30ch; }
+.p-trust-handoff-stage { grid-column: 3 / 11; margin-top: var(--ap-s12); }
+.p-trust-handoff-note { grid-column: 3 / 11; margin-top: var(--ap-s4); }
+
+/* playbook: the Atlas wash; the scheme on a white stage on 1-7, the question and three rows on 8-12 */
+.p-trust-playbook-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--ap-s6); align-items: center; }
+.p-trust-playbook-stage { grid-column: 1 / 8; grid-row: 1; }
+.p-trust-playbook-text { grid-column: 8 / 13; grid-row: 1; }
+.p-trust-playbook .lead { margin-top: var(--ap-s4); }
+.p-trust-playbook-ask { display: flex; align-items: flex-start; gap: var(--ap-s3); margin: var(--ap-s8) 0 0; }
+.p-trust-playbook-ask .tile { width: 24px; height: 24px; margin-top: 2px; }
+.p-trust-playbook-ask blockquote { margin: 0; color: var(--ap-grey-100); text-wrap: pretty; }
+.p-trust-playbook-rows { margin-top: var(--ap-s6); }
+.p-trust-playbook-rows li { padding-block: var(--ap-s3); border-top: 1px solid var(--ap-grey-20); color: var(--ap-grey-100); }
+.p-trust-playbook-rows b { font-weight: var(--ap-weight-bold); }
+
+/* refusals: 2 × 2 static white cards, the refusal in quotes, the reason under it */
+.p-trust-refusals-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--ap-s6); }
+.p-trust-refusals-head { grid-column: 1 / 7; }
+.p-trust-refusals-head .lead { margin-top: var(--ap-s4); }
+.p-trust-refusals-cards { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ap-s6); margin-top: var(--ap-s12); }
+.p-trust-refusals-cards .card { padding: var(--ap-s8); color: var(--ap-grey-100); }
+.p-trust-refusals-who { display: flex; align-items: center; gap: var(--ap-s2); font-size: var(--ap-small); font-weight: var(--ap-weight-semibold); }
+.p-trust-refusals-who .tile { width: 24px; height: 24px; }
+.p-trust-refusals-cards blockquote { margin: var(--ap-s6) 0 0; font-size: var(--ap-subtitle); font-weight: var(--ap-weight-bold); line-height: 1.35; text-wrap: balance; }
+.p-trust-refusals-cards blockquote + p { margin-top: var(--ap-s2); }
+
+@media (max-width: 1199px) {
+  .p-trust-why-text, .p-trust-why-stage, .p-trust-playbook-stage, .p-trust-playbook-text { grid-column: 1 / -1; grid-row: auto; }
+  .p-trust-why-stage { width: 100%; max-width: 784px; height: 560px; margin-top: var(--ap-s12); }
+  .p-trust-playbook-text { max-width: var(--ap-max-text); }
+  .p-trust-playbook-stage { grid-row: 2; width: 100%; max-width: 784px; margin-top: var(--ap-s12); }
+  .p-trust-handoff-stage, .p-trust-handoff-note { grid-column: 1 / -1; max-width: 784px; }
+}
+@media (max-width: 1023px) {
+  .p-trust-undo-head, .p-trust-handoff-head, .p-trust-refusals-head { grid-column: 1 / span 10; }
+  .p-trust-undo-cells { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--ap-s8); }
+}
+@media (max-width: 767px) {
+  .p-trust-why-grid, .p-trust-undo-grid, .p-trust-handoff-grid, .p-trust-playbook-grid, .p-trust-refusals-grid { column-gap: var(--ap-s4); }
+  .p-trust-undo-head, .p-trust-handoff-head, .p-trust-refusals-head { grid-column: 1 / -1; }
+  /* the Playbook capture keeps 0.6 and runs off the stage's right edge */
+  .p-trust-hero-cut { height: 300px; }
+  .p-trust-hero-cut img { width: 689px; max-width: none; }
+  .p-trust-why-points { grid-template-columns: minmax(0, 1fr); gap: var(--ap-s6); margin-top: var(--ap-s8); }
+  .p-trust-why-stage { height: 480px; margin-top: var(--ap-s8); padding: var(--ap-s6) 0 0 var(--ap-s4); }
+  .p-trust-why-stage img { width: 336px; margin-inline: 0; }
+  .p-trust-undo-stage, .p-trust-handoff-chain, .p-trust-handoff-stage, .p-trust-playbook-stage, .p-trust-refusals-cards { margin-top: var(--ap-s8); }
+  .p-trust-undo-cells { margin-top: var(--ap-s6); gap: var(--ap-s6) var(--ap-s4); }
+  .p-trust-handoff-chain { grid-template-columns: minmax(0, 1fr); row-gap: var(--ap-s6); }
+  .p-trust-handoff-chain li { padding-top: var(--ap-s4); border-top: 1px solid var(--ap-grey-20); }
+  .p-trust-handoff-line, .p-trust-handoff-node .ic { display: none; }
+  .p-trust-handoff-node { margin-bottom: var(--ap-s3); }
+  .p-trust-refusals-cards { grid-template-columns: minmax(0, 1fr); gap: var(--ap-s4); }
+  .p-trust-refusals-cards .card { padding: var(--ap-s6); }
+}
+/* critic pass: at 1200+ the Undo drawing fills columns 1-8 and the four windows stack on 9-12, so the stage is not
+   a wide white field around a 720px drawing. */
+@media (min-width: 1200px) {
+  .p-trust-undo-stage { grid-column: 1 / 9; grid-row: 2; }
+  .p-trust-undo-cells { grid-column: 9 / 13; grid-row: 2; align-self: center; grid-template-columns: minmax(0, 1fr); row-gap: var(--ap-s6); margin-top: var(--ap-s12); }
+}
+/* ===== /PAGE · product/trust.html ===== */
+
+
+/* ==========================================================================================================
+   PAGE · product/autonomy.html (brand/PAGES-BLOCKS.md §3). Every selector starts .p-autonomy-.
+   Grounds: hero white + band · steps white · presets canvas · locked white · promotion Nova wash · limits canvas ·
+   faq white · close navy.
+   ========================================================================================================== */
+
+/* 1 · hero: the Autonomy card at ≈ 0.98, cut at the stage bottom on the hairline under its seventh Low risk row */
+.p-autonomy-hero .p-hero-fig { padding-bottom: 0; margin: 0; }
+.p-autonomy-hero-cut { aspect-ratio: 1136 / 512; overflow: hidden; }
+.p-autonomy-hero-cut img { display: block; width: 100%; height: auto; }
+@media (max-width: 767px) { .p-autonomy-hero-cut { width: 682px; } } /* 0.6, runs off the stage's right edge */
+
+/* 2 · steps: a segmented tab row (main.js [data-tabs]) over a canvas stage; the card left, its sentence right */
+.p-autonomy-steps-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--ap-s6); }
+.p-autonomy-steps-head { grid-column: 1 / 7; }
+.p-autonomy-steps-head .lead { margin-top: var(--ap-s4); }
+.p-autonomy-steps-tabs {
+  grid-column: 1 / -1; justify-self: start; display: inline-flex; gap: var(--ap-s1); margin-top: var(--ap-s12); padding: var(--ap-s1);
+  border: 1px solid var(--ap-grey-20); border-radius: var(--ap-r-ctl); background: var(--ap-grey-05);
+}
+.p-autonomy-steps-tab {
+  height: 44px; padding: 0 var(--ap-s6); border: 1px solid transparent; border-radius: 8px; background: none;
+  font: inherit; font-size: var(--ap-body); font-weight: var(--ap-weight-semibold); color: var(--ap-grey-100); cursor: pointer;
+  transition: background-color var(--ap-fast) ease, border-color var(--ap-fast) ease;
+}
+.p-autonomy-steps-tab[aria-selected="true"] { background: var(--ap-white); border-color: var(--ap-grey-20); }
+.p-autonomy-steps-tab:focus-visible { border-color: var(--ap-blue); }
+@media (hover: hover) and (pointer: fine) { .p-autonomy-steps-tab:hover { border-color: var(--ap-blue); } }
+.p-autonomy-steps-panel {
+  --pad: clamp(16px, 0.5rem + 2vw, 40px);
+  grid-column: 1 / -1; grid-row: 3; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--ap-s6); align-items: center;
+  margin-top: var(--ap-s4); padding: var(--pad); background: var(--ap-canvas); border-radius: var(--ap-r-stage);
+}
+/* The three panels share one cell, so the stage keeps the tallest state's height and nothing jumps under the control */
+/* (!important beats styles.css's global [hidden] rule; visibility still takes the panel out of the a11y tree) */
+.p-autonomy-steps-panel[hidden] { display: grid !important; visibility: hidden; }
+.p-autonomy-steps-panel:focus-visible { outline-offset: 4px; }
+.p-autonomy-steps-card { grid-column: 1 / 8; max-width: 680px; background: var(--ap-white); border: 1px solid var(--ap-grey-20); border-radius: var(--ap-r-card); }
+.p-autonomy-steps-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--ap-s1) var(--ap-s4); padding: var(--ap-s4) var(--ap-s6); border-bottom: 1px solid var(--ap-grey-20); }
+.p-autonomy-steps-top b { font-weight: var(--ap-weight-bold); }
+.p-autonomy-steps-body { display: grid; gap: var(--ap-s4); padding: var(--ap-s6); }
+.p-autonomy-steps-meta { display: flex; align-items: center; gap: var(--ap-s3); font-size: var(--ap-small); }
+.p-autonomy-steps-meta b { font-weight: var(--ap-weight-semibold); }
+.p-autonomy-steps-msg { font-size: var(--ap-subtitle); line-height: 1.45; text-wrap: pretty; }
+.p-autonomy-steps-msg small { display: block; margin-bottom: var(--ap-s1); font-size: var(--ap-small); color: var(--ap-grey-80); }
+.p-autonomy-steps-box { padding: var(--ap-s4); border: 1px solid var(--ap-grey-20); border-radius: 10px; background: var(--ap-canvas); }
+.p-autonomy-steps-box b { display: block; margin-bottom: var(--ap-s1); font-size: var(--ap-small); font-weight: var(--ap-weight-semibold); color: var(--ink); }
+.p-autonomy-steps-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ap-s2) var(--ap-s3); }
+.p-autonomy-steps-foot .ic { width: 14px; height: 14px; }
+.p-autonomy-steps-say { grid-column: 8 / 13; display: grid; gap: var(--ap-s3); }
+/* The home control block's 3-stop track, the knob on the step shown (ink, never blue: it is not a control) */
+.p-autonomy-steps-name { display: flex; align-items: center; gap: var(--ap-s3); }
+.p-autonomy-steps-glyph { width: 40px; height: 16px; flex: none; overflow: visible; }
+.p-autonomy-steps-glyph path { stroke: var(--ap-grey-20); stroke-width: 2; stroke-linecap: round; fill: none; }
+.p-autonomy-steps-glyph circle { fill: var(--ap-grey-20); }
+.p-autonomy-steps-glyph .p-autonomy-steps-knob { fill: var(--ap-grey-100); }
+.p-autonomy-steps-say p:last-child { font-size: var(--ap-lead); line-height: 1.5; color: var(--ap-grey-100); max-width: 22em; }
+
+/* 3 · presets: step-3 on columns 1-5 (≈ 420px drawn), the definition table on 7-12 */
+.p-autonomy-presets-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--ap-s6); align-items: center; }
+.p-autonomy-presets-stage { grid-column: 1 / 6; overflow: hidden; }
+.p-autonomy-presets-stage > span { display: block; margin-bottom: -6%; } /* the scheme's empty strip under its last row */
+.p-autonomy-presets-text { grid-column: 7 / 13; }
+.p-autonomy-presets-text .lead { margin-top: var(--ap-s4); }
+.p-autonomy-presets-table { margin-top: var(--ap-s6); }
+.p-autonomy-presets-table > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: var(--ap-s6); padding: var(--ap-s4) 0; border-top: 1px solid var(--ap-grey-20); }
+.p-autonomy-presets-table > div:last-child { border-bottom: 1px solid var(--ap-grey-20); }
+.p-autonomy-presets-table dt { font-weight: var(--ap-weight-bold); color: var(--ap-grey-100); }
+.p-autonomy-presets-table dd { margin: 0; color: var(--ap-grey-100); }
+.p-autonomy-presets-note { margin-top: var(--ap-s4); }
+
+/* 4 · locked: the head, a canvas stage across 12 columns with the scheme at 720, four agent cells under it */
+.p-autonomy-locked-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--ap-s6); }
+.p-autonomy-locked-head { grid-column: 1 / 8; }
+.p-autonomy-locked-head .lead { margin-top: var(--ap-s4); }
+.p-autonomy-locked-stage { grid-column: 1 / -1; margin-top: var(--ap-s12); }
+.p-autonomy-locked-stage > span { display: block; max-width: 720px; margin-inline: auto; }
+.p-autonomy-locked-cells { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--ap-s6); margin-top: var(--ap-s8); }
+.p-autonomy-locked-cells li { padding-top: var(--ap-s4); border-top: 1px solid var(--ap-grey-20); color: var(--ap-grey-100); }
+.p-autonomy-locked-id { display: flex; align-items: center; gap: var(--ap-s2); margin-bottom: var(--ap-s3); }
+.p-autonomy-locked-id .tile { width: 24px; height: 24px; border-radius: 6px; }
+.p-autonomy-locked-id .tile img { width: 16px; height: 16px; }
+.p-autonomy-locked-id .ic { width: 16px; height: 16px; color: var(--ap-grey-100); }
+.p-autonomy-locked-cells b { display: block; font-weight: var(--ap-weight-bold); }
+.p-autonomy-locked-cells b + span { display: block; max-width: 30ch; }
+
+/* 5 · promotion: Nova's request straight on her wash at 0.92 (662px), three numbered steps beside it */
+.p-autonomy-promotion-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--ap-s6); align-items: center; }
+.p-autonomy-promotion-shot { grid-column: 1 / 8; margin: 0; }
+.p-autonomy-promotion-shot img { display: block; width: 100%; max-width: 662px; height: auto; border-radius: 12px; box-shadow: var(--ap-shadow-frame); }
+.p-autonomy-promotion-text { grid-column: 8 / 13; }
+.p-autonomy-promotion-text .lead { margin-top: var(--ap-s4); }
+.p-autonomy-promotion-steps { display: grid; gap: var(--ap-s5); margin-top: var(--ap-s6); }
+.p-autonomy-promotion-steps li { display: grid; grid-template-columns: 32px minmax(0, 1fr); column-gap: var(--ap-s4); align-items: baseline; }
+.p-autonomy-promotion-n { font-size: var(--ap-display-sm); font-weight: var(--ap-weight-extrabold); line-height: 1; color: var(--ap-grey-100); }
+.p-autonomy-promotion-steps p { color: var(--ap-grey-100); }
+.p-autonomy-promotion-steps b { font-weight: var(--ap-weight-bold); }
+.p-autonomy-promotion-text .actions { margin-top: var(--ap-s8); }
+
+/* 6 · limits: Nova's quote at display size over columns 1-9, then governance on 1-7 and the caps on 8-12 */
+.p-autonomy-limits-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--ap-s6); align-items: center; }
+.p-autonomy-limits-quote { grid-column: 1 / 10; display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: var(--ap-s6); align-items: start; margin: 0; }
+.p-autonomy-limits-quote .tile { margin-top: 2px; }
+.p-autonomy-limits-quote blockquote {
+  margin: 0; font-size: var(--ap-display-sm); font-weight: var(--ap-weight-bold); line-height: 1.3; letter-spacing: -0.01em;
+  color: var(--ap-grey-100); text-wrap: pretty;
+}
+.p-autonomy-limits-quote figcaption { margin-top: var(--ap-s3); }
+.p-autonomy-limits-stage { grid-column: 1 / 8; margin-top: var(--ap-s16); }
+.p-autonomy-limits-stage > span { display: block; }
+.p-autonomy-limits-text { grid-column: 8 / 13; margin-top: var(--ap-s16); }
+.p-autonomy-limits-rows { margin-top: var(--ap-s6); }
+.p-autonomy-limits-rows li { display: grid; grid-template-columns: 24px minmax(0, 1fr); column-gap: var(--ap-s4); padding: var(--ap-s4) 0; border-top: 1px solid var(--ap-grey-20); color: var(--ap-grey-100); }
+.p-autonomy-limits-rows .ic { width: 24px; height: 24px; color: var(--ap-grey-100); }
+.p-autonomy-limits-rows b { font-weight: var(--ap-weight-bold); }
+
+/* Splits stack under 1200: text first, the stage capped at 784px */
+@media (max-width: 1199px) {
+  .p-autonomy-steps-card, .p-autonomy-steps-say { grid-column: 1 / -1; }
+  .p-autonomy-steps-say { margin-top: var(--ap-s6); }
+  .p-autonomy-presets-text { grid-column: 1 / -1; grid-row: 1; max-width: var(--ap-max-text); }
+  .p-autonomy-presets-stage { grid-column: 1 / -1; grid-row: 2; width: 100%; max-width: 520px; margin-top: var(--ap-s12); }
+  .p-autonomy-promotion-text { grid-column: 1 / -1; grid-row: 1; max-width: var(--ap-max-text); }
+  .p-autonomy-promotion-shot { grid-column: 1 / -1; grid-row: 2; margin-top: var(--ap-s12); }
+  .p-autonomy-limits-text { grid-column: 1 / -1; grid-row: 2; max-width: var(--ap-max-text); }
+  .p-autonomy-limits-stage { grid-column: 1 / -1; grid-row: 3; width: 100%; max-width: 784px; margin-top: var(--ap-s12); }
+  .p-autonomy-locked-cells { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--ap-s8); }
+}
+@media (max-width: 1023px) { .p-autonomy-steps-head, .p-autonomy-locked-head, .p-autonomy-limits-quote { grid-column: 1 / -1; } }
+@media (max-width: 767px) {
+  :is(.p-autonomy-steps-grid, .p-autonomy-presets-grid, .p-autonomy-locked-grid, .p-autonomy-promotion-grid, .p-autonomy-limits-grid) { column-gap: var(--ap-s4); }
+  .p-autonomy-steps-tabs { margin-top: var(--ap-s8); }
+  .p-autonomy-steps-tab { padding: 0 var(--ap-s4); }
+  .p-autonomy-steps-panel { padding: var(--ap-s3); }
+  .p-autonomy-steps-top, .p-autonomy-steps-body { padding-inline: var(--ap-s4); }
+  .p-autonomy-steps-say { padding: 0 var(--ap-s2) var(--ap-s3); }
+  .p-autonomy-presets-stage, .p-autonomy-promotion-shot, .p-autonomy-limits-stage, .p-autonomy-locked-stage { margin-top: var(--ap-s8); }
+  .p-autonomy-presets-table > div { grid-template-columns: 1fr; row-gap: var(--ap-s1); }
+  .p-autonomy-locked-cells { grid-template-columns: 1fr; row-gap: var(--ap-s6); }
+  .p-autonomy-limits-quote { grid-template-columns: 1fr; row-gap: var(--ap-s4); }
+  .p-autonomy-limits-text { margin-top: var(--ap-s12); }
+  /* the request keeps 0.6 (432px) and runs off the viewport's right edge; the padding keeps its shadow */
+  .p-autonomy-promotion-shot { margin-right: calc(-1 * var(--ap-gutter)); padding: var(--ap-s2) 0 var(--ap-s8) var(--ap-s1); margin-left: calc(-1 * var(--ap-s1)); overflow: hidden; }
+  .p-autonomy-promotion-shot img { width: 432px; max-width: none; }
+}
+/* ===== /PAGE · product/autonomy.html ===== */
+
+/* ===== PAGE · pricing.html ===== */
+/* brand/PAGES-BLOCKS.md §5. Grounds: hero white + band · capacity white · hire canvas · compare white · every plan
+   canvas · faq white · close navy (site/blocks/close.css). Price swaps: main.js fieldset[data-billing]. */
+
+/* 1 · hero: the plan row is the figure. The band starts at the cards' middle (cards only), the Enterprise row sits
+   on the band 24px under them and the band runs on to the section's end. */
+.p-pricing-hero .p-hero-stage { padding-bottom: 0; }
+.p-pricing-hero .p-hero-stage::before { inset: 50% 0 0; }
+.p-pricing-hero .p-pricing-billing { margin-top: var(--ap-s6); }
+.p-pricing-hero .p-pricing-billing label { height: 44px; font-size: var(--ap-body); }
+.p-pricing-hero-plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--ap-s6); }
+.p-pricing-hero-plan {
+  display: grid; grid-row: span 7; grid-template-rows: subgrid; row-gap: 0; align-content: start;
+  padding: var(--ap-s8); background: var(--ap-white); border: 1px solid var(--ap-grey-20); border-radius: var(--ap-r-card);
+  transition: border-color var(--ap-fast) ease;
+}
+@media (hover: hover) and (pointer: fine) { .p-pricing-hero-plan:hover { border-color: var(--ap-blue); } }
+.p-pricing-hero-top { align-self: start; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ap-s2) var(--ap-s3); min-height: 28px; }
+.p-pricing-hero-badge {
+  display: inline-flex; align-items: center; height: 26px; padding: 0 var(--ap-s3); border: 1px solid var(--ap-grey-20);
+  border-radius: var(--ap-r-chip); font-size: var(--ap-micro); font-weight: var(--ap-weight-semibold); color: var(--ap-grey-100); white-space: nowrap;
+}
+.p-pricing-hero-team { display: flex; gap: var(--ap-s1); margin-top: var(--ap-s4); }
+.p-pricing-hero-team img { width: 24px; height: 24px; }
+.p-pricing-hero-for { margin-top: var(--ap-s3); color: var(--ap-grey-80); }
+.p-pricing-hero-price { margin-top: var(--ap-s6); }
+.p-pricing-hero-price > p:first-child { display: flex; align-items: baseline; gap: var(--ap-s2); }
+.p-pricing-hero-amount { font-size: var(--ap-display-lg); font-weight: var(--ap-weight-extrabold); line-height: 1; letter-spacing: -0.025em; color: var(--ap-grey-100); }
+.p-pricing-hero-per { font-size: var(--ap-small); color: var(--ap-grey-80); }
+.p-pricing-hero-price .note { margin-top: var(--ap-s1); }
+.p-pricing-hero-seats { margin-top: var(--ap-s6); font-weight: var(--ap-weight-semibold); color: var(--ap-grey-100); }
+.p-pricing-hero-caps { margin-top: var(--ap-s4); border-top: 1px solid var(--ap-grey-20); }
+.p-pricing-hero-caps li { padding: var(--ap-s3) 0; border-bottom: 1px solid var(--ap-grey-20); font-size: var(--ap-small); line-height: 1.45; color: var(--ap-grey-100); }
+.p-pricing-hero-caps b { font-weight: var(--ap-weight-semibold); }
+.p-pricing-hero-cta { margin-top: var(--ap-s8); align-self: end; }
+.p-pricing-hero-band { background: var(--ap-canvas); padding: var(--ap-s6) 0 calc(var(--ap-section) / 2); }
+.p-pricing-hero-ent {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--ap-s6); align-items: baseline;
+  padding-top: var(--ap-s6); border-top: 1px solid var(--ap-grey-20); color: var(--ap-grey-100);
+}
+.p-pricing-hero-ent > b { grid-column: 1 / span 4; font-weight: var(--ap-weight-bold); }
+.p-pricing-hero-ent > span { grid-column: 5 / -1; max-width: 46em; }
+
+/* 2 · capacity: the scheme on 1-7, the head and the three-stop rail on 8-12, centred on the stage (as the Desk's brief) */
+.p-pricing-capacity-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--ap-s6); align-items: center; }
+.p-pricing-capacity-stage { grid-column: 1 / 8; grid-row: 1; }
+.p-pricing-capacity-stage > span { display: block; }
+.p-pricing-capacity-text { grid-column: 8 / 13; grid-row: 1; }
+.p-pricing-capacity-text .lead { margin-top: var(--ap-s4); }
+/* The rail: one grey-20 hairline down the list, a dot per stop (a list of states, not a side bar) */
+.p-pricing-capacity-rail { position: relative; display: grid; gap: var(--ap-s6); margin-top: var(--ap-s8); padding-left: var(--ap-s8); }
+/* the hairline runs from each dot to the next one, so it stops on the last stop */
+.p-pricing-capacity-rail li:not(:last-child)::after {
+  content: ""; position: absolute; left: calc(var(--ap-s8) * -1 + 4px); top: 16px; bottom: calc(var(--ap-s6) * -1 - 7px); width: 1px; background: var(--ap-grey-20);
+}
+.p-pricing-capacity-rail li { position: relative; color: var(--ap-grey-100); }
+.p-pricing-capacity-rail li::before {
+  content: ""; position: absolute; left: calc(var(--ap-s8) * -1); top: 7px; width: 9px; height: 9px; border-radius: 50%;
+  background: var(--ap-white); box-shadow: inset 0 0 0 2px var(--ap-grey-100);
+}
+.p-pricing-capacity-rail li:last-child::before { background: var(--ap-grey-100); }
+.p-pricing-capacity-rail b { display: block; font-weight: var(--ap-weight-bold); }
+
+/* 3 · hire: head 1-7, then one white panel: three agent columns split by hairlines (a hire sheet, unlike the hero's
+   separate plan cards), its bottom row the $446 rule; the add-ons note under it */
+.p-pricing-hire-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--ap-s6); }
+.p-pricing-hire-head { grid-column: 1 / 8; }
+.p-pricing-hire-head .lead { margin-top: var(--ap-s4); }
+.p-pricing-hire-panel { grid-column: 1 / -1; margin-top: var(--ap-s12); }
+.p-pricing-hire-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.p-pricing-hire-card { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--ap-s5); align-content: start; padding: var(--ap-s8); }
+.p-pricing-hire-card + .p-pricing-hire-card { border-left: 1px solid var(--ap-grey-20); }
+.p-pricing-hire-card > .tile { grid-row: 1 / span 4; }
+.p-pricing-hire-name { font-size: var(--ap-body); font-weight: var(--ap-weight-bold); line-height: 1.3; color: var(--ap-grey-100); }
+.p-pricing-hire-price { display: flex; align-items: baseline; gap: var(--ap-s2); margin-top: var(--ap-s2); }
+.p-pricing-hire-price .num { font-size: var(--ap-display-sm); font-weight: var(--ap-weight-extrabold); line-height: 1; letter-spacing: -0.02em; color: var(--ap-grey-100); }
+.p-pricing-hire-price small { font-size: var(--ap-small); color: var(--ap-grey-80); }
+.p-pricing-hire-what { margin-top: var(--ap-s4); color: var(--ap-grey-100); }
+.p-pricing-hire-cap { margin-top: var(--ap-s3); font-size: var(--ap-small); font-weight: var(--ap-weight-semibold); color: var(--ap-grey-100); }
+.p-pricing-hire-sum { padding: var(--ap-s6) var(--ap-s8); border-top: 1px solid var(--ap-grey-20); font-size: var(--ap-lead); line-height: 1.5; color: var(--ap-grey-100); }
+.p-pricing-hire-sum [data-price] { font-weight: var(--ap-weight-bold); }
+.p-pricing-hire-note { grid-column: 1 / -1; margin-top: var(--ap-s4); }
+
+/* 4 · compare: one table across 12 columns, the plan row sticky under the nav (no overflow on any ancestor) */
+.p-pricing-compare-head { max-width: 680px; }
+.p-pricing-compare-head .lead { margin-top: var(--ap-s4); }
+.p-pricing-compare-pick { display: none; }
+.p-pricing-compare-table { width: 100%; margin-top: var(--ap-s12); border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
+.p-pricing-compare-table th, .p-pricing-compare-table td {
+  padding: var(--ap-s4) var(--ap-s5); text-align: left; vertical-align: top; border-bottom: 1px solid var(--ap-grey-20);
+  font-size: var(--ap-body); font-weight: var(--ap-weight-regular); line-height: 1.45; color: var(--ap-grey-100);
+}
+.p-pricing-compare-table tbody th { width: 33.4%; padding-left: 0; }
+.p-pricing-compare-table thead > tr > * { position: sticky; top: 64px; z-index: 2; background: var(--ap-white); padding-top: var(--ap-s5); }
+.p-pricing-compare-plan { display: block; font-weight: var(--ap-weight-bold); }
+.p-pricing-compare-cost { display: block; margin-top: 2px; font-size: var(--ap-small); color: var(--ap-grey-80); }
+.p-pricing-compare-group th {
+  padding: var(--ap-s3) var(--ap-s4); background: var(--ap-canvas); font-weight: var(--ap-weight-bold); border-bottom: 0;
+  border-radius: var(--ap-r-ctl);
+}
+.p-pricing-compare-table tbody + tbody::before { content: ""; display: table-row; height: var(--ap-s8); } /* air between the three groups */
+.p-pricing-compare-agent { display: inline-flex; align-items: center; gap: var(--ap-s3); }
+.p-pricing-compare-agent img { width: 20px; height: 20px; flex: none; }
+.p-pricing-compare-agent b { font-weight: var(--ap-weight-semibold); }
+.p-pricing-compare-table td .ic { display: inline-block; width: 16px; height: 16px; margin-right: 6px; vertical-align: -2px; }
+.p-pricing-compare-foot { margin-top: var(--ap-s6); }
+
+/* 5 · every plan: head 1-7, four hairline cells, 3 columns each */
+.p-pricing-every-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--ap-s6); }
+.p-pricing-every-head { grid-column: 1 / 8; }
+.p-pricing-every-head .lead { margin-top: var(--ap-s4); }
+.p-pricing-every-cells { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--ap-s6); margin-top: var(--ap-s12); }
+.p-pricing-every-cells li { border-top: 1px solid var(--ap-grey-20); padding-top: var(--ap-s4); color: var(--ap-grey-100); }
+.p-pricing-every-cells .ic { display: block; width: 24px; height: 24px; margin-bottom: var(--ap-s3); color: var(--ap-grey-100); }
+.p-pricing-every-cells b { display: block; font-weight: var(--ap-weight-bold); }
+.p-pricing-every-cells span { display: block; max-width: 30ch; }
+
+@media (max-width: 1199px) {
+  .p-pricing-capacity-stage, .p-pricing-capacity-text { grid-column: 1 / -1; grid-row: auto; }
+  .p-pricing-capacity-text { max-width: var(--ap-max-text); }
+  .p-pricing-capacity-stage { width: 100%; max-width: 784px; margin-top: var(--ap-s12); }
+  .p-pricing-hire-head, .p-pricing-every-head { grid-column: 1 / -1; max-width: var(--ap-max-text); }
+  .p-pricing-every-cells { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--ap-s8); }
+}
+@media (max-width: 1023px) {
+  .p-pricing-hero-plans { grid-template-columns: minmax(0, 1fr); row-gap: var(--ap-s4); max-width: 560px; }
+  .p-pricing-hire-panel { max-width: 560px; }
+  .p-pricing-hire-cards { grid-template-columns: minmax(0, 1fr); }
+  .p-pricing-hire-card + .p-pricing-hire-card { border-left: 0; border-top: 1px solid var(--ap-grey-20); }
+  .p-pricing-hero-plan { grid-row: auto; grid-template-rows: none; }
+  .p-pricing-hero-ent { display: block; }
+  .p-pricing-hero-ent > b { display: block; margin-bottom: var(--ap-s1); }
+}
+@media (max-width: 767px) {
+  .p-pricing-capacity-grid, .p-pricing-hire-grid, .p-pricing-every-grid, .p-pricing-hero-ent { column-gap: var(--ap-s4); }
+  .p-pricing-hero .p-pricing-billing label { padding: 0 var(--ap-s4); }
+  .p-pricing-hero-plan, .p-pricing-hire-card { padding: var(--ap-s6); }
+  .p-pricing-hire-card { column-gap: var(--ap-s4); }
+  .p-pricing-hire-sum { padding: var(--ap-s5) var(--ap-s6); }
+  .p-pricing-capacity-stage, .p-pricing-hire-panel, .p-pricing-every-cells { margin-top: var(--ap-s8); }
+  .p-pricing-every-cells { grid-template-columns: minmax(0, 1fr); row-gap: var(--ap-s6); }
+  /* compare: one plan column at a time, the label column kept */
+  .p-pricing-compare-pick { display: inline-flex; margin-top: var(--ap-s6); }
+  .p-pricing-compare-pick label { height: 44px; padding: 0 var(--ap-s3); }
+  .p-pricing-compare-pick input:checked + label { background: var(--ap-white); box-shadow: inset 0 0 0 1px var(--ap-grey-20); color: var(--ap-grey-100); }
+  .p-pricing-compare-table { margin-top: var(--ap-s4); }
+  .p-pricing-compare-table th, .p-pricing-compare-table td { padding: var(--ap-s3); font-size: var(--ap-small); }
+  .p-pricing-compare-table tbody th { width: 58%; padding-left: 0; }
+  .p-pricing-compare-group th { padding: var(--ap-s2) var(--ap-s3); }
+  .p-pricing-compare-agent { align-items: flex-start; gap: var(--ap-s2); }
+  .p-pricing-compare:has(#p-pricing-pick-core:checked) .p-pricing-compare-table tr > :is(:nth-child(3), :nth-child(4)),
+  .p-pricing-compare:has(#p-pricing-pick-full:checked) .p-pricing-compare-table tr > :is(:nth-child(2), :nth-child(4)),
+  .p-pricing-compare:has(#p-pricing-pick-multi:checked) .p-pricing-compare-table tr > :is(:nth-child(2), :nth-child(3)) { display: none; }
+}
+/* ===== /PAGE · pricing.html ===== */

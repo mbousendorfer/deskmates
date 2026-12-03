@@ -1,0 +1,53 @@
+/* features · the morning on the real Desk (brand/HOME-BLOCKS.md §2.4). A time rail over two cropped captures. */
+.b-features .wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--ap-s6); }
+.b-features-head, .b-features-rail, .b-features-stage { grid-column: 1 / -1; }
+
+/* Head: H2 on 1-6, lead + link on 7-12, top-aligned */
+.b-features-head { display: grid; grid-template-columns: subgrid; align-items: start; }
+.b-features-head > .h2 { grid-column: 1 / span 6; }
+.b-features-intro { grid-column: 7 / span 6; }
+.b-features-intro .link { margin-top: var(--ap-s4); }
+
+/* Time rail: one hairline, three stops on columns 1, 5, 9 */
+.b-features-rail { --b-features-time: 28px; position: relative; display: grid; grid-template-columns: subgrid; margin-top: var(--ap-s12); }
+.b-features-rail::before {
+  content: ""; position: absolute; inset-inline: 0; height: 1px; background: var(--ap-grey-20);
+  top: calc(var(--b-features-time) + var(--ap-s3) + var(--ap-s2));
+}
+.b-features-stop { grid-column: span 4; display: grid; grid-template-rows: var(--b-features-time) var(--ap-s4) auto; row-gap: var(--ap-s3); padding-right: var(--ap-s6); }
+.b-features-time { font-size: var(--ap-s5); line-height: var(--b-features-time); font-weight: var(--ap-weight-bold); color: var(--ap-grey-100); }
+/* the stop: an ink dot with a white ring that cuts the hairline (a border, not a shadow) */
+.b-features-dot {
+  position: relative; box-sizing: border-box; width: var(--ap-s4); height: var(--ap-s4); margin-left: calc(-1 * var(--ap-s1));
+  border: var(--ap-s1) solid var(--ap-white); border-radius: 50%; background: var(--ap-grey-100) padding-box;
+}
+.b-features-stop p { margin-top: var(--ap-s1); max-width: 30em; font-size: var(--ap-body); line-height: 1.6; color: var(--ap-grey-100); }
+.b-features-stop b { display: block; font-weight: var(--ap-weight-bold); }
+
+/* Stage: canvas, captures at natural size (never under 0.75, 0.6 on phones), cut at the right and bottom */
+.b-features-stage {
+  --b-features-min: 0.75;
+  display: flex; flex-direction: column; align-items: flex-start; gap: var(--ap-s4);
+  margin-top: var(--ap-s8); padding: var(--ap-s4) var(--ap-s4) 0; overflow: hidden;
+  background: var(--ap-canvas); border-radius: var(--ap-r-stage);
+}
+.b-features-brief { flex: none; width: clamp(calc(1168px * var(--b-features-min)), 100%, 1168px); max-width: none; }
+/* the brief crop carries a margin of ground around its card: the Desk takes the card's width and left edge */
+.b-features-desk {
+  flex: none; width: clamp(calc(1136px * var(--b-features-min)), 97.26%, 1136px); margin-left: clamp(calc(16px * var(--b-features-min)), 1.37%, 16px);
+  aspect-ratio: 1136 / 480; overflow: hidden; border-radius: 12px 12px 0 0;
+}
+.b-features-desk img { width: 100%; max-width: none; border: 1px solid var(--ap-grey-20); border-radius: 12px; }
+
+@media (max-width: 1023px) {
+  .b-features-head > .h2 { grid-column: 1 / -1; }
+  .b-features-intro { grid-column: 1 / span 9; margin-top: var(--ap-s4); }
+  .b-features-rail { margin-top: var(--ap-s8); row-gap: var(--ap-s6); }
+  .b-features-rail::before, .b-features-dot { display: none; }
+  .b-features-stop { grid-column: 1 / -1; grid-template-rows: auto auto; row-gap: var(--ap-s1); padding: var(--ap-s4) 0 0; border-top: 1px solid var(--ap-grey-20); }
+}
+@media (max-width: 767px) {
+  .b-features .wrap { column-gap: var(--ap-s4); }
+  .b-features-intro { grid-column: 1 / -1; }
+  .b-features-stage { --b-features-min: 0.6; }
+}

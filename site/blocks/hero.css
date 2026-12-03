@@ -1,0 +1,52 @@
+/* Block · hero (brand/HOME-BLOCKS.md §2.1). No .section: the hero owns its padding. White head, then the figure
+   with a canvas band that starts at the figure's middle and carries the works-with row to the section's end. */
+.b-hero { padding-top: clamp(48px, 2rem + 3vw, 96px); }
+
+/* Head: H1 over columns 1-7, the aside over 8-12; the lead's first line sits level with the big line. */
+/* "Now it's / your team." always breaks after "it's" (a <br>): at 1440 the line needs 726px of the 690 on cols 1-7, so the
+   break is set on purpose rather than flipping between one and two lines from 1280 to 1440. */
+.b-hero .b-hero-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--ap-s6); align-items: start; }
+.b-hero .b-hero-h {
+  grid-column: 1 / 8; font-size: var(--ap-display-xl); font-weight: var(--ap-weight-extrabold); line-height: 1;
+  letter-spacing: -0.03em; color: var(--ap-grey-100); text-wrap: balance;
+}
+.b-hero .b-hero-was {
+  display: block; margin-bottom: var(--ap-s2); font-size: var(--ap-display-sm); font-weight: var(--ap-weight-bold);
+  line-height: 1.2; letter-spacing: -0.01em; color: var(--ap-grey-80);
+}
+.b-hero .b-hero-aside { grid-column: 8 / 13; padding-top: calc(var(--ap-display-sm) * 1.2 + var(--ap-s2)); }
+.b-hero .b-hero-aside .actions { margin-top: var(--ap-s6); }
+.b-hero .b-hero-fact { margin-top: var(--ap-s4); }
+
+/* Figure: white stage with a hairline, 48px under the head, across 12 columns. The band starts at its middle. */
+.b-hero .b-hero-stage { position: relative; margin-top: var(--ap-s12); }
+.b-hero .b-hero-stage::before { content: ""; position: absolute; inset: 50% 0 0; background: var(--ap-canvas); }
+.b-hero .b-hero-stage > .wrap { position: relative; }
+.b-hero .b-hero-fig { position: relative; }
+.b-hero .scene { overflow: hidden; padding: 0; background: var(--ap-white); border: 1px solid var(--ap-grey-20); }
+/* The scheme carries its own air: trim the empty strip above and below its dot field so the Desk sits closer to the head. */
+.b-hero .scene svg { margin-block: -3%; }
+
+/* Works-with row on the band: the line left, eight glyphs right; the band runs on to the section's end. */
+.b-hero .b-hero-works { background: var(--ap-canvas); padding: var(--ap-s8) 0 calc(var(--ap-section) / 2); }
+.b-hero .b-hero-works-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ap-s4) var(--ap-s8); }
+.b-hero .b-hero-works-line { font-size: var(--ap-body); color: var(--ap-grey-80); }
+.b-hero .b-hero-nets { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ap-s8); }
+.b-hero .b-hero-nets img { width: 24px; height: 24px; }
+
+@media (max-width: 1023px) {
+  .b-hero .b-hero-h, .b-hero .b-hero-aside { grid-column: 1 / -1; }
+  .b-hero .b-hero-aside { padding-top: 0; margin-top: var(--ap-s6); }
+}
+@media (max-width: 767px) {
+  .b-hero .b-hero-head { column-gap: var(--ap-s4); }
+  .b-hero .b-hero-stage { margin-top: var(--ap-s8); }
+  /* On phones the scheme only illustrates: only the empty dot field is cropped, so the Desk grows and the six tiles stay whole. */
+  .b-hero .scene svg { width: 140%; max-width: none; margin: -4% -20%; }
+  /* The pause button steps under the stage, onto the band, so it never sits on Juno's tile. */
+  .b-hero .b-hero-fig { padding-bottom: var(--ap-s12); }
+  .b-hero .b-hero-fig .fig-pause { right: var(--ap-s2); bottom: 0; }
+  .b-hero .b-hero-works { padding-top: var(--ap-s4); }
+  .b-hero .b-hero-works-row { flex-direction: column; align-items: flex-start; }
+  .b-hero .b-hero-nets { display: grid; grid-template-columns: repeat(4, 24px); gap: var(--ap-s4) var(--ap-s8); }
+}
